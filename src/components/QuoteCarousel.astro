@@ -31,8 +31,8 @@ interface Props {
 
 const styles = tv({
   slots: {
-    base: "flex flex-col items-center gap-16",
-    row: "flex w-full items-center gap-16",
+    base: "flex flex-col items-center",
+    row: "flex w-full items-center",
     // Clips the sliding quotes, so they can't widen the page. touch-pan-y keeps
     // vertical page scrolling, horizontal swipes are handled in quoteCarousel.ts.
     viewport: "min-w-0 flex-1 touch-pan-y overflow-hidden",
@@ -72,10 +72,14 @@ const styles = tv({
       "group-data-[state=before]/slide:-translate-x-256 group-data-[state=before]/slide:opacity-0",
       "group-data-instant/slide:transition-none motion-reduce:transition-none",
     ],
-    arrow:
-      "text-cosmic-blue-base hover:bg-cosmic-blue-base active:bg-cosmic-blue-base grid size-48 shrink-0 cursor-pointer place-items-center transition-colors hover:text-white active:text-white",
+    arrow: [
+      "grid size-48 shrink-0 cursor-pointer place-items-center rounded-sm transition-colors",
+      "text-cosmic-blue-base",
+      "hover:bg-cosmic-blue-base hover:text-white",
+      "active:bg-(--kern-color-action-pressed) active:text-white",
+    ],
     arrowIcon: "size-48",
-    dots: "mt-16 flex gap-8",
+    dots: "mt-2xl flex gap-8",
     // The bar is 8px high, the button 24px for a bigger tap target
     dot: "flex h-24 w-48 cursor-pointer items-center",
     dotBar: "h-8 w-full rounded-full transition-colors",
@@ -109,7 +113,7 @@ const hasControls = quotes.length > 1;
   x-data="quoteCarousel()"
   x-init="setup($el)"
 >
-  <Zitat class="text-lavender-base mb-16" aria-hidden="true" />
+  <Zitat class="text-cosmic-blue-400 opacity-30" aria-hidden="true" />
 
   <div class={row()}>
     {hasControls && (
@@ -182,7 +186,7 @@ const hasControls = quotes.length > 1;
         >
           <span
             class={dotBar()}
-            x-bind:class={`current === ${index} ? 'bg-cosmic-blue-base' : 'bg-lavender-surface-highlight'`}
+            x-bind:class={`current === ${index} ? 'bg-cosmic-blue-400 opacity-100' : 'bg-cosmic-blue-400 opacity-30'`}
           />
         </button>
       ))}
