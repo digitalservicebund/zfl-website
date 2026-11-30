@@ -5,8 +5,8 @@
   plain HTML strings, not components.
 */
 import type { ComponentProps } from "astro/types";
-import TimelineList from "@/components/TimelineList.astro";
-import TimelineListItem from "@/components/TimelineListItem.astro";
+import TimelineList from "@/components/timeline-list/TimelineList.astro";
+import TimelineListItem from "@/components/timeline-list/TimelineListItem.astro";
 
 export type FixtureItem = ComponentProps<typeof TimelineListItem> & {
   /** Content of the item's default slot. */

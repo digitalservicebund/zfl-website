@@ -22,8 +22,8 @@ import PostTeaser from "@/components/PostTeaser.astro";
 import PrinzipBadge from "@/components/PrinzipBadge.astro";
 import SkipNavLink from "@/components/SkipNavLink.astro";
 import StepNumber from "@/components/StepNumber.astro";
-import TimelineList from "@/components/TimelineList.astro";
-import TimelineListItem from "@/components/TimelineListItem.astro";
+import TimelineList from "@/components/timeline-list/TimelineList.astro";
+import TimelineListItem from "@/components/timeline-list/TimelineListItem.astro";
 import trainingImage from "@/images/Trainings.jpg";
 import Layout from "@/layouts/Layout.astro";
 import { Image as AstroImage } from "astro:assets";
@@ -76,8 +76,18 @@ export const frontmatter = {
       </div>
 
       <div class="space-y-32">
-        <p class="variant-label kern-label">look: timelineFilled</p>
-        <Badge look="timelineFilled">Woche 1</Badge>
+        <p class="variant-label kern-label">look: surfaceSmall</p>
+        <Badge look="surfaceSmall">Woche 1</Badge>
+      </div>
+
+      <div class="space-y-32">
+        <p class="variant-label kern-label">look: blueOutline</p>
+        <Badge look="blueOutline">Woche 1</Badge>
+      </div>
+
+      <div class="space-y-32">
+        <p class="variant-label kern-label">look: blueSmall</p>
+        <Badge look="blueSmall">Woche 1</Badge>
       </div>
 
       <div class="space-y-32">
@@ -935,13 +945,13 @@ export const frontmatter = {
       </div>
 
       <div class="space-y-32">
-        <p class="variant-label kern-label">type: plain zwischen Einträgen</p>
+        <p class="variant-label kern-label">dot=false zwischen Einträgen</p>
         <TimelineList>
           <TimelineListItem>
             <h3>Schritt 1</h3>
             <p>Kurzer Text zum ersten Schritt.</p>
           </TimelineListItem>
-          <TimelineListItem type="plain">
+          <TimelineListItem dot={false}>
             <h3>Schritt 2</h3>
             <p>Hinweis ohne Punkt, die Linie läuft weiter.</p>
           </TimelineListItem>
@@ -954,10 +964,10 @@ export const frontmatter = {
 
       <div class="space-y-32">
         <p class="variant-label kern-label">
-          variant: changelog, type: year, label
+          variant: changelog, badgeOnly, label
         </p>
         <TimelineList variant="changelog" class="[&_h3]:mt-16">
-          <TimelineListItem type="year" label="2026" />
+          <TimelineListItem badgeOnly label="2026" />
           <TimelineListItem label="Oktober 2026">
             <h3>Erster Eintrag</h3>
             <p>Kurzer Text zum ersten Eintrag.</p>
@@ -971,18 +981,18 @@ export const frontmatter = {
 
       <div class="space-y-32">
         <p class="variant-label kern-label">
-          variant: horizontal (ab lg), filledBadge
+          variant: horizontal (ab lg), labelColor: blue
         </p>
         <TimelineList variant="horizontal" class="[&_h3]:mt-0">
-          <TimelineListItem label="Schritt 1" filledBadge>
+          <TimelineListItem label="Schritt 1" labelColor="blue">
             <h3>Erster Schritt</h3>
             <p>Kurzer Text zum ersten Schritt.</p>
           </TimelineListItem>
-          <TimelineListItem label="Schritt 2" filledBadge>
+          <TimelineListItem label="Schritt 2" labelColor="blue">
             <h3>Zweiter Schritt</h3>
             <p>Kurzer Text zum zweiten Schritt.</p>
           </TimelineListItem>
-          <TimelineListItem label="Schritt 3" filledBadge>
+          <TimelineListItem label="Schritt 3" labelColor="blue">
             <h3>Dritter Schritt</h3>
             <p>Kurzer Text zum dritten Schritt.</p>
           </TimelineListItem>

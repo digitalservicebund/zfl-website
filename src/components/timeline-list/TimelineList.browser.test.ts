@@ -57,8 +57,8 @@ const itemStyles: Record<
 
 const items: Record<ItemType, FixtureItem> = {
   default: { html: "<h3>Eintrag</h3><p>Zwei Zeilen<br />Text.</p>" },
-  plain: { type: "plain", html: "<p>Hinweis</p>" },
-  year: { type: "year", label: "2026" },
+  plain: { dot: false, html: "<p>Hinweis</p>" },
+  year: { badgeOnly: true, label: "2026" },
 };
 
 // Every item type, and each of them as first, middle and last item
@@ -78,7 +78,7 @@ const resolveColor = (variable: string) => {
 
 const render = async (list: ListProps, listItems: FixtureItem[]) => {
   document.body.innerHTML = await commands.renderAstro(
-    "/src/components/__fixtures__/TimelineListFixture.astro",
+    "/src/components/timeline-list/__fixtures__/TimelineListFixture.astro",
     { props: { list, items: listItems } },
   );
   return document.querySelector("ol")!;
@@ -189,7 +189,7 @@ describe("TimelineList attributes and overrides", () => {
 
   it("lets utilities on an item override the timeline styles", async () => {
     const list = await render({}, [
-      { type: "plain", class: "pt-8 after:hidden", html: "Falls zutreffend:" },
+      { dot: false, class: "pt-8 after:hidden", html: "Falls zutreffend:" },
     ]);
     const item = list.querySelector("li")!;
     expect(css(item).paddingTop).toBe("8px");
@@ -247,7 +247,7 @@ describe("TimelineList variant=horizontal", () => {
   const steps: FixtureItem[] = ["Woche 1", "Woche 2–4", "Woche 5–6"].map(
     (label) => ({
       label,
-      filledBadge: true,
+      labelColor: "blue",
       html: "<h5>Schritt</h5><ul><li>Punkt</li></ul>",
     }),
   );
@@ -327,7 +327,7 @@ describe("TimelineList variant=horizontal", () => {
       items = [...list.children] as HTMLLIElement[];
     });
 
-    it("uses the filled step badge", () => {
+    it("uses the blue label badge", () => {
       const badge = items[0]!.querySelector(".kern-badge")!;
       expect(css(badge).backgroundColor).toBe(
         resolveColor("--color-cosmic-blue-base"),

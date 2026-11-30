@@ -1,29 +1,41 @@
 ---
-import type { HTMLAttributes } from "astro/types";
-import Badge from "./Badge.astro";
+import type { ComponentProps, HTMLAttributes } from "astro/types";
+import Badge from "@/components/Badge.astro";
 import { tv } from "@/utils/tv";
 
+type BadgeLook = NonNullable<ComponentProps<typeof Badge>["look"]>;
+
+const labelLooks = {
+  surface: "surfaceSmall",
+  blue: "blueSmall",
+} as const satisfies Record<string, BadgeLook>;
+
+type LabelColor = keyof typeof labelLooks;
+
 /**
- * Item of a `TimelineList`.
- * - `default`: dot on the line, optional `label` badge above the content
- * - `plain`: no dot, the line continues
- * - `year`: only a year badge centered on the line
+ * Item of a `TimelineList`: a dot on the line, an optional `label` badge above
+ * the content, and the content itself.
+ * With `badgeOnly`, the item shows only the `label` badge centered on the line,
+ * e.g. for a year.
  */
 type Props = HTMLAttributes<"li"> &
   (
     | {
-        /** Default: `default`. */
-        type?: "default" | "plain";
+        /** Draws a dot on the line. Without it, the line continues. Default: `true`. */
+        dot?: boolean;
         /** Badge above the content, e.g. a date. */
         label?: string;
-        /** Shows the `label` as a filled badge, e.g. for steps. Default: `false`. */
-        filledBadge?: boolean;
+        /** Background color of the `label` badge, e.g. `blue` for steps. Default: `surface`. */
+        labelColor?: LabelColor;
+        badgeOnly?: false;
       }
     | {
-        type: "year";
-        /** The year shown on the line. */
+        /** Shows only the `label` badge, centered on the line, without content. */
+        badgeOnly: true;
+        /** Text of the badge. */
         label: string;
-        filledBadge?: never;
+        dot?: never;
+        labelColor?: never;
       }
   );
 
@@ -49,42 +61,43 @@ const styles = tv({
     badge: "",
   },
   variants: {
-    type: {
-      default: {},
-      plain: { base: "before:content-none after:top-0" },
-      year: {
+    dot: {
+      true: {},
+      false: { base: "before:content-none after:top-0" },
+    },
+    badgeOnly: {
+      true: {
         base: "pb-32 pl-0 before:content-none after:top-auto after:h-28",
         badge: "relative left-8 -translate-x-1/2",
       },
+      false: {},
     },
   },
   defaultVariants: {
-    type: "default",
+    dot: true,
+    badgeOnly: false,
   },
 });
 
 const {
-  type,
+  dot,
+  badgeOnly,
   label,
-  filledBadge = false,
+  labelColor = "surface",
   class: className,
   ...attrs
 } = Astro.props;
-const { base, badge } = styles({ type });
+const { base, badge } = styles({ dot, badgeOnly });
 ---
 
 <li class={base({ class: className })} {...attrs}>
-  {type === "year" ? (
-    <Badge look="timelineYear" class={badge()}>
+  {badgeOnly ? (
+    <Badge look="blueOutline" class={badge()}>
       {label}
     </Badge>
   ) : (
     <>
-      {label && (
-        <Badge look={filledBadge ? "timelineFilled" : "timeline"}>
-          {label}
-        </Badge>
-      )}
+      {label && <Badge look={labelLooks[labelColor]}>{label}</Badge>}
       <slot />
     </>
   )}

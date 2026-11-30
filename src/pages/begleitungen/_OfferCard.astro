@@ -3,8 +3,8 @@ import PackageCard from "@/components/PackageCard.astro";
 import KernAccordion from "@/components/KernAccordion.astro";
 import Checklist from "@/components/Checklist.astro";
 import ChecklistItem from "@/components/ChecklistItem.astro";
-import TimelineList from "@/components/TimelineList.astro";
-import TimelineListItem from "@/components/TimelineListItem.astro";
+import TimelineList from "@/components/timeline-list/TimelineList.astro";
+import TimelineListItem from "@/components/timeline-list/TimelineListItem.astro";
 import {
   werkzeuge_ressourcen_interviewleitfaden,
   werkzeuge_ressourcen_visualisierungen,
@@ -68,7 +68,7 @@ import IconGroups from "~icons/ic/round-groups";
         variant="horizontal"
         class="[&_h5]:kern-heading-medium [&_h5]:py-8 [&_ul]:mt-4 [&_ul]:space-y-8"
       >
-        <TimelineListItem label="Woche 1" filledBadge>
+        <TimelineListItem label="Woche 1" labelColor="blue">
           <h5>Ausgangslage und Zielsetzung</h5>
           <ul>
             <li>
@@ -80,7 +80,7 @@ import IconGroups from "~icons/ic/round-groups";
             </li>
           </ul>
         </TimelineListItem>
-        <TimelineListItem label="Woche 2–4" filledBadge>
+        <TimelineListItem label="Woche 2–4" labelColor="blue">
           <h5>Bestandsaufnahme und Recherche</h5>
           <ul>
             <li>
@@ -93,7 +93,7 @@ import IconGroups from "~icons/ic/round-groups";
             </li>
           </ul>
         </TimelineListItem>
-        <TimelineListItem label="Woche 5–6" filledBadge>
+        <TimelineListItem label="Woche 5–6" labelColor="blue">
           <h5>Auswertung und Handlungsempfehlungen</h5>
           <ul>
             <li>

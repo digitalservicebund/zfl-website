@@ -1,8 +1,8 @@
 ---
 import Hero from "@/components/Hero.astro";
 import KernCard from "@/components/KernCard.astro";
-import TimelineList from "@/components/TimelineList.astro";
-import TimelineListItem from "@/components/TimelineListItem.astro";
+import TimelineList from "@/components/timeline-list/TimelineList.astro";
+import TimelineListItem from "@/components/timeline-list/TimelineListItem.astro";
 import Metadata from "./_Metadata.astro";
 import { ZFL_EMAIL, ZFL_PHONE } from "@/config/constants";
 import {
@@ -167,7 +167,7 @@ export const frontmatter = {
     <section>
       <h2 class="mb-40">Neuerungen auf der Webseite</h2>
       <TimelineList variant="changelog" class="[&_h3]:mt-16">
-        <TimelineListItem type="year" label="2026" />
+        <TimelineListItem badgeOnly label="2026" />
         <TimelineListItem label="Oktober 2026">
           <h3>Qualitätskriterien</h3>
           <ul>
