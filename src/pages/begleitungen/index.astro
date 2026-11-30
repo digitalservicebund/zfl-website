@@ -7,7 +7,6 @@ import KernCard from "@/components/KernCard.astro";
 import illustration from "./illustration.svg";
 import Layout from "@/layouts/Layout.astro";
 import { Image } from "astro:assets";
-import Zitat from "@/pages/werkzeuge/_assets/ki/zitat.svg";
 import analyseArbeitImg from "@/images/analyse-arbeit.jpg";
 import datenrechtImg from "@/images/Zusammenarbeit.png";
 import stromsteuerrechtImg from "@/images/Trainings.jpg";
@@ -25,6 +24,7 @@ import ImageTextOverlay from "@/components/ImageTextOverlay.astro";
 import workshopImg from "@/images/regelungsbegleitung-workshop.jpg";
 import PackageCard from "@/components/PackageCard.astro";
 import OfferCard from "./_OfferCard.astro";
+import QuoteCarousel from "@/components/QuoteCarousel.astro";
 
 export const frontmatter = {
   title: "Regelungsbegleitung",
@@ -235,17 +235,27 @@ const description =
     </section>
 
     <section class="breakout bg-surface-default">
-      <figure class="flex flex-col items-center gap-16 text-center">
-        <Zitat class="text-lavender-base mb-16" aria-hidden="true" />
-        <blockquote class="max-w-688">
-          <p class="kern-subline kern-subline--large kern-subline-dark">
-            Die Zusammenarbeit war sehr hilfreich! Es sind neue Konzepte
-            entstanden. Ich war sehr angetan von der Durchdringungstiefe in der
-            Analyse. Das ist ein echter Mehrwert.
-          </p>
-        </blockquote>
-        <figcaption>– Referent, BMJV</figcaption>
-      </figure>
+      <QuoteCarousel
+        label="Beispielzitate"
+        quotes={[
+          {
+            text: "Die Zusammenarbeit war sehr hilfreich! Es sind neue Konzepte entstanden. Ich war sehr angetan von der Durchdringungstiefe in der Analyse. Das ist ein echter Mehrwert.",
+            source: "Referent, BMJV",
+          },
+          {
+            text: "Das hat uns so viel weiter gebracht! In der Verwaltung sind 3 bis 4 Wochen gar nichts – das könnte für viele Projekte wertvolle Impulse geben!",
+            source: "Referentin, BMF",
+          },
+          {
+            text: "Eine so frühe Praxisbeteiligung hätte ich sonst nicht auf dem Schirm gehabt, das hat uns echt voran gebracht, das war ein richtiger Wow-Effekt!",
+            source: "Referent, BMLEH",
+          },
+          {
+            text: "Der Prozess der Regelungsbegleitung hat mir eine klarere Sicht auf die Struktur und mehr Verständnis für Detailfragen gebracht.",
+            source: "Referentin, BMBFSFJ",
+          },
+        ]}
+      />
     </section>
 
     <section>
