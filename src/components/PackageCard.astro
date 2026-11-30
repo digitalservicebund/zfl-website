@@ -27,7 +27,7 @@ interface Props extends HTMLAttributes<"article"> {
 
 const styles = tv({
   slots: {
-    base: "border-kern-border-contextual flex flex-col rounded-sm border bg-white p-24",
+    base: "border-kern-border-contextual flex flex-col rounded-sm border bg-white p-24 wrap-break-word hyphens-auto",
     heading: "my-8",
   },
   variants: {
@@ -49,7 +49,7 @@ const { base, heading } = styles({ large });
 
 <article class={base({ class: className })} {...attrs}>
   <h3 class={heading()}>{title}</h3>
-  <div class="flex items-start gap-8 -order-1">
+  <div class="flex flex-wrap-reverse items-end justify-between gap-8 -order-1">
     {Astro.slots.has("icon") && (
       <div
         class="text-cosmic-blue-base size-48 [&>svg]:size-full"
@@ -58,11 +58,7 @@ const { base, heading } = styles({ large });
         <slot name="icon" />
       </div>
     )}
-    {type && (
-      <Badge class="ml-auto" look="outline">
-        {type}
-      </Badge>
-    )}
+    {type && <Badge look="outline">{type}</Badge>}
   </div>
   <slot />
 </article>

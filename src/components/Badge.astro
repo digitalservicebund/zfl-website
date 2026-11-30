@@ -8,7 +8,7 @@ interface Props extends HTMLAttributes<"span">, VariantProps<typeof styles> {
 }
 
 const styles = tv({
-  base: "kern-badge",
+  base: "kern-badge max-w-full",
   variants: {
     look: {
       hint: "text-cosmic-blue-base",
@@ -31,7 +31,7 @@ const { class: className, look, ...attrs } = Astro.props;
 
 <span class={styles({ look, className })} {...attrs}>
   <slot name="icon" />
-  <span class="kern-label">
+  <span class="kern-label min-w-0 truncate">
     <slot />
   </span>
 </span>
