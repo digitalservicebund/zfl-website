@@ -48,11 +48,11 @@ const styles = tv({
     // vertically centered. A 1fr row is never smaller than its content, so
     // row 3 always fits the author; when there isn't enough leftover for
     // that, the text moves up a little.
-    quote: "grid w-full max-w-688 grid-rows-[1fr_auto_1fr] text-center",
+    quote: "grid w-full max-w-688 grid-rows-[auto_1fr] text-center",
     // Slides and fades in and out. Comes in a little after the previous text
     // starts leaving (the `current` delay only applies when coming in).
-    text: [
-      "row-start-2",
+    quoteText: [
+      "row-start-1 text-pretty",
       "transition-[opacity,translate] duration-150 ease-[cubic-bezier(0,0.55,0.45,1)]",
       "group-data-[state=current]/slide:delay-100",
       "group-data-[state=after]/slide:translate-x-200 group-data-[state=after]/slide:opacity-0",
@@ -65,7 +65,7 @@ const styles = tv({
     // author is back in place before it shows. The `current` classes apply
     // when coming in.
     author: [
-      "row-start-3 mt-16 self-start",
+      "row-start-2 mt-16 self-start",
       "[transition-property:translate,opacity] [transition-duration:300ms,150ms] [transition-timing-function:cubic-bezier(0,0.55,0.45,1),var(--ease-in)]",
       "group-data-[state=current]/slide:transition-opacity group-data-[state=current]/slide:delay-180 group-data-[state=current]/slide:duration-400 group-data-[state=current]/slide:ease-[cubic-bezier(0.65,0,0.35,1)]",
       "group-data-[state=after]/slide:translate-x-256 group-data-[state=after]/slide:opacity-0",
@@ -73,7 +73,7 @@ const styles = tv({
       "group-data-instant/slide:transition-none motion-reduce:transition-none",
     ],
     arrow: [
-      "grid size-48 shrink-0 cursor-pointer place-items-center rounded-sm transition-colors",
+      "mb-lg grid size-48 shrink-0 cursor-pointer place-items-center rounded-sm transition-colors",
       "text-cosmic-blue-base",
       "hover:bg-cosmic-blue-base hover:text-white",
       "active:bg-(--kern-color-action-pressed) active:text-white",
@@ -94,7 +94,7 @@ const {
   track,
   slide,
   quote,
-  text: quoteText,
+  quoteText,
   author,
   arrow,
   arrowIcon,
@@ -113,7 +113,7 @@ const hasControls = quotes.length > 1;
   x-data="quoteCarousel()"
   x-init="setup($el)"
 >
-  <Zitat class="text-cosmic-blue-400 opacity-30" aria-hidden="true" />
+  <Zitat class="text-cosmic-blue-400 opacity-30 mb-md" aria-hidden="true" />
 
   <div class={row()}>
     {hasControls && (
