@@ -20,6 +20,7 @@ import Modal from "@/components/modal/Modal.astro";
 import PackageCard from "@/components/PackageCard.astro";
 import PostTeaser from "@/components/PostTeaser.astro";
 import PrinzipBadge from "@/components/PrinzipBadge.astro";
+import QuoteCarousel from "@/components/QuoteCarousel.astro";
 import SkipNavLink from "@/components/SkipNavLink.astro";
 import StepNumber from "@/components/StepNumber.astro";
 import TimelineList from "@/components/timeline-list/TimelineList.astro";
@@ -923,6 +924,40 @@ export const frontmatter = {
           <StepNumber number={2} />
           <StepNumber number={3} />
         </div>
+      </div>
+    </section>
+
+    <!-- ─── QuoteCarousel ──────────────────────────────────────────────── -->
+    <section class="space-y-48">
+      <h2>QuoteCarousel</h2>
+
+      <div class="space-y-32">
+        <p class="variant-label kern-label">mehrere Zitate, mit Punkten</p>
+        <QuoteCarousel
+          label="Beispielzitate"
+          quotes={[
+            {
+              text: "Die Zusammenarbeit war sehr hilfreich! Es sind neue Konzepte entstanden.",
+              source: "Referent, BMJV",
+            },
+            {
+              text: "Ein zweites, etwas längeres Zitat, damit die Höhe der Folien unterschiedlich ist und man sieht, dass die Seite beim Wechseln nicht springt.",
+              source: "Referentin, BMF",
+            },
+            {
+              text: "Ein drittes Zitat.",
+              source: "Referat, BMDS",
+            },
+          ]}
+        />
+      </div>
+
+      <div class="space-y-32">
+        <p class="variant-label kern-label">ein Zitat, ohne Punkte</p>
+        <QuoteCarousel
+          label="Einzelnes Zitat"
+          quotes={[{ text: "Nur ein Zitat.", source: "Referent, BMJV" }]}
+        />
       </div>
     </section>
 

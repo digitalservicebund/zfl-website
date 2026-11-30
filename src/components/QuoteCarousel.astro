@@ -1,0 +1,200 @@
+---
+import { tv } from "@/utils/tv";
+import Zitat from "@/pages/werkzeuge/_assets/ki/zitat.svg";
+import IconChevronLeft from "~icons/ic/round-chevron-left";
+import IconChevronRight from "~icons/ic/round-chevron-right";
+
+/**
+ * Quotes shown one at a time. The buttons on each side, the dots below, a
+ * swipe on touch screens and the arrow keys change the quote: it slides a
+ * little to the side and fades out while the next one fades in from the
+ * other side. The buttons wrap around from the last quote to the first and
+ * back. With a single quote, no buttons or dots are shown. Needs JavaScript
+ * to change the quote.
+ *
+ * @example
+ * <QuoteCarousel
+ *   label="Stimmen aus Regelungsbegleitungen"
+ *   quotes={[{ text: "Die Zusammenarbeit war sehr hilfreich!", source: "Referent, BMJV" }]}
+ * />
+ */
+interface Props {
+  /** Name of the carousel for screen readers. */
+  label: string;
+  quotes: {
+    text: string;
+    /** Who said it, shown after a dash. */
+    source: string;
+  }[];
+  class?: string;
+}
+
+const styles = tv({
+  slots: {
+    base: "flex flex-col items-center gap-16",
+    row: "flex w-full items-center gap-16",
+    // Clips the sliding quotes, so they can't widen the page. touch-pan-y keeps
+    // vertical page scrolling, horizontal swipes are handled in quoteCarousel.ts.
+    viewport: "min-w-0 flex-1 touch-pan-y overflow-hidden",
+    // All slides share one grid cell, so the track is as tall as the longest
+    // quote. list-unstyled drops the global list padding, max-width and spacing.
+    track: "list-unstyled grid",
+    // data-state is set by quoteCarousel.ts: `current` is shown, `before` and
+    // `after` are hidden on the left or right. The text and the author animate
+    // the state differently. data-instant turns the transitions off.
+    // The slide stretches the figure to the height of the tallest slide.
+    slide: "group/slide col-start-1 row-start-1 flex justify-center",
+    // Rows 1 and 3 share the leftover height, so the text in row 2 is
+    // vertically centered. A 1fr row is never smaller than its content, so
+    // row 3 always fits the author; when there isn't enough leftover for
+    // that, the text moves up a little.
+    quote: "grid w-full max-w-688 grid-rows-[1fr_auto_1fr] text-center",
+    // Slides and fades in and out. Comes in a little after the previous text
+    // starts leaving (the `current` delay only applies when coming in).
+    text: [
+      "row-start-2",
+      "transition-[opacity,translate] duration-150 ease-[cubic-bezier(0,0.55,0.45,1)]",
+      "group-data-[state=current]/slide:delay-100",
+      "group-data-[state=after]/slide:translate-x-200 group-data-[state=after]/slide:opacity-0",
+      "group-data-[state=before]/slide:-translate-x-200 group-data-[state=before]/slide:opacity-0",
+      "group-data-instant/slide:transition-none motion-reduce:transition-none",
+    ],
+    // Out: slides along with the text (same duration and easing) and fades
+    // out quickly (ease-in). In: only fades in slowly once the text is in
+    // place (same easing as the text); translate isn't transitioned, so the
+    // author is back in place before it shows. The `current` classes apply
+    // when coming in.
+    author: [
+      "row-start-3 mt-16 self-start",
+      "[transition-property:translate,opacity] [transition-duration:300ms,150ms] [transition-timing-function:cubic-bezier(0,0.55,0.45,1),var(--ease-in)]",
+      "group-data-[state=current]/slide:transition-opacity group-data-[state=current]/slide:delay-180 group-data-[state=current]/slide:duration-400 group-data-[state=current]/slide:ease-[cubic-bezier(0.65,0,0.35,1)]",
+      "group-data-[state=after]/slide:translate-x-256 group-data-[state=after]/slide:opacity-0",
+      "group-data-[state=before]/slide:-translate-x-256 group-data-[state=before]/slide:opacity-0",
+      "group-data-instant/slide:transition-none motion-reduce:transition-none",
+    ],
+    arrow:
+      "text-cosmic-blue-base hover:bg-cosmic-blue-base active:bg-cosmic-blue-base grid size-48 shrink-0 cursor-pointer place-items-center transition-colors hover:text-white active:text-white",
+    arrowIcon: "size-48",
+    dots: "mt-16 flex gap-8",
+    // The bar is 8px high, the button 24px for a bigger tap target
+    dot: "flex h-24 w-48 cursor-pointer items-center",
+    dotBar: "h-8 w-full rounded-full transition-colors",
+  },
+});
+
+const { label, quotes, class: className } = Astro.props;
+const {
+  base,
+  row,
+  viewport,
+  track,
+  slide,
+  quote,
+  text: quoteText,
+  author,
+  arrow,
+  arrowIcon,
+  dots,
+  dot,
+  dotBar,
+} = styles();
+const hasControls = quotes.length > 1;
+---
+
+<div
+  class={base({ class: className })}
+  role="region"
+  aria-roledescription="Karussell"
+  aria-label={label}
+  x-data="quoteCarousel()"
+  x-init="setup($el)"
+>
+  <Zitat class="text-lavender-base mb-16" aria-hidden="true" />
+
+  <div class={row()}>
+    {hasControls && (
+      <button
+        type="button"
+        class={arrow()}
+        aria-label="Vorheriges Zitat"
+        x-on:click="previous()"
+      >
+        <IconChevronLeft class={arrowIcon()} aria-hidden="true" />
+      </button>
+    )}
+
+    <div class={viewport()}>
+      <ul role="list" class={track()} data-carousel-track>
+        {quotes.map(({ text, source }, index) => (
+          <li
+            class={slide()}
+            role="group"
+            aria-roledescription="Zitat"
+            aria-label={`${index + 1} von ${quotes.length}`}
+            inert={index !== 0}
+            data-state={index === 0 ? "current" : "after"}
+            data-carousel-slide
+          >
+            <figure class={quote()}>
+              <blockquote class={quoteText()} data-carousel-text>
+                <p class="kern-subline kern-subline--large kern-subline-dark">
+                  {text}
+                </p>
+              </blockquote>
+              <figcaption class={author()}>– {source}</figcaption>
+            </figure>
+          </li>
+        ))}
+      </ul>
+    </div>
+
+    {hasControls && (
+      <button
+        type="button"
+        class={arrow()}
+        aria-label="Nächstes Zitat"
+        x-on:click="next()"
+      >
+        <IconChevronRight class={arrowIcon()} aria-hidden="true" />
+      </button>
+    )}
+  </div>
+
+  {hasControls && (
+    <p
+      class="sr-only"
+      aria-live="polite"
+      x-text={`'Zitat ' + (current + 1) + ' von ${quotes.length}'`}
+    >
+      Zitat 1 von {quotes.length}
+    </p>
+  )}
+
+  {hasControls && (
+    <div class={dots()}>
+      {quotes.map((_, index) => (
+        <button
+          type="button"
+          class={dot()}
+          aria-label={`Zitat ${index + 1} von ${quotes.length} anzeigen`}
+          x-bind:aria-current={`current === ${index}`}
+          x-on:click={`goTo(${index})`}
+        >
+          <span
+            class={dotBar()}
+            x-bind:class={`current === ${index} ? 'bg-cosmic-blue-base' : 'bg-lavender-surface-highlight'`}
+          />
+        </button>
+      ))}
+    </div>
+  )}
+</div>
+
+<script>
+  import Alpine from "alpinejs";
+  import { quoteCarouselData } from "@/scripts/quoteCarousel";
+
+  document.addEventListener("alpine:init", () => {
+    Alpine.data("quoteCarousel", quoteCarouselData);
+  });
+</script>
