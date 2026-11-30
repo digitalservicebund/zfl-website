@@ -37,8 +37,8 @@ const styles = tv({
     // vertical page scrolling, horizontal swipes are handled in quoteCarousel.ts.
     viewport: "min-w-0 flex-1 touch-pan-y overflow-hidden",
     // All slides share one grid cell, so the track is as tall as the longest
-    // quote. list-unstyled drops the global list padding, max-width and spacing.
-    track: "list-unstyled grid",
+    // quote.
+    track: "grid",
     // data-state is set by quoteCarousel.ts: `current` is shown, `before` and
     // `after` are hidden on the left or right. The text and the author animate
     // the state differently. data-instant turns the transitions off.
@@ -103,6 +103,8 @@ const {
   dotBar,
 } = styles();
 const hasControls = quotes.length > 1;
+// For aria-controls on the buttons, unique per carousel on the page
+const trackId = `quote-carousel-${crypto.randomUUID()}`;
 ---
 
 <div
@@ -121,6 +123,7 @@ const hasControls = quotes.length > 1;
         type="button"
         class={arrow()}
         aria-label="Vorheriges Zitat"
+        aria-controls={trackId}
         x-on:click="previous()"
       >
         <IconChevronLeft class={arrowIcon()} aria-hidden="true" />
@@ -128,9 +131,9 @@ const hasControls = quotes.length > 1;
     )}
 
     <div class={viewport()}>
-      <ul role="list" class={track()} data-carousel-track>
+      <div id={trackId} class={track()} data-carousel-track>
         {quotes.map(({ text, source }, index) => (
-          <li
+          <div
             class={slide()}
             role="group"
             aria-roledescription="Zitat"
@@ -147,9 +150,9 @@ const hasControls = quotes.length > 1;
               </blockquote>
               <figcaption class={author()}>– {source}</figcaption>
             </figure>
-          </li>
+          </div>
         ))}
-      </ul>
+      </div>
     </div>
 
     {hasControls && (
@@ -157,6 +160,7 @@ const hasControls = quotes.length > 1;
         type="button"
         class={arrow()}
         aria-label="Nächstes Zitat"
+        aria-controls={trackId}
         x-on:click="next()"
       >
         <IconChevronRight class={arrowIcon()} aria-hidden="true" />
@@ -175,7 +179,7 @@ const hasControls = quotes.length > 1;
   )}
 
   {hasControls && (
-    <div class={dots()}>
+    <div class={dots()} role="group" aria-label="Zitat auswählen">
       {quotes.map((_, index) => (
         <button
           type="button"
