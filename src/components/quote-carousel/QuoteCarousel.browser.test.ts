@@ -54,17 +54,19 @@ async function mountMany(
   // Alpine picks up the new elements through its MutationObserver
   await nextFrame();
   await nextFrame();
-  return Array.from(document.querySelectorAll<HTMLElement>("[data-carousel]"));
+  return Array.from(
+    document.querySelectorAll<HTMLElement>("[data-quote-carousel]"),
+  );
 }
 
 const slides = (root: HTMLElement) =>
-  Array.from(root.querySelectorAll<HTMLElement>("[data-carousel-slide]"));
+  Array.from(root.querySelectorAll<HTMLElement>("[data-quote-carousel-slide]"));
 const tabs = (root: HTMLElement) =>
   Array.from(root.querySelectorAll<HTMLElement>("[role='tab']"));
 const button = (root: HTMLElement, name: string) =>
   root.querySelector<HTMLButtonElement>(`button[aria-label='${name}']`)!;
 const text = (slide: HTMLElement | undefined) =>
-  slide!.querySelector<HTMLElement>("[data-carousel-text]")!;
+  slide!.querySelector<HTMLElement>("[data-quote-carousel-text]")!;
 const announcement = (root: HTMLElement) =>
   root.querySelector("[aria-live]")?.textContent;
 
@@ -288,7 +290,7 @@ describe("swipe", () => {
   it("shows the next quote on a swipe to the left and back on one to the right", async () => {
     const root = await mount();
     const viewport = root.querySelector(
-      "[data-carousel-track]",
+      "[data-quote-carousel-track]",
     )!.parentElement!;
     swipe(viewport, 200, 100);
     await expectShown(root, 1);
@@ -299,7 +301,7 @@ describe("swipe", () => {
   it("ignores short moves", async () => {
     const root = await mount();
     const viewport = root.querySelector(
-      "[data-carousel-track]",
+      "[data-quote-carousel-track]",
     )!.parentElement!;
     swipe(viewport, 200, 180);
     await expectShown(root, 0);
@@ -308,7 +310,7 @@ describe("swipe", () => {
   it("ignores the mouse, so text can be selected", async () => {
     const root = await mount();
     const viewport = root.querySelector(
-      "[data-carousel-track]",
+      "[data-quote-carousel-track]",
     )!.parentElement!;
     swipe(viewport, 200, 100, "mouse");
     await expectShown(root, 0);
