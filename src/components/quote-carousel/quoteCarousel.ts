@@ -25,6 +25,8 @@ type Direction = 1 | -1;
  */
 export function quoteCarouselData() {
   let slides: HTMLElement[] = [];
+  const abortController = new AbortController();
+  let intersectionObserver: IntersectionObserver | undefined;
 
   return {
     current: 0,
@@ -43,10 +45,11 @@ export function quoteCarouselData() {
       const callback: IntersectionObserverCallback = ([entry]) => {
         inView = entry?.isIntersecting ?? false;
       };
-      const intersectionObserver = new IntersectionObserver(callback, options);
+      intersectionObserver = new IntersectionObserver(callback, options);
       intersectionObserver.observe(el);
 
-      window.addEventListener("keydown", (event) => {
+      const { signal } = abortController;
+      const onKeyDown = (event: KeyboardEvent) => {
         if (!inView || event.defaultPrevented) return;
         if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) {
           return;
@@ -64,23 +67,27 @@ export function quoteCarouselData() {
           event.preventDefault();
           this.goToNext();
         }
-      });
+      };
+      window.addEventListener("keydown", onKeyDown, { signal });
 
       const viewport = track.parentElement!;
       let startX: number | null = null;
-      viewport.addEventListener("pointerdown", (event) => {
+      const onPointerDown = (event: PointerEvent) => {
         if (event.pointerType !== "mouse") startX = event.clientX;
-      });
-      viewport.addEventListener("pointerup", (event) => {
+      };
+      viewport.addEventListener("pointerdown", onPointerDown, { signal });
+
+      const onPointerUp = (event: PointerEvent) => {
         if (startX === null) return;
         const distance = event.clientX - startX;
         startX = null;
         if (distance <= -SWIPE_DISTANCE) this.goToNext();
         else if (distance >= SWIPE_DISTANCE) this.goToPrevious();
-      });
-      viewport.addEventListener("pointercancel", () => {
-        startX = null;
-      });
+      };
+      viewport.addEventListener("pointerup", onPointerUp, { signal });
+
+      const onPointerCancel = () => (startX = null);
+      viewport.addEventListener("pointercancel", onPointerCancel, { signal });
     },
 
     show(index: number, direction: Direction) {
@@ -113,6 +120,11 @@ export function quoteCarouselData() {
 
     goToNext() {
       this.show((this.current + 1) % slides.length, 1);
+    },
+
+    destroy() {
+      abortController.abort();
+      intersectionObserver?.disconnect();
     },
   };
 }
