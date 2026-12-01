@@ -58,27 +58,13 @@ describe("PrototypeSection actions", () => {
 });
 
 describe("PrototypeSection prototype link", async () => {
-  const href = "https://example.com/prototyp";
+  // Prototypes are internal routes
+  const href = "/werkzeuge/ki-prototypen/pflichten";
   const { actions } = await render({ prototypeHref: href });
   const link = actions?.querySelector(`a[href="${href}"]`);
 
-  it("opens prototypeHref in a new tab", () => {
-    expect(link?.textContent).toContain("Zum Online-Prototypen");
-    expect(link?.getAttribute("target")).toBe("_blank");
-    expect(link?.getAttribute("rel")).toBe("noopener noreferrer");
-  });
-
-  it("tells that the link opens a new tab", () => {
-    // Not .kern-sr-only: KERN makes buttons containing it 48px wide (icon-only)
-    expect(link?.querySelector(".kern-sr-only")).toBeNull();
-    expect(link?.querySelector(".sr-only")?.textContent).toBe(
-      "(öffnet in neuem Tab)",
-    );
-    expect(
-      link
-        ?.querySelector(".kern-icon--open-in-new")
-        ?.getAttribute("aria-hidden"),
-    ).toBe("true");
+  it("links to prototypeHref", () => {
+    expect(link?.textContent?.trim()).toBe("Zum Online-Prototypen");
   });
 });
 
