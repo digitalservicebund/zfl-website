@@ -2,7 +2,7 @@
 summary: "Die Fristen für die Aktualisierung der von den Landesjustizverwaltungen an das Unternehmensregister übermittelten Indexdaten nach § 5 URV, die je nach Art der Eintragung unverzüglich oder täglich erfolgen muss."
 ---
 flowchart TD
-    START["Landesjustizverwaltung übermittelt Daten<br/>an das Unternehmensregister im Wege der<br/>Datenfernübertragung — <a href='{{ELI}}#art-z4_abs-z' target='_blank' rel='noopener'>§4</a>"] --> VERB["Übermittlung über eine nach dem Stand<br/>der Technik gesicherte, vereinbarte<br/>Verbindung, in einem vereinbarten<br/>strukturierten Format — <a href='{{ELI}}/art-z5' target='_blank' rel='noopener'>§5 I-II</a>"]
+    START(["Landesjustizverwaltung übermittelt Daten<br/>an das Unternehmensregister im Wege der<br/>Datenfernübertragung — <a href='{{ELI}}#art-z4_abs-z' target='_blank' rel='noopener'>§4</a>"]) --> VERB["Übermittlung über eine nach dem Stand<br/>der Technik gesicherte, vereinbarte<br/>Verbindung, in einem vereinbarten<br/>strukturierten Format — <a href='{{ELI}}/art-z5' target='_blank' rel='noopener'>§5 I-II</a>"]
 
     VERB --> Q1{"Um welche Art von Indexdaten<br/>handelt es sich?"}
 
@@ -17,7 +17,7 @@ flowchart TD
     TAEGLICH2 --> Q2
 
     Q2 -->|Ja| HAEUF["Häufigere Aktualisierung bzw.<br/>vollständige Neuübermittlung — <a href='{{ELI}}#art-z5_abs-z3' target='_blank' rel='noopener'>§5 III<br/>S.3</a>"]
-    Q2 -->|Nein| ENDE["Reguläre Aktualisierungsfrist bleibt<br/>maßgeblich"]
+    Q2 -->|Nein| ENDE(["Reguläre Aktualisierungsfrist bleibt<br/>maßgeblich"])
 
     HAEUF --> ENDE
 

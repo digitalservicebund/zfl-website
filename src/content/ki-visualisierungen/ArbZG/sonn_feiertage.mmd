@@ -2,13 +2,13 @@
 summary: "Unter welchen Voraussetzungen eine Beschäftigung an Sonn- und Feiertagen nach dem ArbZG zulässig ist und welcher Ersatzruhetag sowie welche Mindestzahl beschäftigungsfreier Sonntage im Jahr einzuhalten sind."
 ---
 flowchart TD
-    START["Geplante Beschäftigung eines<br/>Arbeitnehmers"] --> Q1{"Liegt der Einsatz an einem<br/>Sonntag oder gesetzlichen<br/>Feiertag (0-24 Uhr)? — <a href='{{ELI}}#art-z9_abs-z1' target='_blank' rel='noopener'>§9 I</a>"}
+    START(["Geplante Beschäftigung eines<br/>Arbeitnehmers"]) --> Q1{"Liegt der Einsatz an einem<br/>Sonntag oder gesetzlichen<br/>Feiertag (0-24 Uhr)? — <a href='{{ELI}}#art-z9_abs-z1' target='_blank' rel='noopener'>§9 I</a>"}
 
-    Q1 -->|Nein| ZUL["Zulässig - allgemeine Werktagsregeln<br/>gelten"]
+    Q1 -->|Nein| ZUL(["Zulässig - allgemeine Werktagsregeln<br/>gelten"])
 
     Q1 -->|Ja| Q2{"Fällt die Tätigkeit unter<br/>einen Ausnahmetatbestand des<br/>Katalogs (z.B.<br/>Not-/Rettungsdienst,<br/>Krankenhaus, Gaststätte,<br/>Energie-/Wasserversorgung,<br/>Rundfunk u.a.)? — <a href='{{ELI}}#art-z10_abs-z1' target='_blank' rel='noopener'>§10 I</a>"}
 
-    Q2 -->|Nein| VERBOTEN["Beschäftigung unzulässig"]
+    Q2 -->|Nein| VERBOTEN(["Beschäftigung unzulässig"])
 
     Q2 -->|Ja| Q3{"Können die Arbeiten an<br/>Werktagen vorgenommen werden?<br/>— <a href='{{ELI}}#art-z10_abs-z1' target='_blank' rel='noopener'>§10 I</a>"}
 
@@ -24,11 +24,11 @@ flowchart TD
 
     Q5 -->|Ja| KOMBI["Ersatzruhetag ist unmittelbar mit einer<br/>Ruhezeit nach §5 zu verbinden, soweit<br/>technisch/ organisatorisch möglich — <a href='{{ELI}}#art-z11_abs-z4' target='_blank' rel='noopener'>§11<br/>IV</a>"]
 
-    Q5 -->|Nein| UNZUL_JAHR["Unzulässig: Jahresmindestzahl<br/>beschäftigungsfreier Sonntage<br/>unterschritten"]
+    Q5 -->|Nein| UNZUL_JAHR(["Unzulässig: Jahresmindestzahl<br/>beschäftigungsfreier Sonntage<br/>unterschritten"])
 
     ERSATZ_FT --> KOMBI
 
-    KOMBI --> OK["Sonn-/Feiertagsbeschäftigung und<br/>Ausgleich ordnungsgemäß"]
+    KOMBI --> OK(["Sonn-/Feiertagsbeschäftigung und<br/>Ausgleich ordnungsgemäß"])
 
     style ZUL fill:#d4edda,stroke:#2d8a4a
     style OK fill:#d4edda,stroke:#2d8a4a

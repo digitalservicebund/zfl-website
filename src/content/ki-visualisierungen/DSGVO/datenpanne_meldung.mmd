@@ -21,7 +21,7 @@ swimlane-beta TD
     end
 
     subgraph AB["Aufsichtsbehörde"]
-        eingang("Meldung geht ein — Art. 33 Abs. 1")
+        eingang["Meldung geht ein — Art. 33 Abs. 1"]
         nachholen{"Verlangt die Aufsichtsbehörde,<br/>die Benachrichtigung<br/>nachzuholen? — Art. 34 Abs. 4"}
         abgeschlossen(["Verfahren abgeschlossen"])
     end
@@ -31,7 +31,7 @@ swimlane-beta TD
     end
 
     avKenntnis --> avMeldung
-    avMeldung --> start
+    avMeldung --> dokumentation
     start --> dokumentation
     dokumentation --> risiko
     risiko -->|Ja| keineMeldung

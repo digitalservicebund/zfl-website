@@ -4,7 +4,7 @@ summary: "Das Antragsverfahren für die Förderung einer politischen Stiftung na
 swimlane-beta TD
     subgraph ST["Politische Stiftung"]
         antrag(["Antrag auf Fördermittel aus dem<br/>Bundeshaushalt — <a href='{{ELI}}#art-z3_abs-z1' target='_blank' rel='noopener'>§3 I S.1</a>"])
-        bericht["Öffentlicher Jahresbericht mit Gremien<br/>und Spenden über 10.000 € — <a href='{{ELI}}#art-z6_abs-z2' target='_blank' rel='noopener'>§6 II</a>;<br/>Wirtschaftsprüfung, Ergebnis an die<br/>Antragsstelle — <a href='{{ELI}}#art-z6_abs-z1' target='_blank' rel='noopener'>§6 I</a>"]
+        bericht(["Öffentlicher Jahresbericht mit Gremien<br/>und Spenden über 10.000 € — <a href='{{ELI}}#art-z6_abs-z2' target='_blank' rel='noopener'>§6 II</a>;<br/>Wirtschaftsprüfung, Ergebnis an die<br/>Antragsstelle — <a href='{{ELI}}#art-z6_abs-z1' target='_blank' rel='noopener'>§6 I</a>"])
     end
 
     subgraph OBB["Oberste Bundesbehörde"]
@@ -19,7 +19,7 @@ swimlane-beta TD
     end
 
     subgraph VS["Verfassungsschutzbehörden"]
-        auskunft("Auskunft über bekannte Tatsachen zur<br/>Stiftung oder zu Personen — <a href='{{ELI}}#art-z8_abs-z1' target='_blank' rel='noopener'>§8 I S.2</a>")
+        auskunft["Auskunft über bekannte Tatsachen zur<br/>Stiftung oder zu Personen — <a href='{{ELI}}#art-z8_abs-z1' target='_blank' rel='noopener'>§8 I S.2</a>"]
     end
 
     antrag --> eingang

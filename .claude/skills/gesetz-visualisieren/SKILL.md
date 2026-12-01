@@ -168,7 +168,10 @@ Stilkonventionen für das Diagramm selbst (siehe existierende Dateien unter
   - **Start/Ende `id(["..."])`**: Auslöser bzw. Ausgangslage, und jeder
     Knoten ohne ausgehende Verbindung. Ein Startknoten; mehrere nur für
     alternative Auslöser (z.B. in verschiedenen Bahnen). Nie mitten im
-    Ablauf; Kreisläufe dürfen ohne Ende bleiben.
+    Ablauf; Kreisläufe dürfen ohne Ende bleiben. Ein Endzustand bleibt
+    Start/Ende, auch wenn eine gestrichelte Folgeverbindung (`-.->`, z.B.
+    `-.->|später|`) von ihm abgeht. Beginnt die Prüfung mit einer
+    Entscheidung, davor einen Startknoten mit der Ausgangslage setzen.
   - **Schritt `id["..."]`**: Handlung, Pflicht, Prüfschritt oder Frist.
     Eingänge als Schritt des Empfängers („Nimmt Antrag entgegen“).
     Mehrere ausgehende Verbindungen bedeuten: alle Wege gelten parallel.

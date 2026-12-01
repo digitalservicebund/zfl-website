@@ -2,7 +2,7 @@
 summary: "Die Anmeldefristen für die Elternzeit nach § 16 BEEG je nach Zeitraum, mögliche Ausnahmen bei dringenden Gründen und die Regeln für die Verteilung der Elternzeit auf mehrere Abschnitte."
 ---
 flowchart TD
-    A["Arbeitnehmer/in möchte Elternzeit<br/>beanspruchen"] --> B{"Für welchen Zeitraum soll die<br/>Elternzeit genommen werden?<br/>— <a href='{{ELI}}#art-z16_abs-z1' target='_blank' rel='noopener'>§16 Abs. 1</a>"}
+    A(["Arbeitnehmer/in möchte Elternzeit<br/>beanspruchen"]) --> B{"Für welchen Zeitraum soll die<br/>Elternzeit genommen werden?<br/>— <a href='{{ELI}}#art-z16_abs-z1' target='_blank' rel='noopener'>§16 Abs. 1</a>"}
     B -->|"Bis zum vollendeten<br/>3. Lebensjahr des Kindes"| C["Anmeldefrist: spätestens 7 Wochen vor<br/>Beginn, in Textform beim Arbeitgeber,<br/>mit Festlegung für 2 Jahre — <a href='{{ELI}}#art-z16_abs-z1' target='_blank' rel='noopener'>§16 Abs. 1<br/>S. 1 Nr. 1, S. 2</a>"]
     B -->|"Zwischen 3. Geburtstag und<br/>vollendetem<br/>8. Lebensjahr"| D["Anmeldefrist: spätestens 13 Wochen vor<br/>Beginn, in Textform beim Arbeitgeber<br/>— <a href='{{ELI}}#art-z16_abs-z1' target='_blank' rel='noopener'>§16 Abs. 1 S. 1 Nr. 2</a>"]
 
@@ -22,7 +22,7 @@ flowchart TD
     L -->|Ja| M["Arbeitgeber kann binnen 8 Wochen nach<br/>Zugang aus dringenden betrieblichen<br/>Gründen ablehnen — <a href='{{ELI}}#art-z16_abs-z1' target='_blank' rel='noopener'>§16 Abs. 1 S. 7</a>"]
     L -->|Nein| N["Nur mit Zustimmung des Arbeitgebers<br/>zulässig — <a href='{{ELI}}#art-z16_abs-z1' target='_blank' rel='noopener'>§16 Abs. 1 S. 6</a>"]
 
-    K --> Z["Elternzeit wirksam angemeldet — <a href='{{ELI}}/art-z16' target='_blank' rel='noopener'>§16</a>"]
+    K --> Z(["Elternzeit wirksam angemeldet — <a href='{{ELI}}/art-z16' target='_blank' rel='noopener'>§16</a>"])
     M --> Z
     N --> Z
 

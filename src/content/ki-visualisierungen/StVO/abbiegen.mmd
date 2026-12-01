@@ -2,7 +2,7 @@
 summary: "Die Pflichten beim Abbiegen nach § 9 StVO: rechtzeitiges Ankündigen mit Fahrtrichtungsanzeiger, richtiges Einordnen je nach Rechts- oder Linksabbiegen sowie die Rücksichtnahme auf entgegenkommenden und nachfolgenden Verkehr, Radfahrende und zu Fuß Gehende."
 ---
 flowchart TD
-    A["Abbiegeabsicht an Kreuzung oder<br/>Einmündung — <a href='{{ELI}}/art-z9' target='_blank' rel='noopener'>§9</a>"] --> B["Rechtzeitig und deutlich ankündigen<br/>(Fahrtrichtungsanzeiger) — <a href='{{ELI}}#art-z9_abs-z1' target='_blank' rel='noopener'>§9 Abs. 1 S.<br/>1</a>"]
+    A(["Abbiegeabsicht an Kreuzung oder<br/>Einmündung — <a href='{{ELI}}/art-z9' target='_blank' rel='noopener'>§9</a>"]) --> B["Rechtzeitig und deutlich ankündigen<br/>(Fahrtrichtungsanzeiger) — <a href='{{ELI}}#art-z9_abs-z1' target='_blank' rel='noopener'>§9 Abs. 1 S.<br/>1</a>"]
     B --> C{"Rechts oder links abbiegen?"}
     C -->|Rechts| D["Fahrzeug möglichst weit rechts einordnen<br/>— <a href='{{ELI}}#art-z9_abs-z1' target='_blank' rel='noopener'>§9 Abs. 1 S. 2</a>"]
     C -->|Links| E{"Fahrrad, das die Fahrbahn erst<br/>hinter der Kreuzung vom<br/>rechten Fahrbahnrand aus<br/>überqueren will? — <a href='{{ELI}}#art-z9_abs-z2' target='_blank' rel='noopener'>§9 Abs. 2</a>"}
@@ -22,7 +22,7 @@ flowchart TD
     M --> N
     N --> O{"Kfz über 3,5 t innerorts beim<br/>Rechtsabbiegen mit<br/>Radverkehr/Fußgängerquerung zu<br/>rechnen? — <a href='{{ELI}}#art-z9_abs-z6' target='_blank' rel='noopener'>§9 Abs. 6</a>"}
     O -->|Ja| P["Mit Schrittgeschwindigkeit fahren — <a href='{{ELI}}#art-z9_abs-z6' target='_blank' rel='noopener'>§9<br/>Abs. 6</a>"]
-    P --> Z["Abbiegevorgang ordnungsgemäß<br/>abgeschlossen"]
+    P --> Z(["Abbiegevorgang ordnungsgemäß<br/>abgeschlossen"])
     O -->|Nein| Z
 
     style Z fill:#d4edda,stroke:#2d8a4a

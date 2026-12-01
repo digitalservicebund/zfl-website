@@ -2,10 +2,10 @@
 summary: "Die Teilnahmevoraussetzungen von Kindern und Jugendlichen an öffentlichen Filmveranstaltungen nach §11 JuSchG in Abhängigkeit von Altersfreigabe, Alter und erforderlicher Begleitung."
 ---
 flowchart TD
-    A["Kind oder Jugendlicher möchte an<br/>öffentlicher Filmveranstaltung<br/>teilnehmen"] --> Q1{"Film für diese Altersstufe<br/>freigegeben und<br/>gekennzeichnet, oder als<br/>Info-/ Lehrprogramm<br/>gekennzeichnet? — <a href='{{ELI}}#art-z11_abs-z1' target='_blank' rel='noopener'>§11 I</a>"}
+    A(["Kind oder Jugendlicher möchte an<br/>öffentlicher Filmveranstaltung<br/>teilnehmen"]) --> Q1{"Film für diese Altersstufe<br/>freigegeben und<br/>gekennzeichnet, oder als<br/>Info-/ Lehrprogramm<br/>gekennzeichnet? — <a href='{{ELI}}#art-z11_abs-z1' target='_blank' rel='noopener'>§11 I</a>"}
 
     Q1 -->|Nein| Q2{"Kind ab 6 Jahren, Film 'ab 12<br/>Jahren' freigegeben und<br/>Begleitung durch<br/>personensorgeberechtigte oder<br/>erziehungsbeauftragte Person?<br/>— <a href='{{ELI}}#art-z11_abs-z2' target='_blank' rel='noopener'>§11 II</a>"}
-    Q2 -->|Nein| Z1["Teilnahme nicht gestattet"]
+    Q2 -->|Nein| Z1(["Teilnahme nicht gestattet"])
     Q2 -->|Ja| Q3
 
     Q1 -->|Ja| Q3{"Altersgruppe der Person? — <a href='{{ELI}}#art-z11_abs-z3' target='_blank' rel='noopener'>§11<br/>III</a>"}
@@ -16,7 +16,7 @@ flowchart TD
     Q3 -->|"Jugendliche/r ab 16"| Q6{"Vorführung endet nach 24 Uhr?<br/>— §11 III Nr.4"}
 
     Q4 -->|Ja| B
-    Q4 -->|Nein| Z2["Teilnahme ohne Begleitung gestattet"]
+    Q4 -->|Nein| Z2(["Teilnahme ohne Begleitung gestattet"])
     Q5 -->|Ja| B
     Q5 -->|Nein| Z2
     Q6 -->|Ja| B

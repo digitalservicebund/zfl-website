@@ -3,7 +3,8 @@ summary: "Die beiden möglichen Verfahrenswege zur Durchführung des Einbürgeru
 ---
 swimlane-beta TD
     subgraph LA["Land"]
-        start{"Organisiert das Land die<br/>gesamte technische<br/>Durchführung in seinem<br/>Zuständigkeitsbereich selbst<br/>mittels seiner Behörden oder<br/>von ihm beauftragter Stellen?<br/>— <a href='{{ELI}}/art-z3' target='_blank' rel='noopener'>§3</a>"}
+        ausgang(["Einbürgerungstest soll im Land<br/>durchgeführt werden"])
+        organisation{"Organisiert das Land die<br/>gesamte technische<br/>Durchführung in seinem<br/>Zuständigkeitsbereich selbst<br/>mittels seiner Behörden oder<br/>von ihm beauftragter Stellen?<br/>— <a href='{{ELI}}/art-z3' target='_blank' rel='noopener'>§3</a>"}
         landselbst(["Land erhält die zugelassenen Fragebögen,<br/>sorgt für den ordnungsgemäßen<br/>Prüfungsablauf entsprechend §2 III<br/>(individueller Fragebogen,<br/>Identitätsprüfung) sowie für die<br/>Testauswertung und die Ausstellung einer<br/>Bescheinigung nach einheitlichem<br/>Vordruck — <a href='{{ELI}}/art-z3' target='_blank' rel='noopener'>§3</a>"])
     end
 
@@ -25,11 +26,12 @@ swimlane-beta TD
     end
 
     subgraph KA["Anbieter eines Einbürgerungskurses"]
-        kurs["Kann für seine Teilnehmer einen<br/>kursbezogenen Prüfungstermin mit einer<br/>Prüfstelle vereinbaren (wenn nicht<br/>selbst vom Bundesamt zugelassene<br/>Prüfstelle) — <a href='{{ELI}}#art-z2_abs-z2' target='_blank' rel='noopener'>§2 II S.2</a>"]
+        kurs(["Kann für seine Teilnehmer einen<br/>kursbezogenen Prüfungstermin mit einer<br/>Prüfstelle vereinbaren (wenn nicht<br/>selbst vom Bundesamt zugelassene<br/>Prüfstelle) — <a href='{{ELI}}#art-z2_abs-z2' target='_blank' rel='noopener'>§2 II S.2</a>"])
     end
 
-    start -->|Ja| landselbst
-    start -->|"Nein: Nutzung der Prüfstellen<br/>des Bundesamtes"| pruefstellen
+    ausgang --> organisation
+    organisation -->|Ja| landselbst
+    organisation -->|"Nein: Nutzung der Prüfstellen<br/>des Bundesamtes"| pruefstellen
     pruefstellen --> benennung
     benennung --> termin
     termin --> fragebogen

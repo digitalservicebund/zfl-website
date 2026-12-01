@@ -2,7 +2,7 @@
 summary: "Die Kürzungsgründe und die Berechnung des Kürzungsanspruchs des Nutzers nach §12 HeizkostenV, etwa bei fehlender verbrauchsabhängiger Abrechnung, fehlender fernablesbarer Ausstattung oder unterlassener Verbrauchsinformation."
 ---
 flowchart TD
-    A["Verhältnis Wohnungseigentümer zur<br/>Gemeinschaft der Wohnungseigentümer?<br/>— <a href='{{ELI}}/art-z12' target='_blank' rel='noopener'>§12 IV</a>"] -->|Ja| Z0["Kein Kürzungsrecht nach <a href='{{ELI}}/art-z12' target='_blank' rel='noopener'>§12</a> — es gelten<br/>die allgemeinen Vorschriften (z.B.<br/>Mängelrechte)"]
+    A(["Verhältnis Wohnungseigentümer zur<br/>Gemeinschaft der Wohnungseigentümer?<br/>— <a href='{{ELI}}/art-z12' target='_blank' rel='noopener'>§12 IV</a>"]) -->|Ja| Z0(["Kein Kürzungsrecht nach <a href='{{ELI}}/art-z12' target='_blank' rel='noopener'>§12</a> — es gelten<br/>die allgemeinen Vorschriften (z.B.<br/>Mängelrechte)"])
 
     A -->|Nein| B["Prüfung der Kürzungsgründe (unabhängig<br/>voneinander, Ergebnisse summieren sich)"]
 
@@ -24,7 +24,7 @@ flowchart TD
     P3 --> S
     N3 --> S
 
-    S --> T["Kürzung wird einseitig bei der nächsten<br/>Abrechnung vom Nutzer vorgenommen (kein<br/>Gerichtsverfahren erforderlich, aber im<br/>Streitfall überprüfbar)"]
+    S --> T(["Kürzung wird einseitig bei der nächsten<br/>Abrechnung vom Nutzer vorgenommen (kein<br/>Gerichtsverfahren erforderlich, aber im<br/>Streitfall überprüfbar)"])
 
     style Z0 fill:#f5f5f5,stroke:#999
     style P1 fill:#d4edda,stroke:#2d8a4a

@@ -3,7 +3,7 @@ summary: "Der Ablauf der Steueranmeldung und -entrichtung für Renn- und Buchmac
 ---
 swimlane-beta TD
     subgraph DR["Beteiligte Dritte"]
-        info["Informieren den Steuerschuldner<br/>unverzüglich über besteuerungserhebliche<br/>Tatsachen, insb. geleistete Wetteinsätze<br/>— <a href='{{ELI}}/art-z56' target='_blank' rel='noopener'>§56</a>"]
+        info(["Informieren den Steuerschuldner<br/>unverzüglich über besteuerungserhebliche<br/>Tatsachen, insb. geleistete Wetteinsätze<br/>— <a href='{{ELI}}/art-z56' target='_blank' rel='noopener'>§56</a>"])
     end
 
     subgraph ST["Steuerschuldner (Totalisatorbetreiber / Buchmacher)"]
@@ -15,7 +15,7 @@ swimlane-beta TD
     end
 
     subgraph FA["Zuständiges Finanzamt"]
-        eingang("Steueranmeldung und Zahlung gehen ein<br/>(örtlich zuständig: Finanzamt am<br/>Wohnsitz/Sitz des Steuerschuldners<br/>— <a href='{{ELI}}/art-z15' target='_blank' rel='noopener'>§15</a>)")
+        eingang["Steueranmeldung und Zahlung gehen ein<br/>(örtlich zuständig: Finanzamt am<br/>Wohnsitz/Sitz des Steuerschuldners<br/>— <a href='{{ELI}}/art-z15' target='_blank' rel='noopener'>§15</a>)"]
         nachschau{"Unangekündigte Nachschau:<br/>Amtsträger betreten<br/>Grundstücke und Geschäftsräume<br/>während der Geschäfts- und<br/>Arbeitszeiten? — <a href='{{ELI}}#art-z58_abs-z1' target='_blank' rel='noopener'>§58 I</a>"}
         keineNachschau(["Keine Nachschau"])
         anlass{"Geben die Feststellungen<br/>Anlass zu einer Außenprüfung?<br/>— <a href='{{ELI}}#art-z58_abs-z3' target='_blank' rel='noopener'>§58 III S.1</a><br/>(Auswertung auch für andere<br/>Steuern — <a href='{{ELI}}#art-z58_abs-z4' target='_blank' rel='noopener'>§58 IV</a>)"}

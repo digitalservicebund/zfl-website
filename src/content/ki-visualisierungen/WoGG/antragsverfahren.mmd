@@ -2,7 +2,7 @@
 summary: "Der Ablauf vom Wohngeldantrag über die Entscheidung der Wohngeldbehörde bis zur Festlegung des Bewilligungszeitraums, einschließlich der Sonderregeln für den Beginn bei vorheriger Ablehnung einer Transferleistung."
 ---
 flowchart TD
-    A["Wohngeldantrag stellen — <a href='{{ELI}}#art-z22_abs-z1' target='_blank' rel='noopener'>§22 I</a>"] --> Q1{"Mehrere Personen erfüllen<br/>Voraussetzungen für denselben<br/>Wohnraum (§3 III)? — <a href='{{ELI}}#art-z22_abs-z2' target='_blank' rel='noopener'>§22 II</a>"}
+    A(["Wohngeldantrag stellen — <a href='{{ELI}}#art-z22_abs-z1' target='_blank' rel='noopener'>§22 I</a>"]) --> Q1{"Mehrere Personen erfüllen<br/>Voraussetzungen für denselben<br/>Wohnraum (§3 III)? — <a href='{{ELI}}#art-z22_abs-z2' target='_blank' rel='noopener'>§22 II</a>"}
 
     Q1 -->|Ja| Z1["Vermutung: antragstellende Person ist<br/>die von den anderen Haushaltsmitgliedern<br/>bestimmte wohngeldberechtigte Person<br/>— <a href='{{ELI}}#art-z22_abs-z2' target='_blank' rel='noopener'>§22 II</a>"]
     Q1 -->|Nein| Q2{"Wohngeldberechtigte Person<br/>zieht aus oder verstirbt?<br/>— <a href='{{ELI}}#art-z22_abs-z3' target='_blank' rel='noopener'>§22 III</a>"}
@@ -30,7 +30,7 @@ flowchart TD
     Q5 -->|Ja| Z6["Bewilligungszeitraum beginnt am 1. des<br/>Monats des späteren Eintritts — <a href='{{ELI}}#art-z25_abs-z2' target='_blank' rel='noopener'>§25 II<br/>S.2</a>"]
     Q5 -->|Nein| Z7["Bewilligungszeitraum beginnt am 1. des<br/>Antragsmonats — <a href='{{ELI}}#art-z25_abs-z2' target='_blank' rel='noopener'>§25 II S.1</a>"]
 
-    Z5 --> E["Dauer festlegen: grundsätzlich 12<br/>Monate; verkürzbar, teilbar oder bei<br/>gleichbleibenden Verhältnissen bis zu 24<br/>Monate verlängerbar — <a href='{{ELI}}#art-z25_abs-z1' target='_blank' rel='noopener'>§25 I</a>"]
+    Z5 --> E(["Dauer festlegen: grundsätzlich 12<br/>Monate; verkürzbar, teilbar oder bei<br/>gleichbleibenden Verhältnissen bis zu 24<br/>Monate verlängerbar — <a href='{{ELI}}#art-z25_abs-z1' target='_blank' rel='noopener'>§25 I</a>"])
     Z6 --> E
     Z7 --> E
 

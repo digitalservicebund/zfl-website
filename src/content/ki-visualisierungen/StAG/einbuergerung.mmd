@@ -4,7 +4,7 @@ summary: "Unter welchen Voraussetzungen ein Anspruch auf Einbürgerung nach dem 
 flowchart TD
     A(["Antrag auf Einbürgerung bei der<br/>Staatsangehörigkeitsbehörde — <a href='{{ELI}}#art-z10_abs-z1' target='_blank' rel='noopener'>§10 I S.1</a>"]) --> Q1{"Seit 5 Jahren rechtmäßiger<br/>gewöhnlicher Aufenthalt im<br/>Inland, handlungsfähig oder<br/>gesetzlich vertreten, Identität<br/>und Staatsangehörigkeit<br/>geklärt? — <a href='{{ELI}}#art-z10_abs-z1' target='_blank' rel='noopener'>§10 I S.1</a>"}
 
-    Q1 -->|Nein| Z1["Kein Anspruch auf Einbürgerung nach §10<br/>(ggf. Ermessenseinbürgerung — <a href='{{ELI}}/art-z8' target='_blank' rel='noopener'>§8</a>)"]
+    Q1 -->|Nein| Z1(["Kein Anspruch auf Einbürgerung nach §10<br/>(ggf. Ermessenseinbürgerung — <a href='{{ELI}}/art-z8' target='_blank' rel='noopener'>§8</a>)"])
     Q1 -.- H1["Ehegatte, Lebenspartner und minderjährige<br/>Kinder können auch ohne 5 Jahre<br/>Aufenthalt miteingebürgert werden — <a href='{{ELI}}#art-z10_abs-z2' target='_blank' rel='noopener'>§10 II</a>"]
 
     Q1 -->|Ja| Q3{"Bekenntnis zur freiheitlichen<br/>demokratischen Grundordnung<br/>und Loyalitätserklärung<br/>— <a href='{{ELI}}#art-z10_abs-z1' target='_blank' rel='noopener'>§10 I S.1 Nr.1</a><br/>sowie zur historischen<br/>Verantwortung Deutschlands<br/>— <a href='{{ELI}}#art-z10_abs-z1' target='_blank' rel='noopener'>Nr.1a</a>?"}
@@ -20,7 +20,7 @@ flowchart TD
     Q5a -->|Ja| Q6
     Q5 -->|Ja| Q6{"Ermittlungs- oder<br/>Strafverfahren anhängig?<br/>— <a href='{{ELI}}#art-z12a_abs-z3' target='_blank' rel='noopener'>§12a III</a>"}
 
-    Q6 -->|Ja| Z2["Entscheidung bis zum Abschluss des<br/>Verfahrens bzw. bis zur Rechtskraft<br/>ausgesetzt — <a href='{{ELI}}#art-z12a_abs-z3' target='_blank' rel='noopener'>§12a III</a>"]
+    Q6 -->|Ja| Z2(["Entscheidung bis zum Abschluss des<br/>Verfahrens bzw. bis zur Rechtskraft<br/>ausgesetzt — <a href='{{ELI}}#art-z12a_abs-z3' target='_blank' rel='noopener'>§12a III</a>"])
     Q6 -->|Nein| Q7{"Keine Verurteilung zu Strafe<br/>und keine Maßregel wegen<br/>Schuldunfähigkeit? — <a href='{{ELI}}#art-z10_abs-z1' target='_blank' rel='noopener'>Nr.5</a>"}
     Q7 -.- H2["Außer Betracht bleiben u.a. Maßnahmen<br/>nach JGG, Geldstrafe bis 90 Tagessätze,<br/>Bewährungsstrafe bis 3 Monate — nicht<br/>bei antisemitischer, rassistischer oder<br/>menschenverachtender Tat — <a href='{{ELI}}#art-z12a_abs-z1' target='_blank' rel='noopener'>§12a I</a>"]
 
@@ -34,8 +34,8 @@ flowchart TD
 
     S1 --> Q10{"Ausschlussgrund?<br/>Extremistische Bestrebungen,<br/>unrichtiges Bekenntnis,<br/>schweres Ausweisungsinteresse,<br/>Mehrehe, Missachtung der<br/>Gleichberechtigung<br/>— <a href='{{ELI}}#art-z11_abs-z' target='_blank' rel='noopener'>§11 S.1</a>"}
 
-    Q10 -->|Ja| Z3["Einbürgerung ausgeschlossen — <a href='{{ELI}}#art-z11_abs-z' target='_blank' rel='noopener'>§11</a>"]
-    Q10 -->|Nein| Z4["Anspruch auf Einbürgerung — <a href='{{ELI}}#art-z10_abs-z1' target='_blank' rel='noopener'>§10 I S.1</a>"]
+    Q10 -->|Ja| Z3(["Einbürgerung ausgeschlossen — <a href='{{ELI}}#art-z11_abs-z' target='_blank' rel='noopener'>§11</a>"])
+    Q10 -->|Nein| Z4(["Anspruch auf Einbürgerung — <a href='{{ELI}}#art-z10_abs-z1' target='_blank' rel='noopener'>§10 I S.1</a>"])
 
     style Z1 fill:#f8d7da,stroke:#c0392b
     style Z2 fill:#fff3cd,stroke:#c9a227

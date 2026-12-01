@@ -2,7 +2,7 @@
 summary: "Ob eine erlaubte öffentliche Lotterie oder Ausspielung als Kleinbetrags- oder gemeinnützige Lotterie von der Lotteriesteuer befreit ist und welche Anmeldepflichten bei Steuerpflicht bzw. Befreiung bestehen."
 ---
 flowchart TD
-    START["Öffentliche Lotterie oder Ausspielung<br/>wird durchgeführt"] --> ERLAUBT{"Ist die Lotterie/Ausspielung<br/>von der zuständigen<br/>inländischen Behörde erlaubt?<br/>— <a href='{{ELI}}#art-z28_abs-z' target='_blank' rel='noopener'>§28</a>"}
+    START(["Öffentliche Lotterie oder Ausspielung<br/>wird durchgeführt"]) --> ERLAUBT{"Ist die Lotterie/Ausspielung<br/>von der zuständigen<br/>inländischen Behörde erlaubt?<br/>— <a href='{{ELI}}#art-z28_abs-z' target='_blank' rel='noopener'>§28</a>"}
 
     ERLAUBT -->|Nein| STEUERPFLICHTIG["Keine Befreiung möglich:<br/>Lotteriesteuer in voller Höhe"]
 
@@ -23,10 +23,10 @@ flowchart TD
     REINERTRAG -->|Nein| STEUERPFLICHTIG
     REINERTRAG -->|Ja| BEFREIT2["Befreit: gemeinnützige Lotterie bis<br/>40.000 Euro — <a href='{{ELI}}#art-z28_abs-z' target='_blank' rel='noopener'>§28 Nr.2</a>"]
 
-    BEFREIT1 --> ANMELDUNG["Abweichende Anmeldung nur für den Monat<br/>der letzten Ziehung möglich (auch<br/>wählbar, wenn Nichterfüllung der<br/>Befreiung vor letzter Ziehung feststeht)<br/>— <a href='{{ELI}}#art-z32_abs-z3' target='_blank' rel='noopener'>§32 III</a>"]
+    BEFREIT1 --> ANMELDUNG(["Abweichende Anmeldung nur für den Monat<br/>der letzten Ziehung möglich (auch<br/>wählbar, wenn Nichterfüllung der<br/>Befreiung vor letzter Ziehung feststeht)<br/>— <a href='{{ELI}}#art-z32_abs-z3' target='_blank' rel='noopener'>§32 III</a>"])
     BEFREIT2 --> ANMELDUNG
 
-    STEUERPFLICHTIG --> REGELANMELDUNG["Reguläre monatliche Steueranmeldung<br/>— <a href='{{ELI}}#art-z32_abs-z1' target='_blank' rel='noopener'>§32 I, II</a>"]
+    STEUERPFLICHTIG --> REGELANMELDUNG(["Reguläre monatliche Steueranmeldung<br/>— <a href='{{ELI}}#art-z32_abs-z1' target='_blank' rel='noopener'>§32 I, II</a>"])
 
     style BEFREIT1 fill:#d4edda,stroke:#2d8a4a
     style BEFREIT2 fill:#d4edda,stroke:#2d8a4a

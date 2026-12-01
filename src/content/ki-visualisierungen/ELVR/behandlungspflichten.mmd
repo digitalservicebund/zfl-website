@@ -2,7 +2,7 @@
 summary: "Die Behandlungskette einer zugelassenen Behandlungsanlage von der Schadstoffentfrachtung über die Entfernung von Teilen bis zur Freigabe zum Schreddern."
 ---
 flowchart TD
-    A["Altfahrzeug bei zugelassener<br/>Behandlungsanlage eingegangen"] --> B["Lagerung nach Mindestanforderungen<br/>Anhang VIII Teil A — <a href='{{ELI}}#026.002' target='_blank' rel='noopener'>Art. 26 Abs. 2<br/>Buchst. a</a>"]
+    A(["Altfahrzeug bei zugelassener<br/>Behandlungsanlage eingegangen"]) --> B["Lagerung nach Mindestanforderungen<br/>Anhang VIII Teil A — <a href='{{ELI}}#026.002' target='_blank' rel='noopener'>Art. 26 Abs. 2<br/>Buchst. a</a>"]
 
     B --> C["Schadstoffentfrachtung innerhalb von 30<br/>Tagen nach Übergabe — <a href='{{ELI}}#028.001' target='_blank' rel='noopener'>Art. 28 Abs. 1</a>"]
 
@@ -20,8 +20,8 @@ flowchart TD
 
     J --> K{"Liegt der Verwertungsnachweis<br/>dem Altfahrzeug bei? — <a href='{{ELI}}#027.001' target='_blank' rel='noopener'>Art. 27<br/>Abs. 1 Buchst. b</a>"}
 
-    K -->|Ja| L["Schreddern zulässig — <a href='{{ELI}}#027.001' target='_blank' rel='noopener'>Art. 27 Abs. 1</a>"]
-    K -->|Nein| M["Meldung an zuständige Behörde;<br/>kein Schreddern bis Behandlung<br/>abgeschlossen ist — <a href='{{ELI}}#027.002' target='_blank' rel='noopener'>Art. 27 Abs. 2</a>"]
+    K -->|Ja| L(["Schreddern zulässig — <a href='{{ELI}}#027.001' target='_blank' rel='noopener'>Art. 27 Abs. 1</a>"])
+    K -->|Nein| M(["Meldung an zuständige Behörde;<br/>kein Schreddern bis Behandlung<br/>abgeschlossen ist — <a href='{{ELI}}#027.002' target='_blank' rel='noopener'>Art. 27 Abs. 2</a>"])
 
     style L fill:#d4edda,stroke:#2d8a4a
     style M fill:#f8d7da,stroke:#c0392b
