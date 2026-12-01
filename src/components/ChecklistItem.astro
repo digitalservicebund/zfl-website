@@ -10,7 +10,9 @@ interface Props extends HTMLAttributes<"li"> {
   heading: string;
 }
 
-const styles = tv({ base: "flex items-start gap-8 md:gap-32" });
+const styles = tv({
+  base: "flex flex-col items-start gap-8 sm:flex-row md:gap-32",
+});
 
 const { heading, class: className, ...attrs } = Astro.props;
 ---
