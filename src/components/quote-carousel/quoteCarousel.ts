@@ -1,6 +1,8 @@
 const SWIPE_DISTANCE = 50;
 
 const ARROW_KEY_OWNERS = [
+  "audio",
+  "video",
   "input",
   "textarea",
   "select",
@@ -58,7 +60,12 @@ export function quoteCarouselData() {
 
       const { signal } = abortController;
       const onKeyDown = (event: KeyboardEvent) => {
-        if (!inView || event.defaultPrevented) return;
+        const focusedCarousel =
+          event.target instanceof Element
+            ? event.target.closest("[data-carousel]")
+            : null;
+        if (focusedCarousel ? focusedCarousel !== el : !inView) return;
+        if (event.defaultPrevented) return;
         if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) {
           return;
         }

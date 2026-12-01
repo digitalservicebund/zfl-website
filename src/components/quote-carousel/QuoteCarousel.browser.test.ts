@@ -34,17 +34,27 @@ const nextFrame = () =>
  * it out of view), and waits for Alpine and the IntersectionObserver.
  */
 async function mount(props = { label: "Zitate", quotes }, before = "") {
+  return (await mountMany(1, props, before))[0]!;
+}
+
+/**
+ * Renders `count` carousels one after the other. They share their ids, which
+ * doesn't matter for the tests that use more than one.
+ */
+async function mountMany(
+  count: number,
+  props = { label: "Zitate", quotes },
+  before = "",
+) {
   const html = await commands.renderAstro(
     "/src/components/quote-carousel/QuoteCarousel.astro",
     { props },
   );
-  document.body.innerHTML = before + html;
+  document.body.innerHTML = before + html.repeat(count);
   // Alpine picks up the new elements through its MutationObserver
   await nextFrame();
   await nextFrame();
-  return document.querySelector<HTMLElement>(
-    "[aria-roledescription='Karussell']",
-  )!;
+  return Array.from(document.querySelectorAll<HTMLElement>("[data-carousel]"));
 }
 
 const slides = (root: HTMLElement) =>
@@ -255,6 +265,22 @@ describe("arrow keys on the page", () => {
     blur();
     await userEvent.keyboard("{Shift>}{ArrowRight}{/Shift}");
     await expectShown(root, 0);
+  });
+
+  it("change only the first of several carousels in view", async () => {
+    const [first, second] = await mountMany(2);
+    blur();
+    await userEvent.keyboard("{ArrowRight}");
+    await expectShown(first!, 1);
+    await expectShown(second!, 0);
+  });
+
+  it("change the carousel that has focus", async () => {
+    const [first, second] = await mountMany(2);
+    button(second!, "Nächstes Zitat").focus();
+    await userEvent.keyboard("{ArrowRight}");
+    await expectShown(first!, 0);
+    await expectShown(second!, 1);
   });
 });
 

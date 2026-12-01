@@ -35,7 +35,7 @@ const styles = tv({
      * quoteCarousel.ts sets `data-state` on the slide.
      * - `current`: slide currently visible
      * - `before`/`after`: slides not visible on the left / right
-     * `data-instant` skips the transition to reposition slides when looping the carousel
+     * `data-instant` skips the transition to reposition slides coming from a different direction
      */
     quoteText: [
       "row-start-1 text-pretty",
@@ -73,6 +73,7 @@ const trackId = `quote-carousel-${crypto.randomUUID()}`;
   role="region"
   aria-roledescription="Karussell"
   aria-label={label}
+  data-carousel
   x-data="quoteCarousel()"
   x-init="setup($el)"
 >
