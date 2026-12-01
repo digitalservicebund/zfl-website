@@ -73,7 +73,7 @@ const trackId = `quote-carousel-${crypto.randomUUID()}`;
   role="region"
   aria-roledescription="Karussell"
   aria-label={label}
-  data-carousel
+  data-quote-carousel
   x-data="quoteCarousel()"
   x-init="setup($el)"
 >
@@ -93,7 +93,7 @@ const trackId = `quote-carousel-${crypto.randomUUID()}`;
     )}
 
     <div class="min-w-0 flex-1 touch-pan-y overflow-hidden">
-      <div id={trackId} class="grid" data-carousel-track>
+      <div id={trackId} class="grid" data-quote-carousel-track>
         {quotes.map(({ text, source }, index) => (
           <div
             id={`${trackId}-slide-${index}`}
@@ -103,10 +103,10 @@ const trackId = `quote-carousel-${crypto.randomUUID()}`;
             aria-label={`${index + 1} von ${quotes.length}`}
             inert={index !== 0}
             data-state={index === 0 ? "current" : "after"}
-            data-carousel-slide
+            data-quote-carousel-slide
           >
             <figure class="grid w-full max-w-688 grid-rows-[auto_1fr] text-center">
-              <blockquote class={quoteText()} data-carousel-text>
+              <blockquote class={quoteText()} data-quote-carousel-text>
                 <p class="kern-subline kern-subline--large kern-subline-dark">
                   {text}
                 </p>

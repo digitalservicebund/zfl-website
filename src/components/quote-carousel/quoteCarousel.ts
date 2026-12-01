@@ -37,11 +37,13 @@ export function quoteCarouselData() {
     announcement: "",
 
     setup(el: HTMLElement) {
-      const track = el.querySelector<HTMLElement>("[data-carousel-track]");
+      const track = el.querySelector<HTMLElement>(
+        "[data-quote-carousel-track]",
+      );
       if (!track) return;
 
       slides = Array.from(
-        track.querySelectorAll<HTMLElement>("[data-carousel-slide]"),
+        track.querySelectorAll<HTMLElement>("[data-quote-carousel-slide]"),
       );
       if (slides.length < 2) return;
 
@@ -62,7 +64,7 @@ export function quoteCarouselData() {
       const onKeyDown = (event: KeyboardEvent) => {
         const focusedCarousel =
           event.target instanceof Element
-            ? event.target.closest("[data-carousel]")
+            ? event.target.closest("[data-quote-carousel]")
             : null;
         if (focusedCarousel ? focusedCarousel !== el : !inView) return;
         if (event.defaultPrevented) return;
@@ -110,7 +112,7 @@ export function quoteCarouselData() {
       const outgoing = slides[this.current];
       if (!incoming || !outgoing || incoming === outgoing) return;
 
-      const text = incoming.querySelector("[data-carousel-text]");
+      const text = incoming.querySelector("[data-quote-carousel-text]");
       if (!text || getComputedStyle(text).opacity === "0") {
         incoming.dataset.instant = "";
         incoming.dataset.state = direction === 1 ? "after" : "before";
