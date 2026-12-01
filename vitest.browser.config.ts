@@ -1,4 +1,5 @@
 /// <reference types="vitest/config" />
+import { getContainerRenderer } from "@astrojs/svelte/container-renderer";
 import { playwright } from "@vitest/browser-playwright";
 import { getViteConfig } from "astro/config";
 import {
@@ -13,10 +14,18 @@ const renderAstro: BrowserCommand<
   [path: string, options?: ContainerRenderOptions]
 > = async ({ project }, path, options) => {
   const ssr = project.vite.environments.ssr;
-  const module = isRunnableDevEnvironment(ssr)
-    ? await ssr.runner.import(path)
-    : await project.vite.ssrLoadModule(path);
+  const load = (id: string) =>
+    isRunnableDevEnvironment(ssr)
+      ? ssr.runner.import(id)
+      : project.vite.ssrLoadModule(id);
+  const module = await load(path);
   const container = await AstroContainer.create();
+  // For Svelte components, e.g. the icons from unplugin-icons
+  const svelte = getContainerRenderer();
+  container.addServerRenderer({
+    name: svelte.name,
+    renderer: (await load(svelte.serverEntrypoint.toString())).default,
+  });
   return container.renderToString(module.default, options);
 };
 
