@@ -15,6 +15,8 @@
     getVisOptions,
   } from "@/pages/werkzeuge/ki-prototypen/_shared/api.ts";
   import CanvasViewer from "./_CanvasViewer.svelte";
+  import DiagramLegend from "./_DiagramLegend.svelte";
+  import { extractLanes, type LegendLane } from "./_diagramLegend.ts";
   import Select from "@/pages/werkzeuge/ki-prototypen/_shared/Select.svelte";
   import { markChanges } from "./_diagramDiff.ts";
   import {
@@ -211,6 +213,9 @@
   // Set with diagramSvg: after a chat refinement, the viewer keeps its zoom
   // and scroll position instead of fitting the new diagram
   let keepDiagramView = $state(false);
+  // Read from the rendered diagram (see CanvasViewer's onRender), since the
+  // lane colors come from Mermaid's theme
+  let legendLanes: LegendLane[] = $state([]);
   let renderCount = 0;
   let saveDialogEl: HTMLDialogElement | undefined = $state();
   let editDialogEl: HTMLDialogElement | undefined = $state();
@@ -772,7 +777,13 @@
               {isFullscreen}
               onToggleFullscreen={canFullscreen ? toggleFullscreen : undefined}
               keepView={keepDiagramView}
+              onRender={(svgEl) => (legendLanes = extractLanes(svgEl))}
             >
+              {#snippet bottomLeft()}
+                {#if legendLanes.length > 0}
+                  <DiagramLegend lanes={legendLanes} />
+                {/if}
+              {/snippet}
               {#snippet topRight()}
                 {#if wizard.versions.length > 1}
                   <div

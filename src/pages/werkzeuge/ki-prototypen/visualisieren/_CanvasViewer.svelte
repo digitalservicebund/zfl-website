@@ -21,6 +21,12 @@
     keepView?: boolean;
     // Extra controls in the top right corner, e.g. a version select
     topRight?: Snippet;
+    // Extra controls in the bottom left corner, e.g. a legend. Gets the
+    // height between the corner and the top of the viewer to grow into.
+    bottomLeft?: Snippet;
+    // Called with the diagram's SVG element whenever a new svg is in the
+    // DOM, e.g. to read computed styles from it
+    onRender?: (svgEl: SVGSVGElement) => void;
   }
 
   let {
@@ -31,6 +37,8 @@
     onToggleFullscreen,
     keepView = false,
     topRight,
+    bottomLeft,
+    onRender,
   }: Props = $props();
 
   const PINCH_SENSITIVITY = 2;
@@ -79,6 +87,12 @@
     if (!svg) return;
     if (viewAnchor) keepViewAt(viewAnchor);
     else resetView();
+  });
+
+  $effect(() => {
+    if (!svg || !onRender) return;
+    const svgEl = contentEl?.querySelector("svg");
+    if (svgEl) untrack(() => onRender(svgEl));
   });
 
   // Computes the sizer's dimensions for a given scale, along with the
@@ -416,6 +430,19 @@
   {#if topRight}
     <div class="absolute right-16 top-16 z-20">
       {@render topRight()}
+    </div>
+  {/if}
+
+  {#if bottomLeft}
+    <!-- Spans the viewer's height so the content can grow upwards and scroll
+         instead of overflowing; only the content itself takes pointer events
+         so the canvas stays draggable around it -->
+    <div
+      class="pointer-events-none absolute inset-y-16 left-16 z-20 flex flex-col justify-end"
+    >
+      <div class="pointer-events-auto flex min-h-0 flex-col">
+        {@render bottomLeft()}
+      </div>
     </div>
   {/if}
 
