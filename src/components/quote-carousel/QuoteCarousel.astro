@@ -1,0 +1,175 @@
+---
+import { tv } from "@/utils/tv";
+import Zitat from "@/pages/werkzeuge/_assets/ki/zitat.svg";
+import IconChevronLeft from "~icons/ic/round-chevron-left";
+import IconChevronRight from "~icons/ic/round-chevron-right";
+
+/**
+ * Shows quotes one at a time. Arrow buttons, dots, swipe and the arrow keys
+ * change the quote; the arrows wrap around. A single quote is shown without
+ * controls. Follows the WAI-ARIA carousel pattern.
+ *
+ * @example
+ * <QuoteCarousel
+ *   label="Zitate"
+ *   quotes={[
+ *     { text: "Erstes Zitat", source: "Name, Organisation" },
+ *     { text: "Zweites Zitat", source: "Name, Organisation" },
+ *   ]}
+ * />
+ */
+interface Props {
+  /** Name of the carousel for screen readers. */
+  label: string;
+  quotes: {
+    text: string;
+    source: string;
+  }[];
+  class?: string;
+}
+
+const styles = tv({
+  slots: {
+    base: "flex flex-col items-center",
+    /**
+     * quoteCarousel.ts sets `data-state` on the slide.
+     * - `current`: slide currently visible
+     * - `before`/`after`: slides not visible on the left / right
+     * `data-instant` skips the transition to reposition slides coming from a different direction
+     */
+    quoteText: [
+      "row-start-1 text-pretty",
+      "transition-[opacity,translate] duration-150 ease-[cubic-bezier(0,0.55,0.45,1)]",
+      "group-data-[state=current]/slide:delay-100",
+      "group-data-[state=after]/slide:translate-x-200 group-data-[state=after]/slide:opacity-0",
+      "group-data-[state=before]/slide:-translate-x-200 group-data-[state=before]/slide:opacity-0",
+      "group-data-instant/slide:transition-none motion-reduce:transition-none",
+    ],
+    author: [
+      "row-start-2 mt-16 self-start",
+      "[transition-property:translate,opacity] [transition-duration:300ms,150ms] [transition-timing-function:cubic-bezier(0,0.55,0.45,1),var(--ease-in)]",
+      "group-data-[state=current]/slide:transition-opacity group-data-[state=current]/slide:delay-180 group-data-[state=current]/slide:duration-400 group-data-[state=current]/slide:ease-[cubic-bezier(0.65,0,0.35,1)]",
+      "group-data-[state=after]/slide:translate-x-256 group-data-[state=after]/slide:opacity-0",
+      "group-data-[state=before]/slide:-translate-x-256 group-data-[state=before]/slide:opacity-0",
+      "group-data-instant/slide:transition-none motion-reduce:transition-none",
+    ],
+    arrow: [
+      "mb-lg grid size-48 shrink-0 cursor-pointer place-items-center rounded-sm transition-colors",
+      "text-cosmic-blue-base",
+      "hover:bg-cosmic-blue-base hover:text-white",
+      "active:bg-(--kern-color-action-pressed) active:text-white",
+    ],
+  },
+});
+
+const { label, quotes, class: className } = Astro.props;
+const { base, quoteText, author, arrow } = styles();
+const hasControls = quotes.length > 1;
+const trackId = `quote-carousel-${crypto.randomUUID()}`;
+---
+
+<div
+  class={base({ class: className })}
+  role="region"
+  aria-roledescription="Karussell"
+  aria-label={label}
+  data-quote-carousel
+  x-data="quoteCarousel()"
+  x-init="setup($el)"
+>
+  <Zitat class="text-cosmic-blue-400 opacity-30 mb-md" aria-hidden="true" />
+
+  <div class="flex w-full items-center">
+    {hasControls && (
+      <button
+        type="button"
+        class={arrow()}
+        aria-label="Vorheriges Zitat"
+        aria-controls={trackId}
+        x-on:click="goToPrevious()"
+      >
+        <IconChevronLeft class="size-48" aria-hidden="true" />
+      </button>
+    )}
+
+    <div class="min-w-0 flex-1 touch-pan-y overflow-hidden">
+      <div id={trackId} class="grid" data-quote-carousel-track>
+        {quotes.map(({ text, source }, index) => (
+          <div
+            id={`${trackId}-slide-${index}`}
+            class="group/slide col-start-1 row-start-1 flex justify-center"
+            role={hasControls ? "tabpanel" : "group"}
+            aria-roledescription="Zitat"
+            aria-label={`${index + 1} von ${quotes.length}`}
+            inert={index !== 0}
+            data-state={index === 0 ? "current" : "after"}
+            data-quote-carousel-slide
+          >
+            <figure class="grid w-full max-w-688 grid-rows-[auto_1fr] text-center">
+              <blockquote class={quoteText()} data-quote-carousel-text>
+                <p class="kern-subline kern-subline--large kern-subline-dark">
+                  {text}
+                </p>
+              </blockquote>
+              <figcaption class={author()}>– {source}</figcaption>
+            </figure>
+          </div>
+        ))}
+      </div>
+    </div>
+
+    {hasControls && (
+      <button
+        type="button"
+        class={arrow()}
+        aria-label="Nächstes Zitat"
+        aria-controls={trackId}
+        x-on:click="goToNext()"
+      >
+        <IconChevronRight class="size-48" aria-hidden="true" />
+      </button>
+    )}
+  </div>
+
+  {hasControls && (
+    <p class="sr-only" aria-live="polite" x-text="announcement" />
+  )}
+
+  {hasControls && (
+    <div
+      class="mt-2xl px-8 flex gap-8 rounded-sm has-focus-visible:outline-2 has-focus-visible:outline-offset-1 has-focus-visible:outline-blue-800"
+      role="tablist"
+      aria-label="Zitat auswählen"
+      x-on:keydown="onTabKeyDown($event)"
+    >
+      {quotes.map((_, index) => (
+        <button
+          type="button"
+          class="flex h-24 w-48 items-center cursor-default outline-none"
+          role="tab"
+          aria-label={`Zitat ${index + 1}`}
+          aria-controls={`${trackId}-slide-${index}`}
+          aria-selected={index === 0 ? "true" : "false"}
+          tabindex={index === 0 ? undefined : -1}
+          x-bind:aria-selected={`current === ${index}`}
+          x-bind:tabindex={`current === ${index} ? null : -1`}
+          x-on:click={`goTo(${index})`}
+        >
+          <span
+            class="h-8 w-full rounded-full transition-colors bg-cosmic-blue-400"
+            x-bind:class={`current === ${index} ? 'opacity-100' : 'opacity-30'`}
+          />
+        </button>
+      ))}
+    </div>
+  )}
+</div>
+
+<script>
+  import Alpine from "alpinejs";
+  import { quoteCarouselData } from "@/components/quote-carousel/quoteCarousel";
+
+  document.addEventListener("alpine:init", () => {
+    Alpine.data("quoteCarousel", quoteCarouselData);
+  });
+</script>

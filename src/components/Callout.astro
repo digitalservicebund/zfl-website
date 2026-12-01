@@ -22,11 +22,9 @@ export interface Props {
 }
 
 const calloutStyles = tv({
-  base: "max-w-a11y p-kern-default flex items-start gap-24 rounded-sm pr-32 break-words *:min-w-0",
+  base: "max-w-a11y p-kern-default flex items-start gap-24 rounded-sm pr-32 wrap-break-word hyphens-auto *:min-w-0",
   variants: { variant: { surface: "bg-surface-default", white: "bg-white" } },
-  defaultVariants: {
-    variant: "surface",
-  },
+  defaultVariants: { variant: "surface" },
 });
 
 const { as: Tag = "div", variant, class: className } = Astro.props;

@@ -8,16 +8,20 @@ interface Props extends HTMLAttributes<"span">, VariantProps<typeof styles> {
 }
 
 const styles = tv({
-  base: "kern-badge",
+  base: "kern-badge max-w-full",
   variants: {
     look: {
       hint: "text-cosmic-blue-base",
       gray: "bg-lavender-base",
       white: "bg-white",
-      timeline:
+      outline:
+        "border-kern-contextual [&>span.kern-label]:text-kern-text-muted-contextual shrink-0 border bg-white [&>span.kern-label]:font-normal",
+      surfaceSmall:
         "kern-badge--small bg-surface-default [&>span.kern-label]:font-normal",
-      timelineYear:
-        "kern-badge timeline-year-badge border-cosmic-blue-base border bg-white [&>span.kern-label]:font-bold",
+      blueOutline:
+        "border-cosmic-blue-base border bg-white [&>span.kern-label]:font-bold",
+      blueSmall:
+        "kern-badge--small bg-cosmic-blue-base [&>span.kern-label]:font-normal [&>span.kern-label]:text-white",
     },
   },
 });
@@ -27,7 +31,7 @@ const { class: className, look, ...attrs } = Astro.props;
 
 <span class={styles({ look, className })} {...attrs}>
   <slot name="icon" />
-  <span class="kern-label">
+  <span class="kern-label min-w-0 truncate">
     <slot />
   </span>
 </span>
