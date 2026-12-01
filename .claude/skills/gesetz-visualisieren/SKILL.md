@@ -163,8 +163,20 @@ Stilkonventionen für das Diagramm selbst (siehe existierende Dateien unter
     Akteurs-Konventionen unten.
 - Jede inhaltliche Aussage mit Paragraphen-/Artikelverweis versehen
   (z.B. `— §4 S.4`), damit die Diagramme rechtlich nachvollziehbar bleiben.
-- Entscheidungen als Raute `{"..."}`, Ja/Nein bzw. Fristablauf-Pfade als
-  beschriftete Verbindungen (`-->|Ja|`, `-->|Nein|`).
+- Formen: In Prozessdiagrammen (`flowchart`, `swimlane`) nur diese drei
+  Knotenformen verwenden (die Legende im Wizard erklärt genau diese):
+  - **Start/Ende `id(["..."])`**: Auslöser bzw. Ausgangslage, und jeder
+    Knoten ohne ausgehende Verbindung. Ein Startknoten; mehrere nur für
+    alternative Auslöser (z.B. in verschiedenen Bahnen). Nie mitten im
+    Ablauf; Kreisläufe dürfen ohne Ende bleiben.
+  - **Schritt `id["..."]`**: Handlung, Pflicht, Prüfschritt oder Frist.
+    Eingänge als Schritt des Empfängers („Nimmt Antrag entgegen“).
+    Mehrere ausgehende Verbindungen bedeuten: alle Wege gelten parallel.
+  - **Entscheidung `id{"..."}`**: Alternativen; jede ausgehende Verbindung
+    beschriftet (`-->|Ja|`, `-->|Nein|`).
+  - Keine anderen Formen (auch nicht `id("...")` oder `@{ shape: … }`).
+    Voraussetzungen und Dauerpflichten außerhalb des Ablaufs als
+    Hinweisknoten (siehe unten); sie zählen nicht als Endknoten.
 - Terminale Endzustände farblich hervorheben:
   `style <Knoten> fill:#d4edda,stroke:#2d8a4a` (positiv/grün),
   `style <Knoten> fill:#f8d7da,stroke:#c0392b` (negativ/rot),
@@ -205,9 +217,9 @@ https://mermaid.ai/open-source/syntax/swimlanes.html
 - Jede Bahn ist ein Top-Level-`subgraph` mit Akteur als Label, z.B.
   `subgraph AG["Arbeitgeber"] ... end`. Knoten innerhalb des `subgraph`
   definieren, auf dessen Akteur der Schritt entfällt.
-- Knoten- und Verbindungssyntax wie bei `flowchart`: `id["..."]` Aufgabe,
-  `id("...")` Ereignis, `id(["..."])` Start/Ende, `id{"..."}` Entscheidung;
-  `-->`, `-->|Label|`, `-.->` (gestrichelt).
+- Knoten- und Verbindungssyntax wie bei `flowchart`, mit denselben drei
+  Formen (siehe „Formen“ oben); `-->`, `-->|Label|`, `-.->` (gestrichelt).
+  Den Startknoten in die Bahn des Akteurs legen, der den Ablauf auslöst.
 - Entscheidungen in die Bahn des Akteurs legen, der entscheidet, und die
   Ergebnisse zu den Bahnen führen, die darauf handeln.
 - Verbindungen zwischen Bahnen stehen für Übergaben. Nebenläufige Übergaben
