@@ -234,7 +234,7 @@ export const werkzeuge_kiInDerRechtsetzung = {
   title: "KI in der Rechtsetzung",
   parent: werkzeuge,
   sitemap: true,
-  isStagingOnly: true,
+  isStagingOnly: false,
   navOrder: 6,
   navLabel: "KI in der Rechtsetzung",
 } as const;

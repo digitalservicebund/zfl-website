@@ -18,6 +18,7 @@ import {
   ueber_neueFruehphase,
   ueber_zahlenUndFakten,
   werkzeuge,
+  werkzeuge_kiInDerRechtsetzung,
   werkzeuge_praxistauglichkeit,
   werkzeuge_ressourcen,
 } from "@/config/routes";
@@ -168,6 +169,17 @@ export const frontmatter = {
       <h2 class="mb-40">Neuerungen auf der Webseite</h2>
       <TimelineList variant="changelog" class="[&_h3]:mt-16">
         <TimelineListItem badgeOnly label="2026" />
+        <TimelineListItem label="Dezember 2026">
+          <h3>KI in der Rechtsetzung</h3>
+          <ul>
+            <li>
+              Neue Seite ergänzt: Künstliche Intelligenz in der Rechtsetzung
+              <a href={werkzeuge_kiInDerRechtsetzung.path} class="block">
+                Hier ansehen
+              </a>
+            </li>
+          </ul>
+        </TimelineListItem>
         <TimelineListItem label="Oktober 2026">
           <h3>Qualitätskriterien</h3>
           <ul>
