@@ -95,8 +95,9 @@ const trackId = `quote-carousel-${crypto.randomUUID()}`;
       <div id={trackId} class="grid" data-carousel-track>
         {quotes.map(({ text, source }, index) => (
           <div
+            id={`${trackId}-slide-${index}`}
             class="group/slide col-start-1 row-start-1 flex justify-center"
-            role="group"
+            role={hasControls ? "tabpanel" : "group"}
             aria-roledescription="Zitat"
             aria-label={`${index + 1} von ${quotes.length}`}
             inert={index !== 0}
@@ -130,28 +131,32 @@ const trackId = `quote-carousel-${crypto.randomUUID()}`;
   </div>
 
   {hasControls && (
-    <p
-      class="sr-only"
-      aria-live="polite"
-      x-text={`'Zitat ' + (current + 1) + ' von ${quotes.length}'`}
-    >
-      Zitat 1 von {quotes.length}
-    </p>
+    <p class="sr-only" aria-live="polite" x-text="announcement" />
   )}
 
   {hasControls && (
-    <div class="mt-2xl flex gap-8" role="group" aria-label="Zitat auswählen">
+    <div
+      class="mt-2xl px-8 flex gap-8 rounded-sm has-focus-visible:outline-2 has-focus-visible:outline-offset-1 has-focus-visible:outline-blue-800"
+      role="tablist"
+      aria-label="Zitat auswählen"
+      x-on:keydown="onTabKeyDown($event)"
+    >
       {quotes.map((_, index) => (
         <button
           type="button"
-          class="flex h-24 w-48 items-center cursor-default"
-          aria-label={`Zitat ${index + 1} von ${quotes.length} anzeigen`}
-          x-bind:aria-current={`current === ${index}`}
+          class="flex h-24 w-48 items-center cursor-default outline-none"
+          role="tab"
+          aria-label={`Zitat ${index + 1}`}
+          aria-controls={`${trackId}-slide-${index}`}
+          aria-selected={index === 0 ? "true" : "false"}
+          tabindex={index === 0 ? undefined : -1}
+          x-bind:aria-selected={`current === ${index}`}
+          x-bind:tabindex={`current === ${index} ? null : -1`}
           x-on:click={`goTo(${index})`}
         >
           <span
-            class="h-8 w-full rounded-full transition-colors"
-            x-bind:class={`current === ${index} ? 'bg-cosmic-blue-400 opacity-100' : 'bg-cosmic-blue-400 opacity-30'`}
+            class="h-8 w-full rounded-full transition-colors bg-cosmic-blue-400"
+            x-bind:class={`current === ${index} ? 'opacity-100' : 'opacity-30'`}
           />
         </button>
       ))}

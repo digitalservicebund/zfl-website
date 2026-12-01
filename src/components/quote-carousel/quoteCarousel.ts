@@ -25,11 +25,14 @@ type Direction = 1 | -1;
  */
 export function quoteCarouselData() {
   let slides: HTMLElement[] = [];
+  let tablist: HTMLElement | null = null;
+  let tabs: HTMLElement[] = [];
   const abortController = new AbortController();
   let intersectionObserver: IntersectionObserver | undefined;
 
   return {
     current: 0,
+    announcement: "",
 
     setup(el: HTMLElement) {
       const track = el.querySelector<HTMLElement>("[data-carousel-track]");
@@ -39,6 +42,11 @@ export function quoteCarouselData() {
         track.querySelectorAll<HTMLElement>("[data-carousel-slide]"),
       );
       if (slides.length < 2) return;
+
+      tablist = el.querySelector<HTMLElement>("[role='tablist']");
+      tabs = Array.from(
+        tablist?.querySelectorAll<HTMLElement>("[role='tab']") ?? [],
+      );
 
       let inView = false;
       const options: IntersectionObserverInit = { threshold: 0.5 };
@@ -108,6 +116,9 @@ export function quoteCarouselData() {
       incoming.inert = false;
       outgoing.inert = true;
       this.current = index;
+      this.announcement = tablist?.contains(document.activeElement)
+        ? ""
+        : `Zitat ${index + 1} von ${slides.length}`;
     },
 
     goTo(index: number) {
@@ -120,6 +131,23 @@ export function quoteCarouselData() {
 
     goToNext() {
       this.show((this.current + 1) % slides.length, 1);
+    },
+
+    onTabKeyDown(event: KeyboardEvent) {
+      if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) {
+        return;
+      }
+      const actions: Partial<Record<string, () => void>> = {
+        ArrowLeft: () => this.goToPrevious(),
+        ArrowRight: () => this.goToNext(),
+        Home: () => this.goTo(0),
+        End: () => this.goTo(slides.length - 1),
+      };
+      const action = actions[event.key];
+      if (!action) return;
+      event.preventDefault();
+      action();
+      tabs[this.current]?.focus();
     },
 
     destroy() {
