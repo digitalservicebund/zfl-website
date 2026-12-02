@@ -63,14 +63,16 @@ const {
       )}
     </div>
   </div>
-  <Image
-    src={image}
-    alt={imageAlt}
-    width={902}
-    class="media h-auto w-full shadow-[4px_7px_30.7px_0_rgba(0,0,0,0.1)]"
-    zoom
-    frameClass={tileStyles({ look })}
-  />
+  <div class="media">
+    <Image
+      src={image}
+      alt={imageAlt}
+      width={902}
+      class="h-auto w-full shadow-[4px_7px_30.7px_0_rgba(0,0,0,0.1)]"
+      zoom
+      frameClass={tileStyles({ look, class: "w-full" })}
+    />
+  </div>
 </div>
 
 <style>
