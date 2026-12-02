@@ -48,26 +48,7 @@ const {
       <em>{tagline}</em>
     </p>
     <slot />
-  </div>
-
-  <div class="media">
-    <Image
-      src={image}
-      alt={imageAlt}
-      width={902}
-      class="h-auto w-full shadow-[4px_7px_30.7px_0_rgba(0,0,0,0.1)]"
-      zoom
-      frameClass={tileStyles({ look })}
-    />
-  </div>
-
-  <div class:list={["actions", reversed && "md:flex md:justify-end"]}>
-    <div
-      class:list={[
-        "flex flex-wrap gap-24",
-        reversed && "md:min-w-full md:flex-none md:flex-nowrap",
-      ]}
-    >
+    <div class="mt-md flex flex-wrap gap-24">
       <a
         class="kern-btn kern-btn--secondary"
         href={mailto(ZFL_EMAIL.url, `Interesse an: ${title}`)}
@@ -82,6 +63,16 @@ const {
       )}
     </div>
   </div>
+  <div class="media">
+    <Image
+      src={image}
+      alt={imageAlt}
+      width={902}
+      class="h-auto w-full shadow-[4px_7px_30.7px_0_rgba(0,0,0,0.1)]"
+      zoom
+      frameClass={tileStyles({ look, class: "w-full" })}
+    />
+  </div>
 </div>
 
 <style>
@@ -90,8 +81,7 @@ const {
     gap: var(--spacing-md);
     grid-template-areas:
       "media"
-      "text"
-      "actions";
+      "text";
   }
 
   /* 44rem = 704px */
@@ -99,16 +89,12 @@ const {
     .prototype {
       column-gap: var(--spacing-3xl);
       grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-      grid-template-areas:
-        "text media"
-        "actions actions";
+      grid-template-areas: "text media";
     }
 
     .prototype.reversed {
       grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-      grid-template-areas:
-        "media text"
-        ". actions";
+      grid-template-areas: "media text";
     }
   }
 
@@ -118,9 +104,5 @@ const {
 
   .media {
     grid-area: media;
-  }
-
-  .actions {
-    grid-area: actions;
   }
 </style>
