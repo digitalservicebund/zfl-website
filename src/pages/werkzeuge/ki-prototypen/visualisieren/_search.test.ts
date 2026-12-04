@@ -1,5 +1,10 @@
 import { describe, expect, it } from "vitest";
-import { normalize, searchDiagrams, type SearchEntry } from "./_search";
+import {
+  isSearchQuery,
+  normalize,
+  searchDiagrams,
+  type SearchEntry,
+} from "./_search";
 
 function entry(
   short: string,
@@ -41,10 +46,18 @@ describe("normalize", () => {
   });
 });
 
+describe("isSearchQuery", () => {
+  it("requires at least two characters besides whitespace", () => {
+    expect(isSearchQuery("")).toBe(false);
+    expect(isSearchQuery(" a ")).toBe(false);
+    expect(isSearchQuery("ab")).toBe(true);
+  });
+});
+
 describe("searchDiagrams", () => {
-  it("returns nothing for queries shorter than two characters", () => {
-    expect(searchDiagrams(entries, "")).toEqual([]);
-    expect(searchDiagrams(entries, " a ")).toEqual([]);
+  it("returns all entries for queries shorter than two characters", () => {
+    expect(searchDiagrams(entries, "")).toEqual(entries);
+    expect(searchDiagrams(entries, " a ")).toEqual(entries);
   });
 
   it("finds entries by law short title, case-insensitively", () => {

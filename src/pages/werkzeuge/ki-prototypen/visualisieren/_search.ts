@@ -35,16 +35,22 @@ export function normalize(text: string): string {
     .replaceAll(/\p{Diacritic}/gu, "");
 }
 
+/** Whether the query is long enough to filter the entries. */
+export function isSearchQuery(query: string): boolean {
+  return normalize(query).trim().length >= MIN_QUERY_LENGTH;
+}
+
 /**
  * Entries containing every term of the query, best matches first. Entries
- * with the same score keep their original order.
+ * with the same score keep their original order. Queries too short to search
+ * for return all entries, so the list can be browsed without a search term.
  */
 export function searchDiagrams(
   entries: SearchEntry[],
   query: string,
 ): SearchEntry[] {
+  if (!isSearchQuery(query)) return entries;
   const terms = normalize(query).split(/\s+/).filter(Boolean);
-  if (terms.join(" ").length < MIN_QUERY_LENGTH) return [];
 
   return entries
     .map((entry, index) => {

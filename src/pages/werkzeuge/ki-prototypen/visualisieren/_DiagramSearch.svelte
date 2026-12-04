@@ -1,14 +1,16 @@
 <script lang="ts">
+  import { tick } from "svelte";
   import { ZFL_EMAIL } from "@/config/constants";
   import { mailto } from "@/utils/mailtoHelper";
   import DiagramCard from "./_DiagramCard.svelte";
   import {
-    MIN_QUERY_LENGTH,
+    isSearchQuery,
     searchDiagrams,
     type SearchEntry,
   } from "./_search.ts";
 
   interface Props {
+    /** Listed in this order while there's no search term */
     entries: SearchEntry[];
   }
 
@@ -26,8 +28,9 @@
   let query = $state("");
   let limit = $state(PAGE_SIZE);
   let debounceTimer: ReturnType<typeof setTimeout> | undefined;
+  let list = $state<HTMLUListElement>();
 
-  const active = $derived(query.trim().length >= MIN_QUERY_LENGTH);
+  const active = $derived(isSearchQuery(query));
   const results = $derived(searchDiagrams(entries, query));
   const visibleResults = $derived(results.slice(0, limit));
 
@@ -45,6 +48,19 @@
   function handleSubmit(event: SubmitEvent) {
     event.preventDefault();
     applyQuery();
+  }
+
+  // Moves focus to the first newly shown card, so keyboard and screen reader
+  // users continue where the list grew instead of staying on the button.
+  async function showMore() {
+    const firstNew = limit;
+    limit += PAGE_SIZE;
+    await tick();
+    list?.children[firstNew]?.querySelector("a")?.focus();
+  }
+
+  function countLabel(count: number) {
+    return count === 1 ? "1 Visualisierung" : `${count} Visualisierungen`;
   }
 
   $effect(() => () => clearTimeout(debounceTimer));
@@ -89,18 +105,17 @@
         </a>
       </div>
     {:else if active}
-      <p class="kern-body mb-0">
-        {#if results.length === 1}
-          1 Visualisierung gefunden
-        {:else}
-          {results.length} Visualisierungen gefunden
-        {/if}
-      </p>
+      <p class="kern-body mb-0">{countLabel(results.length)} gefunden</p>
+    {:else}
+      <p class="kern-body mb-0">{countLabel(results.length)}</p>
     {/if}
   </div>
 
-  {#if active && visibleResults.length > 0}
-    <ul class="list-unstyled grid grid-cols-1 gap-24 md:grid-cols-3">
+  {#if visibleResults.length > 0}
+    <ul
+      bind:this={list}
+      class="list-unstyled grid grid-cols-1 gap-24 md:grid-cols-3"
+    >
       {#each visibleResults as entry (entry.key)}
         <li>
           <DiagramCard
@@ -117,9 +132,9 @@
       <button
         type="button"
         class="kern-btn kern-btn--secondary"
-        onclick={() => (limit += PAGE_SIZE)}
+        onclick={showMore}
       >
-        <span class="kern-label">Weitere Treffer anzeigen</span>
+        <span class="kern-label">Mehr anzeigen</span>
       </button>
     {/if}
   {/if}
