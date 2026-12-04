@@ -1,10 +1,16 @@
 <script lang="ts">
   import { tick } from "svelte";
   import { ZFL_EMAIL } from "@/config/constants";
+  import type { LawOwner } from "@/content.config";
   import { mailto } from "@/utils/mailtoHelper";
+  import type { VisType } from "./_types";
   import DiagramCard from "./_DiagramCard.svelte";
+  import FilterPill from "./_FilterPill.svelte";
   import {
+    filterDiagrams,
+    hasActiveFilters,
     isSearchQuery,
+    ownerOptions,
     searchDiagrams,
     type SearchEntry,
   } from "./_search.ts";
@@ -26,17 +32,40 @@
 
   let input = $state("");
   let query = $state("");
+  let owner = $state<LawOwner | "">("");
+  let visType = $state<VisType | "">("");
   let limit = $state(PAGE_SIZE);
   let debounceTimer: ReturnType<typeof setTimeout> | undefined;
   let list = $state<HTMLUListElement>();
 
-  const active = $derived(isSearchQuery(query));
-  const results = $derived(searchDiagrams(entries, query));
+  const allOwners = $derived(
+    ownerOptions(entries).map((value) => ({ value, label: value })),
+  );
+  const visTypeOptions = [
+    { value: "flowchart", label: "Entscheidungsbaum" },
+    { value: "swimlane", label: "Ablauf" },
+    { value: "actors", label: "Akteure" },
+  ] as const satisfies { value: VisType; label: string }[];
+  const filters = $derived({ owner, visType });
+  const active = $derived(isSearchQuery(query) || hasActiveFilters(filters));
+  const results = $derived(
+    searchDiagrams(filterDiagrams(entries, filters), query),
+  );
   const visibleResults = $derived(results.slice(0, limit));
 
   function applyQuery() {
     clearTimeout(debounceTimer);
     query = input;
+    limit = PAGE_SIZE;
+  }
+
+  function setOwner(value: LawOwner | "") {
+    owner = value;
+    limit = PAGE_SIZE;
+  }
+
+  function setVisType(value: VisType | "") {
+    visType = value;
     limit = PAGE_SIZE;
   }
 
@@ -67,27 +96,39 @@
 </script>
 
 <div class="space-y-32">
-  <form
-    role="search"
-    class="kern-form-input max-w-a11y"
-    onsubmit={handleSubmit}
-  >
-    <label class="kern-label" for="diagram-search">Suchbegriff</label>
-    <div class="kern-input-group">
-      <input
-        class="kern-form-input__input"
-        id="diagram-search"
-        type="search"
-        autocomplete="off"
-        bind:value={input}
-        oninput={handleInput}
+  <div role="search" class="space-y-32">
+    <form class="kern-form-input max-w-a11y" onsubmit={handleSubmit}>
+      <label class="kern-label" for="diagram-search">Suchbegriff</label>
+      <div class="kern-input-group">
+        <input
+          class="kern-form-input__input"
+          id="diagram-search"
+          type="search"
+          autocomplete="off"
+          bind:value={input}
+          oninput={handleInput}
+        />
+        <button type="submit" class="kern-btn kern-btn--primary">
+          <span class="kern-icon kern-icon--search" aria-hidden="true"></span>
+          <span class="kern-sr-only">Suchen</span>
+        </button>
+      </div>
+    </form>
+    <div role="group" aria-label="Filter" class="flex flex-wrap gap-16">
+      <FilterPill
+        label="Ressort"
+        allLabel="Alle Ressorts"
+        options={allOwners}
+        bind:value={() => owner, setOwner}
       />
-      <button type="submit" class="kern-btn kern-btn--primary">
-        <span class="kern-icon kern-icon--search" aria-hidden="true"></span>
-        <span class="kern-sr-only">Suchen</span>
-      </button>
+      <FilterPill
+        label="Typ"
+        allLabel="Alle Typen"
+        options={visTypeOptions}
+        bind:value={() => visType, setVisType}
+      />
     </div>
-  </form>
+  </div>
 
   <div aria-live="polite">
     {#if active && results.length === 0}

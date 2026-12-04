@@ -44,7 +44,7 @@ const searchEntries: SearchEntry[] = await Promise.all(
   examples.flatMap(({ short, title, owners, visOptions }) =>
     visOptions
       .filter(({ filename }) => hasMmd(short, filename))
-      .map(async ({ name, filename = "", articles }) => ({
+      .map(async ({ name, filename = "", articles, visType }) => ({
         key: `${short}/${filename}`,
         short,
         lawTitle: title,
@@ -54,6 +54,7 @@ const searchEntries: SearchEntry[] = await Promise.all(
         href: wizardHref(short, name),
         articles,
         owners,
+        visType,
       })),
   ),
 );

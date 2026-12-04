@@ -1,15 +1,30 @@
+import type { LawOwner } from "@/content.config";
 import { describe, expect, it } from "vitest";
 import {
+  filterDiagrams,
+  hasActiveFilters,
   isSearchQuery,
   normalize,
+  ownerOptions,
   searchDiagrams,
   type SearchEntry,
 } from "./_search";
+import type { VisType } from "./_types";
 
 function entry(
   short: string,
   name: string,
-  { lawTitle = "", summary = "" } = {},
+  {
+    lawTitle = "",
+    summary = "",
+    owners = [],
+    visType = "flowchart",
+  }: {
+    lawTitle?: string;
+    summary?: string;
+    owners?: LawOwner[];
+    visType?: VisType;
+  } = {},
 ): SearchEntry {
   return {
     key: `${short}/${name}`,
@@ -20,23 +35,30 @@ function entry(
     filename: name,
     href: "",
     articles: [],
-    owners: [],
+    owners,
+    visType,
   };
 }
 
 const beegAnspruch = entry("BEEG", "Anspruchsvoraussetzungen Elterngeld", {
   lawTitle: "Gesetz zum Elterngeld und zur Elternzeit",
   summary: "Prüfung der Anspruchsvoraussetzungen für Elterngeld",
+  owners: ["BMBFSFJ"],
 });
 const beegAntrag = entry("BEEG", "Elterngeld-Antragsverfahren", {
   lawTitle: "Gesetz zum Elterngeld und zur Elternzeit",
+  owners: ["BMBFSFJ"],
 });
 const asylAblauf = entry("AsylG", "Asylverfahren-Ablauf", {
   lawTitle: "Asylgesetz",
   summary: "Vom Antrag bis zur Entscheidung über den Asylantrag",
+  owners: ["BMI"],
+  visType: "swimlane",
 });
 const ozgAkteure = entry("OZG", "Akteure und Zuständigkeiten", {
   lawTitle: "Onlinezugangsgesetz",
+  owners: ["BMI", "BMDS"],
+  visType: "actors",
 });
 const entries = [beegAnspruch, beegAntrag, asylAblauf, ozgAkteure];
 
@@ -88,5 +110,40 @@ describe("searchDiagrams", () => {
       beegAntrag,
       asylAblauf,
     ]);
+  });
+});
+
+describe("filterDiagrams", () => {
+  it("returns all entries without active filters", () => {
+    const filters = { owner: "", visType: "" } as const;
+    expect(hasActiveFilters(filters)).toBe(false);
+    expect(filterDiagrams(entries, filters)).toEqual(entries);
+  });
+
+  it("keeps entries owned by the selected ministry, also jointly", () => {
+    const filters = { owner: "BMI", visType: "" } as const;
+    expect(hasActiveFilters(filters)).toBe(true);
+    expect(filterDiagrams(entries, filters)).toEqual([asylAblauf, ozgAkteure]);
+  });
+
+  it("keeps entries of the selected type", () => {
+    const filters = { owner: "", visType: "flowchart" } as const;
+    expect(hasActiveFilters(filters)).toBe(true);
+    expect(filterDiagrams(entries, filters)).toEqual([
+      beegAnspruch,
+      beegAntrag,
+    ]);
+  });
+
+  it("combines filters", () => {
+    expect(
+      filterDiagrams(entries, { owner: "BMI", visType: "actors" }),
+    ).toEqual([ozgAkteure]);
+  });
+});
+
+describe("ownerOptions", () => {
+  it("lists each owner once, alphabetically", () => {
+    expect(ownerOptions(entries)).toEqual(["BMBFSFJ", "BMDS", "BMI"]);
   });
 });

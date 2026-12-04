@@ -1,4 +1,5 @@
 import type { LawOwner } from "@/content.config";
+import type { VisType } from "./_types";
 
 export interface SearchEntry {
   /** Unique per diagram, e.g. "BEEG/anspruchsvoraussetzungen" */
@@ -15,6 +16,7 @@ export interface SearchEntry {
   articles: string[];
   /** Ministries responsible for the law */
   owners: LawOwner[];
+  visType: VisType;
 }
 
 export const MIN_QUERY_LENGTH = 2;
@@ -71,4 +73,34 @@ export function searchDiagrams(
     .filter((match) => match !== undefined)
     .sort((a, b) => b.score - a.score || a.index - b.index)
     .map(({ entry }) => entry);
+}
+
+/** Each filter is inactive while empty. */
+export interface DiagramFilters {
+  /** Entries owned by this ministry */
+  owner: LawOwner | "";
+  visType: VisType | "";
+}
+
+export function hasActiveFilters({ owner, visType }: DiagramFilters): boolean {
+  return owner !== "" || visType !== "";
+}
+
+/** Entries matching every active filter, in their original order. */
+export function filterDiagrams(
+  entries: SearchEntry[],
+  { owner, visType }: DiagramFilters,
+): SearchEntry[] {
+  return entries.filter(
+    (entry) =>
+      (owner === "" || entry.owners.includes(owner)) &&
+      (visType === "" || entry.visType === visType),
+  );
+}
+
+/** Owners of at least one entry, alphabetically, as filter options. */
+export function ownerOptions(entries: SearchEntry[]): LawOwner[] {
+  return [...new Set(entries.flatMap((entry) => entry.owners))].sort((a, b) =>
+    a.localeCompare(b, "de"),
+  );
 }
