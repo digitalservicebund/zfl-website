@@ -3,7 +3,16 @@
   import IconExpandLess from "~icons/ic/outline-expand-less";
   import IconExpandMore from "~icons/ic/outline-expand-more";
 
-  let { lanes }: { lanes: LegendLane[] } = $props();
+  let { lanes, showSymbols }: { lanes: LegendLane[]; showSymbols: boolean } =
+    $props();
+
+  // The three node shapes process diagrams (flowchart, swimlane) may use,
+  // see the "Formen" convention in .claude/skills/gesetz-visualisieren/SKILL.md
+  const symbols = [
+    { shape: "terminal", label: "Start / Ende" },
+    { shape: "step", label: "Schritt" },
+    { shape: "decision", label: "Entscheidung" },
+  ] as const;
 
   const panelId = $props.id();
   let isOpen = $state(false);
@@ -58,19 +67,51 @@
     class="min-h-0 overflow-auto rounded-sm bg-white p-16 shadow-md"
     hidden={!isOpen}
   >
-    <p class="kern-label kern-body--small mb-8">Akteure (Bahnen)</p>
-    <ul class="list-unstyled flex flex-col gap-8">
-      {#each lanes as lane (lane.id)}
-        <li class="kern-body flex items-center gap-8">
-          <span
-            class="size-20 shrink-0 rounded-sm border-2"
-            style:background-color={lane.fill}
-            style:border-color={lane.stroke}
-            aria-hidden="true"
-          ></span>
-          {lane.label}
-        </li>
-      {/each}
-    </ul>
+    <div class="flex flex-col gap-16">
+      {#if showSymbols}
+        <div>
+          <p class="kern-label kern-label--small mb-8">Symbole</p>
+          <ul class="list-unstyled flex flex-col gap-8">
+            {#each symbols as symbol (symbol.shape)}
+              <li class="kern-body flex items-center gap-8">
+                <svg
+                  class="h-20 w-32 shrink-0 fill-lavender-base stroke-cosmic-blue-base"
+                  viewBox="0 0 32 20"
+                  stroke-width="1.5"
+                  aria-hidden="true"
+                >
+                  {#if symbol.shape === "terminal"}
+                    <rect x="1" y="3" width="30" height="14" rx="7" />
+                  {:else if symbol.shape === "step"}
+                    <rect x="1" y="3" width="30" height="14" />
+                  {:else}
+                    <polygon points="16,1 31,10 16,19 1,10" />
+                  {/if}
+                </svg>
+                {symbol.label}
+              </li>
+            {/each}
+          </ul>
+        </div>
+      {/if}
+      {#if lanes.length > 0}
+        <div>
+          <p class="kern-label kern-label--small mb-8">Akteure</p>
+          <ul class="list-unstyled flex flex-col gap-8">
+            {#each lanes as lane (lane.id)}
+              <li class="kern-body flex items-center gap-8">
+                <span
+                  class="mx-6 size-20 shrink-0 rounded-sm border-2"
+                  style:background-color={lane.fill}
+                  style:border-color={lane.stroke}
+                  aria-hidden="true"
+                ></span>
+                {lane.label}
+              </li>
+            {/each}
+          </ul>
+        </div>
+      {/if}
+    </div>
   </div>
 </div>

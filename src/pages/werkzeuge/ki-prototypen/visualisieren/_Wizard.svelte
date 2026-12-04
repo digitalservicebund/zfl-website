@@ -216,6 +216,11 @@
   // Read from the rendered diagram (see CanvasViewer's onRender), since the
   // lane colors come from Mermaid's theme
   let legendLanes: LegendLane[] = $state([]);
+  // Actor overviews use plain boxes without the process shape convention
+  const showLegendSymbols = $derived(
+    wizard.selectedVisOption !== undefined &&
+      wizard.selectedVisOption.visType !== "actors",
+  );
   let renderCount = 0;
   let saveDialogEl: HTMLDialogElement | undefined = $state();
   let editDialogEl: HTMLDialogElement | undefined = $state();
@@ -780,8 +785,11 @@
               onRender={(svgEl) => (legendLanes = extractLanes(svgEl))}
             >
               {#snippet bottomLeft()}
-                {#if legendLanes.length > 0}
-                  <DiagramLegend lanes={legendLanes} />
+                {#if legendLanes.length > 0 || showLegendSymbols}
+                  <DiagramLegend
+                    lanes={legendLanes}
+                    showSymbols={showLegendSymbols}
+                  />
                 {/if}
               {/snippet}
               {#snippet topRight()}
