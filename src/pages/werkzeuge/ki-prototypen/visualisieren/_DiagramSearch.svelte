@@ -3,7 +3,11 @@
   import { ZFL_EMAIL } from "@/config/constants";
   import type { LawOwner } from "@/content.config";
   import { mailto } from "@/utils/mailtoHelper";
-  import type { VisType } from "./_types";
+  import {
+    regulatoryPatternLabels,
+    type RegulatoryPattern,
+    type VisType,
+  } from "./_types";
   import DiagramCard from "./_DiagramCard.svelte";
   import FilterPill from "./_FilterPill.svelte";
   import {
@@ -11,6 +15,7 @@
     hasActiveFilters,
     isSearchQuery,
     ownerOptions,
+    patternOptions,
     searchDiagrams,
     type SearchEntry,
   } from "./_search.ts";
@@ -32,12 +37,19 @@
 
   let input = $state("");
   let query = $state("");
+  let pattern = $state<RegulatoryPattern | "">("");
   let owner = $state<LawOwner | "">("");
   let visType = $state<VisType | "">("");
   let limit = $state(PAGE_SIZE);
   let debounceTimer: ReturnType<typeof setTimeout> | undefined;
   let list = $state<HTMLUListElement>();
 
+  const allPatterns = $derived(
+    patternOptions(entries).map((value) => ({
+      value,
+      label: regulatoryPatternLabels[value],
+    })),
+  );
   const allOwners = $derived(
     ownerOptions(entries).map((value) => ({ value, label: value })),
   );
@@ -46,7 +58,7 @@
     { value: "swimlane", label: "Ablauf" },
     { value: "actors", label: "Akteure" },
   ] as const satisfies { value: VisType; label: string }[];
-  const filters = $derived({ owner, visType });
+  const filters = $derived({ pattern, owner, visType });
   const active = $derived(isSearchQuery(query) || hasActiveFilters(filters));
   const results = $derived(
     searchDiagrams(filterDiagrams(entries, filters), query),
@@ -56,6 +68,11 @@
   function applyQuery() {
     clearTimeout(debounceTimer);
     query = input;
+    limit = PAGE_SIZE;
+  }
+
+  function setPattern(value: RegulatoryPattern | "") {
+    pattern = value;
     limit = PAGE_SIZE;
   }
 
@@ -116,14 +133,20 @@
     </form>
     <div role="group" aria-label="Filter" class="flex flex-wrap gap-16">
       <FilterPill
+        label="Verfahrensart"
+        allLabel="Alle Verfahrensarten"
+        options={allPatterns}
+        bind:value={() => pattern, setPattern}
+      />
+      <FilterPill
         label="Ressort"
         allLabel="Alle Ressorts"
         options={allOwners}
         bind:value={() => owner, setOwner}
       />
       <FilterPill
-        label="Typ"
-        allLabel="Alle Typen"
+        label="Darstellung"
+        allLabel="Alle Darstellungen"
         options={visTypeOptions}
         bind:value={() => visType, setVisType}
       />

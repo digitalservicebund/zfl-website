@@ -44,7 +44,7 @@ const searchEntries: SearchEntry[] = await Promise.all(
   examples.flatMap(({ short, title, owners, visOptions }) =>
     visOptions
       .filter(({ filename }) => hasMmd(short, filename))
-      .map(async ({ name, filename = "", articles, visType }) => ({
+      .map(async ({ name, filename = "", articles, visType, patterns }) => ({
         key: `${short}/${filename}`,
         short,
         lawTitle: title,
@@ -55,6 +55,7 @@ const searchEntries: SearchEntry[] = await Promise.all(
         articles,
         owners,
         visType,
+        patterns,
       })),
   ),
 );

@@ -1,5 +1,9 @@
 import type { LawOwner } from "@/content.config";
-import type { VisType } from "./_types";
+import {
+  regulatoryPattern,
+  type RegulatoryPattern,
+  type VisType,
+} from "./_types";
 
 export interface SearchEntry {
   /** Unique per diagram, e.g. "BEEG/anspruchsvoraussetzungen" */
@@ -17,6 +21,8 @@ export interface SearchEntry {
   /** Ministries responsible for the law */
   owners: LawOwner[];
   visType: VisType;
+  /** Kinds of rule the diagram shows, e.g. ["application", "participation"] */
+  patterns: RegulatoryPattern[];
 }
 
 export const MIN_QUERY_LENGTH = 2;
@@ -77,22 +83,29 @@ export function searchDiagrams(
 
 /** Each filter is inactive while empty. */
 export interface DiagramFilters {
+  /** Entries showing this kind of rule */
+  pattern: RegulatoryPattern | "";
   /** Entries owned by this ministry */
   owner: LawOwner | "";
   visType: VisType | "";
 }
 
-export function hasActiveFilters({ owner, visType }: DiagramFilters): boolean {
-  return owner !== "" || visType !== "";
+export function hasActiveFilters({
+  pattern,
+  owner,
+  visType,
+}: DiagramFilters): boolean {
+  return pattern !== "" || owner !== "" || visType !== "";
 }
 
 /** Entries matching every active filter, in their original order. */
 export function filterDiagrams(
   entries: SearchEntry[],
-  { owner, visType }: DiagramFilters,
+  { pattern, owner, visType }: DiagramFilters,
 ): SearchEntry[] {
   return entries.filter(
     (entry) =>
+      (pattern === "" || entry.patterns.includes(pattern)) &&
       (owner === "" || entry.owners.includes(owner)) &&
       (visType === "" || entry.visType === visType),
   );
@@ -103,4 +116,11 @@ export function ownerOptions(entries: SearchEntry[]): LawOwner[] {
   return [...new Set(entries.flatMap((entry) => entry.owners))].sort((a, b) =>
     a.localeCompare(b, "de"),
   );
+}
+
+/** Patterns of at least one entry, in the order they're defined, as filter
+ * options. */
+export function patternOptions(entries: SearchEntry[]): RegulatoryPattern[] {
+  const used = new Set(entries.flatMap((entry) => entry.patterns));
+  return regulatoryPattern.options.filter((pattern) => used.has(pattern));
 }

@@ -6,10 +6,11 @@ import {
   isSearchQuery,
   normalize,
   ownerOptions,
+  patternOptions,
   searchDiagrams,
   type SearchEntry,
 } from "./_search";
-import type { VisType } from "./_types";
+import type { RegulatoryPattern, VisType } from "./_types";
 
 function entry(
   short: string,
@@ -19,11 +20,13 @@ function entry(
     summary = "",
     owners = [],
     visType = "flowchart",
+    patterns = [],
   }: {
     lawTitle?: string;
     summary?: string;
     owners?: LawOwner[];
     visType?: VisType;
+    patterns?: RegulatoryPattern[];
   } = {},
 ): SearchEntry {
   return {
@@ -37,6 +40,7 @@ function entry(
     articles: [],
     owners,
     visType,
+    patterns,
   };
 }
 
@@ -44,16 +48,19 @@ const beegAnspruch = entry("BEEG", "Anspruchsvoraussetzungen Elterngeld", {
   lawTitle: "Gesetz zum Elterngeld und zur Elternzeit",
   summary: "Prüfung der Anspruchsvoraussetzungen für Elterngeld",
   owners: ["BMBFSFJ"],
+  patterns: ["requirements"],
 });
 const beegAntrag = entry("BEEG", "Elterngeld-Antragsverfahren", {
   lawTitle: "Gesetz zum Elterngeld und zur Elternzeit",
   owners: ["BMBFSFJ"],
+  patterns: ["application"],
 });
 const asylAblauf = entry("AsylG", "Asylverfahren-Ablauf", {
   lawTitle: "Asylgesetz",
   summary: "Vom Antrag bis zur Entscheidung über den Asylantrag",
   owners: ["BMI"],
   visType: "swimlane",
+  patterns: ["application", "participation"],
 });
 const ozgAkteure = entry("OZG", "Akteure und Zuständigkeiten", {
   lawTitle: "Onlinezugangsgesetz",
@@ -115,19 +122,19 @@ describe("searchDiagrams", () => {
 
 describe("filterDiagrams", () => {
   it("returns all entries without active filters", () => {
-    const filters = { owner: "", visType: "" } as const;
+    const filters = { pattern: "", owner: "", visType: "" } as const;
     expect(hasActiveFilters(filters)).toBe(false);
     expect(filterDiagrams(entries, filters)).toEqual(entries);
   });
 
   it("keeps entries owned by the selected ministry, also jointly", () => {
-    const filters = { owner: "BMI", visType: "" } as const;
+    const filters = { pattern: "", owner: "BMI", visType: "" } as const;
     expect(hasActiveFilters(filters)).toBe(true);
     expect(filterDiagrams(entries, filters)).toEqual([asylAblauf, ozgAkteure]);
   });
 
   it("keeps entries of the selected type", () => {
-    const filters = { owner: "", visType: "flowchart" } as const;
+    const filters = { pattern: "", owner: "", visType: "flowchart" } as const;
     expect(hasActiveFilters(filters)).toBe(true);
     expect(filterDiagrams(entries, filters)).toEqual([
       beegAnspruch,
@@ -135,15 +142,42 @@ describe("filterDiagrams", () => {
     ]);
   });
 
+  it("keeps entries showing the selected pattern, also among others", () => {
+    const filters = {
+      pattern: "application",
+      owner: "",
+      visType: "",
+    } as const;
+    expect(hasActiveFilters(filters)).toBe(true);
+    expect(filterDiagrams(entries, filters)).toEqual([beegAntrag, asylAblauf]);
+  });
+
   it("combines filters", () => {
     expect(
-      filterDiagrams(entries, { owner: "BMI", visType: "actors" }),
+      filterDiagrams(entries, { pattern: "", owner: "BMI", visType: "actors" }),
     ).toEqual([ozgAkteure]);
+    expect(
+      filterDiagrams(entries, {
+        pattern: "application",
+        owner: "BMI",
+        visType: "",
+      }),
+    ).toEqual([asylAblauf]);
   });
 });
 
 describe("ownerOptions", () => {
   it("lists each owner once, alphabetically", () => {
     expect(ownerOptions(entries)).toEqual(["BMBFSFJ", "BMDS", "BMI"]);
+  });
+});
+
+describe("patternOptions", () => {
+  it("lists each used pattern once, in the order they're defined", () => {
+    expect(patternOptions(entries)).toEqual([
+      "requirements",
+      "application",
+      "participation",
+    ]);
   });
 });
