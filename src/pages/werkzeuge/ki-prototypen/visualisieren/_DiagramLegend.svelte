@@ -6,13 +6,26 @@
   let { lanes, showSymbols }: { lanes: LegendLane[]; showSymbols: boolean } =
     $props();
 
+  // An item is marked either by a node shape or by a color swatch
+  type LegendItem = { id: string; label: string } & (
+    | { shape: "terminal" | "step" | "decision" }
+    | { fill: string; stroke: string }
+  );
+
   // The three node shapes process diagrams (flowchart, swimlane) may use,
   // see the "Formen" convention in .claude/skills/gesetz-visualisieren/SKILL.md
-  const symbols = [
-    { shape: "terminal", label: "Start / Ende" },
-    { shape: "step", label: "Schritt" },
-    { shape: "decision", label: "Entscheidung" },
-  ] as const;
+  const symbols: LegendItem[] = [
+    { id: "terminal", shape: "terminal", label: "Start / Ende" },
+    { id: "step", shape: "step", label: "Schritt" },
+    { id: "decision", shape: "decision", label: "Entscheidung" },
+  ];
+
+  const groups = $derived(
+    [
+      { title: "Symbole", items: showSymbols ? symbols : [] },
+      { title: "Akteure", items: lanes },
+    ].filter((group) => group.items.length > 0),
+  );
 
   const panelId = $props.id();
   let isOpen = $state(false);
@@ -68,50 +81,41 @@
     hidden={!isOpen}
   >
     <div class="flex flex-col gap-16">
-      {#if showSymbols}
+      {#each groups as group (group.title)}
         <div>
-          <p class="kern-label kern-label--small mb-8">Symbole</p>
+          <p class="kern-label kern-label--small mb-8">{group.title}</p>
           <ul class="list-unstyled flex flex-col gap-8">
-            {#each symbols as symbol (symbol.shape)}
+            {#each group.items as item (item.id)}
               <li class="kern-body flex items-center gap-8">
-                <svg
-                  class="h-20 w-32 shrink-0 fill-lavender-base stroke-cosmic-blue-base"
-                  viewBox="0 0 32 20"
-                  stroke-width="1.5"
-                  aria-hidden="true"
-                >
-                  {#if symbol.shape === "terminal"}
-                    <rect x="1" y="3" width="30" height="14" rx="7" />
-                  {:else if symbol.shape === "step"}
-                    <rect x="1" y="3" width="30" height="14" />
-                  {:else}
-                    <polygon points="16,1 31,10 16,19 1,10" />
-                  {/if}
-                </svg>
-                {symbol.label}
+                {#if "shape" in item}
+                  <svg
+                    class="h-20 w-32 shrink-0 fill-lavender-base stroke-cosmic-blue-base"
+                    viewBox="0 0 32 20"
+                    stroke-width="1.5"
+                    aria-hidden="true"
+                  >
+                    {#if item.shape === "terminal"}
+                      <rect x="1" y="3" width="30" height="14" rx="7" />
+                    {:else if item.shape === "step"}
+                      <rect x="1" y="3" width="30" height="14" />
+                    {:else}
+                      <polygon points="16,1 31,10 16,19 1,10" />
+                    {/if}
+                  </svg>
+                {:else}
+                  <span
+                    class="mx-6 size-20 shrink-0 rounded-sm border-2"
+                    style:background-color={item.fill}
+                    style:border-color={item.stroke}
+                    aria-hidden="true"
+                  ></span>
+                {/if}
+                {item.label}
               </li>
             {/each}
           </ul>
         </div>
-      {/if}
-      {#if lanes.length > 0}
-        <div>
-          <p class="kern-label kern-label--small mb-8">Akteure</p>
-          <ul class="list-unstyled flex flex-col gap-8">
-            {#each lanes as lane (lane.id)}
-              <li class="kern-body flex items-center gap-8">
-                <span
-                  class="mx-6 size-20 shrink-0 rounded-sm border-2"
-                  style:background-color={lane.fill}
-                  style:border-color={lane.stroke}
-                  aria-hidden="true"
-                ></span>
-                {lane.label}
-              </li>
-            {/each}
-          </ul>
-        </div>
-      {/if}
+      {/each}
     </div>
   </div>
 </div>
