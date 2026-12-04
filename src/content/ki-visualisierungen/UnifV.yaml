@@ -6,6 +6,7 @@ visOptions:
     visType: flowchart
     filename: voraussetzungen
     articles: ["§3", "§4", "§6"]
+    patterns: [requirements, application]
   - name: Zuständigkeitsprüfung
     visType: flowchart
     filename: zustaendigkeit
@@ -14,7 +15,9 @@ visOptions:
     visType: flowchart
     filename: form_und_dauer
     articles: ["§3", "§6"]
+    patterns: [digital]
   - name: Widerrufsverfahren
     visType: flowchart
     filename: widerruf
     articles: ["§7"]
+    patterns: [application]

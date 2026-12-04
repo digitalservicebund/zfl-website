@@ -6,22 +6,27 @@ visOptions:
     visType: flowchart
     filename: foerderfaehigkeit
     articles: ["§§1-3"]
+    patterns: [requirements]
   - name: Antragsverfahren
     visType: swimlane
     filename: antragsverfahren
     articles: ["§3", "§7", "§8"]
+    patterns: [application]
   - name: Verteilung der Fördermittel
     visType: flowchart
     filename: mittelverteilung
     articles: ["§3"]
+    patterns: [calculation]
   - name: Ende der Förderung
     visType: flowchart
     filename: foerderende
     articles: ["§4"]
+    patterns: [application]
   - name: Rücknahme und Minderung
     visType: flowchart
     filename: ruecknahme_minderung
     articles: ["§5"]
+    patterns: [application, calculation]
   - name: Akteure und Zuständigkeiten
     visType: actors
     filename: akteure

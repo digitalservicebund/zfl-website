@@ -6,19 +6,24 @@ visOptions:
     visType: flowchart
     filename: erlaubnisverfahren
     articles: ["§§4-8"]
+    patterns: [application, enforcement]
   - name: Beförderung mit e-Verwaltungsdokument
     visType: swimlane
     filename: befoerderung_evd
     articles: ["§16", "§19", "§21"]
+    patterns: [notification, digital]
   - name: Ausfallverfahren bei Systemausfall
     visType: swimlane
     filename: ausfallverfahren
     articles: ["§24", "§25", "§27", "§28"]
+    patterns: [notification, digital]
   - name: Unregelmäßigkeiten während der Beförderung
     visType: flowchart
     filename: unregelmaessigkeiten
     articles: ["§29"]
+    patterns: [notification]
   - name: Zerstörung, Verlust und Vernichtung
     visType: flowchart
     filename: zerstoerung_verlust
     articles: ["§10", "§18"]
+    patterns: [notification]

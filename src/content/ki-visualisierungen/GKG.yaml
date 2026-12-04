@@ -10,15 +10,19 @@ visOptions:
     visType: flowchart
     filename: kostenvorschusspflicht
     articles: ["§12", "§14", "§17", "§18"]
+    patterns: [requirements]
   - name: Streitwertfestsetzung
     visType: swimlane
     filename: streitwertfestsetzung
     articles: ["§§61-63", "§66", "§68"]
+    patterns: [calculation, remedy]
   - name: Ermäßigung bei vorzeitiger Erledigung
     visType: flowchart
     filename: ermaessigung_vorzeitige_erledigung
     articles: []
+    patterns: [calculation]
   - name: PKH-Auswirkung auf Kostenerhebung
     visType: flowchart
     filename: pkh_kostenerhebung
     articles: ["§14", "§28", "§31"]
+    patterns: [calculation]

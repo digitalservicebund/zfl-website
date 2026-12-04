@@ -6,23 +6,29 @@ visOptions:
     visType: flowchart
     filename: berechtigung
     articles: ["§3"]
+    patterns: [requirements]
   - name: Ausschluss vom Wohngeld
     visType: flowchart
     filename: ausschluss
     articles: ["§7", "§8"]
+    patterns: [requirements]
   - name: Wohngeldantrag und Bewilligung
     visType: flowchart
     filename: antragsverfahren
     articles: ["§22", "§24", "§25"]
+    patterns: [application]
   - name: Vorläufige Zahlung
     visType: flowchart
     filename: vorlaeufige_zahlung
     articles: ["§26a"]
+    patterns: [application]
   - name: Änderung des Wohngeldes
     visType: flowchart
     filename: aenderung
     articles: ["§27"]
+    patterns: [application, notification]
   - name: Datenabgleich
     visType: swimlane
     filename: datenabgleich
     articles: ["§29", "§33"]
+    patterns: [digital]

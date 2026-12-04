@@ -6,22 +6,27 @@ visOptions:
     visType: flowchart
     filename: anwendbarkeit
     articles: ["§2", "§3", "§7"]
+    patterns: [scope, requirements]
   - name: Automatisierter Upload-Filter
     visType: flowchart
     filename: upload_filter
     articles: ["§§7-11"]
+    patterns: [duties]
   - name: Internes Beschwerdeverfahren
     visType: swimlane
     filename: beschwerdeverfahren
     articles: ["§9", "§14"]
+    patterns: [remedy]
   - name: Außergerichtliche Streitbeilegung
     visType: flowchart
     filename: streitbeilegung
     articles: ["§16", "§17"]
+    patterns: [remedy]
   - name: Maßnahmen gegen Missbrauch
     visType: flowchart
     filename: missbrauch
     articles: ["§18"]
+    patterns: [enforcement]
   - name: Akteure und Zuständigkeiten
     visType: actors
     filename: akteure

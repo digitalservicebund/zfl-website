@@ -6,22 +6,27 @@ visOptions:
     visType: swimlane
     filename: meldung_inanspruchnahme
     articles: ["§§5-8"]
+    patterns: [notification]
   - name: Vergütungsfestsetzung
     visType: swimlane
     filename: verguetung
     articles: ["§12"]
+    patterns: [calculation]
   - name: Schutzrechtsanmeldung und Aufgabe
     visType: swimlane
     filename: schutzrechte
     articles: ["§13", "§16"]
+    patterns: [duties]
   - name: Freie Erfindungen
     visType: flowchart
     filename: freie_erfindung
     articles: ["§18", "§19"]
+    patterns: [notification]
   - name: Schiedsstellenverfahren
     visType: swimlane
     filename: schiedsverfahren
     articles: ["§31", "§34", "§35"]
+    patterns: [remedy]
   - name: Akteure und Zuständigkeiten
     visType: actors
     filename: akteure

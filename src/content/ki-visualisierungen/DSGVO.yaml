@@ -10,22 +10,27 @@ visOptions:
     visType: flowchart
     filename: rechtmaessigkeit
     articles: ["Art. 6"]
+    patterns: [requirements, digital]
   - name: Auskunftsrecht und Fristen
     visType: flowchart
     filename: auskunftsrecht_fristen
     articles: ["Art. 12"]
+    patterns: [application, digital]
   - name: Meldung von Datenschutzverletzungen
     visType: swimlane
     filename: datenpanne_meldung
     articles: ["Art. 33", "Art. 34"]
+    patterns: [notification]
   - name: Datenschutz-Folgenabschätzung
     visType: swimlane
     filename: folgenabschaetzung
     articles: ["Art. 35", "Art. 36"]
+    patterns: [duties]
   - name: Internationale Datenübermittlung
     visType: flowchart
     filename: drittlandtransfer
     articles: ["Art. 45", "Art. 46", "Art. 49"]
+    patterns: [requirements, digital]
   - name: Akteure und Rollen
     visType: actors
     filename: akteure

@@ -6,6 +6,7 @@ visOptions:
     visType: flowchart
     filename: anwendbarkeit
     articles: ["§1"]
+    patterns: [scope]
   - name: Fristenkette Portalverbund
     visType: flowchart
     filename: fristenkette_portalverbund
@@ -14,14 +15,17 @@ visOptions:
     visType: flowchart
     filename: identitaetsnachweis
     articles: ["§3"]
+    patterns: [digital]
   - name: Bekanntgabefiktion
     visType: flowchart
     filename: bekanntgabefiktion
     articles: ["§9"]
+    patterns: [digital]
   - name: Schriftformersatz
     visType: flowchart
     filename: schriftformersatz
     articles: ["§9a"]
+    patterns: [digital]
   - name: Akteure und Zuständigkeiten
     visType: actors
     filename: akteure

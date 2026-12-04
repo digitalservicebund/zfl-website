@@ -6,22 +6,27 @@ visOptions:
     visType: flowchart
     filename: anwendungsbereich
     articles: ["§1"]
+    patterns: [scope]
   - name: Risikoanalyse, Prävention, Abhilfe
     visType: flowchart
     filename: risikoanalyse_abhilfe
     articles: ["§§5-7"]
+    patterns: [duties]
   - name: Beschwerdeverfahren
     visType: swimlane
     filename: beschwerdeverfahren
     articles: ["§8"]
+    patterns: [duties, remedy]
   - name: Bericht und Berichtsprüfung
     visType: swimlane
     filename: berichtspflicht
     articles: ["§10", "§12", "§13"]
+    patterns: [notification, enforcement]
   - name: Behördliche Kontrolle
     visType: swimlane
     filename: behoerdliche_kontrolle
     articles: ["§§14-18", "§§22-24"]
+    patterns: [enforcement]
   - name: Akteure und Zuständigkeiten
     visType: actors
     filename: akteure

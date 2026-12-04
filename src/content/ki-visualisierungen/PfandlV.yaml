@@ -6,10 +6,12 @@ visOptions:
     visType: flowchart
     filename: annahme
     articles: ["§5"]
+    patterns: [duties]
   - name: Pfandschein
     visType: flowchart
     filename: pfandschein
     articles: ["§3", "§6"]
+    patterns: [duties]
   - name: Verwertung des Pfandes
     visType: swimlane
     filename: verwertung
@@ -22,7 +24,9 @@ visOptions:
     visType: flowchart
     filename: ueberschuss
     articles: ["§5", "§11", "§12a"]
+    patterns: [calculation]
   - name: Ordnungswidrigkeiten-Prüfschema
     visType: flowchart
     filename: ordnungswidrigkeiten
     articles: ["§3", "§§5-11", "§12a"]
+    patterns: [enforcement]

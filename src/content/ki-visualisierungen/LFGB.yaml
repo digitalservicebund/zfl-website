@@ -6,3 +6,4 @@ visOptions:
     visType: flowchart
     filename: information_oeffentlichkeit
     articles: ["§40"]
+    patterns: [enforcement]

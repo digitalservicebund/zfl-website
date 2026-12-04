@@ -6,22 +6,27 @@ visOptions:
     visType: swimlane
     filename: mitteilungen_who
     articles: ["§3", "§4"]
+    patterns: [notification]
   - name: Erkrankungsfall im Luftfahrzeug
     visType: swimlane
     filename: erkrankung_luftfahrzeug
     articles: ["§9", "§11"]
+    patterns: [notification]
   - name: Ermittlung von Kontaktpersonen
     visType: flowchart
     filename: kontaktpersonen
     articles: ["§12"]
+    patterns: [digital]
   - name: Erkrankungsfall auf Schiffen
     visType: swimlane
     filename: erkrankung_schiff
     articles: ["§14", "§16"]
+    patterns: [notification]
   - name: Freie Verkehrserlaubnis
     visType: flowchart
     filename: freie_verkehrserlaubnis
     articles: ["§15", "§18"]
+    patterns: [application]
   - name: Akteure und Zuständigkeiten
     visType: actors
     filename: akteure

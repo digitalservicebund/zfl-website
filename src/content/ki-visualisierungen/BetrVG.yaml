@@ -6,22 +6,27 @@ visOptions:
     visType: swimlane
     filename: anhoerung_kuendigung
     articles: ["§102"]
+    patterns: [participation]
   - name: Personelle Einzelmaßnahmen
     visType: swimlane
     filename: personelle_einzelmassnahmen
     articles: ["§99", "§100"]
+    patterns: [participation]
   - name: Betriebsänderung & Sozialplan
     visType: swimlane
     filename: betriebsaenderung
     articles: ["§§111-113"]
+    patterns: [participation, remedy]
   - name: Einigungsstellenverfahren
     visType: swimlane
     filename: einigungsstelle
     articles: ["§76"]
+    patterns: [remedy]
   - name: Wahlvorstand & Wahlverfahren
     visType: flowchart
     filename: wahlvorstand
     articles: ["§1", "§14a", "§§16-17a"]
+    patterns: [scope]
   - name: Akteure der Betriebsverfassung
     visType: actors
     filename: akteure

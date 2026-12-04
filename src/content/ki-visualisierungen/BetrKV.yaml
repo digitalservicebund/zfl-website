@@ -6,11 +6,14 @@ visOptions:
     visType: flowchart
     filename: abgrenzung
     articles: ["§1", "§2"]
+    patterns: [scope]
   - name: Kabelanschluss-/Antennenkosten
     visType: flowchart
     filename: kabelanschluss
     articles: ["§2"]
+    patterns: [scope]
   - name: Heiz- und Warmwasserkosten
     visType: flowchart
     filename: heizwarmwasser
     articles: ["§2"]
+    patterns: [scope]

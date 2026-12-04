@@ -6,3 +6,4 @@ visOptions:
     visType: swimlane
     filename: zuwendungsverfahren
     articles: ["§23", "§44"]
+    patterns: [application]

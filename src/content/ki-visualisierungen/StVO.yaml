@@ -6,19 +6,24 @@ visOptions:
     visType: flowchart
     filename: vorfahrt
     articles: ["§8"]
+    patterns: [duties]
   - name: Überholvorgang-Voraussetzungen
     visType: flowchart
     filename: ueberholen
     articles: ["§5"]
+    patterns: [duties]
   - name: Halten/Parken-Verbotsschema
     visType: flowchart
     filename: halten_parken
     articles: ["§12"]
+    patterns: [duties]
   - name: Verhalten bei Unfall
     visType: flowchart
     filename: unfall
     articles: ["§34"]
+    patterns: [notification, duties]
   - name: Abbiegen an Kreuzungen
     visType: flowchart
     filename: abbiegen
     articles: ["§9"]
+    patterns: [duties]

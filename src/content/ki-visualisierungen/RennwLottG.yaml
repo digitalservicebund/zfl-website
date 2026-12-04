@@ -6,26 +6,32 @@ visOptions:
     visType: flowchart
     filename: erlaubnisverfahren
     articles: ["§1", "§2"]
+    patterns: [application]
   - name: Straftat vs. Ordnungswidrigkeit
     visType: flowchart
     filename: straftat_owi
     articles: ["§4", "§5"]
+    patterns: [enforcement]
   - name: Zuordnung der Spielsteuerart
     visType: flowchart
     filename: steuerartenzuordnung
     articles: ["§8", "§16", "§26", "§36", "§46"]
+    patterns: [scope]
   - name: Lotteriesteuerbefreiung
     visType: flowchart
     filename: lotteriesteuerbefreiung
     articles: ["§28", "§32"]
+    patterns: [requirements, notification]
   - name: Besteuerungsverfahren
     visType: swimlane
     filename: besteuerungsverfahren
     articles: ["§12", "§13", "§58", "§59"]
+    patterns: [notification, enforcement]
   - name: Zuweisungsverfahren
     visType: swimlane
     filename: zuweisungsverfahren
     articles: ["§7"]
+    patterns: [notification, calculation]
   - name: Akteure und Zuständigkeiten
     visType: actors
     filename: akteure

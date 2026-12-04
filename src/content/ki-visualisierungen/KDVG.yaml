@@ -6,10 +6,12 @@ visOptions:
     visType: swimlane
     filename: antragsverfahren
     articles: ["§2", "§§4-7"]
+    patterns: [application]
   - name: Rechtsbehelfsverfahren
     visType: swimlane
     filename: rechtsbehelfsverfahren
     articles: ["§9", "§10"]
+    patterns: [remedy]
   - name: Spannungs- und Verteidigungsfall
     visType: flowchart
     filename: spannungs_verteidigungsfall
@@ -18,7 +20,9 @@ visOptions:
     visType: flowchart
     filename: vorgezogener_antrag
     articles: ["§2"]
+    patterns: [requirements, application]
   - name: Rechtsfolgen & Aktenführung
     visType: flowchart
     filename: rechtsfolgen_aktenfuehrung
     articles: ["§1", "§12"]
+    patterns: [digital]

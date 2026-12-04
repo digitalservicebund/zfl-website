@@ -6,7 +6,9 @@ visOptions:
     visType: flowchart
     filename: ausstellungspflicht
     articles: ["§1", "§2"]
+    patterns: [notification]
   - name: Berechnungskaskade Entgelt
     visType: flowchart
     filename: berechnungskaskade
     articles: ["§1"]
+    patterns: [calculation]

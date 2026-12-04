@@ -6,22 +6,27 @@ visOptions:
     visType: flowchart
     filename: anerkennung
     articles: ["§§40-43"]
+    patterns: [application]
   - name: Dienstleistungserbringung aus dem EU-Ausland
     visType: swimlane
     filename: dienstleistung
     articles: ["§44", "§46", "§48"]
+    patterns: [notification]
   - name: Partielle Berufsausübung
     visType: flowchart
     filename: partielle_berufsausuebung
     articles: ["§48a", "§48b"]
+    patterns: [requirements, application]
   - name: Erlaubnis zum Führen der Berufsbezeichnung
     visType: flowchart
     filename: erlaubnis
     articles: ["§§1-3"]
+    patterns: [application]
   - name: Zugang zur Ausbildung und Anrechnung
     visType: flowchart
     filename: ausbildungszugang
     articles: ["§11", "§12"]
+    patterns: [requirements]
   - name: Akteure bei Anerkennung und Berufszugang
     visType: actors
     filename: akteure

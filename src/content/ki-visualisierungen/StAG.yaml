@@ -6,3 +6,4 @@ visOptions:
     visType: flowchart
     filename: einbuergerung
     articles: ["§10", "§11", "§37"]
+    patterns: [requirements]

@@ -6,15 +6,19 @@ visOptions:
     visType: flowchart
     filename: abgabepflicht
     articles: ["§2"]
+    patterns: [scope]
   - name: Bemessungsgrundlagen-Ermittlung
     visType: flowchart
     filename: bemessungsgrundlage
     articles: ["§3"]
+    patterns: [calculation]
   - name: Tarifberechnung
     visType: flowchart
     filename: tarifberechnung
     articles: ["§4"]
+    patterns: [calculation]
   - name: Anrechnung bei Doppelbesteuerung
     visType: flowchart
     filename: doppelbesteuerung
     articles: ["§5"]
+    patterns: [calculation]

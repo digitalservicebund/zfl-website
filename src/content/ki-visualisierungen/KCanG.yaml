@@ -6,30 +6,37 @@ visOptions:
     visType: flowchart
     filename: besitzmengen
     articles: ["§3", "§34", "§36"]
+    patterns: [enforcement]
   - name: Privater Eigenanbau
     visType: flowchart
     filename: privater_eigenanbau
     articles: ["§9", "§10", "§34", "§36"]
+    patterns: [requirements]
   - name: Erlaubnisverfahren Anbauvereinigung
     visType: flowchart
     filename: anbauvereinigung_erlaubnis
     articles: ["§11", "§12", "§14", "§15"]
+    patterns: [application]
   - name: Straf- und Bußgeldschema
     visType: flowchart
     filename: straf_bussgeld
     articles: ["§34", "§35", "§35a", "§36"]
+    patterns: [enforcement]
   - name: Tilgungsverfahren Bundeszentralregister
     visType: swimlane
     filename: tilgungsverfahren
     articles: ["§§40-42"]
+    patterns: [application]
   - name: Frühintervention bei Minderjährigen
     visType: swimlane
     filename: fruehintervention
     articles: ["§7"]
+    patterns: [enforcement]
   - name: Überwachung von Anbauvereinigungen
     visType: swimlane
     filename: ueberwachung
     articles: ["§26", "§27"]
+    patterns: [notification, enforcement]
   - name: Akteure und Zuständigkeiten
     visType: actors
     filename: akteure

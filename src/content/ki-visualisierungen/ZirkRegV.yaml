@@ -6,11 +6,14 @@ visOptions:
     visType: flowchart
     filename: datenerhebung
     articles: ["§3"]
+    patterns: [digital]
   - name: Datenverwendung
     visType: swimlane
     filename: datenverwendung
     articles: ["§4"]
+    patterns: [digital]
   - name: Löschfristen
     visType: flowchart
     filename: loeschfristen
     articles: ["§5"]
+    patterns: [digital]

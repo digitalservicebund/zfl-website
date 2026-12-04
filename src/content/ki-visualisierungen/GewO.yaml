@@ -12,3 +12,4 @@ visOptions:
     visType: swimlane
     filename: anmeldung_untersagung
     articles: ["§14", "§35"]
+    patterns: [notification, enforcement]

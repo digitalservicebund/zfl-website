@@ -6,22 +6,27 @@ visOptions:
     visType: swimlane
     filename: meldepflicht
     articles: ["§§6-11"]
+    patterns: [notification]
   - name: Schutzmaßnahmen-Prüfschema
     visType: flowchart
     filename: schutzmassnahmen
     articles: ["§28"]
+    patterns: [enforcement]
   - name: Absonderung (Quarantäne)
     visType: flowchart
     filename: absonderung
     articles: ["§30"]
+    patterns: [enforcement]
   - name: Tätigkeitsverbote Lebensmittelbereich
     visType: flowchart
     filename: taetigkeitsverbote
     articles: ["§42", "§43"]
+    patterns: [notification, duties]
   - name: Entschädigungsanspruch
     visType: flowchart
     filename: entschaedigung
     articles: ["§56"]
+    patterns: [requirements, calculation]
   - name: Akteure im Meldewesen
     visType: actors
     filename: akteure

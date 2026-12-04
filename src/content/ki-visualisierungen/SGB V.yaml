@@ -12,3 +12,4 @@ visOptions:
     visType: flowchart
     filename: genehmigungsfiktion
     articles: ["§13"]
+    patterns: [application]

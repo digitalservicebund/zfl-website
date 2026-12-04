@@ -6,15 +6,19 @@ visOptions:
     visType: flowchart
     filename: geltungsbereich
     articles: ["§1", "§2", "§11"]
+    patterns: [scope, requirements]
   - name: Kürzungsrecht
     visType: flowchart
     filename: kuerzungsrecht
     articles: ["§12"]
+    patterns: [requirements, calculation]
   - name: Kostenverteilung
     visType: flowchart
     filename: kostenverteilung
     articles: ["§§6-9"]
+    patterns: [calculation]
   - name: Pflichten des Gebäudeeigentümers
     visType: flowchart
     filename: pflichtenkreislauf
     articles: ["§4", "§5", "§6", "§6a"]
+    patterns: [duties]

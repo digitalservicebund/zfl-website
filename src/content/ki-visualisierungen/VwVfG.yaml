@@ -6,3 +6,4 @@ visOptions:
     visType: swimlane
     filename: amtshilfe
     articles: ["§4", "§5", "§8"]
+    patterns: [participation]

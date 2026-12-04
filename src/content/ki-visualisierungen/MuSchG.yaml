@@ -6,14 +6,17 @@ visOptions:
     visType: swimlane
     filename: kuendigungsverbot
     articles: ["§17"]
+    patterns: [requirements, duties]
   - name: Mitteilung und Benachrichtigung
     visType: swimlane
     filename: mitteilung_benachrichtigung
     articles: ["§10", "§15", "§27"]
+    patterns: [notification, duties]
   - name: Genehmigung 20 bis 22 Uhr
     visType: swimlane
     filename: genehmigung_20_22_uhr
     articles: ["§5", "§28"]
+    patterns: [application]
   - name: Schutzfristen
     visType: flowchart
     filename: schutzfristen
@@ -22,6 +25,7 @@ visOptions:
     visType: flowchart
     filename: schutzmassnahmen_rangfolge
     articles: ["§10", "§13"]
+    patterns: [duties]
   - name: Akteure und Zuständigkeiten
     visType: actors
     filename: akteure

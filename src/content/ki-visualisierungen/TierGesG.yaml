@@ -6,3 +6,4 @@ visOptions:
     visType: swimlane
     filename: bejagungsanordnung
     articles: ["§6"]
+    patterns: [enforcement]

@@ -12,3 +12,4 @@ visOptions:
     visType: swimlane
     filename: zustaendigkeitsklaerung
     articles: ["§14", "§15", "§18"]
+    patterns: [application, participation]

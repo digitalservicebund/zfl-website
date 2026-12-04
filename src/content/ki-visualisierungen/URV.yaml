@@ -6,22 +6,27 @@ visOptions:
     visType: flowchart
     filename: registrierung
     articles: ["§3", "§11", "§13"]
+    patterns: [digital]
   - name: Identifikation der Nutzer
     visType: flowchart
     filename: identifikation
     articles: ["§3a"]
+    patterns: [digital]
   - name: Datenübermittlung & Prüfung
     visType: swimlane
     filename: datenuebermittlung_pruefung
     articles: ["§§10-12"]
+    patterns: [digital]
   - name: Einsichtnahme ins Register
     visType: flowchart
     filename: einsichtnahme
     articles: ["§13"]
+    patterns: [digital]
   - name: Aktualisierungsfristen Indexdaten
     visType: flowchart
     filename: aktualisierungsfristen
     articles: ["§5"]
+    patterns: [digital]
   - name: Akteure und Zuständigkeiten
     visType: actors
     filename: akteure

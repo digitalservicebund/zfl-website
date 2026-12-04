@@ -12,14 +12,17 @@ visOptions:
     visType: swimlane
     filename: forderungspfaendung
     articles: ["§829", "§835", "§840"]
+    patterns: [enforcement]
   - name: Drittschuldnererklärung
     visType: flowchart
     filename: drittschuldnererklaerung
     articles: ["§840"]
+    patterns: [notification]
   - name: Vorpfändung
     visType: flowchart
     filename: vorpfaendung
     articles: ["§845"]
+    patterns: [enforcement]
   - name: Leistung des Drittschuldners
     visType: flowchart
     filename: leistung_drittschuldner
@@ -28,7 +31,9 @@ visOptions:
     visType: flowchart
     filename: einziehung
     articles: ["§835", "§836", "§841", "§843"]
+    patterns: [enforcement]
   - name: Gerichtliches Mahnverfahren
     visType: swimlane
     filename: mahnverfahren
     articles: ["§688", "§694", "§696", "§699", "§700"]
+    patterns: [remedy, enforcement]

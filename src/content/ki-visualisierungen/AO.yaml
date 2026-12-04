@@ -12,3 +12,4 @@ visOptions:
     visType: flowchart
     filename: einspruchsverfahren
     articles: ["§347", "§355", "§367"]
+    patterns: [remedy]

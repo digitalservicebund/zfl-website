@@ -6,26 +6,32 @@ visOptions:
     visType: flowchart
     filename: kundensorgfaltspflichten
     articles: ["§§10-12"]
+    patterns: [duties]
   - name: Wirtschaftlich Berechtigter-Ermittlung
     visType: flowchart
     filename: wirtschaftlich_berechtigter
     articles: ["§3"]
+    patterns: [duties]
   - name: Verstärkte Sorgfaltspflichten Hochrisiko
     visType: flowchart
     filename: verstaerkte_sorgfaltspflichten
     articles: ["§15"]
+    patterns: [duties]
   - name: Verdachtsmeldeverfahren
     visType: swimlane
     filename: verdachtsmeldeverfahren
     articles: ["§43", "§46"]
+    patterns: [notification]
   - name: Risikomanagement & interne Sicherung
     visType: flowchart
     filename: risikomanagement
     articles: ["§§4-7"]
+    patterns: [duties]
   - name: Unstimmigkeitsmeldung Transparenzregister
     visType: swimlane
     filename: unstimmigkeitsmeldung
     articles: ["§23a"]
+    patterns: [notification]
   - name: Akteure und Zuständigkeiten
     visType: actors
     filename: akteure

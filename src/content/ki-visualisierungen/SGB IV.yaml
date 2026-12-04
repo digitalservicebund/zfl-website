@@ -12,3 +12,4 @@ visOptions:
     visType: swimlane
     filename: statusfeststellung
     articles: ["§7a"]
+    patterns: [scope, application]

@@ -6,26 +6,32 @@ visOptions:
     visType: flowchart
     filename: begriffspruefung
     articles: ["§1"]
+    patterns: [scope]
   - name: Höchstpacht und Anpassung
     visType: flowchart
     filename: pachthoehe
     articles: ["§5"]
+    patterns: [calculation]
   - name: Kündigungsarten und -fristen
     visType: flowchart
     filename: kuendigungsarten
     articles: ["§§7-9"]
+    patterns: [requirements]
   - name: Kündigungsentschädigung
     visType: flowchart
     filename: kuendigungsentschaedigung
     articles: ["§11"]
+    patterns: [requirements]
   - name: "Entschädigung & Ersatzland: Beteiligte"
     visType: swimlane
     filename: entschaedigung_ersatzland
     articles: ["§11", "§14"]
+    patterns: [requirements]
   - name: Enteignungsverfahren
     visType: flowchart
     filename: enteignung
     articles: ["§15"]
+    patterns: [requirements]
   - name: Akteure und Zuständigkeiten
     visType: actors
     filename: akteure

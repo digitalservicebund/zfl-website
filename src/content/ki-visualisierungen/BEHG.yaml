@@ -6,22 +6,27 @@ visOptions:
     visType: flowchart
     filename: verantwortlicher
     articles: ["§2", "§3"]
+    patterns: [scope]
   - name: Emissionsberichterstattung & -abgabe
     visType: swimlane
     filename: emissionsberichterstattung
     articles: ["§§6-8"]
+    patterns: [notification]
   - name: Preispfad Festpreis/Versteigerung
     visType: flowchart
     filename: preispfad
     articles: ["§10"]
+    patterns: [calculation]
   - name: Carbon-Leakage-Kompensation
     visType: flowchart
     filename: carbon_leakage
     articles: ["§11"]
+    patterns: [application]
   - name: Sanktionen bei Pflichtverletzung
     visType: flowchart
     filename: sanktionen
     articles: ["§§20-22"]
+    patterns: [enforcement]
   - name: Akteure und Zuständigkeiten
     visType: actors
     filename: akteure

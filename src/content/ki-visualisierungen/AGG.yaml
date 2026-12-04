@@ -6,22 +6,27 @@ visOptions:
     visType: flowchart
     filename: pruefschema_benachteiligung
     articles: ["§§1-5", "§§7-10", "§20", "§22"]
+    patterns: [requirements]
   - name: Rechtfertigung im Beschäftigungsverhältnis
     visType: flowchart
     filename: rechtfertigung_beschaeftigung
     articles: ["§§7-10"]
+    patterns: [requirements]
   - name: Beschwerde- & Schutzpflichten
     visType: swimlane
     filename: beschwerde_schutzpflichten
     articles: ["§§12-14"]
+    patterns: [duties, remedy]
   - name: Entschädigungs- & Klagefristen
     visType: flowchart
     filename: entschaedigung_fristen
     articles: ["§7", "§15"]
+    patterns: [requirements]
   - name: Zivilrechtliche Ansprüche
     visType: flowchart
     filename: zivilrecht_ansprueche
     articles: ["§19", "§21"]
+    patterns: [scope, requirements]
   - name: Akteure und Zuständigkeiten
     visType: actors
     filename: akteure

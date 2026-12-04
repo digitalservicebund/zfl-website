@@ -18,22 +18,27 @@ visOptions:
         "§34",
         "§38",
       ]
+    patterns: [application]
   - name: Unzulässigkeits-/Dublin-Prüfung
     visType: flowchart
     filename: unzulaessigkeit_dublin
     articles: ["§29", "§34a"]
+    patterns: [requirements]
   - name: Offensichtlich unbegründet & Klagefristen
     visType: flowchart
     filename: offensichtlich_unbegruendet_klagefristen
     articles: ["§29a", "§30", "§36", "§74", "§75"]
+    patterns: [requirements, remedy]
   - name: Sicherer Herkunfts-/Drittstaat
     visType: flowchart
     filename: sicherer_herkunftsstaat_drittstaat
     articles: ["§26a", "§27", "§29a", "§29b"]
+    patterns: [requirements]
   - name: Folgeantrag-Prüfung
     visType: flowchart
     filename: folgeantrag
     articles: ["§29", "§34", "§34a", "§71"]
+    patterns: [requirements, application]
   - name: Akteure im Asylverfahren
     visType: actors
     filename: akteure

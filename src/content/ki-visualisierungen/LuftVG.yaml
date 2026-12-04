@@ -6,22 +6,27 @@ visOptions:
     visType: flowchart
     filename: betriebsgenehmigung
     articles: ["§20", "§21a"]
+    patterns: [application]
   - name: Haftung für Fluggastschäden
     visType: flowchart
     filename: haftung_fluggast
     articles: ["§§44-47", "§49a"]
+    patterns: [requirements]
   - name: Schlichtungsverfahren Fluggastrechte
     visType: flowchart
     filename: schlichtungsverfahren
     articles: ["§§57-57b"]
+    patterns: [remedy]
   - name: Register über Betreiber unbemannter Fluggeräte
     visType: flowchart
     filename: register_drohnenbetreiber
     articles: ["§66a"]
+    patterns: [notification, digital]
   - name: Ordnungswidrigkeiten beim Drohnenbetrieb
     visType: flowchart
     filename: bussgeld_drohnenbetrieb
     articles: ["§58"]
+    patterns: [enforcement]
   - name: Akteure der Luftverwaltung
     visType: actors
     filename: akteure

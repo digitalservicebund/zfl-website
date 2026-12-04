@@ -6,30 +6,37 @@ visOptions:
     visType: flowchart
     filename: "anwendungsbereich"
     articles: ["Art. 2"]
+    patterns: [scope, requirements]
   - name: "Verwertungsnachweis"
     visType: swimlane
     filename: "verwertungsnachweis"
     articles: ["Art. 24", "Art. 25"]
+    patterns: [notification]
   - name: "Behandlungspflichten"
     visType: flowchart
     filename: "behandlungspflichten"
     articles: ["Art. 26-30"]
+    patterns: [duties]
   - name: "Herstellerverantwortung"
     visType: flowchart
     filename: "herstellerverantwortung"
     articles: ["Art. 17-19"]
+    patterns: [application, duties]
   - name: "Ausfuhrkontrolle"
     visType: swimlane
     filename: "ausfuhrkontrolle"
     articles: ["Art. 39-44"]
+    patterns: [enforcement]
   - name: "Verkauf Gebrauchtfahrzeuge"
     visType: flowchart
     filename: "verkauf_gebrauchtfahrzeuge"
     articles: ["Art. 36"]
+    patterns: [notification]
   - name: "Reparaturwillen"
     visType: flowchart
     filename: "reparaturwillen"
     articles: ["Art. 37", "Anhang I"]
+    patterns: [scope, requirements]
   - name: "Akteure und Zuständigkeiten"
     visType: actors
     filename: "akteure"

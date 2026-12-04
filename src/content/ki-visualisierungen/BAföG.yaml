@@ -12,3 +12,4 @@ visOptions:
     visType: swimlane
     filename: antragsverfahren
     articles: ["§24", "§46", "§50", "§51"]
+    patterns: [application, calculation]

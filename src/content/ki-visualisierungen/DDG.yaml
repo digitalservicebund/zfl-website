@@ -6,22 +6,27 @@ visOptions:
     visType: flowchart
     filename: anwendungsbereich
     articles: ["§1"]
+    patterns: [scope]
   - name: Haftungsprivileg & Sperrungsanspruch
     visType: flowchart
     filename: haftungsprivileg
     articles: ["§7", "§8"]
+    patterns: [requirements]
   - name: Beschlagnahmeverfahren
     visType: swimlane
     filename: beschlagnahme
     articles: ["§26"]
+    patterns: [enforcement]
   - name: Durchsetzungsverfahren
     visType: swimlane
     filename: durchsetzungsverfahren
     articles: ["§27"]
+    patterns: [enforcement]
   - name: Gerichtliche Zugangsbeschränkung
     visType: flowchart
     filename: zugangsbeschraenkung
     articles: ["§29"]
+    patterns: [enforcement]
   - name: Akteure und Zuständigkeiten
     visType: actors
     filename: akteure

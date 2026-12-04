@@ -6,10 +6,12 @@ visOptions:
     visType: swimlane
     filename: "warnmeldung"
     articles: ["Art. 19", "Art. 20"]
+    patterns: [notification]
   - name: "Koordinierung der Reaktion"
     visType: swimlane
     filename: "koordinierung"
     articles: ["Art. 21", "Art. 22"]
+    patterns: [participation]
   - name: "Notlage auf Unionsebene"
     visType: swimlane
     filename: "notlage"
@@ -18,6 +20,7 @@ visOptions:
     visType: swimlane
     filename: "vorsorgeplanung"
     articles: ["Art. 6-9"]
+    patterns: [notification, duties]
   - name: "Gemeinsame Beschaffung"
     visType: swimlane
     filename: "beschaffung"

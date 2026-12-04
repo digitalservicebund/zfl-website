@@ -6,26 +6,32 @@ visOptions:
     visType: flowchart
     filename: hoechstarbeitszeit
     articles: ["§3"]
+    patterns: [duties]
   - name: Ruhepausen
     visType: flowchart
     filename: ruhepausen
     articles: ["§4"]
+    patterns: [duties]
   - name: Ruhezeit & Verkürzung
     visType: flowchart
     filename: ruhezeit
     articles: ["§5"]
+    patterns: [duties]
   - name: Sonn-/Feiertagsbeschäftigung
     visType: flowchart
     filename: sonn_feiertage
     articles: ["§§9-11"]
+    patterns: [requirements, duties]
   - name: Notfall-Abweichungen
     visType: flowchart
     filename: notfall_abweichungen
     articles: ["§14"]
+    patterns: [requirements, duties]
   - name: Umsetzung auf Tagesarbeitsplatz
     visType: swimlane
     filename: umsetzung_tagesarbeitsplatz
     articles: ["§6"]
+    patterns: [requirements, participation]
   - name: Akteure und Zuständigkeiten
     visType: actors
     filename: akteure
