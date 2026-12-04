@@ -13,12 +13,16 @@
   } = $props();
 
   let expanded = $state(false);
-  let currFinding = $state(findingsGroup[0]);
+  let selectedId = $state<Finding["id"]>();
+  const currFinding = $derived(
+    findingsGroup.find((finding) => finding.id === selectedId) ??
+      findingsGroup[0],
+  );
 
   const tagMeta = $derived(findingTagMeta(findingsGroup[0]));
 
   function selectFinding(finding: Finding) {
-    currFinding = finding;
+    selectedId = finding.id;
     onOpenLocation(finding);
   }
 
