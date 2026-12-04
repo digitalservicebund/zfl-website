@@ -446,11 +446,15 @@
     </div>
   {/if}
 
+  <!-- Scrollable regions must be keyboard-focusable so the diagram can be
+       scrolled with the arrow keys (WCAG 2.1.1, axe scrollable-region-focusable) -->
+  <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
   <div
     bind:this={canvasEl}
+    role="region"
     tabindex="0"
     aria-label={`${title}, verschiebbar per Ziehen oder Scrollen`}
-    class="viewer-canvas h-full w-full touch-none select-none overflow-auto cursor-grab active:cursor-grabbing]"
+    class="viewer-canvas h-full w-full touch-none select-none overflow-auto cursor-grab active:cursor-grabbing"
     onpointerdown={onPointerDown}
     onpointermove={onPointerMove}
     onpointerup={onPointerUp}
