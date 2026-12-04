@@ -1,3 +1,5 @@
+const nbsp = "\u00A0";
+
 export const ZFL_EMAIL = {
   url: "mailto:kontakt@zfl.bund.de",
   display: "kontakt@zfl.bund.de",
@@ -14,8 +16,8 @@ export const ZFL_EMAIL_REGBEG = {
 };
 
 export const ZFL_PHONE_REGBEG = {
-  display: "0151 / 2590 7638",
-  url: "tel:015125907638",
+  display: `0151${nbsp}/${nbsp}7062${nbsp}2421`,
+  url: "tel:+4915170622421",
 };
 
 export const ZFL_EMAIL_SCHULUNG = {

@@ -25,6 +25,7 @@ import workshopImg from "@/images/regelungsbegleitung-workshop.jpg";
 import PackageCard from "@/components/PackageCard.astro";
 import OfferCard from "./_OfferCard.astro";
 import QuoteCarousel from "@/components/quote-carousel/QuoteCarousel.astro";
+import { ZFL_EMAIL_REGBEG, ZFL_PHONE_REGBEG } from "@/config/constants";
 
 export const frontmatter = {
   title: "Regelungsbegleitung",
@@ -52,9 +53,9 @@ const description =
           </p>
           <p>
             Haben Sie Interesse? Sie erreichen uns unter{" "}
-            <a href="tel:015170622421">0151&nbsp;/&nbsp;7062&nbsp;2421</a>{" "}
-            (Mo–Fr 9–15&nbsp;Uhr) oder per E-Mail an{" "}
-            <a href="mailto:begleitung@zfl.bund.de">begleitung@zfl.bund.de</a>.
+            <a href={ZFL_PHONE_REGBEG.url}>{ZFL_PHONE_REGBEG.display}</a> (Mo–Fr
+            9–15&nbsp;Uhr) oder per E-Mail an{" "}
+            <a href={ZFL_EMAIL_REGBEG.url}>{ZFL_EMAIL_REGBEG.display}</a>.
           </p>
           <a class="kern-btn kern-btn--primary mt-32" href="#leistungspakete">
             <IconArrowDownward class="kern-label" aria-hidden />
