@@ -387,13 +387,62 @@ Speichern:
      (siehe Schritt 2/4-Linkkonvention), dort das im Diagramm verwendete
      "Art. N"-Format übernehmen. Verweise auf andere Gesetze nicht
      aufnehmen. Kein Prozess ohne Paragraphenbezug → `articles: []`.
+   - Außerdem `patterns`: die Verfahrensart(en), also welche Art von Regelung
+     das Diagramm zeigt. Darüber filtern Nutzer im Tool nach Vorlagen für ihr
+     eigenes Regelungsvorhaben. Die Werte sind englische IDs, die deutschen
+     Filterlabels stehen in `regulatoryPatternLabels` in
+     `src/pages/werkzeuge/ki-prototypen/visualisieren/_types.ts` (dort ist die
+     Liste maßgeblich; bei Abweichungen gilt sie):
+     - `scope` (Anwendungsbereich & Einordnung): ob ein Gesetz oder eine
+       Regelung greift, wer Normadressat ist, wie etwas einzuordnen ist (z.B.
+       umlagefähige Betriebskosten, Steuerart, Beschäftigung oder
+       Selbständigkeit).
+     - `requirements` (Tatbestand & Ausnahmen): Prüfschema der
+       Voraussetzungen eines Anspruchs, eines Erlaubnis- oder
+       Verbotstatbestands oder einer Zulässigkeit, einschließlich Ausschluss-,
+       Rechtfertigungs- und Befreiungsgründen.
+     - `application` (Antrag, Genehmigung & Widerruf): Antrags- und
+       Bewilligungsverfahren, Genehmigung, Erlaubnis, Zulassung oder
+       Anerkennung sowie deren Rücknahme, Widerruf, Erlöschen oder Ende (z.B.
+       einer Förderung). Nicht: zivilrechtliche Kündigung (→ `requirements`).
+     - `participation` (Beteiligung & Mitwirkung): Beteiligung anderer
+       Stellen oder Dritter, z.B. Anhörung, Zustimmung einer anderen Behörde,
+       Mitbestimmung des Betriebsrats, Sternverfahren, Amtshilfe.
+     - `notification` (Melde- & Anzeigepflichten): Melde-, Anzeige-,
+       Mitteilungs-, Berichts- und Nachweispflichten, auch eine
+       Registrierungspflicht ohne behördliche Prüfung.
+     - `duties` (Ge-, Verbote & Sorgfaltspflichten): Verhaltensregeln (z.B.
+       StVO, Arbeitszeit, Jugendschutz, Kündigungsverbot) sowie Sorgfalts- und
+       Organisationspflichten der Normadressaten (z.B. Risikomanagement,
+       Schutzmaßnahmen des Arbeitgebers).
+     - `digital` (Daten & digitale Verfahren): Datenerhebung, -verarbeitung,
+       -übermittlung und -abgleich, Speicher- und Löschfristen, elektronische
+       Form, Identifizierung, Zugang zu Registern.
+     - `calculation` (Berechnung): Höhe, Dauer oder Verteilung von Leistungen,
+       Steuern, Gebühren oder Entgelten.
+     - `remedy` (Rechtsbehelf & Streitbeilegung): Widerspruch, Einspruch,
+       Klage und gerichtliche Verfahren, Schlichtung, Einigungsstelle,
+       interne Beschwerdeverfahren.
+     - `enforcement` (Aufsicht & Durchsetzung): behördliche Aufsicht und
+       Kontrolle, Anordnungen und Eingriffsmaßnahmen, Zwangsmittel und
+       Vollstreckung, Ordnungswidrigkeiten und Straftaten.
+
+     Nach dem bestimmen, was das Diagramm im Kern zeigt, nicht nach jedem
+     Aspekt, den es streift; meist 1-2 Werte, in der Reihenfolge der Liste
+     oben, z.B. `patterns: [requirements, application]`. Fristen sind bewusst
+     keine Verfahrensart: Fast jedes Verfahren hat welche, und die Textsuche
+     findet sie. Passt keine Verfahrensart, `patterns` weglassen statt eine
+     passend zu machen, und das in der Zusammenfassung (Schritt 3) erwähnen.
+     Häufen sich solche Fälle, ist das ein Hinweis, die Liste zu überarbeiten.
+
    - Für die Akteursübersicht (falls erstellt) ein `visOptions`-Objekt mit
      `name: Akteure und Zuständigkeiten` (bei eingegrenztem Teilbereich
      entsprechend, z.B. `Akteure im Meldewesen`), `visType: actors`,
      `filename: akteure` und immer `articles: []` — die Übersicht beruht auf
-     dem gesamten Gesetzestext, nicht auf einzelnen Paragraphen.
+     dem gesamten Gesetzestext, nicht auf einzelnen Paragraphen. Kein
+     `patterns`: Die Darstellung „Akteure“ deckt sie bereits ab.
 3. Kurze Zusammenfassung an den Nutzer: welches Gesetz, welche Prozesse
-   (jeweils mit Diagrammtyp) und ob eine Akteursübersicht erstellt wurde
+   (jeweils mit Diagrammtyp und Verfahrensarten) und ob eine Akteursübersicht erstellt wurde
    (falls nicht, kurz warum), wo gespeichert. Stellen auflisten, an denen
    das Diagramm über den Wortlaut hinausgeht oder vereinfacht (z.B. aus
    allgemeinem Verfahrensrecht oder Rechtsprechung abgeleitete Schritte,
