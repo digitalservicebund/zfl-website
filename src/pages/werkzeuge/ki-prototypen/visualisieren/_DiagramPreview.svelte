@@ -40,7 +40,7 @@
 
 <div
   bind:this={container}
-  class="preview flex h-full items-start justify-center"
+  class="preview flex h-full items-center-safe justify-center"
   aria-hidden="true"
 >
   {#if svg}
@@ -50,7 +50,7 @@
 </div>
 
 <style>
-  /* Top-aligned at its own aspect ratio; overflow is cropped by the parent. */
+  /* Centered if it fits, else top-aligned ("safe"); overflow is cropped by the parent. */
   .preview :global(svg) {
     flex: none;
     height: auto;
