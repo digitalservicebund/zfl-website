@@ -279,4 +279,5 @@ allowed_patterns:
   - diagramNodeKey
   - Passt
   - passend
+  - Passage
 version: "1.0"
