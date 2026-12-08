@@ -41,7 +41,7 @@
     "@astrojs/sitemap": "^3.7.6",
     "@astrojs/svelte": "^9.1.6",
     "@iconify-json/ic": "^1.2.4",
-    "@kern-ux/native": "^2.9.0",
+    "@kern-ux/native": "^2.10.1",
     "@pagefind/component-ui": "^1.6.0",
     "@tailwindcss/vite": "^4.3.5",
     "@types/alpinejs": "^3.17.0",
