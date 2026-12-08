@@ -1,6 +1,6 @@
 ---
 title: "Gesetz zur Verbesserung des Onlinezugangs zu Verwaltungsleistungen"
-eli: "eli/bund/bgbl-1/2017/s3138/2026-07-29/1/deu"
+source: "eli/bund/bgbl-1/2017/s3138"
 findings:
   - type: "Digitalcheck"
     tag: "Prinzip 2.4"

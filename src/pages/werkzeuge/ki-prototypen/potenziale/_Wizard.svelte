@@ -5,7 +5,7 @@
   import { werkzeuge_kiPrototypen_visualisieren_erstellen } from "@/config/routes";
   import { getChecks } from "@/pages/werkzeuge/ki-prototypen/_shared/api.ts";
   import ChipBtn from "@/pages/werkzeuge/ki-prototypen/_shared/ChipBtn.svelte";
-  import { resolveEliUrl } from "@/pages/werkzeuge/ki-prototypen/_shared/eli.ts";
+  import { resolveSourceUrl } from "@/pages/werkzeuge/ki-prototypen/_shared/source.ts";
   import ExampleFinder from "@/pages/werkzeuge/ki-prototypen/_shared/ExampleFinder.svelte";
   import { createFakeLoadingSequence } from "@/pages/werkzeuge/ki-prototypen/_shared/fakeLoading.ts";
   import Hint from "@/pages/werkzeuge/ki-prototypen/_shared/Hint.svelte";
@@ -271,10 +271,10 @@
         </div>
       </div>
     {/if}
-    {#if selectedExample?.eli}
+    {#if selectedExample?.source}
       <p class="kern-body kern-body--muted">
         Originaltext: <a
-          href={resolveEliUrl(selectedExample.eli)}
+          href={resolveSourceUrl(selectedExample.source)}
           target="_blank"
         >
           {selectedExample.short}

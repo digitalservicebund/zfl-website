@@ -3,7 +3,8 @@ title: Verordnung (EU) 2016/679 (Datenschutz-Grundverordnung)
 # deutsches Bundesgesetz). Es gibt daher keinen RIS-ELI-Pfad; die .mmd-Dateien
 # verwenden folglich keine {{ELI}}-Norm-Links. Textquelle: dejure.org/gesetze/DSGVO
 # (konsolidierte Fassung, Stand siehe https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX%3A02016R0679-20160504).
-eli: ""
+# `source` verweist wie bei den anderen EU-Rechtsakten auf EUR-Lex.
+source: "https://eur-lex.europa.eu/eli/reg/2016/679/oj/deu"
 owners: [EU]
 visOptions:
   - name: Rechtmäßigkeit der Verarbeitung

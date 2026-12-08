@@ -49,9 +49,12 @@ https://docs.rechtsinformationen.bund.de/v3/api-docs)
    würde für eine vollständige Prüfung relevante Details verlieren) und
    reduziere es bei Bedarf auf lesbaren Text/Markdown (Tags entfernen). Die
    Prüfschemata brauchen den kompletten Gesetzestext, keine Zusammenfassung.
-   Notiere außerdem den `legislationIdentifier` des Treffers (den
-   **ELI-Pfad**, z.B. `eli/bund/bgbl-1/1951/s499/2021-06-18/1/deu`) für die
-   Metadaten in Schritt 4.
+   Notiere außerdem die **Werk-ELI** des Treffers
+   (`exampleOfWork.legislationIdentifier`, z.B. `eli/bund/bgbl-1/1951/s499`)
+   für die Metadaten in Schritt 4 — **nicht** den fassungsbezogenen
+   `legislationIdentifier` (`…/2021-06-18/1/deu`). RIS entfernt alte
+   Fassungen, datierte Links brechen dann; die Werk-ELI leitet immer auf die
+   aktuelle Fassung weiter.
 4. Falls das Gesetz sehr lang ist (>~50 Paragraphen), genügt für die Checks
    trotzdem der volle Text — bei Bedarf in mehreren Leseabschnitten laden,
    damit nichts fehlt (im Gegensatz zu `gesetz-visualisieren` wird hier nicht

@@ -39,13 +39,17 @@ https://docs.rechtsinformationen.bund.de/v3/api-docs)
    per WebFetch/curl laden. Das ist der vollständige, konsolidierte
    Gesetzestext — er enthält bei jedem Absatz bereits eine Anker-ID
    (`id="art-zN_abs-zM"`), die in Schritt 4 zum Verlinken gebraucht wird.
-   Außerdem den `legislationIdentifier` des Treffers notieren (den
-   **ELI-Pfad**, z.B. `eli/bund/bgbl-1/1951/s499/2021-06-18/1/deu`).
+   Außerdem die **Werk-ELI** des Treffers notieren:
+   `exampleOfWork.legislationIdentifier`, z.B. `eli/bund/bgbl-1/1951/s499`
+   — **nicht** den fassungsbezogenen `legislationIdentifier`
+   (`…/2021-06-18/1/deu`). RIS entfernt alte Fassungen, datierte Links
+   brechen dann; die Werk-ELI leitet immer auf die aktuelle Fassung weiter.
    Das HTML als Datei speichern (für `check-anchors.mjs` in Schritt 4).
    Arbeitsdateien (HTML, Hilfsskripte, Renderings) in einem eigenen
    Unterordner `<scratchpad>/{Abkuerzung}/` ablegen, damit parallele Läufe
    für mehrere Gesetze sich nicht gegenseitig überschreiben.
-4. Den Fassungsstand prüfen (Datum im ELI-Pfad). RIS enthält teils nur
+4. Den Fassungsstand prüfen (Datum im fassungsbezogenen
+   `legislationIdentifier`). RIS enthält teils nur
    ältere Fassungen (z.B. LkSG: Stand 2023-01-01). Liegt der Stand mehr als
    ~1 Jahr zurück oder sind spätere Änderungen bekannt, den Nutzer darauf
    hinweisen, bevor Prozesse ausgewählt werden, die davon betroffen sein
@@ -198,7 +202,10 @@ Stilkonventionen für das Diagramm selbst (siehe existierende Dateien unter
   Anführungszeichen im `<a>`-Tag verwenden, da das Knotenlabel selbst in
   doppelten Anführungszeichen steht. Bezieht sich ein Knoten auf mehrere
   Absätze oder nur pauschal auf den ganzen Paragraphen, stattdessen auf
-  `{{ELI}}/art-zN` verlinken; Verweise auf andere Gesetze nicht verlinken.
+  den Paragraphen-Anker `{{ELI}}#art-zN` verlinken — **nicht** auf den Pfad
+  `{{ELI}}/art-zN`: den liefert RIS nur unter einer datierten Fassungs-ELI,
+  unter der Werk-ELI ergibt er 404. Verweise auf andere Gesetze nicht
+  verlinken.
   Paragraphen ohne nummerierte Absätze haben im HTML den Anker
   `art-zN_abs-z` (leere Absatznummer) — darauf verlinken
   (`{{ELI}}#art-zN_abs-z`), wie in den bestehenden Diagrammen.
@@ -264,7 +271,7 @@ Zusätzlich für die Akteursübersicht (`actors`):
   (abweichend von der Zeilenlängen-Regel oben) — der Renderer bricht ab
   400px selbst um, so bleibt jede Zuständigkeit meist auf einer Zeile.
   Beispiel:
-  `KDD["<b>Koordinierungsstelle für digitale Dienste</b><br/>Durchsetzung des DSA — <a href='{{ELI}}#art-z14_abs-z1' target='_blank' rel='noopener'>§14 I</a><br/>völlig unabhängig — <a href='{{ELI}}/art-z15' target='_blank' rel='noopener'>§15</a>"]`
+  `KDD["<b>Koordinierungsstelle für digitale Dienste</b><br/>Durchsetzung des DSA — <a href='{{ELI}}#art-z14_abs-z1' target='_blank' rel='noopener'>§14 I</a><br/>völlig unabhängig — <a href='{{ELI}}#art-z15' target='_blank' rel='noopener'>§15</a>"]`
 - Verbindungen sind Beziehungen und immer beschriftet: Beziehungsart + genau
   **ein** verlinkter Paragraphenverweis (weitere Verweise als Klartext),
   kurz halten (lange Beschriftungen ziehen die Verbindungen auseinander), z.B.

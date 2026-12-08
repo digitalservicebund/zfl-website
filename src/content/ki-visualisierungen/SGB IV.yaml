@@ -3,9 +3,9 @@ title: Sozialgesetzbuch (SGB) Viertes Buch (IV) - Gemeinsame Vorschriften für d
 # daher gesetze-im-internet.de (eine Seite pro Paragraph). Die .mmd-Dateien
 # verwenden keine {{ELI}}-Platzhalter, sondern verlinken direkt auf die
 # Paragraphenseiten, z.B. https://www.gesetze-im-internet.de/sgb_4/__7a.html
-# (dort gibt es keine Absatz-Anker). `eli` ist eine volle URL und wird vom
-# Wizard unverändert als Quell-Link verwendet (siehe resolveEliUrl).
-eli: "https://www.gesetze-im-internet.de/sgb_4/"
+# (dort gibt es keine Absatz-Anker). `source` ist eine volle URL und wird vom
+# Wizard unverändert als Quell-Link verwendet (siehe resolveSourceUrl).
+source: "https://www.gesetze-im-internet.de/sgb_4/"
 owners: [BMAS]
 visOptions:
   - name: Statusfeststellungsverfahren

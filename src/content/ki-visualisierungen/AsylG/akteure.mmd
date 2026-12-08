@@ -2,7 +2,7 @@
 summary: "Die Akteure im Asylverfahren nach dem AsylG mit dem Bundesamt für Migration und Flüchtlinge im Zentrum: wo der Asylantrag gestellt wird, wer weiterleitet, registriert, unterbringt, entscheidet und die Entscheidung umsetzt, und wie Bund, Länder, Gerichte und der Ausländer dabei zusammenwirken."
 ---
 flowchart TD
-    BAMF["<b>Bundesamt für Migration und Flüchtlinge</b><br/>Asylbehörde: nimmt Asylanträge entgegen, prüft und entscheidet — <a href='{{ELI}}#art-z5_abs-z1' target='_blank' rel='noopener'>§5 I</a><br/>Außenstellen bei den Aufnahmeeinrichtungen — <a href='{{ELI}}#art-z5_abs-z3' target='_blank' rel='noopener'>§5 III</a><br/>entscheidet über Abschiebungsverbote — <a href='{{ELI}}/art-z23' target='_blank' rel='noopener'>§23</a><br/>gewährt unentgeltliche Rechtsauskunft — <a href='{{ELI}}#art-z12b_abs-z1' target='_blank' rel='noopener'>§12b I</a>"]
+    BAMF["<b>Bundesamt für Migration und Flüchtlinge</b><br/>Asylbehörde: nimmt Asylanträge entgegen, prüft und entscheidet — <a href='{{ELI}}#art-z5_abs-z1' target='_blank' rel='noopener'>§5 I</a><br/>Außenstellen bei den Aufnahmeeinrichtungen — <a href='{{ELI}}#art-z5_abs-z3' target='_blank' rel='noopener'>§5 III</a><br/>entscheidet über Abschiebungsverbote — <a href='{{ELI}}#art-z23' target='_blank' rel='noopener'>§23</a><br/>gewährt unentgeltliche Rechtsauskunft — <a href='{{ELI}}#art-z12b_abs-z1' target='_blank' rel='noopener'>§12b I</a>"]
 
     subgraph Bund["Bund"]
         BMI["<b>Bundesministerium des Innern</b><br/>bestellt den Präsidenten des Bundesamtes — <a href='{{ELI}}#art-z5_abs-z2' target='_blank' rel='noopener'>§5 II</a><br/>kann Absehen von der Einreiseverweigerung anordnen — <a href='{{ELI}}#art-z18_abs-z4' target='_blank' rel='noopener'>§18 IV</a><br/>bestimmt die zentrale Verteilungsstelle — <a href='{{ELI}}#art-z46_abs-z2' target='_blank' rel='noopener'>§46 II</a>"]
@@ -16,8 +16,8 @@ flowchart TD
 
     subgraph Laender["Länder"]
         Land["<b>Länder</b><br/>schaffen und unterhalten Aufnahmeeinrichtungen — <a href='{{ELI}}#art-z44_abs-z1' target='_blank' rel='noopener'>§44 I</a><br/>Aufnahmequote — <a href='{{ELI}}#art-z45_abs-z1' target='_blank' rel='noopener'>§45 I</a><br/>Landesregierungen bilden besondere Spruchkörper — <a href='{{ELI}}#art-z83_abs-z2' target='_blank' rel='noopener'>§83 II</a>"]
-        AE["<b>Aufnahmeeinrichtung</b><br/>registriert den Asylantrag — <a href='{{ELI}}/art-z13a' target='_blank' rel='noopener'>§13a</a><br/>nimmt auf oder leitet weiter — <a href='{{ELI}}#art-z22_abs-z1' target='_blank' rel='noopener'>§22 I</a><br/>Identitätssicherung — <a href='{{ELI}}#art-z16_abs-z2' target='_blank' rel='noopener'>§16 II</a>"]
-        ABH["<b>Ausländerbehörde</b><br/>nimmt Asylanträge entgegen — <a href='{{ELI}}#art-z19_abs-z1' target='_blank' rel='noopener'>§19 I</a><br/>an Entscheidung über §60 V, VII AufenthG gebunden — <a href='{{ELI}}/art-z42' target='_blank' rel='noopener'>§42</a><br/>nach Abschluss zuständig für Aufenthaltsbeendigung — <a href='{{ELI}}/art-z39' target='_blank' rel='noopener'>§39</a>"]
+        AE["<b>Aufnahmeeinrichtung</b><br/>registriert den Asylantrag — <a href='{{ELI}}#art-z13a' target='_blank' rel='noopener'>§13a</a><br/>nimmt auf oder leitet weiter — <a href='{{ELI}}#art-z22_abs-z1' target='_blank' rel='noopener'>§22 I</a><br/>Identitätssicherung — <a href='{{ELI}}#art-z16_abs-z2' target='_blank' rel='noopener'>§16 II</a>"]
+        ABH["<b>Ausländerbehörde</b><br/>nimmt Asylanträge entgegen — <a href='{{ELI}}#art-z19_abs-z1' target='_blank' rel='noopener'>§19 I</a><br/>an Entscheidung über §60 V, VII AufenthG gebunden — <a href='{{ELI}}#art-z42' target='_blank' rel='noopener'>§42</a><br/>nach Abschluss zuständig für Aufenthaltsbeendigung — <a href='{{ELI}}#art-z39' target='_blank' rel='noopener'>§39</a>"]
         VG["<b>Verwaltungsgericht</b><br/>entscheidet über Klagen gegen Entscheidungen nach dem AsylG — <a href='{{ELI}}#art-z74_abs-z1' target='_blank' rel='noopener'>§74 I</a><br/>Streitigkeiten in besonderen Spruchkörpern — <a href='{{ELI}}#art-z83_abs-z1' target='_blank' rel='noopener'>§83 I</a>"]
     end
 
@@ -34,12 +34,12 @@ flowchart TD
     Ausl -->|"meldet sich — <a href='{{ELI}}#art-z22_abs-z1' target='_blank' rel='noopener'>§22 I</a>"| AE
     AE -->|"Mitteilung, Unterlagen — <a href='{{ELI}}#art-z20_abs-z2' target='_blank' rel='noopener'>§20 II</a>, §21 III"| BAMF
     BKA -->|"Amtshilfe — <a href='{{ELI}}#art-z16_abs-z3' target='_blank' rel='noopener'>§16 III</a>"| BAMF
-    BAMF -->|"Anhörung, Entscheidung — <a href='{{ELI}}/art-z25' target='_blank' rel='noopener'>§25</a>, §31 I"| Ausl
+    BAMF -->|"Anhörung, Entscheidung — <a href='{{ELI}}#art-z25' target='_blank' rel='noopener'>§25</a>, §31 I"| Ausl
     Traeger -->|"Daten zu besonderen Bedürfnissen — <a href='{{ELI}}#art-z12a_abs-z3' target='_blank' rel='noopener'>§12a III</a>"| BAMF
     BAMF -->|"Unterrichtung — <a href='{{ELI}}#art-z31_abs-z4' target='_blank' rel='noopener'>§31 IV</a>, §40"| ABH
-    ABH -->|"Anschrift, Ausschreibung — <a href='{{ELI}}/art-z54' target='_blank' rel='noopener'>§54</a>"| BAMF
+    ABH -->|"Anschrift, Ausschreibung — <a href='{{ELI}}#art-z54' target='_blank' rel='noopener'>§54</a>"| BAMF
     Ausl -->|"Klage — <a href='{{ELI}}#art-z74_abs-z1' target='_blank' rel='noopener'>§74 I</a>"| VG
-    VG -->|"Mitteilung des Ergebnisses — <a href='{{ELI}}/art-z83a' target='_blank' rel='noopener'>§83a</a>"| ABH
+    VG -->|"Mitteilung des Ergebnisses — <a href='{{ELI}}#art-z83a' target='_blank' rel='noopener'>§83a</a>"| ABH
 
     classDef zentral fill:#fff3cd,stroke:#c9a227,stroke-width:2px
     classDef behoerde fill:#e8f0fe,stroke:#3b6fd4

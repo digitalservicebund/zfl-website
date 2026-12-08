@@ -8,7 +8,7 @@
   } from "./_mermaid2RulemapXML.ts";
   import { parseMmdFrontmatter } from "./_mmdFrontmatter.ts";
   import { wrappingWidthFor } from "./_mermaidConfig.ts";
-  import { resolveEliUrl } from "@/pages/werkzeuge/ki-prototypen/_shared/eli.ts";
+  import { resolveSourceUrl } from "@/pages/werkzeuge/ki-prototypen/_shared/source.ts";
   import { createFakeLoadingSequence } from "@/pages/werkzeuge/ki-prototypen/_shared/fakeLoading.ts";
   import {
     getMermaid,
@@ -64,8 +64,8 @@
     },
   );
 
-  function resolveNormLinks(source: string, eli: string): string {
-    return source.replaceAll("{{ELI}}", resolveEliUrl(eli));
+  function resolveNormLinks(mmd: string, lawSource: string): string {
+    return mmd.replaceAll("{{ELI}}", resolveSourceUrl(lawSource));
   }
 
   const searchParams = new SvelteURLSearchParams(
@@ -250,7 +250,7 @@
       wizard.mermaidError = undefined;
 
       const path = `/src/content/ki-visualisierungen/${example.short}/${option.filename}.mmd`;
-      const eli = example.eli;
+      const lawSource = example.source;
 
       const { promise: fakeDelay, cancel } = createFakeLoadingSequence(
         VIS_OPTION_STEP_STATUS_MESSAGES,
@@ -259,7 +259,7 @@
 
       Promise.all([mermaidSources[path](), fakeDelay]).then(([source]) => {
         if (cancelled) return;
-        const parsed = parseMmdFrontmatter(resolveNormLinks(source, eli));
+        const parsed = parseMmdFrontmatter(resolveNormLinks(source, lawSource));
         wizard.summary = parsed.summary;
         wizard.startVersions(parsed.body);
       });

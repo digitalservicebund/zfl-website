@@ -10,14 +10,14 @@ flowchart TD
     end
 
     subgraph Bund["Bund"]
-        BReg["<b>Bundesregierung</b><br/>Ausnahmen durch Rechtsverordnung — <a href='{{ELI}}#art-z7_abs-z6' target='_blank' rel='noopener'>§7 VI</a><br/>Schutzvorschriften für gefährliche Arbeiten — <a href='{{ELI}}/art-z8' target='_blank' rel='noopener'>§8</a><br/>Sonn- und Feiertagsausnahmen — <a href='{{ELI}}#art-z13_abs-z1' target='_blank' rel='noopener'>§13 I</a><br/>Offshore-Tätigkeiten und Binnenschifffahrt — <a href='{{ELI}}#art-z15_abs-z2a' target='_blank' rel='noopener'>§15 IIa</a>, §21"]
+        BReg["<b>Bundesregierung</b><br/>Ausnahmen durch Rechtsverordnung — <a href='{{ELI}}#art-z7_abs-z6' target='_blank' rel='noopener'>§7 VI</a><br/>Schutzvorschriften für gefährliche Arbeiten — <a href='{{ELI}}#art-z8' target='_blank' rel='noopener'>§8</a><br/>Sonn- und Feiertagsausnahmen — <a href='{{ELI}}#art-z13_abs-z1' target='_blank' rel='noopener'>§13 I</a><br/>Offshore-Tätigkeiten und Binnenschifffahrt — <a href='{{ELI}}#art-z15_abs-z2a' target='_blank' rel='noopener'>§15 IIa</a>, §21"]
         BRat["<b>Bundesrat</b><br/>stimmt den Rechtsverordnungen der Bundesregierung zu — <a href='{{ELI}}#art-z13_abs-z1' target='_blank' rel='noopener'>§13 I</a>, §7 VI, §8"]
         BMVg["<b>Bundesministerium der Verteidigung</b><br/>Arbeit über die Arbeitszeitgrenzen hinaus aus zwingenden Gründen der Verteidigung — <a href='{{ELI}}#art-z15_abs-z3' target='_blank' rel='noopener'>§15 III</a><br/>Abweichungen für Tätigkeiten bei den Streitkräften — <a href='{{ELI}}#art-z15_abs-z3a' target='_blank' rel='noopener'>§15 IIIa</a>"]
         BMAS["<b>Bundesministerium für Arbeit und Soziales</b><br/>Zustimmung bzw. Einvernehmen zu Verordnungen des BMVg — <a href='{{ELI}}#art-z15_abs-z3' target='_blank' rel='noopener'>§15 III</a>, IIIa"]
     end
 
     subgraph Betrieb["Tarif- und Betriebsebene"]
-        Tarif["<b>Tarifvertragsparteien</b><br/>Tarifvertrag kann abweichende Arbeits-, Pausen- und Ruhezeiten zulassen — <a href='{{ELI}}#art-z7_abs-z1' target='_blank' rel='noopener'>§7 I</a>, II, IIa<br/>Tarifvertrag kann abweichende Sonn- und Feiertagsregelungen zulassen — <a href='{{ELI}}/art-z12' target='_blank' rel='noopener'>§12</a>"]
+        Tarif["<b>Tarifvertragsparteien</b><br/>Tarifvertrag kann abweichende Arbeits-, Pausen- und Ruhezeiten zulassen — <a href='{{ELI}}#art-z7_abs-z1' target='_blank' rel='noopener'>§7 I</a>, II, IIa<br/>Tarifvertrag kann abweichende Sonn- und Feiertagsregelungen zulassen — <a href='{{ELI}}#art-z12' target='_blank' rel='noopener'>§12</a>"]
         BR["<b>Betriebs- oder Personalrat</b><br/>Betriebs- oder Dienstvereinbarung auf Grund eines Tarifvertrags — <a href='{{ELI}}#art-z7_abs-z1' target='_blank' rel='noopener'>§7 I</a><br/>Übernahme tariflicher Regelungen beim nicht tarifgebundenen Arbeitgeber — <a href='{{ELI}}#art-z7_abs-z3' target='_blank' rel='noopener'>§7 III</a><br/>wird bei abgelehnter Umsetzung auf einen Tagesarbeitsplatz gehört — <a href='{{ELI}}#art-z6_abs-z4' target='_blank' rel='noopener'>§6 IV</a>"]
         AN["<b>Arbeitnehmer</b><br/>Arbeiter, Angestellte und zur Berufsbildung Beschäftigte — <a href='{{ELI}}#art-z2_abs-z2' target='_blank' rel='noopener'>§2 II</a><br/>Verlängerung ohne Ausgleich nur mit schriftlicher Einwilligung — <a href='{{ELI}}#art-z7_abs-z7' target='_blank' rel='noopener'>§7 VII</a><br/>Nachtarbeitnehmer: Untersuchung, Umsetzung auf Tagesarbeitsplatz — <a href='{{ELI}}#art-z6_abs-z3' target='_blank' rel='noopener'>§6 III</a>, IV<br/>ohne Betriebs- oder Personalrat: schriftliche Vereinbarung — <a href='{{ELI}}#art-z7_abs-z3' target='_blank' rel='noopener'>§7 III</a>"]
     end
@@ -27,7 +27,7 @@ flowchart TD
     Tarif -->|"ermöglichen Betriebsvereinbarung — <a href='{{ELI}}#art-z7_abs-z1' target='_blank' rel='noopener'>§7 I</a>"| BR
     BR <-->|"Betriebs- oder Dienstvereinbarung — <a href='{{ELI}}#art-z7_abs-z3' target='_blank' rel='noopener'>§7 III</a>"| AG
     AN -->|"Einwilligung, Widerruf — <a href='{{ELI}}#art-z7_abs-z7' target='_blank' rel='noopener'>§7 VII</a>"| AG
-    BReg -->|"Rechtsverordnungen — <a href='{{ELI}}/art-z8' target='_blank' rel='noopener'>§8</a>, §13 I"| AG
+    BReg -->|"Rechtsverordnungen — <a href='{{ELI}}#art-z8' target='_blank' rel='noopener'>§8</a>, §13 I"| AG
     BRat -->|"Zustimmung — <a href='{{ELI}}#art-z13_abs-z1' target='_blank' rel='noopener'>§13 I</a>"| BReg
     BReg -->|"Vorrang der Bundesverordnung — <a href='{{ELI}}#art-z13_abs-z2' target='_blank' rel='noopener'>§13 II</a>"| LReg
     BMVg -->|"Zustimmung, Einvernehmen — <a href='{{ELI}}#art-z15_abs-z3' target='_blank' rel='noopener'>§15 III</a>, IIIa"| BMAS

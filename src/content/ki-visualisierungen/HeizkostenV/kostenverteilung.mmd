@@ -5,7 +5,7 @@ flowchart TD
     S(["Gesamtkosten der Versorgung mit Wärme<br/>und/oder Warmwasser"]) --> Q1{"Zentrale Wärme- und<br/>Warmwasseranlage baulich<br/>verbunden? — <a href='{{ELI}}#art-z9_abs-z1' target='_blank' rel='noopener'>§9 I</a>"}
 
     Q1 -->|Ja| C9["Einheitlich entstandene Kosten aufteilen<br/>nach<br/>Brennstoff-/Energieverbrauchsanteilen<br/>(Heizkessel) bzw.<br/>Wärmeverbrauchsanteilen (Wärmepumpe/gew.<br/>Wärmelieferung) — <a href='{{ELI}}#art-z9_abs-z1' target='_blank' rel='noopener'>§9 I</a>"]
-    C9 --> C9Q["Warmwasser-Wärmeanteil (Q) messen oder<br/>berechnen: Q = 2,5 × V × (tw−10),<br/>hilfsweise Q = 32 × A_Wohn — <a href='{{ELI}}/art-z9' target='_blank' rel='noopener'>§9 II/III</a>"]
+    C9 --> C9Q["Warmwasser-Wärmeanteil (Q) messen oder<br/>berechnen: Q = 2,5 × V × (tw−10),<br/>hilfsweise Q = 32 × A_Wohn — <a href='{{ELI}}#art-z9' target='_blank' rel='noopener'>§9 II/III</a>"]
     C9Q --> KW["Kostenblock: Wärme"]
     C9Q --> KWW["Kostenblock: Warmwasser"]
 
@@ -34,7 +34,7 @@ flowchart TD
     REST_W --> IND
     REST_WW --> IND
 
-    IND["Individuelle Verteilung auf jeden Nutzer<br/>— <a href='{{ELI}}#art-z6_abs-z1' target='_blank' rel='noopener'>§6 I</a>"] --> END(["Abrechnung + Verbrauchsinformation an<br/>den Nutzer — <a href='{{ELI}}/art-z6' target='_blank' rel='noopener'>§6</a>, <a href='{{ELI}}/art-z6a' target='_blank' rel='noopener'>§6a</a>"])
+    IND["Individuelle Verteilung auf jeden Nutzer<br/>— <a href='{{ELI}}#art-z6_abs-z1' target='_blank' rel='noopener'>§6 I</a>"] --> END(["Abrechnung + Verbrauchsinformation an<br/>den Nutzer — <a href='{{ELI}}#art-z6' target='_blank' rel='noopener'>§6</a>, <a href='{{ELI}}#art-z6a' target='_blank' rel='noopener'>§6a</a>"])
 
     classDef preStep fill:#cfe2f3,stroke:#2b6ea3
     classDef waerme fill:#ffe5cc,stroke:#cc7a00

@@ -17,8 +17,13 @@ const ids = new Set(
 let missing = 0;
 for (const file of files) {
   const src = readFileSync(file, "utf8");
-  // {{ELI}}#art-zN_abs-zM (Absatz) und {{ELI}}/art-zN (ganzer Paragraph)
-  for (const [, anchor] of src.matchAll(/\{\{ELI\}\}[#/]([^'"\s]+)/g)) {
+  // Pfad-Links {{ELI}}/… ergeben unter der Werk-ELI 404 → als Fehler melden.
+  for (const [link] of src.matchAll(/\{\{ELI\}\}\/[^'"\s]+/g)) {
+    console.log(`${file}: Pfad-Link statt Anker, ${link} → {{ELI}}#…`);
+    missing++;
+  }
+  // {{ELI}}#art-zN_abs-zM (Absatz) und {{ELI}}#art-zN (ganzer Paragraph)
+  for (const [, anchor] of src.matchAll(/\{\{ELI\}\}#([^'"\s]+)/g)) {
     if (!ids.has(anchor)) {
       console.log(`${file}: Anker fehlt im HTML: ${anchor}`);
       missing++;

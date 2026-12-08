@@ -5,7 +5,7 @@
   import ChipBtn from "@/pages/werkzeuge/ki-prototypen/_shared/ChipBtn.svelte";
   import LoadingIndicator from "@/pages/werkzeuge/ki-prototypen/_shared/LoadingIndicator.svelte";
   import IconInfo from "~icons/ic/outline-info";
-  import { resolveEliUrl } from "@/pages/werkzeuge/ki-prototypen/_shared/eli.ts";
+  import { resolveSourceUrl } from "@/pages/werkzeuge/ki-prototypen/_shared/source.ts";
   import { getWizardContext } from "./_wizardState.svelte.ts";
   import { visTypeIcons } from "./_visTypeIcons.ts";
   import ChatInput from "./_ChatInput.svelte";
@@ -96,7 +96,10 @@
         {#if wizard.selectedExample}
           <p class="kern-body kern-body--muted">
             Quelle:
-            <a href={resolveEliUrl(wizard.selectedExample.eli)} target="_blank">
+            <a
+              href={resolveSourceUrl(wizard.selectedExample.source)}
+              target="_blank"
+            >
               {wizard.selectedExample.short}
             </a>
             {#if wizard.selectedVisOption?.articles.length}

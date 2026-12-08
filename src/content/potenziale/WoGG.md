@@ -1,6 +1,6 @@
 ---
 title: "Wohngeldgesetz"
-eli: "eli/bund/bgbl-1/2008/s1856/2026-07-01/1/deu"
+source: "eli/bund/bgbl-1/2008/s1856"
 findings:
   - type: "Digitalcheck"
     tag: "Prinzip 1.1"

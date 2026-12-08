@@ -130,6 +130,20 @@ export const LAW_OWNERS = [...BUNDESMINISTERIEN, "EU"] as const;
 
 export type LawOwner = (typeof LAW_OWNERS)[number];
 
+/** Where a law's text lives, resolved to a link by `resolveSourceUrl`:
+ * - a RIS work ELI without version date, e.g. "eli/bund/bgbl-1/2017/s3138".
+ *   RIS redirects it to the current version (dated expression ELIs like
+ *   "…/s3138/2026-07-29/1/deu" break once RIS drops that version), and the
+ *   RIS host is added in code. Preferred whenever the law is in RIS.
+ * - otherwise a full https URL, used as-is: EUR-Lex for EU legal acts, or
+ *   gesetze-im-internet.de for laws not (yet) in RIS. */
+const lawSourceType = z
+  .string()
+  .regex(/^(eli\/bund\/[^/\s]+\/[^/\s]+\/[^/\s]+|https:\/\/\S+)$/, {
+    message:
+      'Use a RIS work ELI without version date (e.g. "eli/bund/bgbl-1/2017/s3138") or a full https URL',
+  });
+
 const kiVisualisierungen = defineCollection({
   loader: glob({
     pattern: "*.yaml",
@@ -137,12 +151,10 @@ const kiVisualisierungen = defineCollection({
   }),
   schema: z.object({
     title: z.string(),
-    /** ELI-Pfad des Gesetzes auf rechtsinformationen.bund.de, z.B.
-     * "eli/bund/bgbl-1/2000/s1966/2022-08-01/1/deu". Wird verwendet, um
-     * "{{ELI}}"-Platzhalter in den .mmd-Dateien zu Norm-Links aufzulösen.
-     * Für EU-Rechtsakte (nicht in RIS indexiert) stattdessen eine volle
-     * EUR-Lex-URL, z.B. "https://eur-lex.europa.eu/eli/reg/2026/1738/oj/deu". */
-    eli: z.string(),
+    /** See `lawSourceType`. Also replaces "{{ELI}}" placeholders in the .mmd
+     * files to build paragraph links — only meaningful for RIS ELIs, so
+     * diagrams of non-RIS laws link to their source pages directly. */
+    source: lawSourceType,
     /** Ministries currently responsible ("federführend") for the law, per
      * BUNDESMINISTERIEN. Usually one; several for jointly owned laws or
      * Verordnungen. ["EU"] for EU legal acts, [] for non-law entries. */
@@ -233,7 +245,7 @@ const potenziale = defineCollection({
   }),
   schema: z.object({
     title: z.string(),
-    eli: z.string().optional(),
+    source: lawSourceType.optional(),
     findings: z.array(findingType),
     obligations: z.array(obligationType).optional(),
   }),

@@ -1,6 +1,6 @@
 ---
 title: "Asylgesetz"
-eli: "eli/bund/bgbl-1/1992/s1126/2026-07-29/1/deu"
+source: "eli/bund/bgbl-1/1992/s1126"
 findings:
   - type: "Digitalcheck"
     tag: "Prinzip 1.1"

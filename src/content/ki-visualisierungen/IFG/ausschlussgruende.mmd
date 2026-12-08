@@ -2,20 +2,20 @@
 summary: "Das Prüfschema der Ausschlussgründe nach §§3 bis 6 IFG: Schutz besonderer öffentlicher Belange, des behördlichen Entscheidungsprozesses, des geistigen Eigentums und von Betriebs- oder Geschäftsgeheimnissen sowie personenbezogener Daten, mit teilweiser Stattgabe nach §7 Abs. 2."
 ---
 flowchart TD
-    start(["Anspruch nach dem<br/>IFG eröffnet — <a href='{{ELI}}#art-z1_abs-z1' target='_blank' rel='noopener'>§1 Abs. 1</a>"]) --> oeffentlich{"Besonderer öffentlicher<br/>Belang berührt?<br/>— <a href='{{ELI}}/art-z3' target='_blank' rel='noopener'>§3 Nr. 1-8</a>"}
+    start(["Anspruch nach dem<br/>IFG eröffnet — <a href='{{ELI}}#art-z1_abs-z1' target='_blank' rel='noopener'>§1 Abs. 1</a>"]) --> oeffentlich{"Besonderer öffentlicher<br/>Belang berührt?<br/>— <a href='{{ELI}}#art-z3' target='_blank' rel='noopener'>§3 Nr. 1-8</a>"}
     start -.- teil["Greift ein Ausschlussgrund nur für<br/>einen Teil: Stattgabe, soweit ohne<br/>Preisgabe geheimhaltungsbedürftiger<br/>Informationen möglich — <a href='{{ELI}}#art-z7_abs-z2' target='_blank' rel='noopener'>§7 Abs. 2</a>"]
 
-    oeffentlich -->|Ja| aus3(["Kein Anspruch, z.B. bei<br/>internationalen Beziehungen,<br/>öffentlicher Sicherheit,<br/>Beratungen von Behörden,<br/>Geheimhaltungspflichten,<br/>fiskalischen Interessen,<br/>Nachrichtendiensten — <a href='{{ELI}}/art-z3' target='_blank' rel='noopener'>§3</a>"])
+    oeffentlich -->|Ja| aus3(["Kein Anspruch, z.B. bei<br/>internationalen Beziehungen,<br/>öffentlicher Sicherheit,<br/>Beratungen von Behörden,<br/>Geheimhaltungspflichten,<br/>fiskalischen Interessen,<br/>Nachrichtendiensten — <a href='{{ELI}}#art-z3' target='_blank' rel='noopener'>§3</a>"])
     oeffentlich -->|Nein| entscheidung{"Entwurf oder unmittelbare<br/>Vorbereitung einer Entscheidung,<br/>deren Erfolg durch vorzeitige<br/>Bekanntgabe vereitelt würde?<br/>— <a href='{{ELI}}#art-z4_abs-z1' target='_blank' rel='noopener'>§4 Abs. 1 S. 1</a>"}
 
     entscheidung -->|Ja| aus4(["Antrag soll abgelehnt werden,<br/>soweit und solange — <a href='{{ELI}}#art-z4_abs-z1' target='_blank' rel='noopener'>§4 Abs. 1 S. 1</a>;<br/>Information über den Verfahrens-<br/>abschluss — <a href='{{ELI}}#art-z4_abs-z2' target='_blank' rel='noopener'>§4 Abs. 2</a>"])
-    entscheidung -->|Nein| eigentum{"Steht der Schutz<br/>geistigen Eigentums<br/>entgegen? — <a href='{{ELI}}/art-z6' target='_blank' rel='noopener'>§6 S. 1</a>"}
+    entscheidung -->|Nein| eigentum{"Steht der Schutz<br/>geistigen Eigentums<br/>entgegen? — <a href='{{ELI}}#art-z6' target='_blank' rel='noopener'>§6 S. 1</a>"}
     entscheidung -.- hinweis4["Beweisergebnisse, Gutachten und<br/>Stellungnahmen Dritter dienen in der<br/>Regel nicht der unmittelbaren<br/>Vorbereitung — <a href='{{ELI}}#art-z4_abs-z1' target='_blank' rel='noopener'>§4 Abs. 1 S. 2</a>"]
 
-    eigentum -->|Ja| aus6a(["Kein Anspruch<br/>— <a href='{{ELI}}/art-z6' target='_blank' rel='noopener'>§6 S. 1</a>"])
-    eigentum -->|Nein| geheimnis{"Betriebs- oder<br/>Geschäftsgeheimnis<br/>betroffen? — <a href='{{ELI}}/art-z6' target='_blank' rel='noopener'>§6 S. 2</a>"}
-    geheimnis -->|Ja| einwilligung6{"Hat der Betroffene<br/>eingewilligt?<br/>— <a href='{{ELI}}/art-z6' target='_blank' rel='noopener'>§6 S. 2</a>"}
-    einwilligung6 -->|Nein| aus6b(["Kein Zugang<br/>— <a href='{{ELI}}/art-z6' target='_blank' rel='noopener'>§6 S. 2</a>"])
+    eigentum -->|Ja| aus6a(["Kein Anspruch<br/>— <a href='{{ELI}}#art-z6' target='_blank' rel='noopener'>§6 S. 1</a>"])
+    eigentum -->|Nein| geheimnis{"Betriebs- oder<br/>Geschäftsgeheimnis<br/>betroffen? — <a href='{{ELI}}#art-z6' target='_blank' rel='noopener'>§6 S. 2</a>"}
+    geheimnis -->|Ja| einwilligung6{"Hat der Betroffene<br/>eingewilligt?<br/>— <a href='{{ELI}}#art-z6' target='_blank' rel='noopener'>§6 S. 2</a>"}
+    einwilligung6 -->|Nein| aus6b(["Kein Zugang<br/>— <a href='{{ELI}}#art-z6' target='_blank' rel='noopener'>§6 S. 2</a>"])
     einwilligung6 -->|Ja| personen
     geheimnis -->|Nein| personen{"Personenbezogene<br/>Daten eines Dritten?<br/>— <a href='{{ELI}}#art-z5_abs-z1' target='_blank' rel='noopener'>§5 Abs. 1</a>"}
 

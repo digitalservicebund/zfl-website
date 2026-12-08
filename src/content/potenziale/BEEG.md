@@ -1,6 +1,6 @@
 ---
 title: "Gesetz zum Elterngeld und zur Elternzeit"
-eli: "eli/bund/bgbl-1/2006/s2748/2026-01-01/1/deu"
+source: "eli/bund/bgbl-1/2006/s2748"
 findings:
   - type: "Digitalcheck"
     tag: "Prinzip 1.1"

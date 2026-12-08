@@ -1,6 +1,6 @@
 ---
 title: "Verordnung zu Einbürgerungstest und Einbürgerungskurs"
-eli: "eli/bund/bgbl-1/2008/s1649/2024-07-01/1/deu"
+source: "eli/bund/bgbl-1/2008/s1649"
 findings:
   - type: "Digitalcheck"
     tag: "Prinzip 1.1"

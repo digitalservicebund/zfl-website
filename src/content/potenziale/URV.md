@@ -1,6 +1,6 @@
 ---
 title: "Verordnung über das Unternehmensregister"
-eli: "eli/bund/bgbl-1/2007/s217/2024-10-11/1/deu"
+source: "eli/bund/bgbl-1/2007/s217"
 findings:
   - type: "Digitalcheck"
     tag: "Prinzip 2.4"

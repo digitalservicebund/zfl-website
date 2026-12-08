@@ -1,6 +1,6 @@
 ---
 title: Gesetz zum Umgang mit Konsumcannabis
-eli: eli/bund/bgbl-1/2024/109-2/2025-01-01/1/deu
+source: eli/bund/bgbl-1/2024/109-2
 findings:
   - type: Digitalcheck
     tag: Prinzip 1.1

@@ -1,6 +1,6 @@
 ---
 title: "Gesetz über Teilzeitarbeit und befristete Arbeitsverträge"
-eli: "eli/bund/bgbl-1/2000/s1966/2022-08-01/1/deu"
+source: "eli/bund/bgbl-1/2000/s1966"
 findings:
   - type: "Digitalcheck"
     tag: "Prinzip 1.1"

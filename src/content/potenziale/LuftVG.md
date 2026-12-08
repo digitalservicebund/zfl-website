@@ -1,6 +1,6 @@
 ---
 title: "Luftverkehrsgesetz"
-eli: "eli/bund/banz-at/1922/s681/2026-07-29/1/deu"
+source: "eli/bund/banz-at/1922/s681"
 findings:
   - type: "Digitalcheck"
     tag: "Prinzip 1.1"
