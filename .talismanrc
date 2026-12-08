@@ -170,17 +170,17 @@ fileignoreconfig:
   - filename: src/content/werkzeuge/visualisierungen.png
     checksum: d68b2abea5a2f030c40821897777800100d7491f847bdea1993c190c6ed16800
   - filename: src/content/potenziale/URV.md
-    checksum: e85948ec8641fce6e94dde059f895eef4b4574e6c08a0bfddaf40d22a6fd80c1
+    checksum: 5c3b7610ad4cc7beef9825b4866e91c15b143e9e5390c1ba6e68c2f6f384df04
   - filename: src/content/potenziale/KCanG.md
-    checksum: 26d9b34a076fa7c4f67e5ca8fdaaea54a474a6bf1b02146ca3a1a8383fe0aa4a
+    checksum: d03b8a012b93368d65734ae15227f090dbaa377afa380c53908bf8ac9314dfbd
   - filename: src/content/potenziale/AsylG.md
-    checksum: dba78284bd557c6e204d4971505766a758d1342185cad64555d1e9ad8ab86247
+    checksum: 0fad0ecb2ec85e95cbda9c780ea280b05d5ec323e7df55eb52976750198353da
   - filename: src/content/potenziale/LuftVG.md
-    checksum: fd30b3c3a0702c1ec7f4042927695bfe99407dc67e7032133b3312891367d300
+    checksum: 65f6157ad98ab0396a73de04da15b53e184037e816b73317c279d919ebcc831c
   - filename: src/content/potenziale/BEEG.md
-    checksum: 3f5ff38a105faf25692d718a6d4d4e05ba16233f175064328aeba78d873a7dbf
+    checksum: 8cac64c8b2f82b9b5b34d72ccd703afc3a47c6a476d70039cadb1f14a194199b
   - filename: src/content/potenziale/TzBfG.md
-    checksum: d47f7e1f9e9316e82fb4e235bddfeccf0d309078946a7577dfeb5db0f13a0100
+    checksum: cbe56c43d65a5211360b52491b7f04350bbbb5d09f51b15ffd547f566e83881a
   - filename: src/pages/werkzeuge/ressourcen/technische-umsetzbarkeit.astro
     allowed_patterns: [IT-Anpassungen]
   - filename: src/pages/ueber/zahlen-und-fakten.astro # posthog dashboard links
@@ -192,23 +192,23 @@ fileignoreconfig:
   - filename: src/pages/werkzeuge/ki-prototypen/visualisieren/_wizardState.svelte.ts
     allowed_patterns: [WIZARD_CONTEXT_KEY]
   - filename: src/content/ki-visualisierungen/IfSG/akteure.mmd
-    checksum: 6a70e13c686162c3af5d5f3a0b095e046452c236a975ae8c2ca0c011654d7c1f
+    checksum: 8ed420901c336366a4640faafb146e447203e5287a24e336293a8b17dcecd713
   - filename: src/content/ki-visualisierungen/BKleingG/pachthoehe.mmd
     ignore_detectors: [filecontent]
   - filename: src/content/ki-visualisierungen/MuSchG/mitteilung_benachrichtigung.mmd
     checksum: af939badebd409324d6987bbcf78c825c394726d0525afa25e0bffd62261c3cc
   - filename: src/content/ki-visualisierungen/MuSchG/schutzmassnahmen_rangfolge.mmd
-    checksum: b77e6565c620421688684beb673e073ecf38f563a13d14c4b5086d783c72550b
+    checksum: a28293b7a78918188efb0ff0411579a360f214a6897e5728e3bb6e9c84b37a5b
   - filename: src/content/ki-visualisierungen/URV/registrierung.mmd
     checksum: 3510cfabd00b007858fd6a257158c4e49ba668637d279cb0c360472aad2d1d84
   - filename: src/content/ki-visualisierungen/BEHG/emissionsberichterstattung.mmd
-    checksum: 9d85ee748f5d25c2db447b71277ddbdc5fc54361fe1a184755f2eea039c54e44
+    checksum: 446bbbd797f772092732405185b522f49046457bc1e80887a9e65bf2a9d90b5a
   - filename: src/content/ki-visualisierungen/StiftFinG/mittelverteilung.mmd
     checksum: e2275ef24913e61566bac7c966ae4e75f351ee873090a023b31431409578033f
   - filename: src/content/ki-visualisierungen/PflBG/anerkennung.mmd
-    checksum: 2f7077b5dceeb465955d6641e9a7425df4ea5f468ed093a13b5546f9a2e4de1b
+    checksum: 6f770a4d02018abc933c2bc6ec2b7b974d53f0c7fc35360888a175c638c7d310
   - filename: src/content/ki-visualisierungen/PflBG/partielle_berufsausuebung.mmd
-    checksum: 66055d99b758565fe76705b5c3f9203c3604d78324fd4e800e9671d04f344cf0
+    checksum: 0f4236e462e286be4a596e39af11efc0c3db195d9580ade857bfee8726db9a00
   - filename: src/images/buergerzentriertheit.jpg
     checksum: e4c07d0667db02b7abc581abc3a215e17c61c2187cbada87c8043cf8226578a5
   - filename: src/images/buergerzentriertheit_workshop.jpg
