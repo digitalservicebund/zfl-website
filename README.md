@@ -79,6 +79,8 @@ All commands are run from the root of the project, from a terminal:
 | `pnpm test:e2e`            | Runs end-to-end tests with Playwright             |
 | `pnpm test:e2e:staging`    | Runs all e2e tests against a staging build        |
 | `pnpm test:e2e:production` | Runs all e2e tests against a production build     |
+| `pnpm screenshots`         | Screenshots of all pages (`scripts/screenshots`)  |
+| `pnpm screenshots:retired` | Screenshots of pages removed since January 1      |
 | `pnpm audit:licences`      | Audits dependency licenses                        |
 | `pnpm astro ...`           | Runs CLI commands like `astro add`, `astro check` |
 | `pnpm astro -- --help`     | Gets help using the Astro CLI                     |

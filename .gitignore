@@ -1,6 +1,9 @@
 # build output
 dist/
 
+# Output of `pnpm screenshots`
+/screenshots/
+
 # generated types
 .astro/
 
