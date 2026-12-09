@@ -10,6 +10,7 @@ import { defineConfig } from "astro/config";
 import process from "node:process";
 import { URL } from "node:url";
 import Icons from "unplugin-icons/vite";
+import { posthogMock } from "./integrations/posthogMock.ts";
 import { isNoIndexPath } from "./src/config/seo.ts";
 
 const isPreview = process.env.PUBLIC_STAGE === "preview";
@@ -53,6 +54,7 @@ export default defineConfig({
       },
     }),
     svelte(),
+    posthogMock(),
   ],
   build: {
     assets: "_astro",
