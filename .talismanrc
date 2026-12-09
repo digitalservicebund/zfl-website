@@ -53,7 +53,7 @@ fileignoreconfig:
     allowed_patterns:
       - projectKey
   - filename: src/config/posthog.ts
-    checksum: 2c449a89d7fa9be57170bc960a30f51381f9a5d8d046605a6e30c083886163dd
+    checksum: c687ee0c3847f3a5543a7a8241853928fc048ed5e52de4d75a88d0482c54d68d
   - filename: src/env.d.ts
     checksum: 7fa83dc93b5fd48ed336c7d3290ad1ab311bb32f8d8f8d135d79995813bd3284
   - filename: doc/adr/0004-configuration-management.md
