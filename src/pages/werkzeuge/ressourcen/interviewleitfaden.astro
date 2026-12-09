@@ -167,50 +167,44 @@ const frontmatter = {
           Formen:
         </p>
         <div class="mt-16">
-          <KernAccordion>
-            <span slot="header">Quantitative Interviews</span>
-            <span slot="body" class="accordion-body-full-width space-y-8">
-              <p>
-                Quantitative Interviews dienen der Überprüfung bestehender
-                Annahmen.
-              </p>
-              <p>
-                Sie arbeiten mit standardisierten Fragen und vorgegebenen
-                Antwortoptionen, um vergleichbare und statistisch auswertbare
-                Daten zu erheben. Geeignet zur Messung von Häufigkeiten und
-                Verteilungen.
-              </p>
-            </span>
+          <KernAccordion title="Quantitative Interviews">
+            <p>
+              Quantitative Interviews dienen der Überprüfung bestehender
+              Annahmen.
+            </p>
+            <p>
+              Sie arbeiten mit standardisierten Fragen und vorgegebenen
+              Antwortoptionen, um vergleichbare und statistisch auswertbare
+              Daten zu erheben. Geeignet zur Messung von Häufigkeiten und
+              Verteilungen.
+            </p>
           </KernAccordion>
-          <KernAccordion>
-            <span slot="header">Qualitative Interviews</span>
-            <span slot="body" class="accordion-body-full-width space-y-8">
-              <p>
-                Qualitative Interviews dienen der Gewinnung neuer Erkenntnisse.
-              </p>
-              <p>
-                Sie machen Erfahrungen, Perspektiven und Zusammenhänge sichtbar
-                und ermöglichen ein vertieftes Verständnis der Praxis. Die
-                Fragen sind offen, der Gesprächsverlauf flexibel.
-              </p>
-              <p>Diese lassen sich nochmal unterscheiden:</p>
-              <ul>
-                <li>
-                  <strong>Standardisiertes Leitfaden-Interview</strong>: Das
-                  Interview folgt einem festen, vorab definierten Fragenkatalog.
-                  Abweichungen sind nicht vorgesehen. Es eignet sich, wenn
-                  relevante Informationen bereits bekannt sind und systematisch
-                  erhoben werden sollen.
-                </li>
-                <li>
-                  <strong>Halb-standardisiertes Leitfaden-Interview</strong>:
-                  Ein Interviewleitfaden gibt die Themen vor, lässt aber
-                  Spielraum in Reihenfolge und Formulierung der Fragen. Das
-                  Format ermöglicht gezielte Vertiefungen und neue Erkenntnisse
-                  bei gleichzeitig überschaubarem Auswertungsaufwand.
-                </li>
-              </ul>
-            </span>
+          <KernAccordion title="Qualitative Interviews">
+            <p>
+              Qualitative Interviews dienen der Gewinnung neuer Erkenntnisse.
+            </p>
+            <p>
+              Sie machen Erfahrungen, Perspektiven und Zusammenhänge sichtbar
+              und ermöglichen ein vertieftes Verständnis der Praxis. Die Fragen
+              sind offen, der Gesprächsverlauf flexibel.
+            </p>
+            <p>Diese lassen sich nochmal unterscheiden:</p>
+            <ul>
+              <li>
+                <strong>Standardisiertes Leitfaden-Interview</strong>: Das
+                Interview folgt einem festen, vorab definierten Fragenkatalog.
+                Abweichungen sind nicht vorgesehen. Es eignet sich, wenn
+                relevante Informationen bereits bekannt sind und systematisch
+                erhoben werden sollen.
+              </li>
+              <li>
+                <strong>Halb-standardisiertes Leitfaden-Interview</strong>: Ein
+                Interviewleitfaden gibt die Themen vor, lässt aber Spielraum in
+                Reihenfolge und Formulierung der Fragen. Das Format ermöglicht
+                gezielte Vertiefungen und neue Erkenntnisse bei gleichzeitig
+                überschaubarem Auswertungsaufwand.
+              </li>
+            </ul>
           </KernAccordion>
         </div>
       </section>
@@ -271,136 +265,113 @@ const frontmatter = {
           </strong>
         </p>
         <div class="mt-32">
-          <KernAccordion>
-            <span slot="header">Wortgetreues Transkript</span>
-            <span slot="body" class="accordion-body-full-width space-y-8">
-              <p>
-                Beim Transkript wird das Interview vollständig und möglichst
-                wortgetreu verschriftlicht.
-              </p>
-              <div>
-                <b>Vorteile:</b>
-                <ul>
-                  <li>hohe Genauigkeit und Nachvollziehbarkeit</li>
-                  <li>
-                    detaillierte Auswertung auch zu einem späteren Zeitpunkt
-                    möglich
-                  </li>
-                  <li>
-                    besonders geeignet bei komplexen oder sensiblen Themen
-                  </li>
-                </ul>
-              </div>
-              <div>
-                <b>Nachteile:</b>
-                <ul>
-                  <li>sehr zeit- und ressourcenintensiv</li>
-                  <li>hoher Aufwand bei Datenschutz und Anonymisierung</li>
-                </ul>
-              </div>
-            </span>
+          <KernAccordion title="Wortgetreues Transkript">
+            <p>
+              Beim Transkript wird das Interview vollständig und möglichst
+              wortgetreu verschriftlicht.
+            </p>
+            <p>
+              <b>Vorteile:</b>
+            </p>
+            <ul>
+              <li>hohe Genauigkeit und Nachvollziehbarkeit</li>
+              <li>
+                detaillierte Auswertung auch zu einem späteren Zeitpunkt möglich
+              </li>
+              <li>besonders geeignet bei komplexen oder sensiblen Themen</li>
+            </ul>
+            <p>
+              <b>Nachteile:</b>
+            </p>
+            <ul>
+              <li>sehr zeit- und ressourcenintensiv</li>
+              <li>hoher Aufwand bei Datenschutz und Anonymisierung</li>
+            </ul>
           </KernAccordion>
-          <KernAccordion>
-            <span slot="header">
-              Inhaltsnahe Mitschrift / Ergebnisprotokoll
-            </span>
-            <span slot="body" class="accordion-body-full-width space-y-8">
-              <p>
-                Hierbei werden die zentralen Aussagen, Argumente und Beispiele
-                während oder unmittelbar nach dem Interview schriftlich
-                festgehalten.
-              </p>
-              <div>
-                <b>Vorteile:</b>
-                <ul>
-                  <li>deutlich geringerer Aufwand</li>
-                  <li>schnelle Weiterverarbeitung der Ergebnisse</li>
-                  <li>
-                    gut geeignet bei klarer Fragestellung und begrenzter
-                    Interviewanzahl
-                  </li>
-                </ul>
-              </div>
-              <div>
-                <b>Nachteile:</b>
-                <ul>
-                  <li>geringere Detailtiefe</li>
-                  <li>
-                    stärkere Abhängigkeit von der Interpretation der
-                    interviewführenden Person
-                  </li>
-                </ul>
-              </div>
-            </span>
+          <KernAccordion title="Inhaltsnahe Mitschrift / Ergebnisprotokoll">
+            <p>
+              Hierbei werden die zentralen Aussagen, Argumente und Beispiele
+              während oder unmittelbar nach dem Interview schriftlich
+              festgehalten.
+            </p>
+            <p>
+              <b>Vorteile:</b>
+            </p>
+            <ul>
+              <li>deutlich geringerer Aufwand</li>
+              <li>schnelle Weiterverarbeitung der Ergebnisse</li>
+              <li>
+                gut geeignet bei klarer Fragestellung und begrenzter
+                Interviewanzahl
+              </li>
+            </ul>
+            <p>
+              <b>Nachteile:</b>
+            </p>
+            <ul>
+              <li>geringere Detailtiefe</li>
+              <li>
+                stärkere Abhängigkeit von der Interpretation der
+                interviewführenden Person
+              </li>
+            </ul>
           </KernAccordion>
-          <KernAccordion>
-            <span slot="header">Audioaufzeichnung</span>
-            <span slot="body" class="accordion-body-full-width space-y-8">
-              <p>
-                Das Interview wird aufgezeichnet und bei Bedarf später
-                ausgewertet oder teilweise transkribiert.
-              </p>
-              <div>
-                <b>Voraussetzungen dafür sind:</b>
-                <ul>
-                  <li>
-                    vorherige ausdrückliche Einwilligung der befragten Person
-                  </li>
-                  <li>klare Regelung zur Speicherung, Nutzung und Löschung</li>
-                </ul>
-              </div>
-              <div>
-                <b>Vorteile:</b>
-                <ul>
-                  <li>Entlastung während des Gesprächs</li>
-                </ul>
-              </div>
-              <div>
-                <b>Nachteile:</b>
-                <ul>
-                  <li>Möglichkeit, Aussagen später zu überprüfen</li>
-                  <li>
-                    Transkription und spätere Auswertung bedeuten einen großen
-                    zeitlichen Invest
-                  </li>
-                </ul>
-              </div>
-            </span>
+          <KernAccordion title="Audioaufzeichnung">
+            <p>
+              Das Interview wird aufgezeichnet und bei Bedarf später ausgewertet
+              oder teilweise transkribiert.
+            </p>
+            <p>Voraussetzungen dafür sind:</p>
+            <ul>
+              <li>vorherige ausdrückliche Einwilligung der befragten Person</li>
+              <li>klare Regelung zur Speicherung, Nutzung und Löschung</li>
+            </ul>
+            <p>
+              <b>Vorteile:</b>
+            </p>
+            <ul>
+              <li>Entlastung während des Gesprächs</li>
+            </ul>
+            <p>
+              <b>Nachteile:</b>
+            </p>
+            <ul>
+              <li>Möglichkeit, Aussagen später zu überprüfen</li>
+              <li>
+                Transkription und spätere Auswertung bedeuten einen großen
+                zeitlichen Invest
+              </li>
+            </ul>
           </KernAccordion>
-          <KernAccordion>
-            <span slot="header">Videoaufzeichnung</span>
-            <span slot="body" class="accordion-body-full-width space-y-8">
-              <p>
-                Videoaufzeichnungen in der Praxis Videoformate sind aufgrund des
-                hohen Datenschutz-Aufwands selten. Prüfen Sie vorab, ob die
-                Relevanz für die Regelungserarbeitung den Aufwand rechtfertigt.
-              </p>
-              <div>
-                <b>Voraussetzungen dafür sind, dass:</b>
-                <ul>
-                  <li>Vertraulichkeit zugesichert und eingehalten wird,</li>
-                  <li>personenbezogene Daten anonymisiert werden,</li>
-                  <li>
-                    die Befragten über Art und Zweck der Dokumentation
-                    informiert sind.
-                  </li>
-                </ul>
-              </div>
-              <div>
-                <b>Vorteile:</b>
-                <ul>
-                  <li>zusätzliche Informationen durch Mimik und Gestik</li>
-                </ul>
-              </div>
-              <div>
-                <b>Nachteile:</b>
-                <ul>
-                  <li>hohe Hemmschwelle für Befragte</li>
-                  <li>erhöhter Datenschutz- und Organisationsaufwand</li>
-                  <li>meist nicht erforderlich für die Regelungserarbeitung</li>
-                </ul>
-              </div>
-            </span>
+          <KernAccordion title="Videoaufzeichnung">
+            <p>
+              Videoaufzeichnungen in der Praxis Videoformate sind aufgrund des
+              hohen Datenschutz-Aufwands selten. Prüfen Sie vorab, ob die
+              Relevanz für die Regelungserarbeitung den Aufwand rechtfertigt.
+            </p>
+            <p>Voraussetzungen dafür sind, dass:</p>
+            <ul>
+              <li>Vertraulichkeit zugesichert und eingehalten wird,</li>
+              <li>personenbezogene Daten anonymisiert werden,</li>
+              <li>
+                die Befragten über Art und Zweck der Dokumentation informiert
+                sind.
+              </li>
+            </ul>
+            <p>
+              <b>Vorteile:</b>
+            </p>
+            <ul>
+              <li>zusätzliche Informationen durch Mimik und Gestik</li>
+            </ul>
+            <p>
+              <b>Nachteile:</b>
+            </p>
+            <ul>
+              <li>hohe Hemmschwelle für Befragte</li>
+              <li>erhöhter Datenschutz- und Organisationsaufwand</li>
+              <li>meist nicht erforderlich für die Regelungserarbeitung</li>
+            </ul>
           </KernAccordion>
         </div>
       </section>

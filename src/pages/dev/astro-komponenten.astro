@@ -605,31 +605,32 @@ export const frontmatter = {
 
       <div class="space-y-32">
         <div>
-          <KernAccordion>
-            <span slot="header">Überschrift 1</span>
-            <p slot="body">
-              Inhalt des Akkordeons. Er wird über den body-Slot übergeben und
+          <KernAccordion title="Überschrift 1">
+            <p>
+              Inhalt des Akkordeons. Er wird als Kind-Element übergeben und
               nutzt die volle Breite.
             </p>
           </KernAccordion>
-          <KernAccordion>
-            <span slot="header">Überschrift 2</span>
-            <div slot="body" class="space-y-8">
+          <KernAccordion title="Überschrift 2">
+            <p>
               <b>Zwischenüberschrift:</b>
-              <ul>
-                <li>Erster Listenpunkt</li>
-                <li>Zweiter Listenpunkt</li>
-              </ul>
-            </div>
+            </p>
+            <ul>
+              <li>Erster Listenpunkt</li>
+              <li>Zweiter Listenpunkt</li>
+            </ul>
           </KernAccordion>
         </div>
       </div>
 
       <div class="space-y-32">
         <p class="variant-label kern-label">open, fullWidth: false</p>
-        <KernAccordion open fullWidth={false}>
-          <span slot="header">Geöffnet, mit eigener Breite</span>
-          <p slot="body">
+        <KernAccordion
+          title="Geöffnet, mit eigener Breite"
+          open
+          fullWidth={false}
+        >
+          <p>
             Das Akkordeon ist beim Laden geöffnet. Der Absatz behält seine
             max-width, statt die volle Breite zu nutzen.
           </p>

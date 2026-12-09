@@ -1,31 +1,26 @@
 ---
 import type { HTMLAttributes } from "astro/types";
-import { tv } from "@/utils/tv";
 
 /**
- * KERN accordion with `header` and `body` slots. Accepts `details` attributes like `open`.
+ * KERN accordion. Accepts `details` attributes like `open`.
  *
  * @example
- * <KernAccordion open>
- *   <span slot="header">Überschrift</span>
- *   <p slot="body">Inhalt.</p>
+ * <KernAccordion title="Überschrift" open>
+ *   <p>Inhalt.</p>
  * </KernAccordion>
  */
 interface Props extends HTMLAttributes<"details"> {
+  title: string;
   /** Makes the body content full width. Default: `true`. */
   fullWidth?: boolean;
 }
 
-const styles = tv({ base: "kern-accordion" });
-
-const { fullWidth = true, class: className, ...attrs } = Astro.props;
+const { title, fullWidth = true, class: className, ...attrs } = Astro.props;
 ---
 
-<details class={styles({ class: className })} {...attrs}>
+<details class:list={["kern-accordion", className]} {...attrs}>
   <summary class="kern-accordion__header">
-    <span class="kern-title">
-      <slot name="header" />
-    </span>
+    <span class="kern-title">{title}</span>
   </summary>
   <section
     class:list={[
@@ -33,7 +28,7 @@ const { fullWidth = true, class: className, ...attrs } = Astro.props;
       fullWidth && "accordion-body-full-width",
     ]}
   >
-    <slot name="body" />
+    <slot />
   </section>
 </details>
 
