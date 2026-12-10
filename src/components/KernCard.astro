@@ -15,7 +15,7 @@ interface Props {
   imageAlt?: string | null;
   imageSource?: string;
   interactive?: boolean;
-  small?: boolean;
+  size?: "small" | "large";
 }
 
 const {
@@ -31,7 +31,7 @@ const {
   imageAlt,
   imageSource,
   interactive = !!href || !!popovertarget,
-  small,
+  size,
 } = Astro.props;
 
 const Heading = `h${headingLevel}` as const;
@@ -45,7 +45,7 @@ const hasFooter = Astro.slots.has("footer");
   class:list={[
     "kern-card",
     interactive && "kern-card--interactive",
-    small && "kern-card--small",
+    size && `kern-card--${size}`,
   ]}
 >
   {hasImage && (
