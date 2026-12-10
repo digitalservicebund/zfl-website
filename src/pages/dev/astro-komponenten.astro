@@ -8,6 +8,7 @@ import ChecklistItem from "@/components/ChecklistItem.astro";
 import InfoPanel from "@/components/InfoPanel.astro";
 import FeatureItem from "@/components/FeatureItem.astro";
 import FeatureSet from "@/components/FeatureSet.astro";
+import FilterButton from "@/components/FilterButton.astro";
 import Hero from "@/components/Hero.astro";
 import HintSidebarWrapper from "@/components/HintSidebarWrapper.astro";
 import Image from "@/components/Image.astro";
@@ -398,6 +399,45 @@ export const frontmatter = {
             <IconDevices slot="icon" />
           </FeatureItem>
         </FeatureSet>
+      </div>
+    </section>
+
+    <!-- ─── FilterButton ──────────────────────────────────────────────── -->
+    <section class="space-y-48">
+      <h2>FilterButton</h2>
+
+      <div class="space-y-32" x-data="demoSingleFilter">
+        <p class="variant-label kern-label">
+          Einfachauswahl (<code>filterBarData</code>)
+        </p>
+        <div class="flex flex-wrap gap-8">
+          <FilterButton value="Methode" class="kern-badge--methode" />
+          <FilterButton value="Tool" class="kern-badge--tool" />
+          <FilterButton value="Leitfaden" class="kern-badge--leitfaden" />
+        </div>
+      </div>
+
+      <div class="space-y-32" x-data="demoMultiFilter">
+        <p class="variant-label kern-label">
+          Mehrfachauswahl (<code>multiFilterBarData</code>), subtle
+        </p>
+        <div class="flex flex-wrap gap-8">
+          <FilterButton
+            value="Erster Filter"
+            class="kern-badge--filter"
+            subtle
+          />
+          <FilterButton
+            value="Zweiter Filter"
+            class="kern-badge--filter"
+            subtle
+          />
+          <FilterButton
+            value="Dritter Filter"
+            class="kern-badge--filter"
+            subtle
+          />
+        </div>
       </div>
     </section>
 
@@ -1044,6 +1084,16 @@ export const frontmatter = {
     </section>
   </main>
 </Layout>
+
+<script>
+  import Alpine from "alpinejs";
+  import { filterBarData, multiFilterBarData } from "@/utils/filterBar";
+
+  document.addEventListener("alpine:init", () => {
+    Alpine.data("demoSingleFilter", filterBarData);
+    Alpine.data("demoMultiFilter", multiFilterBarData);
+  });
+</script>
 
 <style>
   @reference "@/styles/global.css";

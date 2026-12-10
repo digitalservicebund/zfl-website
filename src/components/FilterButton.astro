@@ -1,0 +1,54 @@
+---
+/**
+ * Toggle button for a filter bar. Must be placed inside an Alpine component
+ * built from `filterBarData` or `multiFilterBarData` (see `@/utils/filterBar`).
+ *
+ * - Selected: shows a check icon (override via the `icon` slot).
+ * - Unselected while another filter is selected: reduced opacity.
+ */
+import type { VariantProps } from "tailwind-variants";
+import { tv } from "@/utils/tv";
+
+interface Props extends VariantProps<typeof styles> {
+  /** Filter value passed to `toggleFilterType`; also used as the label. */
+  value: string;
+  /** Extra classes for the badge, e.g. a `kern-badge--<type>` color variant. */
+  class?: string;
+}
+
+const styles = tv({
+  slots: {
+    button: "h-32 shrink-0",
+    badge: "kern-badge interactive",
+    label: "kern-label",
+  },
+  variants: {
+    subtle: {
+      true: { label: "kern-label--small kern-label--subtle" },
+    },
+  },
+});
+
+const { value, class: className, subtle } = Astro.props;
+const { button, badge, label } = styles({ subtle });
+const v = JSON.stringify(value);
+---
+
+<button
+  type="button"
+  class={button()}
+  @click={`toggleFilterType(${v})`}
+  x-bind:aria-pressed={`String(isSelected(${v}))`}
+>
+  <span class={badge({ className })} x-bind:data-inactive={`isInactive(${v})`}>
+    <slot name="icon">
+      <span
+        class="kern-icon kern-icon--check kern-icon--default"
+        aria-hidden="true"
+        x-cloak
+        x-show={`isSelected(${v})`}
+      ></span>
+    </slot>
+    <span class={label()}>{value}</span>
+  </span>
+</button>

@@ -3,6 +3,7 @@ import Hero from "@/components/Hero.astro";
 import Layout from "@/layouts/Layout.astro";
 import Modal from "@/components/modal/Modal.astro";
 import KernCard from "@/components/KernCard.astro";
+import FilterButton from "@/components/FilterButton.astro";
 import SearchButton from "@/components/search/SearchModalButton.astro";
 import SearchModal from "@/components/search/SearchModal.astro";
 import { werkzeugKeywords } from "@/components/search/keywords";
@@ -99,24 +100,17 @@ const PAGEFIND_INSTANCE = "werkzeuge";
       <div class="flex flex-col flex-wrap justify-between gap-16 lg:flex-row">
         <div class="flex flex-wrap items-center gap-8 lg:gap-16">
           <p class="kern-label my-0 py-0">Filtern nach:</p>
-          {[BOOKMARKED_TYPE, ...WERKZEUGE_TAGS].map((type) => (
-            <button class="h-32" @click={`toggleFilterType('${type}')`}>
-              <span
-                class={`kern-badge kern-badge--${type.replaceAll(" ", "_").toLowerCase()} interactive`}
-                x-bind:data-inactive={`filterType && filterType !== '${type}'`}
-              >
-                {type === BOOKMARKED_TYPE ? (
-                  <IconBookmarkAdded class="text-icon-muted h-24 w-24" />
-                ) : (
-                  <span
-                    class="kern-icon kern-icon--check kern-icon--default"
-                    aria-hidden="true"
-                    x-show={`filterType === '${type}'`}
-                  />
-                )}
-                <span class="kern-label">{type}</span>
-              </span>
-            </button>
+          <FilterButton
+            value={BOOKMARKED_TYPE}
+            class="kern-badge--gemerkte_werkzeuge"
+          >
+            <IconBookmarkAdded slot="icon" class="text-icon-muted h-24 w-24" />
+          </FilterButton>
+          {WERKZEUGE_TAGS.map((type) => (
+            <FilterButton
+              value={type}
+              class={`kern-badge--${type.replaceAll(" ", "_").toLowerCase()}`}
+            />
           ))}
           <button
             class="text-cosmic-blue-base"

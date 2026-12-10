@@ -5,6 +5,7 @@ import Modal from "@/components/modal/Modal.astro";
 import { Image } from "astro:assets";
 import { getCollection, render, type CollectionEntry } from "astro:content";
 import KernCard from "@/components/KernCard.astro";
+import FilterButton from "@/components/FilterButton.astro";
 import { VISUALISIERUNGS_FILTER } from "@/content.config";
 import { ZFL_EMAIL } from "@/config/constants";
 import IconOpenInFull from "~icons/ic/outline-open-in-full";
@@ -54,24 +55,7 @@ const visualisierungen = await Promise.all(
       <div class="-mb-16 flex flex-wrap items-center gap-8 pb-16">
         <span class="kern-label shrink-0">Filtern nach:</span>
         {VISUALISIERUNGS_FILTER.map((filter) => (
-          <button
-            class="h-32 shrink-0"
-            @click={`toggleFilterType('${filter}')`}
-          >
-            <span
-              class="kern-badge kern-badge--filter interactive"
-              x-bind:data-inactive={`filterType && filterType !== '${filter}'`}
-            >
-              <span
-                class="kern-icon kern-icon--check kern-icon--default"
-                aria-hidden="true"
-                x-show={`filterType === '${filter}'`}
-              />
-              <span class="kern-label kern-label--small kern-label--subtle">
-                {filter}
-              </span>
-            </span>
-          </button>
+          <FilterButton value={filter} class="kern-badge--filter" subtle />
         ))}
       </div>
     </div>
