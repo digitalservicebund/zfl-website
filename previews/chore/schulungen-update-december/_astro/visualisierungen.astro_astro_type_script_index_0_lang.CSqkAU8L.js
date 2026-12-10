@@ -1,0 +1,1 @@
+import{t as e}from"./module.esm.BHEiUazM.js";import{t}from"./filterBar.ClZT9192.js";document.addEventListener(`alpine:init`,()=>{e.data(`visualisierungenFilter`,t)});
