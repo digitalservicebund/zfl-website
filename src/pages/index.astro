@@ -12,11 +12,11 @@ import ansatzImg from "@/images/Ansatz.jpg";
 import stickyNotesImg from "@/images/sticky-notes.jpg";
 import {
   schulungen,
-  ueber_zahlenUndFakten,
   begleitungen,
   werkzeuge,
   ueber,
   bessereRechtsetzung,
+  werkzeuge_kiInDerRechtsetzung,
 } from "@/config/routes";
 import { mailto } from "@/utils/mailtoHelper";
 
@@ -116,23 +116,23 @@ export const frontmatter = {
           imageAlt="Symbolbild: Brainstorming"
         >
           <p>
+            <a href={werkzeuge_kiInDerRechtsetzung.path}>
+              KI in der Rechtsetzung
+            </a>
+            : Wie künstliche Intelligenz neue Möglichkeiten für die legistische
+            Arbeit eröffnet.
+          </p>
+          <p>
+            <a href={begleitungen.path}>Regelungsbegleitung</a>: Unser
+            interdisziplinäres Team hat bereits 12 Ministerien in über 30
+            Vorhaben unterstützt.
+          </p>
+          <p>
             <a href={DIGITALCHECK_URL.url} target="_blank">
               Neu beim Digitalcheck
             </a>
             : Navigation und Inhalte wurden zusammen mit Legistinnen und
             Legisten überarbeitet und verbessert.
-          </p>
-          <p>
-            <a href={`${schulungen.path}#downloads`}>
-              Schulungsmaterial herunterladen
-            </a>
-            : Die Unterlagen zu den Schulungsangeboten des ZfL stehen ab sofort
-            zum Download zur Verfügung.
-          </p>
-          <p>
-            <a href={ueber_zahlenUndFakten.path}>Das ZfL in Zahlen</a>: So
-            verändern unsere Unterstützungsangebote die Gesetzgebung in der
-            Praxis.
           </p>
         </KernCard>
         <KernCard title="Newsletter">
