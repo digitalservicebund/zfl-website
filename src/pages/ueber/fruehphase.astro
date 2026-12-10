@@ -1,5 +1,5 @@
 ---
-import { Image } from "astro:assets";
+import Image from "@/components/Image.astro";
 import Hero from "@/components/Hero.astro";
 import FilterButton from "@/components/FilterButton.astro";
 import KernCard from "@/components/KernCard.astro";
@@ -25,6 +25,7 @@ import begleitungImage from "@/images/sticky-notes.jpg";
 import schulungImage from "@/images/computer.jpg";
 import IconCheckCircle from "~icons/ic/baseline-check-circle";
 import { werkzeuge_ressourcen_flussdiagramme } from "@/config/routes";
+import { anleitungFokusgruppe202602_pdf } from "@/config/downloads";
 
 export const frontmatter = {
   title: "Bessere Rechtsetzung beginnt in der frühen Phase",
@@ -40,8 +41,9 @@ const anschlussPunkte = [
   "Leitungsvorlage",
 ];
 
+// Index = step number of the card it shows; index 0 shows all cards.
 const phasen = [
-  "Ich schaffe mir einen Überblick",
+  "Ich verschaffe mir einen Überblick",
   "Ich analysiere die Problematik",
   "Ich prüfe die angestrebte Wirkung",
   "Ich entwickle eine Lösung",
@@ -97,16 +99,19 @@ const phasen = [
         <Image
           src={ueberblickImg}
           alt="Schaubild Frühe Phase der Rechtsetzung mit drei Ebenen. Zeitpunkt: Eine Zeitleiste mit den Stationen Regelungsentwurf, Ressortabstimmung, Kabinettvorlage, Verabschiedung und Vollzug. Schritte: Im Zeitraum bis zum Regelungsentwurf liegen vier Arbeitsschritte nacheinander: Problem und aktuelle Umsetzung verstehen, Zielzustand definieren, Mit der Praxis sprechen und Lösungen entwickeln sowie Lösungen mit der aktuellen Umsetzung vergleichen. Kreisförmige Pfeile zwischen den letzten beiden Schritten zeigen, dass diese iterativ durchlaufen werden können. Methoden: Über alle Schritte hinweg begleiten zwei Methodenbereiche die Arbeit: Praxis und Umsetzung einbeziehen sowie Thematik, Abläufe und Lösungsansätze visualisieren."
-          widths={[640, 1212, 2424]}
+          width={1212}
           sizes="(min-width: 1248px) 1212px, 100vw"
+          zoom
         />
         <figcaption class="mt-16">
-          Methoden wie Visualisierungen und Interviews können in jedem
-          Arbeitsschritt eingesetzt werden.
+          Die Schritte der frühen Phase dienen als Orientierung und sind nicht
+          für jedes Vorhaben fest vorgegeben. Einige Schritte können wiederholt
+          durchlaufen werden, zum Beispiel, wenn aus Gesprächen mit der Praxis
+          neue Erkenntnisse hervorgehen.
         </figcaption>
       </figure>
 
-      <h3 class="mt-40">
+      <h3 class="mt-64">
         Die frühe Phase als Grundlage für das weitere Verfahren
       </h3>
       <p class="max-w-a11y">
@@ -159,84 +164,89 @@ const phasen = [
       </div>
 
       <div class="grid grid-cols-1 gap-32 md:grid-cols-2">
-        <KernCard
-          title="Problem, aktuelle Umsetzung und Bestandsrecht verstehen"
-          headingLevel={3}
-          subline="Sie analysieren die vorliegende Problemstellung, die bestehende Rechtslage, die aktuelle Umsetzung und wer betroffen ist. Dabei identifizieren Sie konkrete Hürden und mögliche Ursachen."
-        >
-          <div slot="pre-header" class="mb-16">
-            <StepNumber number={1} />
-          </div>
-          <div class="kern-body text-kern-text-muted-contextual">
-            <p>
-              <strong>Fokus:</strong> Vor der Formulierung einer Lösung den
-              Status quo, mögliche Umsetzungshindernisse sowie Adressatinnen und
-              Adressaten aus der Praxis erfassen.
-            </p>
-            <p class="links-inherit">
-              <strong>Hilfreiche Methoden: </strong>
-              <a href={werkzeuge_ressourcen_flussdiagramme.path}>
-                Prozessvisualisierung
-              </a>
-              ,{" "}
-              <a href={`${werkzeuge_ressourcen.path}#problemanalyse`}>
-                Problemanalyse
-              </a>
-              , Bestandsrecht prüfen,{" "}
-              <a href={werkzeuge_ressourcen_itSysteme.path}>
-                IT-Systeme erfassen
-              </a>
-              , Stakeholder-Mapping
-            </p>
-          </div>
-        </KernCard>
+        <div class="grid" x-show="showStep(1)">
+          <KernCard
+            title="Problem, aktuelle Umsetzung und Bestandsrecht verstehen"
+            headingLevel={3}
+            subline="Sie analysieren die vorliegende Problemstellung, die bestehende Rechtslage, die aktuelle Umsetzung und wer betroffen ist. Dabei identifizieren Sie konkrete Hürden und mögliche Ursachen."
+            size="large"
+          >
+            <div slot="pre-header" class="mb-16">
+              <StepNumber number={1} />
+            </div>
+            <div class="kern-body text-kern-text-muted-contextual">
+              <p>
+                <strong>Fokus:</strong> Vor der Formulierung einer Lösung den
+                Status quo, mögliche Umsetzungshindernisse sowie Adressatinnen
+                und Adressaten aus der Praxis erfassen.
+              </p>
+              <p class="links-inherit">
+                <strong>Hilfreiche Methoden: </strong>
+                <a href={werkzeuge_ressourcen_flussdiagramme.path}>
+                  Prozessvisualisierung
+                </a>
+                ,{" "}
+                <a href={`${werkzeuge_ressourcen.path}#problemanalyse`}>
+                  Problemanalyse
+                </a>
+                , Bestandsrecht prüfen,{" "}
+                <a href={werkzeuge_ressourcen_itSysteme.path}>
+                  IT-Systeme erfassen
+                </a>
+                , Stakeholder-Mapping
+              </p>
+            </div>
+          </KernCard>
+        </div>
 
-        <KernCard
-          title="Zielzustand definieren"
-          headingLevel={3}
-          subline="Sie beschreiben, welche Veränderung Ihr Vorhaben in der Praxis bewirken soll. Zudem legen Sie Indikatoren fest, die zeigen, ob die angestrebte Wirkung eintritt."
-        >
-          <div slot="pre-header" class="mb-16">
-            <StepNumber number={2} />
-          </div>
-          <div class="kern-body text-kern-text-muted-contextual">
-            <p>
-              <strong>Fokus:</strong> Den Zustand, der nach der Umsetzung der
-              Regelung erreicht werden soll, unabhängig von einer konkreten
-              Lösung definieren und offen für unterschiedliche Lösungswege
-              bleiben.
-            </p>
-            <p>
-              <strong>Hilfreiche Methoden: </strong>Wirkungsmodell,
-              Wirkungskette, SMART-Kriterien
-            </p>
-          </div>
-        </KernCard>
+        <div class="grid" x-show="showStep(2)">
+          <KernCard
+            title="Zielzustand definieren"
+            headingLevel={3}
+            subline="Sie beschreiben, welche Veränderung Ihr Vorhaben in der Praxis bewirken soll. Zudem legen Sie Indikatoren fest, die zeigen, ob die angestrebte Wirkung eintritt."
+            size="large"
+          >
+            <div slot="pre-header" class="mb-16">
+              <StepNumber number={2} />
+            </div>
+            <div class="kern-body text-kern-text-muted-contextual">
+              <p>
+                <strong>Fokus:</strong> Den Zustand, der nach der Umsetzung der
+                Regelung erreicht werden soll, unabhängig von einer konkreten
+                Lösung definieren und offen für unterschiedliche Lösungswege
+                bleiben.
+              </p>
+            </div>
+          </KernCard>
+        </div>
 
-        <KernCard
-          title="Lösungsansätze mit der Praxis entwickeln und prüfen"
-          headingLevel={3}
-          subline="Sie beziehen Perspektiven von Adressatinnen und Adressaten aus der Praxis sowie der Verwaltung ein und entwickeln Lösungsansätze basierend auf den Erkenntnissen."
-        >
-          <div slot="pre-header" class="mb-16">
-            <StepNumber number={3} />
-          </div>
-          <div class="kern-body text-kern-text-muted-contextual">
-            <p>
-              <strong>Fokus:</strong> Bedürfnisse und Anregungen aus der Praxis
-              in die Regelung miteinfließen lassen und die Umsetzbarkeit im
-              späteren Vollzug frühzeitig berücksichtigen.
-            </p>
-            <!-- prettier-ignore -->
-            <p class="links-inherit">
+        <div class="grid" x-show="showStep(3)">
+          <KernCard
+            title="Lösungsansätze mit der Praxis entwickeln und prüfen"
+            headingLevel={3}
+            subline="Sie beziehen Perspektiven aus der Praxis und Verwaltung ein und entwickeln Lösungsansätze. Dabei prüfen Sie, ob die angestrebte Wirkung erzielt wird, und nehmen bei Bedarf Anpassungen vor."
+            size="large"
+          >
+            <div slot="pre-header" class="mb-16">
+              <StepNumber number={3} />
+            </div>
+            <div class="kern-body text-kern-text-muted-contextual">
+              <p>
+                <strong>Fokus:</strong> Bedürfnisse und Anregungen aus der
+                Praxis in die Regelung miteinfließen lassen und die
+                Umsetzbarkeit im späteren Vollzug frühzeitig berücksichtigen.
+              </p>
+              <!-- prettier-ignore -->
+              <p class="links-inherit">
                 <strong>Hilfreiche Methoden: </strong>
                 <a href={werkzeuge_ressourcen_interviewleitfaden.path}>Interviews</a>,{" "}
-                <a href={}>Fokusgruppen</a>,{" "}
+                <a href={anleitungFokusgruppe202602_pdf.path}>Fokusgruppen</a>,{" "}
                 <a href={werkzeuge_ressourcen_flussdiagramme.path}>Prozessvisualisierung</a>,{" "}
                 Handlungsalternativen vergleichen
               </p>
-          </div>
-        </KernCard>
+            </div>
+          </KernCard>
+        </div>
       </div>
     </section>
 
@@ -363,6 +373,11 @@ const phasen = [
   document.addEventListener("alpine:init", () => {
     Alpine.data("fruehphaseFilter", (phasen: string[]) => ({
       ...multiFilterBarData(),
+
+      /** Shows card `step` if its phase or the overview (index 0) is selected. */
+      showStep(step: number) {
+        return this.matchesFilter([phasen[0], phasen[step]]);
+      },
 
       init() {
         this.selectedFilters = loadSelection(phasen);
