@@ -167,6 +167,16 @@ export const ueber_daranArbeitenWir = {
   navOrder: 1,
 } as const;
 
+export const ueber_fruehphase = {
+  key: "ueber_fruehphase",
+  path: "/ueber/fruehphase",
+  title: "Bessere Rechtsetzung beginnt in der frühen Phase",
+  parent: ueber,
+  sitemap: true,
+  isStagingOnly: true,
+  navLabel: "Die neue Frühphase 2.0",
+} as const;
+
 export const ueber_neueFruehphase = {
   key: "ueber_neueFruehphase",
   path: "/ueber/neue-fruehphase",
@@ -387,6 +397,7 @@ export const allRoutes = [
   ueber,
   ueber_aktuelleMeldungen,
   ueber_daranArbeitenWir,
+  ueber_fruehphase,
   ueber_neueFruehphase,
   ueber_zahlenUndFakten,
   werkzeuge,

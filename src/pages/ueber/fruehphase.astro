@@ -1,0 +1,379 @@
+---
+import { Image } from "astro:assets";
+import Hero from "@/components/Hero.astro";
+import FilterButton from "@/components/FilterButton.astro";
+import KernCard from "@/components/KernCard.astro";
+import StepNumber from "@/components/StepNumber.astro";
+import Layout from "@/layouts/Layout.astro";
+import {
+  ZFL_EMAIL,
+  ZFL_EMAIL_REGBEG,
+  ZFL_EMAIL_SCHULUNG,
+  ZFL_PHONE,
+  ZFL_PHONE_REGBEG,
+} from "@/config/constants";
+import {
+  begleitungen,
+  schulungen,
+  werkzeuge_ressourcen,
+  werkzeuge_ressourcen_interviewleitfaden,
+  werkzeuge_ressourcen_itSysteme,
+} from "@/config/routes";
+import ueberblickImg from "@/images/fruehphase-ueberblick.png";
+import allgemeinImage from "@/images/Trainings.jpg";
+import begleitungImage from "@/images/sticky-notes.jpg";
+import schulungImage from "@/images/computer.jpg";
+import IconCheckCircle from "~icons/ic/baseline-check-circle";
+import { werkzeuge_ressourcen_flussdiagramme } from "@/config/routes";
+
+export const frontmatter = {
+  title: "Bessere Rechtsetzung beginnt in der frühen Phase",
+  navLabel: "Die neue Frühphase 2.0",
+  sitemap: true,
+  isStagingOnly: true,
+};
+
+const anschlussPunkte = [
+  "Prüfungen (z. B. Digitalcheck)",
+  "Gesetzesbegründung",
+  "Vorblatt",
+  "Leitungsvorlage",
+];
+
+const phasen = [
+  "Ich schaffe mir einen Überblick",
+  "Ich analysiere die Problematik",
+  "Ich prüfe die angestrebte Wirkung",
+  "Ich entwickle eine Lösung",
+];
+---
+
+<Layout title={frontmatter.title}>
+  <main class="breakout-grid" id="main">
+    <Hero level="sub">
+      <h1 class="max-w-a11y">{frontmatter.title}</h1>
+      <p class="max-w-a11y">
+        Bevor der erste Paragraf geschrieben ist, legen Legistinnen und Legisten
+        in der frühen Phase die entscheidenden Grundlagen für wirksame
+        Regelungen.
+      </p>
+      <p class="max-w-a11y">
+        Auf dieser Seite erfahren Sie, mit welchen Methoden Sie Vorhaben
+        strukturiert planen, Perspektiven aus der Praxis früh einbeziehen und
+        Lösungen wirksam gestalten.
+      </p>
+    </Hero>
+
+    <section class="grid grid-cols-1 gap-x-32 lg:grid-cols-[auto_1fr]">
+      <h2>Ein guter Start für Ihr Vorhaben</h2>
+      <div>
+        <p>
+          Die legistische Arbeit ist geprägt von komplexen Vorgaben und knappen
+          Fristen. Bevor der erste Regelungsentwurf entsteht, gibt es viel zu
+          beachten:
+        </p>
+        <p>
+          Welches Problem soll gelöst werden, was ist die bestehende Rechtslage
+          und wie lässt sich die entwickelte Lösung in der Praxis umsetzen?
+        </p>
+        <p>
+          Wenn Sie die frühe Phase systematisch angehen, schaffen Sie eine
+          solide Arbeitsgrundlage für Ihr Vorhaben. Das Zentrum für Legistik
+          stellt Ihnen dafür eine Übersicht der zentralen Schritte sowie
+          hilfreiche Methoden zur Verfügung.
+        </p>
+      </div>
+    </section>
+
+    <section>
+      <h2>Die frühe Phase im Überblick</h2>
+      <p class="max-w-a11y">
+        Die frühe Phase umfasst den Zeitraum zwischen dem Regelungsauftrag und
+        dem Referentenentwurf. Diese Übersicht zeigt die zentralen
+        Arbeitsschritte sowie Methoden, die Sie flexibel in Ihrem Vorhaben
+        einsetzen können.
+      </p>
+      <figure class="mt-32">
+        <Image
+          src={ueberblickImg}
+          alt="Schaubild Frühe Phase der Rechtsetzung mit drei Ebenen. Zeitpunkt: Eine Zeitleiste mit den Stationen Regelungsentwurf, Ressortabstimmung, Kabinettvorlage, Verabschiedung und Vollzug. Schritte: Im Zeitraum bis zum Regelungsentwurf liegen vier Arbeitsschritte nacheinander: Problem und aktuelle Umsetzung verstehen, Zielzustand definieren, Mit der Praxis sprechen und Lösungen entwickeln sowie Lösungen mit der aktuellen Umsetzung vergleichen. Kreisförmige Pfeile zwischen den letzten beiden Schritten zeigen, dass diese iterativ durchlaufen werden können. Methoden: Über alle Schritte hinweg begleiten zwei Methodenbereiche die Arbeit: Praxis und Umsetzung einbeziehen sowie Thematik, Abläufe und Lösungsansätze visualisieren."
+          widths={[640, 1212, 2424]}
+          sizes="(min-width: 1248px) 1212px, 100vw"
+        />
+        <figcaption class="mt-16">
+          Methoden wie Visualisierungen und Interviews können in jedem
+          Arbeitsschritt eingesetzt werden.
+        </figcaption>
+      </figure>
+
+      <h3 class="mt-40">
+        Die frühe Phase als Grundlage für das weitere Verfahren
+      </h3>
+      <p class="max-w-a11y">
+        Die Ergebnisse aus der frühen Phase dienen als Basis für die weiteren
+        formalen Anforderungen wie das Vorblatt und den Digitalcheck. So können
+        Sie direkt an Ihre Vorarbeit anknüpfen, statt Informationen erneut
+        zusammenzutragen.
+      </p>
+      <ul class="mt-32 flex list-none flex-wrap gap-x-32 gap-y-8 pl-0 list-unstyled">
+        {anschlussPunkte.map((filter) => (
+          <li class="m-0 flex items-center gap-8">
+            <IconCheckCircle
+              class="text-cosmic-blue-base size-24 shrink-0"
+              aria-hidden="true"
+            />
+            {filter}
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section
+      x-data={`fruehphaseFilter(${JSON.stringify(phasen)})`}
+      class="breakout bg-surface-default gap-y-32 *:my-0"
+    >
+      <h2>So entwickeln Sie praxistaugliche Lösungen</h2>
+      <p class="max-w-a11y">
+        Die folgenden Schritte bieten eine Struktur und zeigen, welche Aspekte
+        Sie bei der Erarbeitung besonders berücksichtigen sollten. Die
+        Reihenfolge kann je nach Stand und Anforderung des Vorhabens abweichen.
+      </p>
+      <div>
+        <h3 id="phase-filter-heading">Wo stehen Sie gerade?</h3>
+        <p
+          id="phase-filter-hint"
+          class="text-kern-text-muted-contextual text-base"
+        >
+          Mehrfachauswahl möglich.
+        </p>
+        <div
+          role="group"
+          aria-labelledby="phase-filter-heading"
+          aria-describedby="phase-filter-hint"
+          class="mt-8 flex flex-wrap gap-8"
+        >
+          {phasen.map((phase) => (
+            <FilterButton value={phase} class="kern-badge--filter" />
+          ))}
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 gap-32 md:grid-cols-2">
+        <KernCard
+          title="Problem, aktuelle Umsetzung und Bestandsrecht verstehen"
+          headingLevel={3}
+          subline="Sie analysieren die vorliegende Problemstellung, die bestehende Rechtslage, die aktuelle Umsetzung und wer betroffen ist. Dabei identifizieren Sie konkrete Hürden und mögliche Ursachen."
+        >
+          <div slot="pre-header" class="mb-16">
+            <StepNumber number={1} />
+          </div>
+          <div class="kern-body text-kern-text-muted-contextual">
+            <p>
+              <strong>Fokus:</strong> Vor der Formulierung einer Lösung den
+              Status quo, mögliche Umsetzungshindernisse sowie Adressatinnen und
+              Adressaten aus der Praxis erfassen.
+            </p>
+            <p class="links-inherit">
+              <strong>Hilfreiche Methoden: </strong>
+              <a href={werkzeuge_ressourcen_flussdiagramme.path}>
+                Prozessvisualisierung
+              </a>
+              ,{" "}
+              <a href={`${werkzeuge_ressourcen.path}#problemanalyse`}>
+                Problemanalyse
+              </a>
+              , Bestandsrecht prüfen,{" "}
+              <a href={werkzeuge_ressourcen_itSysteme.path}>
+                IT-Systeme erfassen
+              </a>
+              , Stakeholder-Mapping
+            </p>
+          </div>
+        </KernCard>
+
+        <KernCard
+          title="Zielzustand definieren"
+          headingLevel={3}
+          subline="Sie beschreiben, welche Veränderung Ihr Vorhaben in der Praxis bewirken soll. Zudem legen Sie Indikatoren fest, die zeigen, ob die angestrebte Wirkung eintritt."
+        >
+          <div slot="pre-header" class="mb-16">
+            <StepNumber number={2} />
+          </div>
+          <div class="kern-body text-kern-text-muted-contextual">
+            <p>
+              <strong>Fokus:</strong> Den Zustand, der nach der Umsetzung der
+              Regelung erreicht werden soll, unabhängig von einer konkreten
+              Lösung definieren und offen für unterschiedliche Lösungswege
+              bleiben.
+            </p>
+            <p>
+              <strong>Hilfreiche Methoden: </strong>Wirkungsmodell,
+              Wirkungskette, SMART-Kriterien
+            </p>
+          </div>
+        </KernCard>
+
+        <KernCard
+          title="Lösungsansätze mit der Praxis entwickeln und prüfen"
+          headingLevel={3}
+          subline="Sie beziehen Perspektiven von Adressatinnen und Adressaten aus der Praxis sowie der Verwaltung ein und entwickeln Lösungsansätze basierend auf den Erkenntnissen."
+        >
+          <div slot="pre-header" class="mb-16">
+            <StepNumber number={3} />
+          </div>
+          <div class="kern-body text-kern-text-muted-contextual">
+            <p>
+              <strong>Fokus:</strong> Bedürfnisse und Anregungen aus der Praxis
+              in die Regelung miteinfließen lassen und die Umsetzbarkeit im
+              späteren Vollzug frühzeitig berücksichtigen.
+            </p>
+            <!-- prettier-ignore -->
+            <p class="links-inherit">
+                <strong>Hilfreiche Methoden: </strong>
+                <a href={werkzeuge_ressourcen_interviewleitfaden.path}>Interviews</a>,{" "}
+                <a href={}>Fokusgruppen</a>,{" "}
+                <a href={werkzeuge_ressourcen_flussdiagramme.path}>Prozessvisualisierung</a>,{" "}
+                Handlungsalternativen vergleichen
+              </p>
+          </div>
+        </KernCard>
+      </div>
+    </section>
+
+    <section>
+      <h2>Unterstützung durch das Zentrum für Legistik</h2>
+      <p class="max-w-a11y">
+        Das Zentrum für Legistik stellt Ihnen verschiedene
+        Unterstützungsangebote für Ihre legistische Arbeit zur Verfügung.
+      </p>
+      <div class="mt-md gap-md grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3">
+        <KernCard
+          title="Allgemeine Anfragen"
+          headingLevel={3}
+          image={allgemeinImage}
+          imageAlt="Symbolbild: Erstellung eines Flussdiagrams"
+        >
+          <p class="kern-body">
+            Sie haben Fragen zu unseren methodischen Ansätzen oder möchten mehr
+            über die Arbeit des Zentrum für Legistik erfahren? Wir helfen Ihnen
+            gerne weiter.
+          </p>
+          <p class="kern-body">
+            <strong>E-Mail: </strong>
+            <a href={ZFL_EMAIL.url}>{ZFL_EMAIL.display}</a>
+          </p>
+          <p class="kern-body">
+            <strong>Tel.: </strong>
+            <a href={ZFL_PHONE.url}>{ZFL_PHONE.display}</a>
+          </p>
+        </KernCard>
+        <KernCard
+          title="Regelungsbegleitung"
+          headingLevel={3}
+          image={begleitungImage}
+          imageAlt="Symbolbild: Brainstorming"
+        >
+          <p class="kern-body">
+            Sie planen ein konkretes Regelungsvorhaben und wünschen sich eine
+            methodische Begleitung? Kontaktieren Sie unser Team und erfahren Sie
+            mehr.
+          </p>
+          <p class="kern-body">
+            <strong>E-Mail: </strong>
+            <a href={ZFL_EMAIL_REGBEG.url}>{ZFL_EMAIL_REGBEG.display}</a>
+          </p>
+          <p class="kern-body">
+            <strong>Tel.: </strong>
+            <a href={ZFL_PHONE_REGBEG.url}>{ZFL_PHONE_REGBEG.display}</a> (Mo–Fr
+            9–15 Uhr)
+          </p>
+          <a
+            slot="footer"
+            href={begleitungen.path}
+            class="kern-btn kern-btn--primary kern-btn--block"
+          >
+            <span class="kern-label">Zur Regelungsbegleitung</span>
+          </a>
+        </KernCard>
+        <KernCard
+          title="Schulungen"
+          headingLevel={3}
+          image={schulungImage}
+          imageAlt="Symboldbild: Ein Laptop zeigt die fünf Prinzipien des Digitalchecks"
+        >
+          <p class="kern-body">
+            In unseren Schulungen lernen Sie Methoden und Werkzeuge für Ihre
+            Regelungsarbeit kennen. Informieren Sie sich über das Angebot und
+            anstehende Termine.
+          </p>
+          <p class="kern-body">
+            <strong>E-Mail: </strong>
+            <a href={ZFL_EMAIL_SCHULUNG.url}>{ZFL_EMAIL_SCHULUNG.display}</a>
+          </p>
+          <p class="kern-body">
+            <strong>Tel.: </strong>
+            <a href={ZFL_PHONE.url}>{ZFL_PHONE.display}</a>
+          </p>
+          <a
+            slot="footer"
+            href={schulungen.path}
+            class="kern-btn kern-btn--primary kern-btn--block"
+          >
+            <span class="kern-label">Zu den Schulungen</span>
+          </a>
+        </KernCard>
+      </div>
+    </section>
+
+    <section class="bg-cosmic-blue-base breakout text-white">
+      <h2>Haben Sie Fragen oder Anmerkungen?</h2>
+      <p class="max-w-a11y">
+        Wir freuen uns, unser Angebot gemeinsam mit Ihnen zu gestalten.
+        Kontaktieren Sie uns unter{" "}
+        <a href={ZFL_PHONE.url}>{ZFL_PHONE.display}</a> oder per E-Mail an{" "}
+        <a href={ZFL_EMAIL.url}>{ZFL_EMAIL.display}</a>.
+      </p>
+    </section>
+  </main>
+</Layout>
+
+<script>
+  import Alpine from "alpinejs";
+  import { multiFilterBarData } from "@/utils/filterBar";
+
+  const STORAGE_KEY = "fruephasen_filter";
+
+  /** Restores the saved selection, dropping phases that no longer exist. */
+  function loadSelection(phasen: string[]): string[] {
+    try {
+      const stored: unknown = JSON.parse(
+        localStorage.getItem(STORAGE_KEY) ?? "[]",
+      );
+      return Array.isArray(stored)
+        ? stored.filter(
+            (v): v is string => typeof v === "string" && phasen.includes(v),
+          )
+        : [];
+    } catch {
+      // storage unavailable (e.g. private mode) or corrupt value
+      return [];
+    }
+  }
+
+  document.addEventListener("alpine:init", () => {
+    Alpine.data("fruehphaseFilter", (phasen: string[]) => ({
+      ...multiFilterBarData(),
+
+      init() {
+        this.selectedFilters = loadSelection(phasen);
+        this.$watch("selectedFilters", (value: string[]) => {
+          try {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(value));
+          } catch {
+            // storage unavailable: the filter still works, it isn't remembered
+          }
+        });
+      },
+    }));
+  });
+</script>

@@ -280,4 +280,5 @@ allowed_patterns:
   - Passt
   - passend
   - Passage
+  - STORAGE_KEY
 version: "1.0"

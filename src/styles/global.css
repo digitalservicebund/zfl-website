@@ -125,6 +125,11 @@
 
   a:not(.link-unstyled, .kern-btn) {
     @apply text-link;
+
+    &.text-link--inherit,
+    .links-inherit & {
+      @apply text-inherit visited:text-inherit;
+    }
   }
 
   a[href^="tel:"] {
