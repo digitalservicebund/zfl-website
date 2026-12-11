@@ -76,10 +76,6 @@ fileignoreconfig:
       - key
   - filename: public/downloads/Anleitung-Fokusgruppe-2026-02.pdf
     checksum: f08773ef81ca157bc1a379c5386e260c4eaf58732c8dde14699940e4e54987fb
-  - filename: "*.jpg"
-    checksum: be575fbd00cc04575751289146248f1e64acd5144c5d5ac2e66ec4b48717d50e
-  - filename: "*.png"
-    checksum: 3ccb9ca2266cb266a3071392a5d3fb1a2207b998aec5a34b8933806b7c0a7488
   - filename: src/components/global/AccordionMenu.test.ts
     allowed_patterns:
       - key
