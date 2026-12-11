@@ -8,6 +8,7 @@ import firaSansRegularUrl from "@kern-ux/native/dist/fonts/fira-sans/FiraSans-Re
 import { SEO } from "astro-seo";
 import "@/styles/global.css";
 import ogImage from "@/images/og-image.png?url";
+import Survey from "@/components/survey/Survey.astro";
 
 /**
  * Document shell (head, fonts, SEO, analytics) without any page chrome.
@@ -83,5 +84,6 @@ const defaultDescription =
   <body class="relative">
     <slot />
     {addPostHog && <Posthog />}
+    <Survey class="survey" />
   </body>
 </html>

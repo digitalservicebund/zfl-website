@@ -1,0 +1,133 @@
+---
+import { tv } from "@/utils/tv";
+
+/**
+ * Custom UI for PostHog surveys of type "api". The survey definition comes
+ * from PostHog at runtime (see `surveyClient.ts`); the Alpine component in
+ * `surveyComponent.ts` renders its questions one at a time and reports
+ * `survey shown`/`sent`/`dismissed` events in the same shape as PostHog's own
+ * survey UI.
+ *
+ * Supports `single_choice`, `multiple_choice` (incl. open choice and shuffled
+ * options) and `open` questions. Surveys containing other question types are
+ * not shown.
+ */
+interface Props {
+  class?: string;
+}
+
+const styles = tv({
+  base: "fixed right-16 bottom-16 left-16 z-50 max-h-[calc(100dvh-32px)] overflow-y-auto rounded-sm bg-white p-24 shadow-lg sm:left-auto sm:w-400",
+});
+
+const { class: className } = Astro.props;
+---
+
+<section
+  x-data="survey"
+  x-show="open"
+  x-cloak
+  class={styles({ className })}
+  aria-labelledby="survey-question"
+>
+  <template x-if="survey">
+    <form novalidate @submit.prevent="submit()">
+      <div class="mb-16 flex items-start justify-between gap-16">
+        <p class="kern-label kern-label--small" x-text="progress"></p>
+        <button
+          type="button"
+          class="kern-btn kern-btn--tertiary kern-btn--only-icon -mt-8 -mr-8"
+          @click="dismiss()"
+        >
+          <span class="kern-icon kern-icon--close" aria-hidden="true"></span>
+          <span class="kern-label kern-sr-only">Umfrage schließen</span>
+        </button>
+      </div>
+
+      <fieldset class="kern-fieldset" aria-describedby="survey-error">
+        <legend
+          id="survey-question"
+          class="kern-title"
+          x-text="question.question"
+        ></legend>
+        <div
+          class="kern-hint"
+          x-show="question.description"
+          x-text="question.description"
+        ></div>
+
+        <div class="kern-fieldset__body" x-ref="answers">
+          <template x-for="(choice, i) in choices" :key="`${index}-${choice}`">
+            <div>
+              <div class="kern-form-check">
+                <input
+                  :type="isSingle ? 'radio' : 'checkbox'"
+                  :class="isSingle ? 'kern-form-check__radio' : 'kern-form-check__checkbox'"
+                  :id="`survey-q${index}-c${i}`"
+                  :name="`survey-q${index}`"
+                  :value="choice"
+                  x-model="selected"
+                />
+                <label
+                  class="kern-label"
+                  :for="`survey-q${index}-c${i}`"
+                  x-text="choice"
+                ></label>
+              </div>
+              <template x-if="isOpenChoice(choice) && isSelected(choice)">
+                <div class="kern-form-input">
+                  <label
+                    class="kern-label kern-sr-only"
+                    :for="`survey-q${index}-open`"
+                    x-text="`${choice}: bitte angeben`"
+                  ></label>
+                  <textarea
+                    class="kern-form-input__input"
+                    rows="3"
+                    :id="`survey-q${index}-open`"
+                    x-model="openText"
+                  ></textarea>
+                </div>
+              </template>
+            </div>
+          </template>
+
+          <template x-if="!isChoice">
+            <div class="kern-form-input">
+              <label
+                class="kern-label kern-sr-only"
+                :for="`survey-q${index}-text`"
+              >
+                Ihre Antwort
+              </label>
+              <textarea
+                class="kern-form-input__input"
+                rows="3"
+                :id="`survey-q${index}-text`"
+                x-model="text"
+              ></textarea>
+            </div>
+          </template>
+        </div>
+
+        <p id="survey-error" class="kern-error" role="alert" x-show="showError">
+          <span class="kern-icon kern-icon--danger" aria-hidden="true"></span>
+          <span class="kern-body">Bitte beantworten Sie die Frage.</span>
+        </p>
+      </fieldset>
+
+      <button type="submit" class="kern-btn kern-btn--primary mt-24">
+        <span class="kern-label" x-text="buttonText"></span>
+      </button>
+    </form>
+  </template>
+</section>
+
+<script>
+  import Alpine from "alpinejs";
+  import { surveyData } from "./surveyComponent";
+
+  document.addEventListener("alpine:init", () => {
+    Alpine.data("survey", surveyData);
+  });
+</script>

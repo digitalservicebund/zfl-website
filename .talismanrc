@@ -135,6 +135,9 @@ fileignoreconfig:
   - filename: src/pages/werkzeuge/ressourcen/flussdiagramme.astro
     allowed_patterns:
       - "Falls Sie noch keine Legende haben, erstellen Sie eine."
+  - filename: src/components/survey/survey.ts
+    allowed_patterns:
+      - storageKey
   - filename: src/content/visualisierung/ablauf-eines-online-verfahrens.md
     checksum: 3932230805182a9e132fbb7ec41ef5dc7447f98c77fef3d5faf7460ca1e97c2a
   - filename: src/content/visualisierung/uebersicht-verantwortlicher-akteure.md
