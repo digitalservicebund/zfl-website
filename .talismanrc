@@ -219,7 +219,6 @@ fileignoreconfig:
     checksum: 8857e3f7850ad8216835bcdd5f647084f4977f632592498cc19bed0a8c1b654c
   - filename: src/images/recht-besser-gemacht.jpg
     checksum: 8d5bedd11c915ed393d4eaa90ee33b3aca5ecd5228169c1370a0c76184ebdcf8
-  # KI-Prototypen (src/pages/werkzeuge/ki-prototypen): generated data and Alpine x-for bindings
   - filename: public/data/laws.json
     checksum: 82b2af876b8427fc26fb11d0d3c7e2b34759d8c366b2691e53b1cb74e2c08813
   - filename: public/data/obligations/Pflichten_LLM_*.csv
