@@ -48,6 +48,9 @@ const phasen = [
   "Ich prüfe die angestrebte Wirkung",
   "Ich entwickle eine Lösung",
 ];
+
+// Number of step cards below; used for the screen reader status message.
+const anzahlSchritte = 3;
 ---
 
 <Layout title={frontmatter.title}>
@@ -66,7 +69,7 @@ const phasen = [
       </p>
     </Hero>
 
-    <section class="grid grid-cols-1 gap-x-32 lg:grid-cols-[auto_1fr]">
+    <section class="grid grid-cols-1 gap-x-32 lg:grid-cols-[1fr_2fr]">
       <h2>Ein guter Start für Ihr Vorhaben</h2>
       <div>
         <p>
@@ -134,7 +137,7 @@ const phasen = [
     </section>
 
     <section
-      x-data={`fruehphaseFilter(${JSON.stringify(phasen)})`}
+      x-data={`fruehphaseFilter(${JSON.stringify(phasen)}, ${anzahlSchritte})`}
       class="breakout bg-surface-default gap-y-32 *:my-0"
     >
       <h2>So entwickeln Sie praxistaugliche Lösungen</h2>
@@ -153,18 +156,21 @@ const phasen = [
         </p>
         <div
           role="group"
-          aria-labelledby="phase-filter-heading"
-          aria-describedby="phase-filter-hint"
+          aria-labelledby="phase-filter-heading phase-filter-hint"
           class="mt-8 flex flex-wrap gap-8"
         >
           {phasen.map((phase) => (
-            <FilterButton value={phase} class="kern-badge--filter" />
+            <FilterButton value={phase} class="kern-badge--filter" subtle />
           ))}
         </div>
+        <p class="sr-only" role="status" x-text="statusText()"></p>
       </div>
 
-      <div class="grid grid-cols-1 gap-32 md:grid-cols-2">
-        <div class="grid" x-show="showStep(1)">
+      <div class="grid grid-cols-1 gap-32 xl:grid-cols-2">
+        <div
+          class="grid transition-opacity"
+          :class="{ 'opacity-60': !showStep(1) }"
+        >
           <KernCard
             title="Problem, aktuelle Umsetzung und Bestandsrecht verstehen"
             headingLevel={3}
@@ -199,7 +205,10 @@ const phasen = [
           </KernCard>
         </div>
 
-        <div class="grid" x-show="showStep(2)">
+        <div
+          class="grid transition-opacity"
+          :class="{ 'opacity-60': !showStep(2) }"
+        >
           <KernCard
             title="Zielzustand definieren"
             headingLevel={3}
@@ -220,7 +229,10 @@ const phasen = [
           </KernCard>
         </div>
 
-        <div class="grid" x-show="showStep(3)">
+        <div
+          class="grid transition-opacity"
+          :class="{ 'opacity-60': !showStep(3) }"
+        >
           <KernCard
             title="Lösungsansätze mit der Praxis entwickeln und prüfen"
             headingLevel={3}
@@ -371,24 +383,65 @@ const phasen = [
   }
 
   document.addEventListener("alpine:init", () => {
-    Alpine.data("fruehphaseFilter", (phasen: string[]) => ({
-      ...multiFilterBarData(),
+    Alpine.data(
+      "fruehphaseFilter",
+      (phasen: string[], anzahlSchritte: number) => ({
+        ...multiFilterBarData(),
 
-      /** Shows card `step` if its phase or the overview (index 0) is selected. */
-      showStep(step: number) {
-        return this.matchesFilter([phasen[0], phasen[step]]);
-      },
+        /** Shows card `step` if its phase or the overview (index 0) is selected. */
+        showStep(step: number) {
+          return this.matchesFilter([phasen[0], phasen[step]]);
+        },
 
-      init() {
-        this.selectedFilters = loadSelection(phasen);
-        this.$watch("selectedFilters", (value: string[]) => {
-          try {
-            localStorage.setItem(STORAGE_KEY, JSON.stringify(value));
-          } catch {
-            // storage unavailable: the filter still works, it isn't remembered
+        /**
+         * Announces how many filters are selected and which step cards match
+         * (dimming is visual only).
+         */
+        statusText() {
+          const anzahl = this.selectedFilters.length;
+          const auswahl =
+            anzahl === 0
+              ? "Kein Filter ausgewählt."
+              : `${anzahl} Filter ausgewählt.`;
+          return `${auswahl} ${this.matchingCardsText()}`;
+        },
+
+        /** Describes which step cards match the current selection. */
+        matchingCardsText() {
+          if (this.selectedFilters.length === 0) {
+            return "Alle Schritte werden angezeigt.";
           }
-        });
-      },
-    }));
+          const passend = Array.from(
+            { length: anzahlSchritte },
+            (_, i) => i + 1,
+          )
+            .filter((step) => this.showStep(step))
+            .map(String);
+          if (passend.length === 0) {
+            return "Keiner der Schritte passt zu Ihrer Auswahl.";
+          }
+          if (passend.length === anzahlSchritte) {
+            return "Alle Schritte passen zu Ihrer Auswahl.";
+          }
+          const liste = new Intl.ListFormat("de", {
+            type: "conjunction",
+          }).format(passend);
+          return passend.length === 1
+            ? `Schritt ${liste} passt zu Ihrer Auswahl.`
+            : `Schritte ${liste} passen zu Ihrer Auswahl.`;
+        },
+
+        init() {
+          this.selectedFilters = loadSelection(phasen);
+          this.$watch("selectedFilters", (value: string[]) => {
+            try {
+              localStorage.setItem(STORAGE_KEY, JSON.stringify(value));
+            } catch {
+              // storage unavailable: the filter still works, it isn't remembered
+            }
+          });
+        },
+      }),
+    );
   });
 </script>
