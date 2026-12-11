@@ -54,7 +54,7 @@
     "pagefind": "^1.6.0",
     "posthog-js": "^1.457.11",
     "sharp": "^0.35.6",
-    "svelte": "^5.59.2",
+    "svelte": "^5.60.2",
     "tailwind-merge": "^3.7.3",
     "tailwind-variants": "^4.1.0",
     "tailwindcss": "^4.3.5",
