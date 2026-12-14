@@ -133,8 +133,8 @@
     </form>
     <div role="group" aria-label="Filter" class="flex flex-wrap gap-16">
       <FilterPill
-        label="Verfahrensart"
-        allLabel="Alle Verfahrensarten"
+        label="Kategorie"
+        allLabel="Alle Kategorien"
         options={allPatterns}
         bind:value={() => pattern, setPattern}
       />
