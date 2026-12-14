@@ -693,6 +693,21 @@ export const frontmatter = {
       </div>
 
       <div class="space-y-32">
+        <p class="variant-label kern-label">mit Preline-Slot</p>
+        <KernCard
+          title="Karte mit eigener Preline"
+          body="Der preline-Slot erlaubt eigenes Markup statt des preline-Props, z. B. für abweichendes Styling oder Alpine-Attribute."
+        >
+          <p
+            slot="preline"
+            class="text-cosmic-blue-base mb-8 text-lg/24 font-bold"
+          >
+            Empfehlung
+          </p>
+        </KernCard>
+      </div>
+
+      <div class="space-y-32">
         <p class="variant-label kern-label">interaktiv (mit href)</p>
         <KernCard
           title="Anklickbare Karte"

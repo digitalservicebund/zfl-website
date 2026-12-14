@@ -18,6 +18,8 @@ import {
   werkzeuge_ressourcen,
   werkzeuge_ressourcen_interviewleitfaden,
   werkzeuge_ressourcen_itSysteme,
+  werkzeuge_ressourcen_technischeUmsetzbarkeit,
+  werkzeuge_kiInDerRechtsetzung,
 } from "@/config/routes";
 import ueberblickImg from "@/images/fruehphase-ueberblick.png";
 import allgemeinImage from "@/images/Trainings.jpg";
@@ -46,8 +48,8 @@ const anschlussPunkte = [
 const phasen = [
   "Ich verschaffe mir einen Überblick",
   "Ich analysiere die Problematik",
-  "Ich prüfe die angestrebte Wirkung",
-  "Ich entwickle eine Lösung",
+  "Ich definiere die angestrebte Wirkung",
+  "Ich arbeite an einer Lösung",
 ];
 
 // Number of step cards below; used for the screen reader status message.
@@ -60,13 +62,13 @@ const anzahlSchritte = 3;
       <h1 class="max-w-a11y">{frontmatter.title}</h1>
       <p class="max-w-a11y">
         Bevor der erste Paragraf geschrieben ist, legen Legistinnen und Legisten
-        in der frühen Phase die entscheidenden Grundlagen für wirksame
+        in der frühen Phase die entscheidenden Grundlagen für wirkungsvolle
         Regelungen.
       </p>
       <p class="max-w-a11y">
         Auf dieser Seite erfahren Sie, mit welchen Methoden Sie Vorhaben
         strukturiert planen, Perspektiven aus der Praxis früh einbeziehen und
-        Lösungen wirksam gestalten.
+        zielführende Lösungen gestalten.
       </p>
     </Hero>
 
@@ -75,18 +77,19 @@ const anzahlSchritte = 3;
       <div>
         <p>
           Die legistische Arbeit ist geprägt von komplexen Vorgaben und knappen
-          Fristen. Bevor der erste Regelungsentwurf entsteht, gibt es viel zu
-          beachten:
+          Fristen. Wenn Sie sich frühzeitig mit wesentlichen Fragestellungen
+          auseinandersetzen, können Sie Ihr Vorhaben von Anfang an zielgerichtet
+          entwickeln:
         </p>
         <p>
-          Welches Problem soll gelöst werden, was ist die bestehende Rechtslage
-          und wie lässt sich die entwickelte Lösung in der Praxis umsetzen?
+          Was ist der tatsächliche Regelungsbedarf, was soll die Regelung
+          bewirken und lässt sie sich in der Praxis umsetzen?
         </p>
         <p>
           Wenn Sie die frühe Phase systematisch angehen, schaffen Sie eine
-          solide Arbeitsgrundlage für Ihr Vorhaben. Das Zentrum für Legistik
-          stellt Ihnen dafür eine Übersicht der zentralen Schritte sowie
-          hilfreiche Methoden zur Verfügung.
+          solide Arbeitsgrundlage, bevor der erste Regelungsentwurf geschrieben
+          ist. Das Zentrum für Legistik stellt Ihnen dafür eine Übersicht der
+          zentralen Schritte sowie hilfreiche Methoden zur Verfügung.
         </p>
       </div>
     </section>
@@ -95,23 +98,22 @@ const anzahlSchritte = 3;
       <h2>Die frühe Phase im Überblick</h2>
       <p class="max-w-a11y">
         Die frühe Phase umfasst den Zeitraum zwischen dem Regelungsauftrag und
-        dem Referentenentwurf. Diese Übersicht zeigt die zentralen
-        Arbeitsschritte sowie Methoden, die Sie flexibel in Ihrem Vorhaben
+        dem Referentenentwurf. Diese Übersicht zeigt die empfohlenen
+        Arbeitsschritte sowie Methoden, die Sie in jedem Arbeitsschritt
         einsetzen können.
       </p>
       <figure class="mt-32">
         <Image
           src={ueberblickImg}
-          alt="Schaubild Frühe Phase der Rechtsetzung mit drei Ebenen. Zeitpunkt: Eine Zeitleiste mit den Stationen Regelungsentwurf, Ressortabstimmung, Kabinettvorlage, Verabschiedung und Vollzug. Schritte: Im Zeitraum bis zum Regelungsentwurf liegen vier Arbeitsschritte nacheinander: Problem und aktuelle Umsetzung verstehen, Zielzustand definieren, Mit der Praxis sprechen und Lösungen entwickeln sowie Lösungen mit der aktuellen Umsetzung vergleichen. Kreisförmige Pfeile zwischen den letzten beiden Schritten zeigen, dass diese iterativ durchlaufen werden können. Methoden: Über alle Schritte hinweg begleiten zwei Methodenbereiche die Arbeit: Praxis und Umsetzung einbeziehen sowie Thematik, Abläufe und Lösungsansätze visualisieren."
+          alt="Schaubild Frühe Phase der Rechtsetzung mit drei Ebenen. Zeitpunkt: Eine Zeitleiste vom Regelungsauftrag bis zum Referentenentwurf, danach folgen Parlamentarisches Verfahren, Kabinettvorlage und Vollzug. Schritte: Zwischen Regelungsauftrag und Referentenentwurf liegen drei Arbeitsschritte nacheinander: Problem, aktuelle Umsetzung und Bestandsrecht verstehen, Zielzustand definieren sowie Lösungsansätze entwickeln und mit der Praxis prüfen. Methoden: Über alle Schritte hinweg begleiten zwei Methodenbereiche die Arbeit: Praxis, Umsetzung und Vollzug einbeziehen, zum Beispiel durch Fokusgruppen, sowie Thematik, Abläufe und Lösungsansätze visualisieren, zum Beispiel durch Flussdiagramme."
           width={1212}
           sizes="(min-width: 1248px) 1212px, 100vw"
           zoom
         />
         <figcaption class="mt-16">
-          Die Schritte der frühen Phase dienen als Orientierung und sind nicht
-          für jedes Vorhaben fest vorgegeben. Einige Schritte können wiederholt
-          durchlaufen werden, zum Beispiel, wenn aus Gesprächen mit der Praxis
-          neue Erkenntnisse hervorgehen.
+          Die Schritte der frühen Phase dienen lediglich als Orientierung.
+          Einige Schritte können wiederholt durchlaufen werden, zum Beispiel,
+          wenn aus Gesprächen mit der Praxis neue Erkenntnisse hervorgehen.
         </figcaption>
       </figure>
 
@@ -119,10 +121,9 @@ const anzahlSchritte = 3;
         Die frühe Phase als Grundlage für das weitere Verfahren
       </h3>
       <p class="max-w-a11y">
-        Die Ergebnisse aus der frühen Phase dienen als Basis für die weiteren
-        formalen Anforderungen wie das Vorblatt und den Digitalcheck. So können
-        Sie direkt an Ihre Vorarbeit anknüpfen, statt Informationen erneut
-        zusammenzutragen.
+        Die Ergebnisse aus der frühen Phase sind die Basis für formale
+        Anforderungen wie Vorblatt, allgemeiner Teil der Gesetzesbegründung und
+        Digitalcheck.
       </p>
       <ul class="mt-32 flex list-none flex-wrap gap-x-32 gap-y-8 pl-0 list-unstyled">
         {anschlussPunkte.map((filter) => (
@@ -143,9 +144,9 @@ const anzahlSchritte = 3;
     >
       <h2>So entwickeln Sie praxistaugliche Lösungen</h2>
       <p class="max-w-a11y">
-        Die folgenden Schritte bieten eine Struktur und zeigen, welche Aspekte
-        Sie bei der Erarbeitung besonders berücksichtigen sollten. Die
-        Reihenfolge kann je nach Stand und Anforderung des Vorhabens abweichen.
+        Die folgenden Schritte geben Ihnen eine Struktur für die Erarbeitung.
+        Die genaue Abfolge, Ausgestaltung und Methodenauswahl richten sich nach
+        den Anforderungen Ihres Vorhabens.
       </p>
       <div>
         <h3 id="phase-filter-heading">Wo stehen Sie gerade?</h3>
@@ -175,32 +176,34 @@ const anzahlSchritte = 3;
           <KernCard
             title="Problem, aktuelle Umsetzung und Bestandsrecht verstehen"
             headingLevel={3}
-            subline="Sie analysieren die vorliegende Problemstellung, die bestehende Rechtslage, die aktuelle Umsetzung und wer betroffen ist. Dabei identifizieren Sie konkrete Hürden und mögliche Ursachen."
+            subline="Sie analysieren die vorliegende Problemstellung, die bestehende Rechtslage, die aktuelle Umsetzung und wer betroffen ist. Dabei identifizieren Sie konkrete Hürden und die tatsächlichen Ursachen dahinter."
             size="large"
           >
             <div slot="pre-header" class="mb-16">
               <StepNumber number={1} />
             </div>
+            <p
+              slot="preline"
+              class="text-cosmic-blue-base mb-8 text-lg/24 font-bold"
+              x-show="isRecommended(1)"
+              x-cloak
+            >
+              Empfehlung
+            </p>
             <div class="kern-body text-kern-text-muted-contextual">
               <p>
                 <strong>Fokus:</strong> Vor der Formulierung einer Lösung den
-                Status quo, mögliche Umsetzungshindernisse sowie Adressatinnen
-                und Adressaten aus der Praxis erfassen.
+                Status quo und mögliche Umsetzungshindernisse erfassen sowie mit
+                Adressatinnen und Adressaten aus der Praxis sprechen.
               </p>
+              <!-- prettier-ignore -->
               <p class="links-inherit">
                 <strong>Hilfreiche Methoden: </strong>
-                <a href={werkzeuge_ressourcen_flussdiagramme.path}>
-                  Prozessvisualisierung
-                </a>
-                ,{" "}
-                <a href={`${werkzeuge_ressourcen.path}#problemanalyse`}>
-                  Problemanalyse
-                </a>
-                , Bestandsrecht prüfen,{" "}
-                <a href={werkzeuge_ressourcen_itSysteme.path}>
-                  IT-Systeme erfassen
-                </a>
-                , Stakeholder-Mapping
+                <a href={werkzeuge_ressourcen_flussdiagramme.path}>Prozessvisualisierung</a>,{" "}
+                <a href={`${werkzeuge_ressourcen.path}#problemanalyse`}>Problemanalyse</a>,{" "}
+                <a href={werkzeuge_kiInDerRechtsetzung.path}>Bestandsrecht prüfen</a>,{" "}
+                <a href={werkzeuge_ressourcen_itSysteme.path}>IT-Systeme erfassen</a>,{" "}
+                <a href={werkzeuge_ressourcen_interviewleitfaden.path}>Interviews</a>
               </p>
             </div>
           </KernCard>
@@ -213,12 +216,20 @@ const anzahlSchritte = 3;
           <KernCard
             title="Zielzustand definieren"
             headingLevel={3}
-            subline="Sie beschreiben, welche Veränderung Ihr Vorhaben in der Praxis bewirken soll. Zudem legen Sie Indikatoren fest, die zeigen, ob die angestrebte Wirkung eintritt."
+            subline="Sie beschreiben, welche Veränderung Ihr Vorhaben in der Praxis bewirken soll. Zudem legen Sie Indikatoren fest, die zeigen, ob die angestrebte Wirkung eintritt. Dadurch schaffen Sie die Basis zur Entwicklung verschiedener Lösungsansätze."
             size="large"
           >
             <div slot="pre-header" class="mb-16">
               <StepNumber number={2} />
             </div>
+            <p
+              slot="preline"
+              class="text-cosmic-blue-base mb-8 text-lg/24 font-bold"
+              x-show="isRecommended(2)"
+              x-cloak
+            >
+              Empfehlung
+            </p>
             <div class="kern-body text-kern-text-muted-contextual">
               <p>
                 <strong>Fokus:</strong> Den Zustand, der nach der Umsetzung der
@@ -235,27 +246,42 @@ const anzahlSchritte = 3;
           :class="{ '*:border-transparent *:bg-white/60': !showStep(3) }"
         >
           <KernCard
-            title="Lösungsansätze mit der Praxis entwickeln und prüfen"
+            title="Lösungsansätze entwickeln und mit der Praxis prüfen"
             headingLevel={3}
-            subline="Sie beziehen Perspektiven aus der Praxis und Verwaltung ein und entwickeln Lösungsansätze. Dabei prüfen Sie, ob die angestrebte Wirkung erzielt wird, und nehmen bei Bedarf Anpassungen vor."
+            subline="Sie beziehen Perspektiven aus der Praxis und Verwaltung ein und entwickeln Lösungsansätze. Dabei prüfen Sie die Umsetzbarkeit und ob die angestrebte Wirkung erzielt wird. Bei Bedarf nehmen Sie Anpassungen vor."
             size="large"
           >
             <div slot="pre-header" class="mb-16">
               <StepNumber number={3} />
             </div>
+            <p
+              slot="preline"
+              class="text-cosmic-blue-base mb-8 text-lg/24 font-bold"
+              x-show="isRecommended(3)"
+              x-cloak
+            >
+              Empfehlung
+            </p>
             <div class="kern-body text-kern-text-muted-contextual">
               <p>
                 <strong>Fokus:</strong> Bedürfnisse und Anregungen aus der
-                Praxis in die Regelung miteinfließen lassen und die
-                Umsetzbarkeit im späteren Vollzug frühzeitig berücksichtigen.
+                Praxis in die Regelung einfließen lassen und sicherstellen, dass
+                der Zielzustand im späteren Vollzug erreicht wird.
               </p>
-              <!-- prettier-ignore -->
               <p class="links-inherit">
                 <strong>Hilfreiche Methoden: </strong>
-                <a href={werkzeuge_ressourcen_interviewleitfaden.path}>Interviews</a>,{" "}
-                <a href={anleitungFokusgruppe202602_pdf.path}>Fokusgruppen</a>,{" "}
-                <a href={werkzeuge_ressourcen_flussdiagramme.path}>Prozessvisualisierung</a>,{" "}
-                Handlungsalternativen vergleichen
+                <a href={werkzeuge_ressourcen_interviewleitfaden.path}>
+                  Interviews
+                </a>
+                , <a href={anleitungFokusgruppe202602_pdf.path}>Fokusgruppen</a>
+                ,{" "}
+                <a href={werkzeuge_ressourcen_flussdiagramme.path}>
+                  Prozessvisualisierung
+                </a>
+                , Handlungsalternativen vergleichen,{" "}
+                <a href={werkzeuge_ressourcen_technischeUmsetzbarkeit.path}>
+                  technische Umsetzbarkeit sicherstellen
+                </a>
               </p>
             </div>
           </KernCard>
@@ -352,10 +378,6 @@ const anzahlSchritte = 3;
             <strong>E-Mail: </strong>
             <a href={ZFL_EMAIL_SCHULUNG.url}>{ZFL_EMAIL_SCHULUNG.display}</a>
           </p>
-          <p class="kern-body">
-            <strong>Tel.: </strong>
-            <a href={ZFL_PHONE.url}>{ZFL_PHONE.display}</a>
-          </p>
           <a
             slot="footer"
             href={schulungen.path}
@@ -368,9 +390,14 @@ const anzahlSchritte = 3;
     </section>
 
     <section class="bg-cosmic-blue-base breakout text-white">
-      <h2>Haben Sie Fragen oder Anmerkungen?</h2>
+      <h2>Gestalten Sie unser Angebot mit!</h2>
       <p class="max-w-a11y">
-        Wir freuen uns, unser Angebot gemeinsam mit Ihnen zu gestalten.
+        Wir möchten das Zentrum für Legistik gemeinsam mit Ihnen als Legistinnen
+        und Legisten gestalten. Ihre Erfahrungen helfen uns, Angebote zu
+        entwickeln, die einen wirklichen Mehrwert für Ihren Arbeitsalltag
+        schaffen.
+      </p>
+      <p class="max-w-a11y">
         Kontaktieren Sie uns unter{" "}
         <a href={ZFL_PHONE.url}>{ZFL_PHONE.display}</a> oder per E-Mail an{" "}
         <a href={ZFL_EMAIL.url}>{ZFL_EMAIL.display}</a>.
@@ -411,6 +438,11 @@ const anzahlSchritte = 3;
         /** Shows card `step` if its phase or the overview (index 0) is selected. */
         showStep(step: number) {
           return this.matchesFilter([phasen[0], phasen[step]]);
+        },
+
+        /** Marks card `step` as recommended once a filter is selected and it matches. */
+        isRecommended(step: number) {
+          return this.selectedFilters.length > 0 && this.showStep(step);
         },
 
         /**
