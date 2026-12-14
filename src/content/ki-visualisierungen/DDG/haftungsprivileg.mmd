@@ -1,36 +1,95 @@
 ---
 summary: "Wann ein Diensteanbieter nach §7 DDG für rechtswidrige Nutzerhandlungen von der Haftung freigestellt ist und unter welchen Voraussetzungen ein Rechtsinhaber stattdessen einen Sperrungsanspruch nach §8 DDG gegen den Anbieter durchsetzen kann."
+nodes: {
+  "S": {
+    "details": "Ein Nutzer begeht über einen digitalen Dienst eine rechtswidrige Handlung, z.B. eine Verletzung geistigen Eigentums."
+  },
+  "Q1": {
+    "details": "Ist der Diensteanbieter nach Art. 4-6 VO (EU) 2022/2065 von der Haftung freigestellt (Mere-Conduit- oder Hosting-Privileg)?",
+    "refs": [{ "label": "§7 I", "href": "{{ELI}}#art-z7_abs-z1" }]
+  },
+  "Z1": {
+    "details": "Kein Haftungsprivileg nach dem DDG; die allgemeinen Haftungsvorschriften gelten uneingeschränkt."
+  },
+  "Q2": {
+    "details": "Arbeitet der Diensteanbieter absichtlich mit dem Nutzer zusammen, um die rechtswidrige Handlung zu begehen?",
+    "refs": [{ "label": "§7 III S.2", "href": "{{ELI}}#art-z7_abs-z3" }]
+  },
+  "Z2": {
+    "details": "Das Haftungsprivileg entfällt: Schadensersatz-, Beseitigungs- und Unterlassungsansprüche sowie Kostenerstattung sind möglich.",
+    "refs": [{ "label": "§7 III S.2", "href": "{{ELI}}#art-z7_abs-z3" }]
+  },
+  "T1": {
+    "details": "Kein Schadensersatz-, Beseitigungs- oder Unterlassungsanspruch gegen den Diensteanbieter und keine Kostenerstattung, auch bei unentgeltlichem oder öffentlichem Dienst. Gerichtliche oder behördliche Anordnungen zur Entfernung oder Sperrung von Informationen nach den allgemeinen Gesetzen bleiben unberührt.",
+    "refs": [
+      { "label": "§7 III S.1", "href": "{{ELI}}#art-z7_abs-z3" },
+      { "label": "§7 IV", "href": "{{ELI}}#art-z7_abs-z4" },
+      { "label": "§8 IV S.2", "href": "{{ELI}}#art-z8_abs-z4" }
+    ]
+  },
+  "Q3": {
+    "details": "Geht es um eine Verletzung des Rechts am geistigen Eigentum durch Übermittlung von Informationen oder Vermittlung des Netzzugangs (z.B. WLAN-Access-Dienst)?",
+    "refs": [{ "label": "§8 I", "href": "{{ELI}}#art-z8_abs-z1" }]
+  },
+  "Z3": {
+    "details": "Kein Sperrungsanspruch nach §8.",
+    "refs": [{ "label": "§8 I", "href": "{{ELI}}#art-z8_abs-z1" }]
+  },
+  "Q4": {
+    "details": "Besteht für den Rechtsinhaber keine andere Möglichkeit, der Rechtsverletzung abzuhelfen?",
+    "refs": [{ "label": "§8 I", "href": "{{ELI}}#art-z8_abs-z1" }]
+  },
+  "Z4": {
+    "details": "Der Sperrungsanspruch ist subsidiär und damit ausgeschlossen.",
+    "refs": [{ "label": "§8 I", "href": "{{ELI}}#art-z8_abs-z1" }]
+  },
+  "Q5": {
+    "details": "Ist die verlangte Sperrung dem Diensteanbieter zumutbar und verhältnismäßig?",
+    "refs": [{ "label": "§8 II", "href": "{{ELI}}#art-z8_abs-z2" }]
+  },
+  "Z5": {
+    "details": "Kein Anspruch auf die verlangte Sperrung.",
+    "refs": [{ "label": "§8 II", "href": "{{ELI}}#art-z8_abs-z2" }]
+  },
+  "Z6": {
+    "details": "Anspruch auf Sperrung der Nutzung der Information, um die Wiederholung der Rechtsverletzung zu verhindern. Kostenerstattung nur bei bewusster Kollusion.",
+    "refs": [
+      { "label": "§8 I", "href": "{{ELI}}#art-z8_abs-z1" },
+      { "label": "§8 III", "href": "{{ELI}}#art-z8_abs-z3" }
+    ]
+  }
+}
 ---
 flowchart TD
-    S(["Nutzer begeht eine rechtswidrige<br/>Handlung über einen digitalen Dienst<br/>(z.B. Verletzung geistigen Eigentums)"]) --> Q1{"Ist der Diensteanbieter nach<br/>Art. 4-6 VO (EU) 2022/2065 von<br/>der Haftung freigestellt<br/>(Mere-Conduit-/Hosting-Privileg)?<br/>— <a href='{{ELI}}#art-z7_abs-z1' target='_blank' rel='noopener'>§7 I</a>"}
+    S(["Rechtswidrige Nutzerhandlung"])
+    Q1{"Haftungsprivileg<br/>nach DSA?"}
+    Z1(["Allgemeine Haftung"])
+    Q2{"Arbeitet absichtlich mit<br/>Nutzer zusammen?"}
+    Z2(["Haftungsprivileg entfällt"])
+    T1["Keine Ansprüche gegen<br/>den Diensteanbieter"]
+    Q3{"Verletzung geistigen<br/>Eigentums?"}
+    Z3(["Kein Sperrungsanspruch"])
+    Q4{"Keine andere<br/>Abhilfemöglichkeit?"}
+    Z4(["Sperrungsanspruch<br/>ausgeschlossen"])
+    Q5{"Sperrung zumutbar und<br/>verhältnismäßig?"}
+    Z5(["Kein Anspruch auf<br/>die verlangte Sperrung"])
+    Z6(["Anspruch auf Sperrung"])
 
-    Q1 -->|Nein| Z1(["Kein Haftungsprivileg nach dem DDG<br/>— allgemeine Haftungsvorschriften gelten<br/>uneingeschränkt"])
-
-    Q1 -->|Ja| Q2{"Arbeitet der Diensteanbieter<br/>absichtlich mit dem Nutzer<br/>zusammen, um die rechtswidrige<br/>Handlung zu begehen? — <a href='{{ELI}}#art-z7_abs-z3' target='_blank' rel='noopener'>§7 III<br/>S.2</a>"}
-
-    Q2 -->|Ja| Z2(["Haftungsprivileg entfällt:<br/>Schadensersatz-, Beseitigungs- und<br/>Unterlassungsansprüche sowie<br/>Kostenerstattung sind möglich — <a href='{{ELI}}#art-z7_abs-z3' target='_blank' rel='noopener'>§7 III<br/>S.2</a>"])
-
-    Q2 -->|Nein| T1["Kein Schadensersatz-, Beseitigungs- oder<br/>Unterlassungsanspruch gegen den<br/>Diensteanbieter; keine Kostenerstattung<br/>— auch bei unentgeltlichem oder<br/>öffentlichem Dienst — <a href='{{ELI}}#art-z7_abs-z3' target='_blank' rel='noopener'>§7 III S.1</a>, <a href='{{ELI}}#art-z7_abs-z4' target='_blank' rel='noopener'>IV</a>"]
-
-    T1 --> H(["Gerichtliche oder behördliche<br/>Anordnungen zur Entfernung/Sperrung von<br/>Informationen nach den allgemeinen<br/>Gesetzen bleiben unberührt — <a href='{{ELI}}#art-z8_abs-z4' target='_blank' rel='noopener'>§8 IV S.2</a>"])
-
-    T1 --> Q3{"Geht es um eine Verletzung des<br/>Rechts am geistigen Eigentum<br/>durch Übermittlung von<br/>Informationen oder Vermittlung<br/>des Netzzugangs (z.B.<br/>WLAN-Access-Dienst)? — <a href='{{ELI}}#art-z8_abs-z1' target='_blank' rel='noopener'>§8 I</a>"}
-
-    Q3 -->|Nein| Z3(["Kein Sperrungsanspruch nach §8"])
-
-    Q3 -->|Ja| Q4{"Besteht für den Rechtsinhaber<br/>keine andere Möglichkeit, der<br/>Rechtsverletzung abzuhelfen?<br/>— <a href='{{ELI}}#art-z8_abs-z1' target='_blank' rel='noopener'>§8 I</a>"}
-
-    Q4 -->|Nein| Z4(["Sperrungsanspruch subsidiär<br/>ausgeschlossen"])
-
-    Q4 -->|Ja| Q5{"Ist die verlangte Sperrung dem<br/>Diensteanbieter zumutbar und<br/>verhältnismäßig? — <a href='{{ELI}}#art-z8_abs-z2' target='_blank' rel='noopener'>§8 II</a>"}
-
-    Q5 -->|Nein| Z5(["Kein Anspruch auf die verlangte Sperrung"])
-
-    Q5 -->|Ja| Z6(["Anspruch auf Sperrung der Nutzung der<br/>Information zur Verhinderung der<br/>Wiederholung — <a href='{{ELI}}#art-z8_abs-z1' target='_blank' rel='noopener'>§8 I</a>;<br/>Kostenerstattung nur bei bewusster<br/>Kollusion — <a href='{{ELI}}#art-z8_abs-z3' target='_blank' rel='noopener'>§8 III</a>"])
+    S --> Q1
+    Q1 -->|Nein| Z1
+    Q1 -->|Ja| Q2
+    Q2 -->|Ja| Z2
+    Q2 -->|Nein| T1
+    T1 --> Q3
+    Q3 -->|Nein| Z3
+    Q3 -->|Ja| Q4
+    Q4 -->|Nein| Z4
+    Q4 -->|Ja| Q5
+    Q5 -->|Nein| Z5
+    Q5 -->|Ja| Z6
 
     style Z1 fill:#fff3cd,stroke:#c9a227
     style Z2 fill:#d4edda,stroke:#2d8a4a
-    style H fill:#fff3cd,stroke:#c9a227
     style Z3 fill:#f8d7da,stroke:#c0392b
     style Z4 fill:#f8d7da,stroke:#c0392b
     style Z5 fill:#f8d7da,stroke:#c0392b

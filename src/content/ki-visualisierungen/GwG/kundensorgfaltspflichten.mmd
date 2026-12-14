@@ -1,23 +1,99 @@
 ---
 summary: "Der Ablauf der allgemeinen Sorgfaltspflichten nach §10 GwG, von der Identifizierung des Vertragspartners und ggf. des wirtschaftlich Berechtigten über die Prüfung auf politisch exponierte Personen bis zur Entscheidung, ob eine Geschäftsbeziehung begründet oder abgelehnt werden muss."
+nodes: {
+  "B": {
+    "details": "Ist ein Auslösetatbestand erfüllt: Begründung einer Geschäftsbeziehung, Überschreiten des Schwellenwerts, Verdachtsmomente oder Zweifel an der Identität?",
+    "refs": [{ "label": "§10 III", "href": "{{ELI}}#art-z10" }]
+  },
+  "Z1": {
+    "details": "Die allgemeinen Sorgfaltspflichten werden nicht ausgelöst.",
+    "refs": [{ "label": "§10 III", "href": "{{ELI}}#art-z10" }]
+  },
+  "C": {
+    "details": "Identifizierung des Vertragspartners und gegebenenfalls der für ihn auftretenden Person.",
+    "refs": [
+      { "label": "§10 I Nr. 1", "href": "{{ELI}}#art-z10_abs-z1" },
+      { "label": "§11 IV", "href": "{{ELI}}#art-z11_abs-z4" },
+      { "label": "§12 I", "href": "{{ELI}}#art-z12_abs-z1" }
+    ]
+  },
+  "D": {
+    "details": "Handelt der Vertragspartner für einen wirtschaftlich Berechtigten?",
+    "refs": [{ "label": "§10 I Nr. 2", "href": "{{ELI}}#art-z10_abs-z1" }]
+  },
+  "E": {
+    "refs": [
+      { "label": "§11 V", "href": "{{ELI}}#art-z11_abs-z5" },
+      { "label": "§12 III", "href": "{{ELI}}#art-z12_abs-z3" }
+    ]
+  },
+  "F": {
+    "details": "Informationen über Zweck und angestrebte Art der Geschäftsbeziehung einholen und bewerten.",
+    "refs": [{ "label": "§10 I Nr. 3", "href": "{{ELI}}#art-z10_abs-z1" }]
+  },
+  "G": {
+    "details": "Ist der Vertragspartner oder der wirtschaftlich Berechtigte eine politisch exponierte Person (PEP), ein Familienmitglied oder eine nahestehende Person?",
+    "refs": [{ "label": "§10 I Nr. 4", "href": "{{ELI}}#art-z10_abs-z1" }]
+  },
+  "H": {
+    "details": "Zusätzlich die verstärkten Sorgfaltspflichten anwenden.",
+    "refs": [{ "label": "§15", "href": "{{ELI}}#art-z15" }]
+  },
+  "I": {
+    "details": "Kontinuierliche Überwachung der Geschäftsbeziehung und ihrer Transaktionen, Aktualisierung der Angaben.",
+    "refs": [{ "label": "§10 I Nr. 5", "href": "{{ELI}}#art-z10_abs-z1" }]
+  },
+  "J": {
+    "details": "Konnten die Sorgfaltspflichten nach § 10 I Nr. 1 bis 4 vollständig erfüllt werden?",
+    "refs": [{ "label": "§10 IX", "href": "{{ELI}}#art-z10_abs-z9" }]
+  },
+  "K": {
+    "details": "Handelt es sich um einen Rechtsanwalt, Notar oder Steuerberater (Verpflichtete nach § 2 I Nr. 10 und 12) bei reiner Rechtsberatung oder Prozessvertretung, ohne Kenntnis eines Missbrauchs?",
+    "refs": [{ "label": "§2 I", "href": "{{ELI}}#art-z2_abs-z1" }]
+  },
+  "L": {
+    "details": "Ausnahme: Die Geschäftsbeziehung oder Transaktion ist dennoch möglich.",
+    "refs": [{ "label": "§10 IX S.3", "href": "{{ELI}}#art-z10_abs-z9" }]
+  },
+  "M": {
+    "details": "Geschäftsbeziehung nicht begründen oder fortsetzen, Transaktion nicht durchführen, eine bestehende Geschäftsbeziehung kündigen.",
+    "refs": [{ "label": "§10 IX S.1-2", "href": "{{ELI}}#art-z10_abs-z9" }]
+  }
+}
 ---
 flowchart TD
-    A(["Geschäftsbeziehung wird begründet oder<br/>Transaktion vorgenommen"]) --> B{"Auslösetatbestand erfüllt?<br/>Begründung einer<br/>Geschäftsbeziehung,<br/>Schwellenwert überschritten,<br/>Verdachtsmomente oder Zweifel<br/>an Identität — <a href='{{ELI}}#art-z10' target='_blank' rel='noopener'>§10 Abs. 3</a>"}
-    B -->|Nein| Z1(["Keine allgemeinen Sorgfaltspflichten ausgelöst"])
-    B -->|Ja| C["Identifizierung des Vertragspartners<br/>&amp; ggf. für ihn auftretender Person<br/>— <a href='{{ELI}}#art-z10_abs-z1' target='_blank' rel='noopener'>§10 Abs. 1 Nr. 1</a>, <a href='{{ELI}}#art-z11_abs-z4' target='_blank' rel='noopener'>§11 Abs. 4</a>,<br/><a href='{{ELI}}#art-z12_abs-z1' target='_blank' rel='noopener'>§12 Abs. 1</a>"]
-    C --> D{"Handelt der Vertragspartner<br/>für einen wirtschaftlich<br/>Berechtigten? — <a href='{{ELI}}#art-z10_abs-z1' target='_blank' rel='noopener'>§10 Abs. 1 Nr.<br/>2</a>"}
-    D -->|Ja| E["Identifizierung des wirtschaftlich<br/>Berechtigten — <a href='{{ELI}}#art-z11_abs-z5' target='_blank' rel='noopener'>§11 Abs. 5</a>, <a href='{{ELI}}#art-z12_abs-z3' target='_blank' rel='noopener'>§12 Abs. 3</a>"]
+    A(["Geschäftsbeziehung oder<br/>Transaktion"])
+    B{"Sorgfaltspflichten<br/>ausgelöst?"}
+    Z1(["Keine Sorgfaltspflichten"])
+    C["Vertragspartner identifizieren"]
+    D{"Wirtschaftlich<br/>Berechtigter?"}
+    E["Wirtschaftlich Berechtigten<br/>identifizieren"]
+    F["Zweck und Art der<br/>Geschäftsbeziehung klären"]
+    G{"Politisch exponierte<br/>Person?"}
+    H["Verstärkte Sorgfaltspflichten"]
+    I["Kontinuierliche Überwachung"]
+    J{"Pflichten vollständig<br/>erfüllt?"}
+    N(["Geschäftsbeziehung oder<br/>Transaktion möglich"])
+    K{"Rechtsberatung oder<br/>Prozessvertretung?"}
+    L(["Ausnahme: dennoch möglich"])
+    M(["Ablehnung oder Kündigung"])
+
+    A --> B
+    B -->|Nein| Z1
+    B -->|Ja| C
+    C --> D
+    D -->|Ja| E
     D -->|Nein| F
-    E --> F["Zweck &amp; angestrebte Art der<br/>Geschäftsbeziehung einholen und bewerten<br/>— <a href='{{ELI}}#art-z10_abs-z1' target='_blank' rel='noopener'>§10 Abs. 1 Nr. 3</a>"]
-    F --> G{"Vertragspartner oder<br/>wirtschaftlich Berechtigter<br/>politisch exponierte Person<br/>(PEP), Familienmitglied oder<br/>nahestehende Person? — <a href='{{ELI}}#art-z10_abs-z1' target='_blank' rel='noopener'>§10<br/>Abs. 1 Nr. 4</a>"}
-    G -->|Ja| H["Zusätzlich verstärkte Sorgfaltspflichten<br/>anwenden — <a href='{{ELI}}#art-z15' target='_blank' rel='noopener'>§15</a>"]
+    E --> F
+    F --> G
+    G -->|Ja| H
     G -->|Nein| I
-    H --> I["Kontinuierliche Überwachung der<br/>Geschäftsbeziehung &amp; ihrer<br/>Transaktionen, Aktualisierung der<br/>Angaben — <a href='{{ELI}}#art-z10_abs-z1' target='_blank' rel='noopener'>§10 Abs. 1 Nr. 5</a>"]
-    I --> J{"Konnten die Sorgfaltspflichten<br/>nach Nr. 1 bis 4 vollständig<br/>erfüllt werden? — <a href='{{ELI}}#art-z10_abs-z9' target='_blank' rel='noopener'>§10 Abs. 9</a>"}
-    J -->|Ja| N(["Geschäftsbeziehung/Transaktion kann<br/>durchgeführt werden"])
-    J -->|Nein| K{"Rechtsanwalt/Notar/Steuerberater<br/>(§2 Abs. 1 Nr. 10/12) bei<br/>reiner Rechtsberatung oder<br/>Prozessvertretung ohne<br/>Missbrauchskenntnis?"}
-    K -->|Ja| L(["Ausnahme: Geschäftsbeziehung/Transaktion<br/>dennoch möglich — <a href='{{ELI}}#art-z10_abs-z9' target='_blank' rel='noopener'>§10 Abs. 9 S. 3</a>"])
-    K -->|Nein| M(["Geschäftsbeziehung nicht<br/>begründen/fortsetzen, Transaktion nicht<br/>durchführen, bestehende<br/>Geschäftsbeziehung kündigen — <a href='{{ELI}}#art-z10_abs-z9' target='_blank' rel='noopener'>§10 Abs. 9<br/>S. 1-2</a>"])
+    H --> I
+    I --> J
+    J -->|Ja| N
+    J -->|Nein| K
+    K -->|Ja| L
+    K -->|Nein| M
 
     style N fill:#d4edda,stroke:#2d8a4a
     style L fill:#d4edda,stroke:#2d8a4a

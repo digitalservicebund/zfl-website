@@ -1,20 +1,41 @@
 ---
 summary: "Wer beim Verkauf eines Gebrauchtfahrzeugs innerhalb der Union welche Nachweise vorlegen muss, dass es sich nicht um ein Altfahrzeug handelt."
+nodes: {
+  "AKTEUR": {
+    "details": "Überträgt ein Wirtschaftsteilnehmer oder eine private Person (kein Wirtschaftsteilnehmer) das Eigentum?",
+    "refs": [{ "label": "Art. 36", "href": "{{ELI}}#art_36" }]
+  },
+  "PFLICHT": {
+    "details": "Nachweispflicht gegenüber jeder erwerbsinteressierten Person, dass kein Altfahrzeug vorliegt.",
+    "refs": [{ "label": "Art. 36 Abs. 1", "href": "{{ELI}}#036.001" }]
+  },
+  "PRIVCHECK": {
+    "details": "Hat eine Versicherung das Fahrzeug als wirtschaftlichen Totalschaden eingestuft, oder erfolgt der Verkauf vollständig über eine Online-Plattform ohne physische Übergabe? Schon eine der beiden Voraussetzungen genügt.",
+    "refs": [{ "label": "Art. 36 Abs. 2", "href": "{{ELI}}#036.002" }]
+  },
+  "NACHWEIS": {
+    "details": "Nachweis, dass kein Altfahrzeug vorliegt: entweder durch Unterlagen, die die Verkehrssicherheit belegen, oder durch eine Bewertung gemäß Anhang I, die bestätigt, dass kein Altfahrzeug vorliegt.",
+    "refs": [{ "label": "Art. 36 Abs. 1", "href": "{{ELI}}#036.001" }]
+  }
+}
 ---
 flowchart TD
-    START(["Eigentumsübertragung an einem<br/>Gebrauchtfahrzeug innerhalb der Union"]) --> AKTEUR{"Wer überträgt das Eigentum?<br/>— <a href='{{ELI}}#art_36' target='_blank' rel='noopener'>Art. 36</a>"}
+    START(["Eigentumsübertragung an einem<br/>Gebrauchtfahrzeug in der Union"])
+    AKTEUR{"Wer überträgt das Eigentum?"}
+    PFLICHT["Nachweispflicht"]
+    PRIVCHECK{"Totalschaden oder<br/>reiner Online-Verkauf?"}
+    FREI["Keine Nachweispflicht"]
+    NACHWEIS{"Art des Nachweises?"}
+    UEBERTRAGUNG(["Eigentum kann übertragen werden"])
 
-    AKTEUR -->|"Wirtschaftsteilnehmer"| PFLICHT["Nachweispflicht gegenüber jeder<br/>erwerbsinteressierten Person — <a href='{{ELI}}#036.001' target='_blank' rel='noopener'>Art. 36<br/>Abs. 1</a>"]
-    AKTEUR -->|"Private Person (kein<br/>Wirtschaftsteilnehmer)"| PRIVCHECK{"Fahrzeug von Versicherung als<br/>wirtschaftlicher Totalschaden<br/>eingestuft oder Verkauf<br/>vollständig über<br/>Online-Plattform ohne<br/>physische Übergabe? — <a href='{{ELI}}#036.002' target='_blank' rel='noopener'>Art. 36<br/>Abs. 2</a>"}
-
-    PRIVCHECK -->|"Ja, mind. eine Voraussetzung<br/>erfüllt"| PFLICHT
-    PRIVCHECK -->|"Nein, keine der<br/>Voraussetzungen erfüllt"| FREI["Keine Nachweispflicht"]
-
-    PFLICHT --> NACHWEIS{"Wie wird nachgewiesen, dass<br/>kein Altfahrzeug vorliegt?<br/>— <a href='{{ELI}}#036.001' target='_blank' rel='noopener'>Art. 36 Abs. 1</a>"}
-
-    NACHWEIS -->|"Unterlagen belegen<br/>Verkehrssicherheit"| UEBERTRAGUNG(["Eigentum kann übertragen werden"])
-    NACHWEIS -->|"Bewertung gemäß Anhang I<br/>bestätigt:<br/>kein Altfahrzeug"| UEBERTRAGUNG
-
+    START --> AKTEUR
+    AKTEUR -->|"Wirtschaftsteilnehmer"| PFLICHT
+    AKTEUR -->|"Private Person"| PRIVCHECK
+    PRIVCHECK -->|Ja| PFLICHT
+    PRIVCHECK -->|Nein| FREI
+    PFLICHT --> NACHWEIS
+    NACHWEIS -->|"Verkehrssicherheit belegt"| UEBERTRAGUNG
+    NACHWEIS -->|"Bewertung nach Anhang I"| UEBERTRAGUNG
     FREI --> UEBERTRAGUNG
 
     style FREI fill:#d4edda,stroke:#2d8a4a

@@ -1,28 +1,94 @@
 ---
 summary: "The components of the visualization tool, what each is responsible for and how they call each other: the wizard in the browser, the FastAPI backend with its in-memory sessions, the Langdock API, and the prepared examples generated at build time."
+nodes: {
+  "User": {
+    "details": [
+      { "text": "picks a diagram type and pastes a law text, or picks a prepared example" },
+      { "text": "refines the diagram via chat" }
+    ]
+  },
+  "Wizard": {
+    "details": [
+      { "text": "guides through text, subarea and result" },
+      { "text": "renders the diagram with Mermaid" },
+      { "text": "keeps versions and highlights changes" },
+      { "text": "exports SVG, Mermaid and Rulemapping XML" }
+    ]
+  },
+  "Chat": {
+    "details": [
+      { "text": "sends the current diagram with each request" },
+      { "text": "adds refined diagrams as new versions" }
+    ]
+  },
+  "API": {
+    "details": [
+      { "text": "/vis-options suggests subareas" },
+      { "text": "/mermaid creates the diagram" },
+      { "text": "/refine applies the requested edits" }
+    ]
+  },
+  "Sessions": {
+    "details": [
+      { "text": "in memory, 30 min TTL" },
+      { "text": "keeps the law text and the conversation" }
+    ]
+  },
+  "Client": {
+    "details": [
+      { "text": "picks the model per task" },
+      { "text": "logs duration and token usage" }
+    ]
+  },
+  "Langdock": {
+    "details": [
+      { "text": "Anthropic-compatible completion API" },
+      { "text": "Sonnet for suggestions and diagrams" },
+      { "text": "Haiku for refinements" }
+    ]
+  },
+  "RIS": {
+    "details": [
+      { "text": "search API and consolidated law texts" },
+      { "text": "target of the norm links in the diagrams" }
+    ]
+  },
+  "Skill": {
+    "details": [
+      { "text": "Claude Code skill, run by the team" },
+      { "text": "loads law texts and writes diagrams" }
+    ]
+  },
+  "Presets": {
+    "details": [
+      { "text": "content collection ki-visualisierungen" },
+      { "text": ".yaml metadata and .mmd diagrams" }
+    ]
+  }
+}
 ---
 flowchart TD
-    User["<b>User</b><br/>picks a diagram type and pastes a law text<br/>or picks a prepared example<br/>refines the diagram via chat"]
+    User["<b>User</b><br/>visualizes a law text"]
 
     subgraph Frontend["Frontend (zfl-website)"]
-        Wizard["<b>Wizard</b><br/>guides through text, subarea and result<br/>renders the diagram with Mermaid<br/>keeps versions and highlights changes<br/>exports SVG, Mermaid and Rulemapping XML"]
-        Chat["<b>Chat</b><br/>sends the current diagram with each request<br/>adds refined diagrams as new versions"]
+        Wizard["<b>Wizard</b><br/>guides and renders"]
+        Chat["<b>Chat</b><br/>refinement requests"]
     end
 
     subgraph Backend["Backend (zfl-tool-backend)"]
-        API["<b>FastAPI routes</b><br/>/vis-options suggests subareas<br/>/mermaid creates the diagram<br/>/refine applies the requested edits"]
-        Sessions["<b>Session store</b><br/>in memory, 30 min TTL<br/>keeps the law text and the conversation"]
-        Client["<b>Langdock client</b><br/>picks the model per task<br/>logs duration and token usage"]
+        API["<b>FastAPI routes</b><br/>suggest, create, refine"]
+        Sessions["<b>Session store</b><br/>law text and conversation"]
+        Client["<b>Langdock client</b><br/>model calls"]
     end
 
     subgraph Extern["External services"]
-        Langdock["<b>Langdock API</b><br/>Anthropic-compatible completion API<br/>Sonnet for suggestions and diagrams<br/>Haiku for refinements"]
-        RIS["<b>Rechtsinformationssystem (RIS)</b><br/>search API and consolidated law texts<br/>target of the norm links in the diagrams"]
+        Langdock["<b>Langdock API</b><br/>LLM completions"]
+        RIS["<b>Rechtsinformationssystem<br/>(RIS)</b><br/>law texts"]
     end
 
     subgraph Build["Build time"]
-        Skill["<b>gesetz-visualisieren skill</b><br/>Claude Code skill, run by the team<br/>loads law texts and writes diagrams"]
-        Presets["<b>Prepared examples</b><br/>content collection ki-visualisierungen<br/>.yaml metadata and .mmd diagrams"]
+        Skill["<b>gesetz-visualisieren skill</b><br/>generates examples"]
+        Presets["<b>Prepared examples</b><br/>stored diagrams"]
     end
 
     User -->|"pastes text, picks subarea"| Wizard

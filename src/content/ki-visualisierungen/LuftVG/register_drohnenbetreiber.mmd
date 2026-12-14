@@ -1,26 +1,106 @@
 ---
 summary: "Wann Betreiber unbemannter Fluggeräte sich nach dem LuftVG beim Luftfahrt-Bundesamt registrieren müssen, welche Ausnahmen gelten und wie lange die erhobenen Registrierungsdaten gespeichert und wieder gelöscht werden."
+nodes: {
+  "A": {
+    "details": "Eine Person mit Hauptwohnsitz bzw. Sitz in Deutschland betreibt ein unbemanntes Fluggerät.",
+    "refs": [{ "label": "§66a I", "href": "{{ELI}}#art-z66a_abs-z1" }]
+  },
+  "B": {
+    "details": "Betrieb in der Kategorie „offen“ mit einer Startmasse von mindestens 250 g und einer kinetischen Energie von mehr als 80 Joule bei Aufprall auf einen Menschen?",
+    "refs": [{ "label": "§66a I Nr. 1", "href": "{{ELI}}#art-z66a_abs-z1" }]
+  },
+  "E": {
+    "details": "Betreibt eine Behörde oder Organisation mit Sicherheitsaufgaben das Fluggerät zur Erfüllung gesetzlicher Aufgaben?",
+    "refs": [{ "label": "§66a XII", "href": "{{ELI}}#art-z66a_abs-z12" }]
+  },
+  "C": {
+    "details": "Betrieb in der Kategorie „offen“ mit einem Sensor zur Erhebung oder Speicherung personenbezogener Daten (kein spielzeugkonformes Gerät)?",
+    "refs": [{ "label": "§66a I Nr. 2", "href": "{{ELI}}#art-z66a_abs-z1" }]
+  },
+  "D": {
+    "details": "Betrieb in der Kategorie „speziell“, bei beliebiger Startmasse?",
+    "refs": [{ "label": "§66a I Nr. 3", "href": "{{ELI}}#art-z66a_abs-z1" }]
+  },
+  "Z1": {
+    "details": "Keine Registrierungspflicht nach § 66a."
+  },
+  "Z2": {
+    "refs": [{ "label": "§66a XII", "href": "{{ELI}}#art-z66a_abs-z12" }]
+  },
+  "F": {
+    "refs": [{ "label": "§66a IV", "href": "{{ELI}}#art-z66a_abs-z4" }]
+  },
+  "G": {
+    "details": "Der Luftsportverband kann die Registrierungsdaten für seine Mitglieder unter Beachtung der DSGVO übermitteln.",
+    "refs": [{ "label": "§66a IV", "href": "{{ELI}}#art-z66a_abs-z4" }]
+  },
+  "H": {
+    "details": "Der Betreiber übermittelt dem Luftfahrt-Bundesamt vor dem Erstbetrieb die Registrierungsdaten nach Abs. 2 und belegt deren Richtigkeit auf Verlangen.",
+    "refs": [{ "label": "§66a III S.1", "href": "{{ELI}}#art-z66a_abs-z3" }]
+  },
+  "I": {
+    "details": "Das Luftfahrt-Bundesamt registriert den Betreiber (gegebenenfalls automatisiert) und übermittelt eine Registrierungsnummer für alle betriebenen Fluggeräte.",
+    "refs": [{ "label": "§66a V", "href": "{{ELI}}#art-z66a_abs-z5" }]
+  },
+  "J": {
+    "details": "Registrierte Betreiber melden jede Änderung der Voraussetzungen oder Daten unverzüglich.",
+    "refs": [{ "label": "§66a III S.2", "href": "{{ELI}}#art-z66a_abs-z3" }]
+  },
+  "K": {
+    "details": "Werden die Daten für die Aufgabenerfüllung des Luftfahrt-Bundesamtes noch benötigt?",
+    "refs": [{ "label": "§66a IX S.1", "href": "{{ELI}}#art-z66a_abs-z9" }]
+  },
+  "L": {
+    "details": "Wurden innerhalb von 5 Jahren Ermittlungen wegen eines Verstoßes gegen Verkehrsrecht oder Strafgesetze bekannt, für die die Daten erforderlich sind?",
+    "refs": [{ "label": "§66a IX S.2", "href": "{{ELI}}#art-z66a_abs-z9" }]
+  },
+  "M": {
+    "details": "Die Daten werden erst nach Abschluss des Ermittlungs- bzw. Strafverfahrens gelöscht.",
+    "refs": [{ "label": "§66a IX S.2", "href": "{{ELI}}#art-z66a_abs-z9" }]
+  },
+  "Z3": {
+    "details": "Die Daten werden unverzüglich gelöscht, spätestens nach 5 Jahren.",
+    "refs": [{ "label": "§66a IX S.1", "href": "{{ELI}}#art-z66a_abs-z9" }]
+  }
+}
 ---
 flowchart TD
-    A(["Person mit Hauptwohnsitz/Sitz in<br/>Deutschland betreibt ein unbemanntes<br/>Fluggerät — <a href='{{ELI}}#art-z66a_abs-z1' target='_blank' rel='noopener'>§66a Abs. 1</a>"]) --> B{"Betriebskategorie „offen“ mit<br/>Startmasse ≥ 250 g und<br/>kinetischer Energie > 80 Joule<br/>bei Aufprall auf einen<br/>Menschen? — <a href='{{ELI}}#art-z66a_abs-z1' target='_blank' rel='noopener'>§66a Abs. 1 Nr. 1</a>"}
-    B -->|Ja| E{"Behörde/Organisation mit<br/>Sicherheitsaufgaben zur<br/>Erfüllung gesetzlicher<br/>Aufgaben? — <a href='{{ELI}}#art-z66a_abs-z12' target='_blank' rel='noopener'>§66a Abs. 12</a>"}
-    B -->|Nein| C{"Betriebskategorie „offen“ mit<br/>Sensor zur Erhebung/<br/>Speicherung personenbezogener<br/>Daten (kein spielzeugkonformes<br/>Gerät)? — <a href='{{ELI}}#art-z66a_abs-z1' target='_blank' rel='noopener'>§66a Abs. 1 Nr. 2</a>"}
+    A(["Betrieb eines unbemannten<br/>Fluggeräts"])
+    B{"Kategorie „offen“,<br/>ab 250 g?"}
+    E{"Behörde mit<br/>Sicherheitsaufgaben?"}
+    C{"Kategorie „offen“<br/>mit Sensor?"}
+    D{"Kategorie „speziell“?"}
+    Z1(["Keine Registrierungspflicht"])
+    Z2(["Von Registrierung<br/>ausgenommen"])
+    F{"Mitglied eines<br/>Luftsportverbands?"}
+    G["Übermittlung durch<br/>Luftsportverband möglich"]
+    H["Registrierungsdaten<br/>übermitteln"]
+    I["Registrierung und<br/>Registrierungsnummer"]
+    J["Änderungen melden"]
+    K{"Daten noch<br/>benötigt?"}
+    L{"Ermittlungen<br/>bekannt?"}
+    M["Löschung nach<br/>Verfahrensabschluss"]
+    Z3(["Löschung"])
+
+    A --> B
+    B -->|Ja| E
+    B -->|Nein| C
     C -->|Ja| E
-    C -->|Nein| D{"Betriebskategorie „speziell“,<br/>beliebige Startmasse? — <a href='{{ELI}}#art-z66a_abs-z1' target='_blank' rel='noopener'>§66a<br/>Abs. 1 Nr. 3</a>"}
+    C -->|Nein| D
     D -->|Ja| E
-    D -->|Nein| Z1(["Keine Registrierungspflicht nach §66a"])
-    E -->|Ja| Z2(["Von der Registrierungspflicht<br/>ausgenommen — <a href='{{ELI}}#art-z66a_abs-z12' target='_blank' rel='noopener'>§66a Abs. 12</a>"])
-    E -->|Nein| F{"Betreiber ist Mitglied eines<br/>Luftsportverbands? — <a href='{{ELI}}#art-z66a_abs-z4' target='_blank' rel='noopener'>§66a Abs.<br/>4</a>"}
-    F -->|Ja| G["Luftsportverband kann die<br/>Registrierungsdaten für seine Mitglieder<br/>unter Beachtung der DSGVO übermitteln<br/>— <a href='{{ELI}}#art-z66a_abs-z4' target='_blank' rel='noopener'>§66a Abs. 4</a>"]
-    F -->|Nein| H["Betreiber übermittelt dem<br/>Luftfahrt-Bundesamt vor Erstbetrieb die<br/>Registrierungsdaten nach Abs. 2 und<br/>belegt deren Richtigkeit auf Verlangen<br/>— <a href='{{ELI}}#art-z66a_abs-z3' target='_blank' rel='noopener'>§66a Abs. 3 S. 1</a>"]
+    D -->|Nein| Z1
+    E -->|Ja| Z2
+    E -->|Nein| F
+    F -->|Ja| G
+    F -->|Nein| H
     G --> I
-    H --> I["Luftfahrt-Bundesamt registriert (ggf.<br/>automatisiert) und übermittelt eine<br/>Registrierungsnummer für alle<br/>betriebenen Fluggeräte — <a href='{{ELI}}#art-z66a_abs-z5' target='_blank' rel='noopener'>§66a Abs. 5</a>"]
-    I --> J["Registrierte Betreiber melden jede<br/>Änderung der Voraussetzungen oder Daten<br/>unverzüglich — <a href='{{ELI}}#art-z66a_abs-z3' target='_blank' rel='noopener'>§66a Abs. 3 S. 2</a>"]
-    J --> K{"Werden die Daten für die<br/>Aufgabenerfüllung des<br/>Luftfahrt-Bundesamtes noch<br/>benötigt? — <a href='{{ELI}}#art-z66a_abs-z9' target='_blank' rel='noopener'>§66a Abs. 9 S. 1</a>"}
-    K -->|Ja| L{"Wurden innerhalb von 5 Jahren<br/>Ermittlungen wegen eines<br/>Verstoßes gegen<br/>Verkehrsrecht/Strafgesetze<br/>bekannt, für die die Daten<br/>erforderlich sind? — <a href='{{ELI}}#art-z66a_abs-z9' target='_blank' rel='noopener'>§66a Abs.<br/>9 S. 2</a>"}
-    L -->|Ja| M["Löschung erst nach Abschluss des<br/>Ermittlungs- bzw. Strafverfahrens — <a href='{{ELI}}#art-z66a_abs-z9' target='_blank' rel='noopener'>§66a<br/>Abs. 9 S. 2</a>"]
+    H --> I
+    I --> J
+    J --> K
+    K -->|Ja| L
+    L -->|Ja| M
     L -->|Nein| J
-    K -->|Nein| Z3(["Unverzügliche Löschung, spätestens nach<br/>5 Jahren — <a href='{{ELI}}#art-z66a_abs-z9' target='_blank' rel='noopener'>§66a Abs. 9 S. 1</a>"])
+    K -->|Nein| Z3
     M --> Z3
 
     style Z1 fill:#fff3cd,stroke:#c9a227

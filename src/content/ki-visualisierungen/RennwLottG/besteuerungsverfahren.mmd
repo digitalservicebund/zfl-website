@@ -1,29 +1,89 @@
 ---
 summary: "Der Ablauf der Steueranmeldung und -entrichtung für Renn- und Buchmacherwetten zwischen Steuerschuldner und Finanzamt sowie die möglichen Folgeschritte einer unangekündigten Nachschau bis zur Außenprüfung und Nachentrichtung der Steuer."
+nodes: {
+  "info": {
+    "details": "Beteiligte Dritte informieren den Steuerschuldner unverzüglich über besteuerungserhebliche Tatsachen, insbesondere über geleistete Wetteinsätze.",
+    "refs": [{ "label": "§56", "href": "{{ELI}}#art-z56" }]
+  },
+  "entstehung": {
+    "details": "Die Steuer entsteht mit der Leistung des Wetteinsatzes. Der Steuerschuldner führt Aufzeichnungen zur Ermittlung der Steuer.",
+    "refs": [
+      { "label": "§12", "href": "{{ELI}}#art-z12" },
+      { "label": "§14", "href": "{{ELI}}#art-z14" }
+    ]
+  },
+  "anmeldung": {
+    "details": [
+      { "text": "Anmeldungszeitraum für die Totalisatorsteuer ist jeder Kalendermonat mit mindestens einem Rennen", "refs": [{ "label": "§13 I", "href": "{{ELI}}#art-z13_abs-z1" }] },
+      { "text": "Anmeldungszeitraum für die Buchmachersteuer ist jeder Kalendermonat", "refs": [{ "label": "§13 II", "href": "{{ELI}}#art-z13_abs-z2" }] },
+      { "text": "bis zum 15. Tag nach Ablauf des Anmeldungszeitraums, eigenhändig unterschrieben nach amtlichem Vordruck oder per Datenfernübertragung, Steuer selbst berechnet", "refs": [{ "label": "§13 III S.1-2", "href": "{{ELI}}#art-z13_abs-z3" }] },
+      { "text": "mit Rennprogramm bzw. Aufstellung je Wettannahmestelle", "refs": [{ "label": "§13 IV", "href": "{{ELI}}#art-z13_abs-z4" }] }
+    ]
+  },
+  "entrichtung": {
+    "details": "Die Steuer ist am 15. Tag nach Ablauf des Anmeldungszeitraums zu entrichten.",
+    "refs": [{ "label": "§13 III S.3", "href": "{{ELI}}#art-z13_abs-z3" }]
+  },
+  "vorlage": {
+    "details": "Von der Nachschau betroffene Personen, auch Angestellte und Beauftragte, legen auf Ersuchen Aufzeichnungen, Bücher, Geschäftspapiere und andere Unterlagen vor und erteilen Auskünfte.",
+    "refs": [{ "label": "§58 II", "href": "{{ELI}}#art-z58_abs-z2" }]
+  },
+  "faellig": {
+    "details": "Nachzuentrichtende oder zu erstattende Beträge sind einen Monat nach Bekanntgabe der Festsetzung fällig.",
+    "refs": [{ "label": "§59 S.2", "href": "{{ELI}}#art-z59" }]
+  },
+  "eingang": {
+    "details": "Örtlich zuständig ist das Finanzamt am Wohnsitz oder Sitz des Steuerschuldners.",
+    "refs": [{ "label": "§15", "href": "{{ELI}}#art-z15" }]
+  },
+  "nachschau": {
+    "details": "Betreten Amtsträger unangekündigt Grundstücke und Geschäftsräume während der Geschäfts- und Arbeitszeiten?",
+    "refs": [{ "label": "§58 I", "href": "{{ELI}}#art-z58_abs-z1" }]
+  },
+  "anlass": {
+    "details": "Geben die Feststellungen der Nachschau Anlass zu einer Außenprüfung? Die Feststellungen dürfen auch für andere Steuern ausgewertet werden.",
+    "refs": [
+      { "label": "§58 III S.1", "href": "{{ELI}}#art-z58_abs-z3" },
+      { "label": "§58 IV", "href": "{{ELI}}#art-z58_abs-z4" }
+    ]
+  },
+  "aussen": {
+    "details": "Übergang zur Außenprüfung nach § 193 AO ohne vorherige Prüfungsanordnung, mit schriftlichem Hinweis.",
+    "refs": [{ "label": "§58 III", "href": "{{ELI}}#art-z58_abs-z3" }]
+  },
+  "nachentr": {
+    "details": "Ergeben sich Steuerbeträge, die nachzuentrichten oder zu erstatten sind?",
+    "refs": [{ "label": "§59", "href": "{{ELI}}#art-z59" }]
+  },
+  "festsetzung": {
+    "details": "Festsetzung zusammen mit der Steuer für den letzten Kalendermonat des Prüfungszeitraums.",
+    "refs": [{ "label": "§59 S.1", "href": "{{ELI}}#art-z59" }]
+  }
+}
 ---
 swimlane-beta TD
     subgraph DR["Beteiligte Dritte"]
-        info(["Informieren den Steuerschuldner<br/>unverzüglich über besteuerungserhebliche<br/>Tatsachen, insb. geleistete Wetteinsätze<br/>— <a href='{{ELI}}#art-z56' target='_blank' rel='noopener'>§56</a>"])
+        info(["Steuerschuldner informieren"])
     end
 
     subgraph ST["Steuerschuldner (Totalisatorbetreiber / Buchmacher)"]
-        entstehung(["Steuer entsteht mit der Leistung des<br/>Wetteinsatzes — <a href='{{ELI}}#art-z12' target='_blank' rel='noopener'>§12</a><br/>(Aufzeichnungen zur Ermittlung der<br/>Steuer führen — <a href='{{ELI}}#art-z14' target='_blank' rel='noopener'>§14</a>)"])
-        anmeldung["Steueranmeldung bis zum 15. Tag nach<br/>Ablauf des Anmeldungszeitraums<br/>(Totalisatorsteuer:<br/>jeder Kalendermonat mit mind. einem<br/>Rennen — <a href='{{ELI}}#art-z13_abs-z1' target='_blank' rel='noopener'>§13 I</a>; Buchmachersteuer: jeder<br/>Kalendermonat — <a href='{{ELI}}#art-z13_abs-z2' target='_blank' rel='noopener'>§13 II</a>): eigenhändig<br/>unterschrieben nach amtlichem Vordruck<br/>oder per Datenfernübertragung, Steuer<br/>selbst berechnet — <a href='{{ELI}}#art-z13_abs-z3' target='_blank' rel='noopener'>§13 III S.1-2</a>; mit<br/>Rennprogramm bzw. Aufstellung je<br/>Wettannahmestelle — <a href='{{ELI}}#art-z13_abs-z4' target='_blank' rel='noopener'>§13 IV</a>"]
-        entrichtung["Steuer am 15. Tag nach Ablauf des<br/>Anmeldungszeitraums entrichten — <a href='{{ELI}}#art-z13_abs-z3' target='_blank' rel='noopener'>§13 III<br/>S.3</a>"]
-        vorlage["Von der Nachschau betroffene Personen<br/>(auch Angestellte/Beauftragte) legen auf<br/>Ersuchen Aufzeichnungen, Bücher,<br/>Geschäftspapiere und andere Unterlagen<br/>vor und erteilen Auskünfte — <a href='{{ELI}}#art-z58_abs-z2' target='_blank' rel='noopener'>§58 II</a>"]
-        faellig(["Nachzuentrichtende oder zu erstattende<br/>Beträge sind einen Monat nach<br/>Bekanntgabe der Festsetzung fällig — <a href='{{ELI}}#art-z59' target='_blank' rel='noopener'>§59<br/>S.2</a>"])
+        entstehung(["Steuer entsteht"])
+        anmeldung["Steueranmeldung"]
+        entrichtung["Steuer entrichten"]
+        vorlage["Unterlagen vorlegen,<br/>Auskünfte erteilen"]
+        faellig(["Nachzahlung oder<br/>Erstattung fällig"])
     end
 
     subgraph FA["Zuständiges Finanzamt"]
-        eingang["Steueranmeldung und Zahlung gehen ein<br/>(örtlich zuständig: Finanzamt am<br/>Wohnsitz/Sitz des Steuerschuldners<br/>— <a href='{{ELI}}#art-z15' target='_blank' rel='noopener'>§15</a>)"]
-        nachschau{"Unangekündigte Nachschau:<br/>Amtsträger betreten<br/>Grundstücke und Geschäftsräume<br/>während der Geschäfts- und<br/>Arbeitszeiten? — <a href='{{ELI}}#art-z58_abs-z1' target='_blank' rel='noopener'>§58 I</a>"}
+        eingang["Anmeldung und Zahlung<br/>gehen ein"]
+        nachschau{"Unangekündigte<br/>Nachschau?"}
         keineNachschau(["Keine Nachschau"])
-        anlass{"Geben die Feststellungen<br/>Anlass zu einer Außenprüfung?<br/>— <a href='{{ELI}}#art-z58_abs-z3' target='_blank' rel='noopener'>§58 III S.1</a><br/>(Auswertung auch für andere<br/>Steuern — <a href='{{ELI}}#art-z58_abs-z4' target='_blank' rel='noopener'>§58 IV</a>)"}
+        anlass{"Anlass zur<br/>Außenprüfung?"}
         keinePruefung(["Keine Außenprüfung"])
-        aussen["Übergang zur Außenprüfung (§193 AO) ohne<br/>vorherige Prüfungsanordnung;<br/>schriftlicher Hinweis — <a href='{{ELI}}#art-z58_abs-z3' target='_blank' rel='noopener'>§58 III</a>"]
-        nachentr{"Ergeben sich Steuerbeträge,<br/>die nachzuentrichten oder zu<br/>erstatten sind? — <a href='{{ELI}}#art-z59' target='_blank' rel='noopener'>§59</a>"}
+        aussen["Übergang zur<br/>Außenprüfung"]
+        nachentr{"Nachzahlung oder<br/>Erstattung?"}
         keineAenderung(["Keine Änderung"])
-        festsetzung["Festsetzung zusammen mit der Steuer für<br/>den letzten Kalendermonat des<br/>Prüfungszeitraums — <a href='{{ELI}}#art-z59' target='_blank' rel='noopener'>§59 S.1</a>"]
+        festsetzung["Festsetzung"]
     end
 
     info -.-> anmeldung

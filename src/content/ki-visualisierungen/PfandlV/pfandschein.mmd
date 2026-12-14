@@ -1,15 +1,45 @@
 ---
 summary: "Die Aushändigung des Pfandscheins nach Abschluss eines Pfandleihvertrags, die formellen Mindestangaben nach §6 PfandlV sowie das Verfahren bei einer späteren Verlängerung oder Änderung des Vertrags."
+nodes: {
+  "B": {
+    "details": "Der Pfandleiher händigt dem Verpfänder unverzüglich einen von ihm oder seinem Bevollmächtigten unterzeichneten Pfandschein aus.",
+    "refs": [{ "label": "§6 I", "href": "{{ELI}}#art-z6_abs-z1" }]
+  },
+  "C": {
+    "details": "Enthält der Pfandschein die Angaben nach §3 II Nr.1-3, 5-8 sowie die Geschäftsbedingungen, und ist er gut lesbar?",
+    "refs": [
+      { "label": "§3 II Nr.1-3, 5-8", "href": "{{ELI}}#art-z3_abs-z2" },
+      { "label": "§6 II", "href": "{{ELI}}#art-z6_abs-z2" }
+    ]
+  },
+  "E": {
+    "details": "Wird der Pfandleihvertrag später verlängert oder sonst geändert (Erneuerung)?",
+    "refs": [{ "label": "§6 III", "href": "{{ELI}}#art-z6_abs-z3" }]
+  },
+  "F": {
+    "details": "Der Pfandleiher händigt einen neuen Pfandschein aus.",
+    "refs": [{ "label": "§6 III", "href": "{{ELI}}#art-z6_abs-z3" }]
+  }
+}
 ---
 flowchart TD
-    A(["Pfandleihvertrag abgeschlossen"]) --> B["Pfandleiher händigt dem Verpfänder<br/>unverzüglich einen von ihm oder seinem<br/>Bevollmächtigten unterzeichneten<br/>Pfandschein aus — <a href='{{ELI}}#art-z6_abs-z1' target='_blank' rel='noopener'>§6 I</a>"]
-    B --> C{"Enthält der Pfandschein die<br/>Angaben nach <a href='{{ELI}}#art-z3_abs-z2' target='_blank' rel='noopener'>§3 II Nr.1-3, 5-8</a><br/>sowie die Geschäftsbedingungen<br/>und ist er gut lesbar? — <a href='{{ELI}}#art-z6_abs-z2' target='_blank' rel='noopener'>§6 II</a>"}
-    C -->|Nein| X(["Pfandschein formell mangelhaft"])
-    C -->|Ja| D["Pfandschein wirksam ausgehändigt"]
-    D --> E{"Wird der Pfandleihvertrag<br/>später verlängert oder sonst<br/>geändert (Erneuerung)? — <a href='{{ELI}}#art-z6_abs-z3' target='_blank' rel='noopener'>§6<br/>III</a>"}
-    E -->|Ja| F["Pfandleiher händigt neuen Pfandschein<br/>aus — <a href='{{ELI}}#art-z6_abs-z3' target='_blank' rel='noopener'>§6 III</a>"]
+    A(["Pfandleihvertrag abgeschlossen"])
+    B["Aushändigung des Pfandscheins"]
+    C{"Pflichtangaben enthalten<br/>und gut lesbar?"}
+    X(["Pfandschein formell mangelhaft"])
+    D["Pfandschein wirksam ausgehändigt"]
+    E{"Vertrag verlängert<br/>oder geändert?"}
+    F["Neuer Pfandschein"]
+    G(["Ursprünglicher Pfandschein<br/>bleibt maßgeblich"])
+
+    A --> B
+    B --> C
+    C -->|Nein| X
+    C -->|Ja| D
+    D --> E
+    E -->|Ja| F
     F --> C
-    E -->|Nein| G(["Ursprünglicher Pfandschein bleibt<br/>maßgeblich"])
+    E -->|Nein| G
 
     style X fill:#f8d7da,stroke:#c0392b
     style D fill:#d4edda,stroke:#2d8a4a

@@ -1,27 +1,72 @@
 ---
 summary: "Das Visumverfahren an den deutschen Auslandsvertretungen nach dem AufenthG: Unterscheidung von Schengen-Visum und nationalem Visum, Sicherheitsabgleich, Zustimmung der Ausländerbehörde nach § 31 AufenthV und Zustimmung der Bundesagentur für Arbeit bis zur Entscheidung über das Visum."
+nodes: {
+  "start": {
+    "details": "Der Visumantrag wird bei der zuständigen Auslandsvertretung gestellt.",
+    "refs": [{ "label": "§71 II S.1", "href": "{{ELI}}#art-z71_abs-z2" }]
+  },
+  "erteilt": {
+    "details": "Das Visum wird erteilt. Zeiten mit nationalem Visum zählen für spätere Aufenthaltstitel.",
+    "refs": [{ "label": "§6 III S.3", "href": "{{ELI}}#art-z6_abs-z3" }]
+  },
+  "art": {
+    "details": "Prüfung nach Aufenthaltszweck und -dauer: bis 90 Tage je 180 Tage Schengen-Visum nach dem Visakodex; längerfristig nationales Visum nach den Regeln des Aufenthaltstitels.",
+    "refs": [
+      { "label": "§6 I Nr.1", "href": "{{ELI}}#art-z6_abs-z1" },
+      { "label": "§6 III", "href": "{{ELI}}#art-z6_abs-z3" }
+    ]
+  },
+  "sicherheit": {
+    "details": "Die Antragsdaten werden über das Bundesverwaltungsamt an BND, BfV, MAD, BKA, Bundespolizei und ZKA übermittelt.",
+    "refs": [{ "label": "§73 I", "href": "{{ELI}}#art-z73_abs-z1" }]
+  },
+  "zustpfl": {
+    "details": "Ist die Zustimmung der Ausländerbehörde nach § 31 I S.1 AufenthV nötig? Das ist u.a. der Fall bei über 90 Tagen Aufenthalt nicht zu Ausbildung oder Erwerb, bei selbständiger Tätigkeit, nach Aufenthalt mit Duldung oder auf Anordnung des BMI nach dem Sicherheitsabgleich."
+  },
+  "abh": {
+    "details": "Die Ausländerbehörde am künftigen Aufenthaltsort prüft und stimmt zu oder widerspricht (§ 31 I AufenthV). Nach Aufenthalt mit Duldung und bei Anordnung des BMI gilt die Zustimmung als erteilt, wenn sie nicht binnen 10 Tagen widerspricht (§ 31 I S.3-4 AufenthV). Eine Vorabzustimmung vor dem Antrag ist möglich (§ 31 III AufenthV)."
+  },
+  "beschaeft": {
+    "details": "Soll eine Beschäftigung ausgeübt werden, die der Zustimmung der Bundesagentur für Arbeit bedarf?",
+    "refs": [{ "label": "§39 I", "href": "{{ELI}}#art-z39_abs-z1" }]
+  },
+  "ba": {
+    "details": "Die Bundesagentur für Arbeit prüft die Zustimmung zur Beschäftigung, u.a. ob keine ungünstigeren Arbeitsbedingungen vorliegen, gegebenenfalls mit Vorrangprüfung.",
+    "refs": [
+      { "label": "§39 II", "href": "{{ELI}}#art-z39_abs-z2" },
+      { "label": "§39 III", "href": "{{ELI}}#art-z39_abs-z3" }
+    ]
+  },
+  "entscheid": {
+    "details": "Sind die Voraussetzungen erfüllt, liegen keine Versagungsgründe vor und liegen die nötigen Zustimmungen vor?",
+    "refs": [
+      { "label": "§6 I", "href": "{{ELI}}#art-z6_abs-z1" },
+      { "label": "§6 III", "href": "{{ELI}}#art-z6_abs-z3" }
+    ]
+  }
+}
 ---
 swimlane-beta TD
     subgraph AS["Antragsteller/in"]
-        start(["Visumantrag bei der zuständigen<br/>Auslandsvertretung — <a href='{{ELI}}#art-z71_abs-z2' target='_blank' rel='noopener'>§71 II S.1</a>"])
-        erteilt(["Visum wird erteilt; Zeiten mit nationalem<br/>Visum zählen für spätere Aufenthaltstitel<br/>— <a href='{{ELI}}#art-z6_abs-z3' target='_blank' rel='noopener'>§6 III S.3</a>"])
-        abgelehnt(["Visum wird versagt"])
+        start(["Visumantrag"])
+        erteilt(["Erteilung des Visums"])
+        abgelehnt(["Versagung des Visums"])
     end
 
     subgraph AV["Auslandsvertretung"]
-        art["Prüfung nach Aufenthaltszweck und -dauer:<br/>bis 90 Tage je 180 Tage Schengen-Visum<br/>nach dem Visakodex — <a href='{{ELI}}#art-z6_abs-z1' target='_blank' rel='noopener'>§6 I Nr.1</a>;<br/>längerfristig nationales Visum nach den<br/>Regeln des Aufenthaltstitels — <a href='{{ELI}}#art-z6_abs-z3' target='_blank' rel='noopener'>§6 III</a>"]
-        sicherheit["Sicherheitsabgleich: Antragsdaten über<br/>das Bundesverwaltungsamt an BND, BfV,<br/>MAD, BKA, Bundespolizei und ZKA<br/>— <a href='{{ELI}}#art-z73_abs-z1' target='_blank' rel='noopener'>§73 I</a>"]
-        zustpfl{"Zustimmung der<br/>Ausländerbehörde nötig?<br/>— §31 I S.1 AufenthV"}
-        beschaeft{"Beschäftigung, die der<br/>Zustimmung der BA<br/>bedarf? — <a href='{{ELI}}#art-z39_abs-z1' target='_blank' rel='noopener'>§39 I</a>"}
-        entscheid{"Voraussetzungen erfüllt,<br/>keine Versagungsgründe,<br/>nötige Zustimmungen<br/>liegen vor? — <a href='{{ELI}}#art-z6_abs-z1' target='_blank' rel='noopener'>§6 I</a>, <a href='{{ELI}}#art-z6_abs-z3' target='_blank' rel='noopener'>III</a>"}
+        art["Prüfung der Visumart"]
+        sicherheit["Sicherheitsabgleich"]
+        zustpfl{"Zustimmung der<br/>Ausländerbehörde nötig?"}
+        beschaeft{"Zustimmungspflichtige<br/>Beschäftigung?"}
+        entscheid{"Voraussetzungen<br/>erfüllt?"}
     end
 
     subgraph ABH["Ausländerbehörde"]
-        abh["Behörde am künftigen Aufenthaltsort prüft<br/>und stimmt zu oder widerspricht — §31 I<br/>AufenthV; nötig u.a. bei über 90 Tagen<br/>Aufenthalt nicht zu Ausbildung/Erwerb,<br/>bei selbständiger Tätigkeit, nach Aufenthalt<br/>mit Duldung oder auf Anordnung des BMI<br/>nach dem Sicherheitsabgleich. In den<br/>beiden letzten Fällen gilt die Zustimmung<br/>als erteilt, wenn sie nicht binnen 10 Tagen<br/>widerspricht — §31 I S.3-4 AufenthV.<br/>Vorabzustimmung vor dem Antrag möglich<br/>— §31 III AufenthV"]
+        abh["Zustimmung oder<br/>Widerspruch"]
     end
 
     subgraph BA["Bundesagentur für Arbeit"]
-        ba["Prüft die Zustimmung zur Beschäftigung<br/>(u.a. keine ungünstigeren<br/>Arbeitsbedingungen, ggf. Vorrangprüfung)<br/>— <a href='{{ELI}}#art-z39_abs-z2' target='_blank' rel='noopener'>§39 II</a>, <a href='{{ELI}}#art-z39_abs-z3' target='_blank' rel='noopener'>III</a>"]
+        ba["Prüfung der Zustimmung<br/>zur Beschäftigung"]
     end
 
     start --> art

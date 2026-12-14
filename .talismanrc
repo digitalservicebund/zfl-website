@@ -196,13 +196,13 @@ fileignoreconfig:
   - filename: src/content/ki-visualisierungen/MuSchG/schutzmassnahmen_rangfolge.mmd
     checksum: a28293b7a78918188efb0ff0411579a360f214a6897e5728e3bb6e9c84b37a5b
   - filename: src/content/ki-visualisierungen/URV/registrierung.mmd
-    checksum: 3510cfabd00b007858fd6a257158c4e49ba668637d279cb0c360472aad2d1d84
+    checksum: e6934e2754a29156feb7abcca69a3adcc582c8a44d4584d250d1697aaf9ad7ab
   - filename: src/content/ki-visualisierungen/BEHG/emissionsberichterstattung.mmd
     checksum: 446bbbd797f772092732405185b522f49046457bc1e80887a9e65bf2a9d90b5a
   - filename: src/content/ki-visualisierungen/StiftFinG/mittelverteilung.mmd
     checksum: e2275ef24913e61566bac7c966ae4e75f351ee873090a023b31431409578033f
   - filename: src/content/ki-visualisierungen/PflBG/anerkennung.mmd
-    checksum: 6f770a4d02018abc933c2bc6ec2b7b974d53f0c7fc35360888a175c638c7d310
+    checksum: 09a246e0502d263b3d8f248e4a8f6f5961ddbffa6a171a458bfe514333a72cd3
   - filename: src/content/ki-visualisierungen/PflBG/partielle_berufsausuebung.mmd
     checksum: 0f4236e462e286be4a596e39af11efc0c3db195d9580ade857bfee8726db9a00
   - filename: src/images/buergerzentriertheit.jpg

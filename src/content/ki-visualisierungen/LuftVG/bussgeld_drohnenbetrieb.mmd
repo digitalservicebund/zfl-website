@@ -1,17 +1,59 @@
 ---
 summary: "Ob ein Verstoß beim Betrieb eines unbemannten Luftfahrzeugsystems (Drohne) nach dem LuftVG als Ordnungswidrigkeit einzuordnen ist, etwa bei fehlerhafter Registrierung oder Verstößen gegen EU-Drohnenvorschriften, und welches Bußgeld droht."
+nodes: {
+  "B": {
+    "details": "Erfolgte der Verstoß vorsätzlich oder fahrlässig?",
+    "refs": [{ "label": "§58 I", "href": "{{ELI}}#art-z58_abs-z1" }]
+  },
+  "C": {
+    "details": "Wurden die Registrierungsdaten nach § 66a Abs. 3 S. 1 oder § 66b Abs. 3 S. 1 nicht, nicht richtig, unvollständig oder verspätet übermittelt, oder wurde ihre Richtigkeit nicht belegt?",
+    "refs": [{ "label": "§58 I Nr. 18", "href": "{{ELI}}#art-z58_abs-z1" }]
+  },
+  "D": {
+    "refs": [{ "label": "§58 I Nr. 18", "href": "{{ELI}}#art-z58_abs-z1" }]
+  },
+  "E": {
+    "details": "Wurde eine Änderung nach § 66a Abs. 3 S. 2 oder § 66b Abs. 3 S. 3 nicht, nicht richtig, unvollständig oder verspätet gemeldet?",
+    "refs": [{ "label": "§58 I Nr. 19", "href": "{{ELI}}#art-z58_abs-z1" }]
+  },
+  "F": {
+    "refs": [{ "label": "§58 I Nr. 19", "href": "{{ELI}}#art-z58_abs-z1" }]
+  },
+  "G": {
+    "details": "Liegt ein Verstoß gegen die Durchführungsverordnung (EU) 2019/947 vor, z.B. Betrieb ohne Betriebsgenehmigung oder Zulassung, Registrierungsnummer nicht angebracht, Mindestabstände oder Meldepflichten missachtet?",
+    "refs": [{ "label": "§58 II", "href": "{{ELI}}#art-z58_abs-z2" }]
+  },
+  "H": {
+    "refs": [{ "label": "§58 II", "href": "{{ELI}}#art-z58_abs-z2" }]
+  },
+  "I": {
+    "details": "Eine Geldbuße bis zu 50 000 Euro ist möglich.",
+    "refs": [{ "label": "§58 III", "href": "{{ELI}}#art-z58_abs-z3" }]
+  }
+}
 ---
 flowchart TD
-    A(["Verstoß im Zusammenhang mit dem Betrieb<br/>eines unbemannten Luftfahrzeugsystems<br/>festgestellt"]) --> B{"Erfolgte der Verstoß<br/>vorsätzlich oder fahrlässig?<br/>— <a href='{{ELI}}#art-z58_abs-z1' target='_blank' rel='noopener'>§58 Abs. 1</a>"}
-    B -->|Nein| Z1(["Keine Ordnungswidrigkeit"])
-    B -->|Ja| C{"Wurden Registrierungsdaten<br/>nach §66a Abs. 3 S. 1 oder<br/>§66b Abs. 3 S. 1 nicht, nicht<br/>richtig, unvollständig oder<br/>verspätet übermittelt bzw.<br/>ihre Richtigkeit nicht belegt?<br/>— <a href='{{ELI}}#art-z58_abs-z1' target='_blank' rel='noopener'>§58 Abs. 1 Nr. 18</a>"}
-    C -->|Ja| D["Ordnungswidrigkeit — <a href='{{ELI}}#art-z58_abs-z1' target='_blank' rel='noopener'>§58 Abs. 1 Nr. 18</a>"]
-    C -->|Nein| E{"Wurde eine Änderung nach §66a<br/>Abs. 3 S. 2 oder §66b Abs. 3<br/>S. 3 nicht, nicht richtig,<br/>unvollständig oder verspätet<br/>gemeldet? — <a href='{{ELI}}#art-z58_abs-z1' target='_blank' rel='noopener'>§58 Abs. 1 Nr. 19</a>"}
-    E -->|Ja| F["Ordnungswidrigkeit — <a href='{{ELI}}#art-z58_abs-z1' target='_blank' rel='noopener'>§58 Abs. 1 Nr. 19</a>"]
-    E -->|Nein| G{"Liegt ein Verstoß gegen die<br/>Durchführungsverordnung (EU)<br/>2019/947 vor (z.B. Betrieb<br/>ohne<br/>Betriebsgenehmigung/Zulassung,<br/>Registrierungsnummer nicht<br/>angebracht, Mindestabstände<br/>oder Meldepflichten<br/>missachtet)? — <a href='{{ELI}}#art-z58_abs-z2' target='_blank' rel='noopener'>§58 Abs. 2</a>"}
-    G -->|Ja| H["Ordnungswidrigkeit — <a href='{{ELI}}#art-z58_abs-z2' target='_blank' rel='noopener'>§58 Abs. 2</a>"]
+    A(["Verstoß beim Drohnenbetrieb<br/>festgestellt"])
+    B{"Vorsatz oder<br/>Fahrlässigkeit?"}
+    Z1(["Keine Ordnungswidrigkeit"])
+    C{"Registrierungsdaten<br/>fehlerhaft übermittelt?"}
+    D["Ordnungswidrigkeit"]
+    E{"Änderung nicht<br/>richtig gemeldet?"}
+    F["Ordnungswidrigkeit"]
+    G{"Verstoß gegen<br/>EU-Drohnenvorschriften?"}
+    H["Ordnungswidrigkeit"]
+    I(["Geldbuße bis 50 000 Euro"])
+
+    A --> B
+    B -->|Nein| Z1
+    B -->|Ja| C
+    C -->|Ja| D
+    C -->|Nein| E
+    E -->|Ja| F
+    E -->|Nein| G
+    G -->|Ja| H
     G -->|Nein| Z1
-    D --> I(["Geldbuße bis zu 50 000 Euro möglich<br/>— <a href='{{ELI}}#art-z58_abs-z3' target='_blank' rel='noopener'>§58 Abs. 3</a>"])
+    D --> I
     F --> I
     H --> I
 

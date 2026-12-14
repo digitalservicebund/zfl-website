@@ -1,23 +1,85 @@
 ---
 summary: "Das Schlichtungsverfahren nach dem LuftVG für Zahlungsansprüche von Fluggästen gegen Luftfahrtunternehmen, von der Zuständigkeitsprüfung über die Wahl der privaten oder behördlichen Schlichtungsstelle bis zum Schlichtungsergebnis."
+nodes: {
+  "A": {
+    "details": "Ein Fluggast (Verbraucher) will einen Zahlungsanspruch aus einer Luftbeförderung gegen ein Luftfahrtunternehmen klären.",
+    "refs": [{ "label": "§57b I", "href": "{{ELI}}#art-z57b_abs-z1" }]
+  },
+  "B": {
+    "details": "Betrifft der Anspruch Nichtbeförderung, Verspätung, Herabstufung oder Annullierung, Gepäckschäden, mitgeführte Sachen oder Pflichtverletzungen gegenüber mobilitätseingeschränkten Fluggästen, und liegt er bei bis zu 5 000 Euro? Ansprüche über 5 000 Euro sind schlichtungsfähig, wenn die Verfahrensordnung es vorsieht.",
+    "refs": [{ "label": "§57b I S.1", "href": "{{ELI}}#art-z57b_abs-z1" }]
+  },
+  "Z1": {
+    "details": "Keine Schlichtung nach § 57 oder § 57a möglich, nur der Klageweg."
+  },
+  "C": {
+    "details": "Liegt ein Ausschlussgrund vor, u.a. keine deutsche Gerichtszuständigkeit, bereits rechtshängig, im Verbandsklageregister angemeldet, bereits bei einer zuständigen Schlichtungsstelle anhängig, missbräuchlich, Anspruch nicht zuerst gegenüber dem Unternehmen geltend gemacht, oder Anspruch bis 10 Euro?",
+    "refs": [{ "label": "§57b II", "href": "{{ELI}}#art-z57b_abs-z2" }]
+  },
+  "D": {
+    "details": "Nimmt das Luftfahrtunternehmen an einer anerkannten privatrechtlich organisierten Schlichtungsstelle teil?",
+    "refs": [{ "label": "§57 III", "href": "{{ELI}}#art-z57_abs-z3" }]
+  },
+  "E": {
+    "details": "Der Fluggast ruft die privatrechtlich organisierte Schlichtungsstelle an.",
+    "refs": [{ "label": "§57", "href": "{{ELI}}#art-z57" }]
+  },
+  "F": {
+    "details": "Der Fluggast ruft die behördliche Schlichtungsstelle beim Bundesamt für Justiz an.",
+    "refs": [{ "label": "§57a I", "href": "{{ELI}}#art-z57a_abs-z1" }]
+  },
+  "G": {
+    "details": "Betrifft die Streitigkeit eine ungeklärte grundsätzliche Rechtsfrage?",
+    "refs": [{ "label": "§57b III", "href": "{{ELI}}#art-z57b_abs-z3" }]
+  },
+  "H": {
+    "details": "Die Schlichtungsstelle kann die Schlichtung ablehnen.",
+    "refs": [{ "label": "§57b III", "href": "{{ELI}}#art-z57b_abs-z3" }]
+  },
+  "J": {
+    "details": "Wird der Anspruch während des Verfahrens gerichtlich rechtshängig gemacht?",
+    "refs": [{ "label": "§57b II S.2", "href": "{{ELI}}#art-z57b_abs-z2" }]
+  },
+  "Z2": {
+    "refs": [{ "label": "§57b II S.2", "href": "{{ELI}}#art-z57b_abs-z2" }]
+  },
+  "Z3": {
+    "details": "Das Schlichtungsergebnis liegt vor; das Recht, Klage zu erheben, bleibt daneben unberührt.",
+    "refs": [{ "label": "§57b IV", "href": "{{ELI}}#art-z57b_abs-z4" }]
+  }
+}
 ---
 flowchart TD
-    A(["Fluggast (Verbraucher) will<br/>Zahlungsanspruch aus Luftbeförderung<br/>gegen Luftfahrtunternehmen klären — <a href='{{ELI}}#art-z57b_abs-z1' target='_blank' rel='noopener'>§57b<br/>Abs. 1</a>"]) --> B{"Betrifft der Anspruch<br/>Nichtbeförderung/Verspätung/<br/>Herabstufung/Annullierung,<br/>Gepäckschäden, mitgeführte<br/>Sachen oder<br/>Pflichtverletzungen ggü.<br/>mobilitätseingeschränkten<br/>Fluggästen — und liegt er bei<br/>bis zu 5 000 Euro? — <a href='{{ELI}}#art-z57b_abs-z1' target='_blank' rel='noopener'>§57b Abs.<br/>1 S. 1</a>"}
-    B -->|"Nein, aber über 5 000 Euro und<br/>Verfahrensordnung sieht es vor"| C
-    B -->|"Nein, sonst"| Z1(["Keine Schlichtung nach §57/§57a möglich<br/>— nur Klageweg"])
-    B -->|Ja| C{"Liegt ein Ausschlussgrund vor<br/>(u.a. keine dt.<br/>Gerichtszuständigkeit, bereits<br/>rechtshängig, im<br/>Verbandsklageregister<br/>angemeldet, bereits bei<br/>zuständiger Schlichtungsstelle<br/>anhängig, missbräuchlich,<br/>Anspruch nicht zuerst dem<br/>Unternehmen gegenüber geltend<br/>gemacht, oder Anspruch ≤ 10<br/>Euro)? — <a href='{{ELI}}#art-z57b_abs-z2' target='_blank' rel='noopener'>§57b Abs. 2</a>"}
+    A(["Zahlungsanspruch eines<br/>Fluggastes"])
+    B{"Schlichtungsfähiger<br/>Anspruch bis 5 000 €?"}
+    Z1(["Keine Schlichtung,<br/>nur Klageweg"])
+    C{"Ausschlussgrund?"}
+    D{"Teilnahme an privater<br/>Schlichtungsstelle?"}
+    E["Private Schlichtungsstelle"]
+    F["Behördliche Schlichtungsstelle"]
+    G{"Grundsätzliche<br/>Rechtsfrage?"}
+    H["Ablehnung möglich"]
+    I["Durchführung der Schlichtung"]
+    J{"Anspruch rechtshängig<br/>geworden?"}
+    Z2(["Schlichtung unzulässig"])
+    Z3(["Schlichtungsergebnis"])
+
+    A --> B
+    B -->|"Über 5 000 €, zugelassen"| C
+    B -->|"Nein, sonst"| Z1
+    B -->|Ja| C
     C -->|Ja| Z1
-    C -->|Nein| D{"Nimmt das Luftfahrtunternehmen<br/>an einer anerkannten<br/>privatrechtlich organisierten<br/>Schlichtungsstelle teil? — <a href='{{ELI}}#art-z57_abs-z3' target='_blank' rel='noopener'>§57<br/>Abs. 3</a>"}
-    D -->|Ja| E["Anrufung der privatrechtlich<br/>organisierten Schlichtungsstelle — <a href='{{ELI}}#art-z57' target='_blank' rel='noopener'>§57</a>"]
-    D -->|Nein| F["Anrufung der behördlichen<br/>Schlichtungsstelle beim Bundesamt für<br/>Justiz — <a href='{{ELI}}#art-z57a_abs-z1' target='_blank' rel='noopener'>§57a Abs. 1</a>"]
-    E --> G{"Betrifft die Streitigkeit eine<br/>ungeklärte grundsätzliche<br/>Rechtsfrage? — <a href='{{ELI}}#art-z57b_abs-z3' target='_blank' rel='noopener'>§57b Abs. 3</a>"}
+    C -->|Nein| D
+    D -->|Ja| E
+    D -->|Nein| F
+    E --> G
     F --> G
-    G -->|Ja| H["Schlichtungsstelle kann die Schlichtung<br/>ablehnen — <a href='{{ELI}}#art-z57b_abs-z3' target='_blank' rel='noopener'>§57b Abs. 3</a>"]
-    G -->|Nein| I["Schlichtungsverfahren wird durchgeführt"]
+    G -->|Ja| H
+    G -->|Nein| I
     H --> J
-    I --> J{"Wird der Anspruch während des<br/>Verfahrens gerichtlich<br/>rechtshängig gemacht? — <a href='{{ELI}}#art-z57b_abs-z2' target='_blank' rel='noopener'>§57b<br/>Abs. 2 S. 2</a>"}
-    J -->|Ja| Z2(["Schlichtung wird unzulässig"])
-    J -->|Nein| Z3(["Schlichtungsergebnis liegt vor — Recht<br/>auf Klage bleibt daneben unberührt<br/>— <a href='{{ELI}}#art-z57b_abs-z4' target='_blank' rel='noopener'>§57b Abs. 4</a>"])
+    I --> J
+    J -->|Ja| Z2
+    J -->|Nein| Z3
 
     style Z1 fill:#fff3cd,stroke:#c9a227
     style Z2 fill:#f8d7da,stroke:#c0392b

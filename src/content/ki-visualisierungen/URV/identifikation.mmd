@@ -1,35 +1,94 @@
 ---
 summary: "Der Ablauf der elektronischen Identifikation von Nutzern bei der Registrierung nach § 3a URV, einschließlich der Übernahme von Daten aus der Steuerberaterplattform, alternativer Identifizierungsmethoden und der jeweiligen Speicher- und Löschfristen."
+nodes: {
+  "START": {
+    "details": "Registrierung zur Datenübermittlung für ein im Handels- oder Genossenschaftsregister eingetragenes Unternehmen.",
+    "refs": [{ "label": "§3 II", "href": "{{ELI}}#art-z3_abs-z2" }]
+  },
+  "Q1": {
+    "details": "Ist eine Schnittstelle zur Steuerberaterplattform eingerichtet und ist der Nutzer dort bereits identifiziert?",
+    "refs": [{ "label": "§3a IV S.1-2", "href": "{{ELI}}#art-z3a_abs-z4" }]
+  },
+  "UEB": {
+    "details": "Der Betreiber der Steuerberaterplattform übermittelt die Identifizierungsdaten und die SAFE-Visitenkarte über die Schnittstelle.",
+    "refs": [{ "label": "§3a IV S.3-4", "href": "{{ELI}}#art-z3a_abs-z4" }]
+  },
+  "Q2": {
+    "details": "Bestehen ernstliche Zweifel an der Richtigkeit oder Vollständigkeit der übermittelten Daten?",
+    "refs": [{ "label": "§3a IV S.6", "href": "{{ELI}}#art-z3a_abs-z4" }]
+  },
+  "VERLASS": {
+    "details": "Die registerführende Stelle darf sich auf die Richtigkeit und Vollständigkeit der übermittelten Daten verlassen.",
+    "refs": [{ "label": "§3a IV S.6", "href": "{{ELI}}#art-z3a_abs-z4" }]
+  },
+  "NACHW": {
+    "details": "Die registerführende Stelle verlangt vom Plattform-Betreiber die erforderlichen Nachweise über die erfolgte Identifizierung.",
+    "refs": [{ "label": "§3a IV S.6", "href": "{{ELI}}#art-z3a_abs-z4" }]
+  },
+  "SPEICH": {
+    "details": "Prozessnachweis und Name werden im Nutzerkonto gespeichert, ebenso die Identifizierungsdaten (Titel, Geburtsdatum, Anschrift, Dokumentenart, Zeitstempel).",
+    "refs": [{ "label": "§3a II S.1-2", "href": "{{ELI}}#art-z3a_abs-z2" }]
+  },
+  "METHODE": {
+    "details": "Elektronische Identifikation anhand 1. eID-Ausweis, eID-Karte oder Aufenthaltstitel, 2. EU-Identifizierungsmittel mit Sicherheitsniveau „hoch“ oder 3. von der registerführenden Stelle bereitgestellte Methode.",
+    "refs": [{ "label": "§3a I", "href": "{{ELI}}#art-z3a_abs-z1" }]
+  },
+  "SOFORT": {
+    "details": "Prozessnachweis, Name und die übrigen erhobenen Daten werden sofort gelöscht.",
+    "refs": [{ "label": "§3a II S.5", "href": "{{ELI}}#art-z3a_abs-z2" }]
+  },
+  "Q3A": {
+    "details": "Bestehen ernstliche Zweifel an der Rechts- oder Geschäftsfähigkeit oder an der Berechtigung zur Datenübermittlung?",
+    "refs": [{ "label": "§3a III", "href": "{{ELI}}#art-z3a_abs-z3" }]
+  },
+  "NACHWEIS2": {
+    "details": "Die registerführende Stelle verlangt die Übermittlung geeigneter Nachweise oder eine erneute Identifikation.",
+    "refs": [{ "label": "§3a III", "href": "{{ELI}}#art-z3a_abs-z3" }]
+  },
+  "LOESCH1": {
+    "details": "Die Identifizierungsdaten werden 8 Jahre nach der letzten Datenübermittlung gelöscht.",
+    "refs": [{ "label": "§3a II S.2", "href": "{{ELI}}#art-z3a_abs-z2" }]
+  },
+  "LOESCH2": {
+    "details": "Löschung 8 Jahre nach Abschluss des Identifikationsvorgangs; weitere erhobene Daten werden nach 3 Monaten gelöscht.",
+    "refs": [{ "label": "§3a II S.3-4", "href": "{{ELI}}#art-z3a_abs-z2" }]
+  }
+}
 ---
 flowchart TD
-    START(["Registrierung nach <a href='{{ELI}}#art-z3_abs-z2' target='_blank' rel='noopener'>§3 II</a><br/>(Datenübermittlung für Handels-/<br/>Genossenschaftsregister-Unternehmen)"]) --> Q1{"Ist eine Schnittstelle zur<br/>Steuerberaterplattform<br/>eingerichtet und ist der<br/>Nutzer dort bereits<br/>identifiziert? — <a href='{{ELI}}#art-z3a_abs-z4' target='_blank' rel='noopener'>§3a IV S.1-2</a>"}
+    START(["Registrierung zur<br/>Datenübermittlung"])
+    Q1{"Bereits auf Steuerberater-<br/>plattform identifiziert?"}
+    UEB["Übermittlung der<br/>Identifizierungsdaten"]
+    Q2{"Ernstliche Zweifel<br/>an den Daten?"}
+    VERLASS["Verlass auf die Daten"]
+    NACHW["Nachweise verlangen"]
+    SPEICH["Speicherung der Daten"]
+    METHODE["Elektronische Identifikation"]
+    ERFOLG{"Identifikation erfolgreich?"}
+    SOFORT(["Sofortige Löschung"])
+    Q3A{"Zweifel an Fähigkeit<br/>oder Berechtigung?"}
+    NACHWEIS2["Nachweise oder erneute<br/>Identifikation verlangen"]
+    Q3{"Datenübermittlung<br/>erfolgt?"}
+    LOESCH1(["Löschung 8 Jahre nach<br/>letzter Übermittlung"])
+    LOESCH2(["Löschung 8 Jahre<br/>nach Identifikation"])
 
-    Q1 -->|Ja| UEB["Plattform-Betreiber übermittelt<br/>Identifizierungsdaten und<br/>SAFE-Visitenkarte über die Schnittstelle<br/>— <a href='{{ELI}}#art-z3a_abs-z4' target='_blank' rel='noopener'>§3a IV S.3-4</a>"]
-
-    UEB --> Q2{"Ernstliche Zweifel an<br/>Richtigkeit oder<br/>Vollständigkeit der<br/>übermittelten Daten? — <a href='{{ELI}}#art-z3a_abs-z4' target='_blank' rel='noopener'>§3a IV<br/>S.6</a>"}
-
-    Q2 -->|Nein| VERLASS["Registerführende Stelle darf sich auf<br/>Richtigkeit/Vollständigkeit verlassen<br/>— <a href='{{ELI}}#art-z3a_abs-z4' target='_blank' rel='noopener'>§3a IV S.6</a>"]
-    Q2 -->|Ja| NACHW["Erforderliche Nachweise über die<br/>erfolgte Identifizierung vom<br/>Plattform-Betreiber verlangen — <a href='{{ELI}}#art-z3a_abs-z4' target='_blank' rel='noopener'>§3a IV<br/>S.6</a>"]
-
-    VERLASS --> SPEICH["Prozessnachweis und Name im Nutzerkonto<br/>gespeichert;<br/>Identifizierungsdaten (Titel,<br/>Geburtsdatum, Anschrift, Dokumentenart,<br/>Zeitstempel) gespeichert — <a href='{{ELI}}#art-z3a_abs-z2' target='_blank' rel='noopener'>§3a II S.1-2</a>"]
+    START --> Q1
+    Q1 -->|Ja| UEB
+    UEB --> Q2
+    Q2 -->|Nein| VERLASS
+    Q2 -->|Ja| NACHW
+    VERLASS --> SPEICH
     NACHW --> SPEICH
-
-    Q1 -->|Nein| METHODE["Elektronische Identifikation anhand<br/>1. eID-Ausweis/-Karte/Aufenthaltstitel,<br/>2. EU-Identifizierungsmittel mit<br/>Sicherheitsniveau „hoch“ oder<br/>3. von der registerführenden Stelle<br/>bereitgestellter Methode — <a href='{{ELI}}#art-z3a_abs-z1' target='_blank' rel='noopener'>§3a I</a>"]
-
-    METHODE --> ERFOLG{"Identifikation erfolgreich?"}
-
+    Q1 -->|Nein| METHODE
+    METHODE --> ERFOLG
     ERFOLG -->|Ja| SPEICH
-
-    ERFOLG -->|Nein| SOFORT(["Prozessnachweis, Name und die übrigen<br/>erhobenen Daten werden sofort gelöscht<br/>— <a href='{{ELI}}#art-z3a_abs-z2' target='_blank' rel='noopener'>§3a II S.5</a>"])
-
-    SPEICH --> Q3A{"Ernstliche Zweifel an Rechts-<br/>oder Geschäftsfähigkeit oder<br/>an der Berechtigung zur<br/>Datenübermittlung? — <a href='{{ELI}}#art-z3a_abs-z3' target='_blank' rel='noopener'>§3a III</a>"}
-
-    Q3A -->|Ja| NACHWEIS2["Übermittlung geeigneter Nachweise oder<br/>erneute Identifikation verlangen — <a href='{{ELI}}#art-z3a_abs-z3' target='_blank' rel='noopener'>§3a<br/>III</a>"]
-    Q3A -->|Nein| Q3{"Kommt es zu einer<br/>Datenübermittlung?"}
+    ERFOLG -->|Nein| SOFORT
+    SPEICH --> Q3A
+    Q3A -->|Ja| NACHWEIS2
+    Q3A -->|Nein| Q3
     NACHWEIS2 --> Q3
-
-    Q3 -->|Ja| LOESCH1(["Löschung der Identifizierungsdaten 8<br/>Jahre nach der letzten Datenübermittlung<br/>— <a href='{{ELI}}#art-z3a_abs-z2' target='_blank' rel='noopener'>§3a II S.2</a>"])
-    Q3 -->|Nein| LOESCH2(["Löschung 8 Jahre nach Abschluss des<br/>Identifikationsvorganges;<br/>weitere erhobene Daten Löschung nach 3<br/>Monaten — <a href='{{ELI}}#art-z3a_abs-z2' target='_blank' rel='noopener'>§3a II S.3-4</a>"])
+    Q3 -->|Ja| LOESCH1
+    Q3 -->|Nein| LOESCH2
 
     style LOESCH1 fill:#d4edda,stroke:#2d8a4a
     style LOESCH2 fill:#d4edda,stroke:#2d8a4a

@@ -1,20 +1,58 @@
 ---
 summary: "Ob ein Diensteanbieter dem UrhDaG unterfällt, ob eine Ausnahme greift und ob Erleichterungen für Startup- oder kleine Diensteanbieter bestehen."
+nodes: {
+  "B": {
+    "details": "Speichert und organisiert der Anbieter eine große Menge von Dritten hochgeladener geschützter Inhalte, bewirbt er diese zur Gewinnerzielung und konkurriert er mit Online-Inhaltediensten?",
+    "refs": [{ "label": "§2 I", "href": "{{ELI}}#art-z2_abs-z1" }]
+  },
+  "Z1": {
+    "details": "Kein Diensteanbieter im Sinne des Gesetzes."
+  },
+  "C": {
+    "details": "Fällt der Dienst unter eine Ausnahme, u.a. Enzyklopädie, Bildungs- oder Wissenschaftsrepositorium, Open-Source-Plattform, Marktplatz, B2B- oder Eigengebrauchs-Cloud?",
+    "refs": [{ "label": "§3", "href": "{{ELI}}#art-z3" }]
+  },
+  "D": {
+    "details": "Beträgt der Umsatz in der EU höchstens 10 Mio. € und ist der Dienst seit weniger als 3 Jahren öffentlich verfügbar?",
+    "refs": [{ "label": "§2 II", "href": "{{ELI}}#art-z2_abs-z2" }]
+  },
+  "Z2": {
+    "details": "Startup-Diensteanbieter: keine Pflicht zur qualifizierten Blockierung.",
+    "refs": [{ "label": "§7 IV", "href": "{{ELI}}#art-z7_abs-z4" }]
+  },
+  "E": {
+    "details": "Beträgt der Umsatz in der EU höchstens 1 Mio. €?",
+    "refs": [{ "label": "§2 III", "href": "{{ELI}}#art-z2_abs-z3" }]
+  },
+  "Z3": {
+    "details": "Kleiner Diensteanbieter: Es gilt eine widerlegliche Vermutung gegen die Pflicht zur qualifizierten Blockierung.",
+    "refs": [{ "label": "§7 V", "href": "{{ELI}}#art-z7_abs-z5" }]
+  },
+  "Z4": {
+    "details": "Der Diensteanbieter unterliegt den vollen Pflichten des Gesetzes."
+  }
+}
 ---
 flowchart TD
-    A(["Anbieter speichert und organisiert eine<br/>große Menge von Dritten hochgeladener<br/>geschützter Inhalte, bewirbt diese zur<br/>Gewinnerzielung und konkurriert mit<br/>Online-Inhaltediensten? — <a href='{{ELI}}#art-z2_abs-z1' target='_blank' rel='noopener'>§2 I</a>"]) --> B{"Alle vier Voraussetzungen<br/>erfüllt?"}
+    A(["Online-Dienst wird geprüft"])
+    B{"Alle vier Voraussetzungen<br/>erfüllt?"}
+    Z1(["Kein Diensteanbieter"])
+    C{"Ausnahme?"}
+    D{"Startup-Diensteanbieter?"}
+    Z2(["Startup-Diensteanbieter"])
+    E{"Umsatz bis 1 Mio. €?"}
+    Z3(["Kleiner Diensteanbieter"])
+    Z4(["Volle Pflichten"])
 
-    B -->|Nein| Z1(["Kein Diensteanbieter im Sinne des<br/>Gesetzes"])
-    B -->|Ja| C{"Dienst fällt unter Ausnahme<br/>(u.a. Enzyklopädie, Bildungs-/<br/>Wissenschaftsrepositorium,<br/>Open-Source-Plattform,<br/>Marktplatz, B2B- oder<br/>Eigengebrauchs-Cloud)? — <a href='{{ELI}}#art-z3' target='_blank' rel='noopener'>§3</a>"}
-
+    A --> B
+    B -->|Nein| Z1
+    B -->|Ja| C
     C -->|Ja| Z1
-    C -->|Nein| D{"Umsatz in der EU ≤ 10 Mio. €<br/>und Dienst seit weniger als 3<br/>Jahren öffentlich verfügbar?<br/>— <a href='{{ELI}}#art-z2_abs-z2' target='_blank' rel='noopener'>§2 II</a>"}
-
-    D -->|Ja| Z2(["Startup-Diensteanbieter:<br/>keine Pflicht zur qualifizierten<br/>Blockierung — <a href='{{ELI}}#art-z7_abs-z4' target='_blank' rel='noopener'>§7 IV</a>"])
-    D -->|Nein| E{"Umsatz in der EU ≤ 1 Mio. €?<br/>— <a href='{{ELI}}#art-z2_abs-z3' target='_blank' rel='noopener'>§2 III</a>"}
-
-    E -->|Ja| Z3(["Kleiner Diensteanbieter:<br/>widerlegliche Vermutung gegen Pflicht<br/>zur qualifizierten Blockierung — <a href='{{ELI}}#art-z7_abs-z5' target='_blank' rel='noopener'>§7 V</a>"])
-    E -->|Nein| Z4(["Diensteanbieter unterliegt den vollen<br/>Pflichten des Gesetzes"])
+    C -->|Nein| D
+    D -->|Ja| Z2
+    D -->|Nein| E
+    E -->|Ja| Z3
+    E -->|Nein| Z4
 
     style Z1 fill:#f5f5f5,stroke:#999
     style Z2 fill:#fff3cd,stroke:#c9a227

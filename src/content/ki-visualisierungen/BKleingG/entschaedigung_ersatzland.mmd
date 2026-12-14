@@ -1,32 +1,71 @@
 ---
 summary: "Wer nach einer Kündigung des Kleingartenpachtvertrags nach §9 I Nr.2 bis 6 was tut: Der Pächter erhält eine Entschädigung vom Verpächter oder vom Bedarfsträger; bei Dauerkleingärten stellt die Gemeinde Ersatzland bereit, wofür der Bedarfsträger ihr einen Ausgleich leistet."
+nodes: {
+  "start": {
+    "refs": [{ "label": "§9 I", "href": "{{ELI}}#art-z9_abs-z1" }]
+  },
+  "grund": {
+    "details": "Wurde nach § 9 I Nr. 2 bis 6 gekündigt? Bei Kündigung nach Nr. 5 oder 6 und einem Dauerkleingarten wird zusätzlich Ersatzland bereitgestellt.",
+    "refs": [{ "label": "§11 I S.1", "href": "{{ELI}}#art-z11_abs-z1" }]
+  },
+  "keine": {
+    "details": "Kein Entschädigungsanspruch nach § 11."
+  },
+  "zahltVP": {
+    "details": "Bei Kündigung nach § 9 I Nr. 2 bis 4 ist der Verpächter zur Entschädigung verpflichtet.",
+    "refs": [{ "label": "§11 II S.1", "href": "{{ELI}}#art-z11_abs-z2" }]
+  },
+  "anspruch": {
+    "details": "Anspruch auf angemessene Entschädigung für Anpflanzungen und Anlagen.",
+    "refs": [{ "label": "§11 I", "href": "{{ELI}}#art-z11_abs-z1" }]
+  },
+  "faellig": {
+    "details": "Der Anspruch wird fällig, sobald das Pachtverhältnis beendet und der Kleingarten geräumt ist.",
+    "refs": [{ "label": "§11 III", "href": "{{ELI}}#art-z11_abs-z3" }]
+  },
+  "ersatzland": {
+    "details": "Bei Dauerkleingärten stellt die Gemeinde geeignetes Ersatzland bereit oder beschafft es, es sei denn, sie ist dazu außerstande. Das Ersatzland soll bei Räumung zur Verfügung stehen.",
+    "refs": [
+      { "label": "§14 I", "href": "{{ELI}}#art-z14_abs-z1" },
+      { "label": "§14 III", "href": "{{ELI}}#art-z14_abs-z3" }
+    ]
+  },
+  "ausgleich": {
+    "details": "Der Bedarfsträger leistet an die Gemeinde einen Ausgleichsbetrag in Höhe des Wertunterschieds zwischen Kleingartenfläche und Ersatzland.",
+    "refs": [{ "label": "§14 II", "href": "{{ELI}}#art-z14_abs-z2" }]
+  },
+  "zahltBT": {
+    "details": "Bei Kündigung nach § 9 I Nr. 5 oder 6 ist derjenige, der die Fläche in Anspruch nimmt, zur Entschädigung verpflichtet.",
+    "refs": [{ "label": "§11 II S.2", "href": "{{ELI}}#art-z11_abs-z2" }]
+  }
+}
 ---
 swimlane-beta TD
     subgraph VP["Verpächter"]
-        start(["Kündigt den Kleingartenpachtvertrag — <a href='{{ELI}}#art-z9_abs-z1' target='_blank' rel='noopener'>§9<br/>I</a>"])
-        grund{"Kündigung nach §9 I<br/>Nr.2 bis 6? — <a href='{{ELI}}#art-z11_abs-z1' target='_blank' rel='noopener'>§11 I S.1</a>"}
-        keine(["Kein Entschädigungsanspruch nach §11"])
-        zahltVP(["Verpächter ist zur Entschädigung<br/>verpflichtet — <a href='{{ELI}}#art-z11_abs-z2' target='_blank' rel='noopener'>§11 II S.1</a>"])
+        start(["Kündigung des Pachtvertrags"])
+        grund{"Kündigungsgrund mit<br/>Entschädigung?"}
+        keine(["Keine Entschädigung"])
+        zahltVP(["Entschädigungspflicht"])
     end
 
     subgraph PA["Pächter"]
-        anspruch["Anspruch auf angemessene Entschädigung<br/>für Anpflanzungen und Anlagen — <a href='{{ELI}}#art-z11_abs-z1' target='_blank' rel='noopener'>§11 I</a>"]
-        faellig["Anspruch wird fällig, sobald das<br/>Pachtverhältnis beendet und der<br/>Kleingarten geräumt ist — <a href='{{ELI}}#art-z11_abs-z3' target='_blank' rel='noopener'>§11 III</a>"]
+        anspruch["Anspruch auf Entschädigung"]
+        faellig["Fälligkeit nach Räumung"]
     end
 
     subgraph GE["Gemeinde"]
-        ersatzland["Bei Dauerkleingärten: stellt geeignetes<br/>Ersatzland bereit oder beschafft es, es<br/>sei denn, sie ist dazu außerstande — <a href='{{ELI}}#art-z14_abs-z1' target='_blank' rel='noopener'>§14<br/>I</a>; es soll bei Räumung zur Verfügung<br/>stehen — <a href='{{ELI}}#art-z14_abs-z3' target='_blank' rel='noopener'>§14 III</a>"]
+        ersatzland["Ersatzland bereitstellen"]
     end
 
     subgraph BT["Bedarfsträger (nimmt die Fläche in Anspruch)"]
-        ausgleich(["Leistet an die Gemeinde einen<br/>Ausgleichsbetrag in Höhe des<br/>Wertunterschieds zwischen<br/>Kleingartenfläche und Ersatzland — <a href='{{ELI}}#art-z14_abs-z2' target='_blank' rel='noopener'>§14<br/>II</a>"])
-        zahltBT(["Ist zur Entschädigung verpflichtet — <a href='{{ELI}}#art-z11_abs-z2' target='_blank' rel='noopener'>§11<br/>II S.2</a>"])
+        ausgleich(["Ausgleichsbetrag zahlen"])
+        zahltBT(["Entschädigungspflicht"])
     end
 
     start --> grund
     grund -->|Nein| keine
     grund -->|Ja| anspruch
-    grund -->|"Nr.5 oder 6 bei<br/>Dauerkleingarten"| ersatzland
+    grund -->|"Nr.5/6 bei<br/>Dauerkleingarten"| ersatzland
     ersatzland --> ausgleich
     anspruch --> faellig
     faellig -->|"Nr.2-4"| zahltVP

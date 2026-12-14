@@ -1,36 +1,108 @@
 ---
 summary: "Der Ablauf vom Wohngeldantrag über die Entscheidung der Wohngeldbehörde bis zur Festlegung des Bewilligungszeitraums, einschließlich der Sonderregeln für den Beginn bei vorheriger Ablehnung einer Transferleistung."
+nodes: {
+  "A": {
+    "refs": [{ "label": "§22 I", "href": "{{ELI}}#art-z22_abs-z1" }]
+  },
+  "Q1": {
+    "details": "Erfüllen mehrere Personen die Voraussetzungen nach § 3 III für denselben Wohnraum?",
+    "refs": [{ "label": "§22 II", "href": "{{ELI}}#art-z22_abs-z2" }]
+  },
+  "Z1": {
+    "details": "Es wird vermutet, dass die antragstellende Person die von den anderen Haushaltsmitgliedern bestimmte wohngeldberechtigte Person ist.",
+    "refs": [{ "label": "§22 II", "href": "{{ELI}}#art-z22_abs-z2" }]
+  },
+  "Q2": {
+    "details": "Zieht die wohngeldberechtigte Person aus oder verstirbt sie?",
+    "refs": [{ "label": "§22 III", "href": "{{ELI}}#art-z22_abs-z3" }]
+  },
+  "Z2": {
+    "details": "Ein anderes Haushaltsmitglied, das die Voraussetzungen nach § 3 I oder II erfüllt, kann einen Änderungsantrag stellen.",
+    "refs": [{ "label": "§22 III", "href": "{{ELI}}#art-z22_abs-z3" }]
+  },
+  "B": {
+    "refs": [{ "label": "§24", "href": "{{ELI}}#art-z24" }]
+  },
+  "Q3": {
+    "details": "Wurde der Antrag für die Zeit nach Ablauf des laufenden Bewilligungszeitraums früher als 2 Monate vor dessen Ablauf gestellt?",
+    "refs": [{ "label": "§22 IV", "href": "{{ELI}}#art-z22_abs-z4" }]
+  },
+  "Z3": {
+    "details": "Als Zeitpunkt der Antragstellung gilt der 1. des 2. Monats vor Ablauf des Bewilligungszeitraums.",
+    "refs": [{ "label": "§22 IV", "href": "{{ELI}}#art-z22_abs-z4" }]
+  },
+  "C": {
+    "details": "Die Entscheidung beruht auf den im Bewilligungszeitraum zu erwartenden Verhältnissen im Zeitpunkt der Antragstellung.",
+    "refs": [{ "label": "§24 II", "href": "{{ELI}}#art-z24_abs-z2" }]
+  },
+  "D": {
+    "details": "Der Bewilligungsbescheid wird schriftlich erlassen.",
+    "refs": [{ "label": "§24 II", "href": "{{ELI}}#art-z24_abs-z2" }]
+  },
+  "Q4": {
+    "details": "Wurde vor der Antragstellung eine Leistung nach § 7 I abgelehnt (oder gilt der Ausschluss nach § 8 I S.3 oder II als nicht erfolgt) und wurde der Antrag rechtzeitig gestellt?",
+    "refs": [{ "label": "§25 III", "href": "{{ELI}}#art-z25_abs-z3" }]
+  },
+  "Z5": {
+    "details": "Der Bewilligungszeitraum beginnt am 1. des Monats, in dem die Leistung abgelehnt wurde.",
+    "refs": [{ "label": "§25 III", "href": "{{ELI}}#art-z25_abs-z3" }]
+  },
+  "Q5": {
+    "details": "Treten die Voraussetzungen für die Bewilligung erst später ein?",
+    "refs": [{ "label": "§25 II", "href": "{{ELI}}#art-z25_abs-z2" }]
+  },
+  "Z6": {
+    "details": "Der Bewilligungszeitraum beginnt am 1. des Monats, in dem die Voraussetzungen eintreten.",
+    "refs": [{ "label": "§25 II S.2", "href": "{{ELI}}#art-z25_abs-z2" }]
+  },
+  "Z7": {
+    "details": "Der Bewilligungszeitraum beginnt am 1. des Monats, in dem der Antrag gestellt wurde.",
+    "refs": [{ "label": "§25 II S.1", "href": "{{ELI}}#art-z25_abs-z2" }]
+  },
+  "E": {
+    "details": "Der Bewilligungszeitraum beträgt grundsätzlich 12 Monate; er kann verkürzt, geteilt oder bei gleichbleibenden Verhältnissen auf bis zu 24 Monate verlängert werden.",
+    "refs": [{ "label": "§25 I", "href": "{{ELI}}#art-z25_abs-z1" }]
+  }
+}
 ---
 flowchart TD
-    A(["Wohngeldantrag stellen — <a href='{{ELI}}#art-z22_abs-z1' target='_blank' rel='noopener'>§22 I</a>"]) --> Q1{"Mehrere Personen erfüllen<br/>Voraussetzungen für denselben<br/>Wohnraum (§3 III)? — <a href='{{ELI}}#art-z22_abs-z2' target='_blank' rel='noopener'>§22 II</a>"}
+    A(["Wohngeldantrag stellen"])
+    Q1{"Mehrere Berechtigte für<br/>denselben Wohnraum?"}
+    Z1["Antragsteller gilt als<br/>bestimmte Person"]
+    Q2{"Berechtigte Person zieht<br/>aus oder verstirbt?"}
+    Z2["Änderungsantrag durch<br/>anderes Haushaltsmitglied"]
+    B["Prüfung des Antrags"]
+    Q3{"Antrag verfrüht gestellt?"}
+    Z3["Antrag gilt als<br/>später gestellt"]
+    Z4["Tatsächlicher Antragszeitpunkt"]
+    C["Entscheidung nach<br/>erwarteten Verhältnissen"]
+    D["Schriftlicher Bewilligungsbescheid"]
+    Q4{"Vorher Transferleistung<br/>abgelehnt?"}
+    Z5["Beginn: Monat der Ablehnung"]
+    Q5{"Voraussetzungen erst später?"}
+    Z6["Beginn: Monat des Eintritts"]
+    Z7["Beginn: Antragsmonat"]
+    E(["Dauer des<br/>Bewilligungszeitraums"])
 
-    Q1 -->|Ja| Z1["Vermutung: antragstellende Person ist<br/>die von den anderen Haushaltsmitgliedern<br/>bestimmte wohngeldberechtigte Person<br/>— <a href='{{ELI}}#art-z22_abs-z2' target='_blank' rel='noopener'>§22 II</a>"]
-    Q1 -->|Nein| Q2{"Wohngeldberechtigte Person<br/>zieht aus oder verstirbt?<br/>— <a href='{{ELI}}#art-z22_abs-z3' target='_blank' rel='noopener'>§22 III</a>"}
-
-    Q2 -->|Ja| Z2["Anderes Haushaltsmitglied mit §3<br/>I/II-Voraussetzungen kann<br/>Änderungsantrag stellen — <a href='{{ELI}}#art-z22_abs-z3' target='_blank' rel='noopener'>§22 III</a>"]
-    Q2 -->|Nein| B["Wohngeldbehörde prüft Antrag — <a href='{{ELI}}#art-z24' target='_blank' rel='noopener'>§24</a>"]
+    A --> Q1
+    Q1 -->|Ja| Z1
+    Q1 -->|Nein| Q2
+    Q2 -->|Ja| Z2
+    Q2 -->|Nein| B
     Z1 --> B
     Z2 --> B
-
-    B --> Q3{"Antrag früher als 2 Monate vor<br/>Ablauf des laufenden<br/>Bewilligungszeitraums für die<br/>Zeit danach gestellt? — <a href='{{ELI}}#art-z22_abs-z4' target='_blank' rel='noopener'>§22 IV</a>"}
-
-    Q3 -->|Ja| Z3["Als Zeitpunkt der Antragstellung gilt<br/>der 1. des<br/>2. Monats vor Fristablauf — <a href='{{ELI}}#art-z22_abs-z4' target='_blank' rel='noopener'>§22 IV</a>"]
-    Q3 -->|Nein| Z4["Tatsächlicher Zeitpunkt der<br/>Antragstellung gilt"]
-
-    Z3 --> C["Entscheidung auf Basis der im<br/>Bewilligungszeitraum zu erwartenden<br/>Verhältnisse im Zeitpunkt der<br/>Antragstellung — <a href='{{ELI}}#art-z24_abs-z2' target='_blank' rel='noopener'>§24 II</a>"]
+    B --> Q3
+    Q3 -->|Ja| Z3
+    Q3 -->|Nein| Z4
+    Z3 --> C
     Z4 --> C
-
-    C --> D["Bewilligungsbescheid schriftlich<br/>erlassen — <a href='{{ELI}}#art-z24_abs-z2' target='_blank' rel='noopener'>§24 II</a>"]
-
-    D --> Q4{"Wurde vor der Antragstellung<br/>eine Leistung nach §7 I<br/>abgelehnt (oder gilt der<br/>Ausschluss nach §8 I S.3/II<br/>als nicht erfolgt) und Antrag<br/>rechtzeitig gestellt? — <a href='{{ELI}}#art-z25_abs-z3' target='_blank' rel='noopener'>§25<br/>III</a>"}
-
-    Q4 -->|Ja| Z5["Bewilligungszeitraum beginnt am 1. des<br/>Monats der Leistungsablehnung — <a href='{{ELI}}#art-z25_abs-z3' target='_blank' rel='noopener'>§25 III</a>"]
-    Q4 -->|Nein| Q5{"Voraussetzungen für die<br/>Bewilligung treten erst später<br/>ein? — <a href='{{ELI}}#art-z25_abs-z2' target='_blank' rel='noopener'>§25 II</a>"}
-
-    Q5 -->|Ja| Z6["Bewilligungszeitraum beginnt am 1. des<br/>Monats des späteren Eintritts — <a href='{{ELI}}#art-z25_abs-z2' target='_blank' rel='noopener'>§25 II<br/>S.2</a>"]
-    Q5 -->|Nein| Z7["Bewilligungszeitraum beginnt am 1. des<br/>Antragsmonats — <a href='{{ELI}}#art-z25_abs-z2' target='_blank' rel='noopener'>§25 II S.1</a>"]
-
-    Z5 --> E(["Dauer festlegen: grundsätzlich 12<br/>Monate; verkürzbar, teilbar oder bei<br/>gleichbleibenden Verhältnissen bis zu 24<br/>Monate verlängerbar — <a href='{{ELI}}#art-z25_abs-z1' target='_blank' rel='noopener'>§25 I</a>"])
+    C --> D
+    D --> Q4
+    Q4 -->|Ja| Z5
+    Q4 -->|Nein| Q5
+    Q5 -->|Ja| Z6
+    Q5 -->|Nein| Z7
+    Z5 --> E
     Z6 --> E
     Z7 --> E
 

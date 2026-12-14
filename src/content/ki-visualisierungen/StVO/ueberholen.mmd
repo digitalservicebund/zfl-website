@@ -1,25 +1,86 @@
 ---
 summary: "Die Voraussetzungen für ein zulässiges Überholen nach § 5 StVO, etwa fehlende Verkehrszeichen, klare Verkehrslage und ausreichende Sicht, sowie der Ablauf von Ankündigung, Seitenabstand und Wiedereinordnen."
+nodes: {
+  "A": {
+    "refs": [{ "label": "§5", "href": "{{ELI}}#art-z5" }]
+  },
+  "B": {
+    "details": "Ist das Überholen durch Verkehrszeichen (Zeichen 276, 277) untersagt?",
+    "refs": [{ "label": "§5 Abs. 3 Nr. 2", "href": "{{ELI}}#art-z5_abs-z3" }]
+  },
+  "C": {
+    "refs": [{ "label": "§5 Abs. 3 Nr. 1", "href": "{{ELI}}#art-z5_abs-z3" }]
+  },
+  "D": {
+    "details": "Kfz über 7,5 t und Sichtweite unter 50 m durch Nebel, Schneefall oder Regen?",
+    "refs": [{ "label": "§5 Abs. 3a", "href": "{{ELI}}#art-z5_abs-z3a" }]
+  },
+  "E": {
+    "details": "Kann während des ganzen Überholvorgangs jede Behinderung des Gegenverkehrs ausgeschlossen werden?",
+    "refs": [{ "label": "§5 Abs. 2 S. 1", "href": "{{ELI}}#art-z5_abs-z2" }]
+  },
+  "F": {
+    "details": "Fährt man mit wesentlich höherer Geschwindigkeit als der zu Überholende?",
+    "refs": [{ "label": "§5 Abs. 2 S. 2", "href": "{{ELI}}#art-z5_abs-z2" }]
+  },
+  "G": {
+    "details": "Das Ausscheren rechtzeitig und deutlich ankündigen, mit dem Fahrtrichtungsanzeiger.",
+    "refs": [{ "label": "§5 Abs. 4a", "href": "{{ELI}}#art-z5_abs-z4a" }]
+  },
+  "H": {
+    "details": "Wird ein Linksabbieger oder ein Schienenfahrzeug überholt?",
+    "refs": [{ "label": "§5 Abs. 7", "href": "{{ELI}}#art-z5_abs-z7" }]
+  },
+  "I": {
+    "refs": [{ "label": "§5 Abs. 7", "href": "{{ELI}}#art-z5_abs-z7" }]
+  },
+  "J": {
+    "refs": [{ "label": "§5 Abs. 1", "href": "{{ELI}}#art-z5_abs-z1" }]
+  },
+  "K": {
+    "details": "Ausreichenden Seitenabstand einhalten; beim Überholen von Rädern und Elektrokleinstfahrzeugen mindestens 1,5 m innerorts und 2 m außerorts.",
+    "refs": [{ "label": "§5 Abs. 4 S. 2-3", "href": "{{ELI}}#art-z5_abs-z4" }]
+  },
+  "L": {
+    "details": "So bald wie möglich wieder nach rechts einordnen, ohne den Überholten zu behindern.",
+    "refs": [{ "label": "§5 Abs. 4 S. 5-6", "href": "{{ELI}}#art-z5_abs-z4" }]
+  }
+}
 ---
 flowchart TD
-    A(["Überholabsicht besteht — <a href='{{ELI}}#art-z5' target='_blank' rel='noopener'>§5</a>"]) --> B{"Ist Überholen durch<br/>Verkehrszeichen (Zeichen 276,<br/>277) untersagt? — <a href='{{ELI}}#art-z5_abs-z3' target='_blank' rel='noopener'>§5 Abs. 3<br/>Nr. 2</a>"}
-    B -->|Ja| Z1(["Überholen unzulässig"])
-    B -->|Nein| C{"Liegt eine unklare<br/>Verkehrslage vor? — <a href='{{ELI}}#art-z5_abs-z3' target='_blank' rel='noopener'>§5 Abs. 3<br/>Nr. 1</a>"}
+    A(["Überholabsicht"])
+    B{"Überholverbot durch<br/>Verkehrszeichen?"}
+    Z1(["Überholen unzulässig"])
+    C{"Unklare Verkehrslage?"}
+    D{"Kfz über 7,5 t bei<br/>Sicht unter 50 m?"}
+    E{"Gegenverkehr nicht<br/>behindert?"}
+    F{"Wesentlich höhere<br/>Geschwindigkeit?"}
+    G["Ausscheren ankündigen"]
+    H{"Linksabbieger oder<br/>Schienenfahrzeug?"}
+    I["Rechts überholen"]
+    J["Links überholen"]
+    K["Seitenabstand einhalten"]
+    L["Wieder rechts einordnen"]
+    Z2(["Überholen abgeschlossen"])
+
+    A --> B
+    B -->|Ja| Z1
+    B -->|Nein| C
     C -->|Ja| Z1
-    C -->|Nein| D{"Kfz über 7,5 t und Sichtweite<br/>unter 50 m durch Nebel,<br/>Schneefall oder Regen? — <a href='{{ELI}}#art-z5_abs-z3a' target='_blank' rel='noopener'>§5<br/>Abs. 3a</a>"}
+    C -->|Nein| D
     D -->|Ja| Z1
-    D -->|Nein| E{"Kann während des ganzen<br/>Überholvorgangs jede<br/>Behinderung des Gegenverkehrs<br/>ausgeschlossen werden? — <a href='{{ELI}}#art-z5_abs-z2' target='_blank' rel='noopener'>§5<br/>Abs. 2 S. 1</a>"}
+    D -->|Nein| E
     E -->|Nein| Z1
-    E -->|Ja| F{"Fährt man mit wesentlich<br/>höherer Geschwindigkeit als<br/>der zu Überholende? — <a href='{{ELI}}#art-z5_abs-z2' target='_blank' rel='noopener'>§5 Abs.<br/>2 S. 2</a>"}
+    E -->|Ja| F
     F -->|Nein| Z1
-    F -->|Ja| G["Ausscheren rechtzeitig und deutlich<br/>ankündigen (Fahrtrichtungsanzeiger) — <a href='{{ELI}}#art-z5_abs-z4a' target='_blank' rel='noopener'>§5<br/>Abs. 4a</a>"]
-    G --> H{"Wird ein Linksabbieger oder<br/>Schienenfahrzeug überholt?<br/>— <a href='{{ELI}}#art-z5_abs-z7' target='_blank' rel='noopener'>§5 Abs. 7</a>"}
-    H -->|Ja| I["Rechts überholen — <a href='{{ELI}}#art-z5_abs-z7' target='_blank' rel='noopener'>§5 Abs. 7</a>"]
-    H -->|Nein| J["Links überholen — <a href='{{ELI}}#art-z5_abs-z1' target='_blank' rel='noopener'>§5 Abs. 1</a>"]
-    I --> K["Ausreichenden Seitenabstand einhalten<br/>(≥1,5 m innerorts, ≥2 m außerorts bei<br/>Rad-/ Elektrokleinstfahrzeug) — <a href='{{ELI}}#art-z5_abs-z4' target='_blank' rel='noopener'>§5 Abs.<br/>4 S. 2-3</a>"]
+    F -->|Ja| G
+    G --> H
+    H -->|Ja| I
+    H -->|Nein| J
+    I --> K
     J --> K
-    K --> L["So bald wie möglich wieder nach rechts<br/>einordnen, ohne den Überholten zu<br/>behindern — <a href='{{ELI}}#art-z5_abs-z4' target='_blank' rel='noopener'>§5 Abs. 4 S. 5-6</a>"]
-    L --> Z2(["Überholvorgang ordnungsgemäß<br/>abgeschlossen"])
+    K --> L
+    L --> Z2
 
     style Z1 fill:#f8d7da,stroke:#c0392b
     style Z2 fill:#d4edda,stroke:#2d8a4a

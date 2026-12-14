@@ -1,42 +1,119 @@
 ---
 summary: "Das Indizierungsverfahren der Prüfstelle für jugendgefährdende Medien nach §§21, 23 und 25 JuSchG mit antragstellender Stelle, zentraler Aufsichtsstelle der Länder und Betroffenen: vom Antrag über Anhörung und vereinfachtes Verfahren bis zur Zustellung und Klage."
+nodes: {
+  "antrag": {
+    "details": "Antrag einer antragsberechtigten Stelle, oder Anregung einer anderen Behörde oder eines anerkannten Trägers der freien Jugendhilfe, wenn der Vorsitz das Verfahren im Interesse des Jugendschutzes für geboten hält.",
+    "refs": [
+      { "label": "§21 II", "href": "{{ELI}}#art-z21_abs-z2" },
+      { "label": "§21 IV", "href": "{{ELI}}#art-z21_abs-z4" }
+    ]
+  },
+  "klageBehoerde": {
+    "details": "Die antragstellende Behörde kann im Verwaltungsrechtsweg gegen die Nichtaufnahme klagen.",
+    "refs": [{ "label": "§25 II", "href": "{{ELI}}#art-z25_abs-z2" }]
+  },
+  "stellungZAS": {
+    "details": "Vor der Aufnahme eines digitalen Dienstes erhält die zentrale Aufsichtsstelle Gelegenheit zur unverzüglichen Stellungnahme. Die Prüfstelle berücksichtigt sie maßgeblich; liegt nach 5 Werktagen keine Stellungnahme vor, kann sie ohne sie entscheiden.",
+    "refs": [{ "label": "§21 VI", "href": "{{ELI}}#art-z21_abs-z6" }]
+  },
+  "vonAmts": {
+    "details": "Auf Veranlassung des Vorsitzes, z.B. wenn die Inhaltsgleichheit zweifelhaft ist oder die Voraussetzungen für die Aufnahme in die Liste entfallen sind.",
+    "refs": [{ "label": "§21 V", "href": "{{ELI}}#art-z21_abs-z5" }]
+  },
+  "offensichtlich": {
+    "details": "Kommt eine Aufnahme in die Liste oder eine Streichung offensichtlich nicht in Betracht?",
+    "refs": [{ "label": "§21 III", "href": "{{ELI}}#art-z21_abs-z3" }]
+  },
+  "eingestellt": {
+    "details": "Der Vorsitz kann das Verfahren einstellen. Klage der antragstellenden Behörde möglich.",
+    "refs": [
+      { "label": "§21 III", "href": "{{ELI}}#art-z21_abs-z3" },
+      { "label": "§25 II", "href": "{{ELI}}#art-z25_abs-z2" }
+    ]
+  },
+  "vereinfacht": {
+    "details": "Ist das Medium offensichtlich jugendgefährdend (Nr. 1), oder geht es um einen digitalen Dienst und liegt ein Antrag oder eine Stellungnahme der zentralen Aufsichtsstelle vor (Nr. 2)? Nicht für die Aufnahme nach § 22.",
+    "refs": [
+      { "label": "§23 I S.1", "href": "{{ELI}}#art-z23_abs-z1" },
+      { "label": "§23 II", "href": "{{ELI}}#art-z23_abs-z2" }
+    ]
+  },
+  "einstimmig": {
+    "details": "Entscheiden der Vorsitz und zwei weitere Mitglieder, von denen eines den Gruppen des § 19 II Nr. 1-4 angehört, einstimmig?",
+    "refs": [{ "label": "§23 I S.2-3", "href": "{{ELI}}#art-z23_abs-z1" }]
+  },
+  "zustellung": {
+    "details": "Zustellung an Urheber, Nutzungsrechtsinhaber bzw. Anbieter und antragstellende Behörde, mit den Verbreitungs- und Werbebeschränkungen. Die Begründung wird beigefügt oder binnen einer Woche nachgereicht; die Entscheidung wird u.a. der zentralen Aufsichtsstelle übermittelt.",
+    "refs": [{ "label": "§21 VIII", "href": "{{ELI}}#art-z21_abs-z8" }]
+  },
+  "voll": {
+    "details": "Die Prüfstelle entscheidet in voller Besetzung. Die Aufnahme in die Liste erfordert eine Mehrheit von zwei Dritteln.",
+    "refs": [
+      { "label": "§23 I S.4", "href": "{{ELI}}#art-z23_abs-z1" },
+      { "label": "§19 V", "href": "{{ELI}}#art-z19_abs-z5" },
+      { "label": "§19 VI", "href": "{{ELI}}#art-z19_abs-z6" }
+    ]
+  },
+  "vollNachAntrag": {
+    "refs": [{ "label": "§23 III", "href": "{{ELI}}#art-z23_abs-z3" }]
+  },
+  "anhoerung": {
+    "details": "Soweit die Anschriften bekannt oder mit zumutbarem Aufwand ermittelbar sind.",
+    "refs": [{ "label": "§21 VII", "href": "{{ELI}}#art-z21_abs-z7" }]
+  },
+  "antragVoll": {
+    "details": "Beantragen die Betroffenen binnen eines Monats nach Zustellung eine Entscheidung in voller Besetzung?",
+    "refs": [{ "label": "§23 III", "href": "{{ELI}}#art-z23_abs-z3" }]
+  },
+  "keineKlage": {
+    "refs": [{ "label": "§25 IV S.2", "href": "{{ELI}}#art-z25_abs-z4" }]
+  },
+  "klage": {
+    "details": "Klage im Verwaltungsrechtsweg gegen die Aufnahme oder die Ablehnung der Streichung, gegen den Bund, vertreten durch die Bundeszentrale. Die Klage hat keine aufschiebende Wirkung.",
+    "refs": [
+      { "label": "§25 I", "href": "{{ELI}}#art-z25_abs-z1" },
+      { "label": "§25 III", "href": "{{ELI}}#art-z25_abs-z3" },
+      { "label": "§25 IV", "href": "{{ELI}}#art-z25_abs-z4" }
+    ]
+  }
+}
 ---
 swimlane-beta TD
     subgraph AS["Antragsberechtigte oder anregende Stelle"]
-        antrag(["Antrag einer antragsberechtigten Stelle<br/>— <a href='{{ELI}}#art-z21_abs-z2' target='_blank' rel='noopener'>§21 II</a> — oder Anregung einer anderen<br/>Behörde oder eines anerkannten Trägers<br/>der freien Jugendhilfe, wenn der Vorsitz<br/>das Verfahren im Interesse des<br/>Jugendschutzes für geboten hält — <a href='{{ELI}}#art-z21_abs-z4' target='_blank' rel='noopener'>§21 IV</a>"])
-        klageBehoerde(["Klage der antragstellenden Behörde im<br/>Verwaltungsrechtsweg gegen die<br/>Nichtaufnahme — <a href='{{ELI}}#art-z25_abs-z2' target='_blank' rel='noopener'>§25 II</a>"])
+        antrag(["Antrag oder Anregung"])
+        klageBehoerde(["Klage gegen Nichtaufnahme"])
     end
 
     subgraph ZAS["Zentrale Aufsichtsstelle der Länder für den Jugendmedienschutz"]
-        stellungZAS["Vor Aufnahme eines digitalen Dienstes:<br/>Gelegenheit zur unverzüglichen<br/>Stellungnahme;<br/>Prüfstelle berücksichtigt sie<br/>maßgeblich, ohne Stellungnahme nach 5<br/>Werktagen Entscheidung möglich — <a href='{{ELI}}#art-z21_abs-z6' target='_blank' rel='noopener'>§21 VI</a>"]
+        stellungZAS["Stellungnahme"]
     end
 
     subgraph PS["Prüfstelle für jugendgefährdende Medien"]
-        vonAmts(["Tätigwerden von Amts wegen auf<br/>Veranlassung des Vorsitzes (z.B.<br/>Inhaltsgleichheit zweifelhaft,<br/>Aufnahmevoraussetzungen entfallen) — <a href='{{ELI}}#art-z21_abs-z5' target='_blank' rel='noopener'>§21<br/>V</a>"])
-        offensichtlich{"Listenaufnahme oder Streichung<br/>offensichtlich nicht in<br/>Betracht? — <a href='{{ELI}}#art-z21_abs-z3' target='_blank' rel='noopener'>§21 III</a>"}
-        eingestellt(["Vorsitz kann das Verfahren einstellen<br/>— <a href='{{ELI}}#art-z21_abs-z3' target='_blank' rel='noopener'>§21 III</a> (Klage der antragstellenden<br/>Behörde möglich — <a href='{{ELI}}#art-z25_abs-z2' target='_blank' rel='noopener'>§25 II</a>)"])
-        vereinfacht{"Vereinfachtes Verfahren:<br/>Medium offensichtlich<br/>jugendgefährdend (Nr. 1) oder<br/>digitaler Dienst auf Antrag<br/>oder nach Stellungnahme der<br/>zentralen Aufsichtsstelle (Nr.<br/>2)? (nicht für Aufnahme nach<br/>§22 — <a href='{{ELI}}#art-z23_abs-z2' target='_blank' rel='noopener'>§23 II</a>)<br/>— <a href='{{ELI}}#art-z23_abs-z1' target='_blank' rel='noopener'>§23 I S.1</a>"}
-        einstimmig{"Einstimmige Entscheidung durch<br/>Vorsitz und zwei weitere<br/>Mitglieder (eines aus den<br/>Gruppen des §19 II Nr. 1-4)?<br/>— <a href='{{ELI}}#art-z23_abs-z1' target='_blank' rel='noopener'>§23 I S.2-3</a>"}
-        zustellung["Zustellung an Urheber,<br/>Nutzungsrechtsinhaber bzw. Anbieter und<br/>antragstellende Behörde mit<br/>Verbreitungs- und Werbebeschränkungen;<br/>Begründung beifügen oder binnen einer<br/>Woche nachreichen; Übermittlung u.a. an<br/>zentrale Aufsichtsstelle — <a href='{{ELI}}#art-z21_abs-z8' target='_blank' rel='noopener'>§21 VIII</a>"]
+        vonAmts(["Verfahren von Amts wegen"])
+        offensichtlich{"Offensichtlich<br/>aussichtslos?"}
+        eingestellt(["Einstellung möglich"])
+        vereinfacht{"Vereinfachtes Verfahren?"}
+        einstimmig{"Einstimmig?"}
+        zustellung["Zustellung der Entscheidung"]
     end
 
     subgraph PV["Prüfstelle in voller Besetzung"]
-        voll["Entscheidung in voller Besetzung — <a href='{{ELI}}#art-z23_abs-z1' target='_blank' rel='noopener'>§23 I<br/>S.4</a>, <a href='{{ELI}}#art-z19_abs-z5' target='_blank' rel='noopener'>§19 V</a>; Listenaufnahme mit<br/>Zwei-Drittel-Mehrheit — <a href='{{ELI}}#art-z19_abs-z6' target='_blank' rel='noopener'>§19 VI</a>"]
-        vollNachAntrag["Entscheidung in voller Besetzung — <a href='{{ELI}}#art-z23_abs-z3' target='_blank' rel='noopener'>§23<br/>III</a>"]
+        voll["Entscheidung in<br/>voller Besetzung"]
+        vollNachAntrag["Entscheidung in<br/>voller Besetzung"]
     end
 
     subgraph BT["Urheber, Nutzungsrechtsinhaber, Anbieter (Betroffene)"]
-        anhoerung["Gelegenheit zur Stellungnahme, soweit<br/>Anschriften bekannt oder mit zumutbarem<br/>Aufwand ermittelbar — <a href='{{ELI}}#art-z21_abs-z7' target='_blank' rel='noopener'>§21 VII</a>"]
-        antragVoll{"Antrag auf Entscheidung in<br/>voller Besetzung binnen eines<br/>Monats nach Zustellung? — <a href='{{ELI}}#art-z23_abs-z3' target='_blank' rel='noopener'>§23<br/>III</a>"}
-        keineKlage(["Klage erst nach Entscheidung in voller<br/>Besetzung — <a href='{{ELI}}#art-z25_abs-z4' target='_blank' rel='noopener'>§25 IV S.2</a>"])
-        klage(["Klage im Verwaltungsrechtsweg gegen<br/>Aufnahme oder Ablehnung der Streichung<br/>— <a href='{{ELI}}#art-z25_abs-z1' target='_blank' rel='noopener'>§25 I</a>; gegen den Bund, vertreten durch<br/>die Bundeszentrale — <a href='{{ELI}}#art-z25_abs-z3' target='_blank' rel='noopener'>§25 III</a>;<br/>keine aufschiebende Wirkung — <a href='{{ELI}}#art-z25_abs-z4' target='_blank' rel='noopener'>§25 IV</a>"])
+        anhoerung["Gelegenheit zur<br/>Stellungnahme"]
+        antragVoll{"Antrag auf volle<br/>Besetzung?"}
+        keineKlage(["Klage erst nach Entscheidung<br/>in voller Besetzung"])
+        klage(["Klage im<br/>Verwaltungsrechtsweg"])
     end
 
     antrag --> offensichtlich
     vonAmts --> offensichtlich
     offensichtlich -->|Ja| eingestellt
     offensichtlich -->|Nein| anhoerung
-    offensichtlich -.->|"Nein, bei digitalem Dienst"| stellungZAS
+    offensichtlich -.->|"Nein: digitaler Dienst"| stellungZAS
     stellungZAS -.-> vereinfacht
     anhoerung --> vereinfacht
     vereinfacht -->|Ja| einstimmig
@@ -44,7 +121,7 @@ swimlane-beta TD
     einstimmig -->|"Nein"| voll
     einstimmig -->|"Ja"| zustellung
     voll --> zustellung
-    zustellung -->|"nach vereinfachtem Verfahren"| antragVoll
+    zustellung -->|"vereinfachtes Verfahren"| antragVoll
     zustellung -->|"nach voller Besetzung"| klage
     zustellung -.->|"Nichtaufnahme"| klageBehoerde
     antragVoll -->|Ja| vollNachAntrag

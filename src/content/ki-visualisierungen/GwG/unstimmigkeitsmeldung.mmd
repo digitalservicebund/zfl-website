@@ -1,28 +1,85 @@
 ---
 summary: "Das Verfahren der Unstimmigkeitsmeldung an das Transparenzregister nach §23a GwG: Meldung durch Verpflichtete oder Behörden, Prüfung durch die registerführende Stelle unter Mitwirkung der betroffenen Vereinigung oder Rechtsgestaltung und gegebenenfalls Übergabe an das Bundesverwaltungsamt."
+nodes: {
+  "start": {
+    "details": "Eintragungen nach § 20 I oder § 21 I und II fehlen, Angaben nach § 19 I weichen ab oder es wurden abweichende wirtschaftlich Berechtigte ermittelt (Ermittlung nach § 3).",
+    "refs": [{ "label": "§23a I", "href": "{{ELI}}#art-z23a_abs-z1" }]
+  },
+  "ausnahme": {
+    "details": "Gilt eine Ausnahme von der Meldepflicht? Für Verpflichtete gilt § 43 II entsprechend (Rechtsberatung oder Prozessvertretung); Aufsichtsbehörden, Behörden nach § 25 VI und § 56 V S.2 sowie die FIU sind ausgenommen, wenn die Meldung ihre Aufgabenwahrnehmung beeinträchtigen würde.",
+    "refs": [{ "label": "§23a I S.2-3", "href": "{{ELI}}#art-z23a_abs-z1" }]
+  },
+  "meldung": {
+    "details": "Unverzügliche Meldung über die Vorkehrung auf der Internetseite des Transparenzregisters.",
+    "refs": [
+      { "label": "§23a I S.1", "href": "{{ELI}}#art-z23a_abs-z1" },
+      { "label": "§23a II", "href": "{{ELI}}#art-z23a_abs-z2" }
+    ]
+  },
+  "erhalt": {
+    "details": "Erhält die ermittelten Angaben und Übersichten. Sie dürfen nur zur Erfüllung der eigenen Sorgfaltspflichten verwendet und nicht weitergegeben werden.",
+    "refs": [{ "label": "§23a V S.3", "href": "{{ELI}}#art-z23a_abs-z5" }]
+  },
+  "vermerk": {
+    "details": "Vermerk auf dem Registerauszug, dass die Angaben der Prüfung unterliegen.",
+    "refs": [{ "label": "§23a VI S.1", "href": "{{ELI}}#art-z23a_abs-z6" }]
+  },
+  "pruefung": {
+    "details": "Unverzügliche Prüfung; die registerführende Stelle kann vom Erstatter oder von der Vereinigung bzw. Rechtsgestaltung die erforderlichen Informationen und Unterlagen verlangen. Soweit im Einzelfall erforderlich, erstellt sie Übersichten über die Eigentums- und Kontrollstruktur, die nicht Teil der Eintragung sind.",
+    "refs": [
+      { "label": "§23a III", "href": "{{ELI}}#art-z23a_abs-z3" },
+      { "label": "§23a IIIa", "href": "{{ELI}}#art-z23a_abs-z3a" }
+    ]
+  },
+  "ausgeraeumt": {
+    "details": "Ist die Unstimmigkeit aufgrund der Erkenntnisse oder einer neuen oder berichtigenden Mitteilung ausgeräumt?",
+    "refs": [{ "label": "§23a V S.4", "href": "{{ELI}}#art-z23a_abs-z5" }]
+  },
+  "abschluss": {
+    "details": "Das Verfahren wird mit einem Vermerk auf dem Registerauszug abgeschlossen. Die ermittelten Angaben nach § 19 I und die Übersichten werden dem Erstatter unverzüglich übermittelt.",
+    "refs": [
+      { "label": "§23a VI S.2", "href": "{{ELI}}#art-z23a_abs-z6" },
+      { "label": "§23a V S.1-2", "href": "{{ELI}}#art-z23a_abs-z5" }
+    ]
+  },
+  "auskunft": {
+    "details": "Informationen und Unterlagen auf Verlangen der registerführenden Stelle; gegebenenfalls neue oder berichtigende Mitteilung.",
+    "refs": [
+      { "label": "§23a III S.2", "href": "{{ELI}}#art-z23a_abs-z3" },
+      { "label": "§23a V S.4", "href": "{{ELI}}#art-z23a_abs-z5" }
+    ]
+  },
+  "uebergabe": {
+    "details": "Sind die Angaben nicht zutreffend oder ist die Prüfung wegen unklarer Sachlage nicht abschließbar, erhält das Bundesverwaltungsamt die Meldung mit allen erforderlichen Unterlagen zur Verfolgung von Ordnungswidrigkeiten nach § 56 I S.1 Nr. 54-66.",
+    "refs": [
+      { "label": "§23a IV", "href": "{{ELI}}#art-z23a_abs-z4" },
+      { "label": "§56 V S.2", "href": "{{ELI}}#art-z56_abs-z5" }
+    ]
+  }
+}
 ---
 swimlane-beta TD
     subgraph ER["Erstatter der Meldung (Verpflichtete, Behörden)"]
-        start(["Unstimmigkeit festgestellt: Eintragungen<br/>nach §20 Abs. 1, §21 Abs. 1 und 2<br/>fehlen, Angaben nach §19 Abs. 1 weichen<br/>ab oder abweichende wirtschaftlich<br/>Berechtigte ermittelt (Ermittlung nach<br/>§3) — <a href='{{ELI}}#art-z23a_abs-z1' target='_blank' rel='noopener'>§23a Abs. 1</a>"])
-        ausnahme{"Ausnahme von der Meldepflicht?<br/>Verpflichtete: §43 Abs. 2<br/>entsprechend<br/>(Rechtsberatung/Prozessvertretung);<br/>Aufsichtsbehörden, Behörden<br/>nach §25 Abs. 6 und §56 Abs. 5<br/>S. 2, FIU: Aufgabenwahrnehmung<br/>würde beeinträchtigt — <a href='{{ELI}}#art-z23a_abs-z1' target='_blank' rel='noopener'>§23a<br/>Abs. 1 S. 2-3</a>"}
+        start(["Unstimmigkeit festgestellt"])
+        ausnahme{"Ausnahme von der<br/>Meldepflicht?"}
         keineMeldung(["Keine Meldepflicht"])
-        meldung["Unverzügliche Meldung über die<br/>Vorkehrung auf der Internetseite des<br/>Transparenzregisters — <a href='{{ELI}}#art-z23a_abs-z1' target='_blank' rel='noopener'>§23a Abs. 1 S. 1</a>,<br/><a href='{{ELI}}#art-z23a_abs-z2' target='_blank' rel='noopener'>§23a Abs. 2</a>"]
-        erhalt(["Erhält ermittelte Angaben und<br/>Übersichten;<br/>Verwendung nur zur Erfüllung eigener<br/>Sorgfaltspflichten, keine Weitergabe<br/>— <a href='{{ELI}}#art-z23a_abs-z5' target='_blank' rel='noopener'>§23a Abs. 5 S. 3</a>"])
+        meldung["Meldung an das<br/>Transparenzregister"]
+        erhalt(["Erhält Angaben und Übersichten"])
     end
 
     subgraph RS["Registerführende Stelle"]
-        vermerk["Vermerk auf dem Registerauszug:<br/>Angaben unterliegen der Prüfung — <a href='{{ELI}}#art-z23a_abs-z6' target='_blank' rel='noopener'>§23a<br/>Abs. 6 S. 1</a>"]
-        pruefung["Unverzügliche Prüfung; kann vom<br/>Erstatter oder von der<br/>Vereinigung/Rechtsgestaltung<br/>erforderliche Informationen und<br/>Unterlagen verlangen — <a href='{{ELI}}#art-z23a_abs-z3' target='_blank' rel='noopener'>§23a Abs. 3</a>;<br/>erstellt, soweit im Einzelfall<br/>erforderlich, Eigentums- und<br/>Kontrollstrukturübersichten (nicht Teil<br/>der Eintragung) — <a href='{{ELI}}#art-z23a_abs-z3a' target='_blank' rel='noopener'>§23a Abs. 3a</a>"]
-        ausgeraeumt{"Unstimmigkeit aufgrund der<br/>Erkenntnisse oder einer neuen<br/>oder berichtigenden Mitteilung<br/>ausgeräumt? — <a href='{{ELI}}#art-z23a_abs-z5' target='_blank' rel='noopener'>§23a Abs. 5 S. 4</a>"}
-        abschluss["Verfahren abgeschlossen: Vermerk auf dem<br/>Registerauszug — <a href='{{ELI}}#art-z23a_abs-z6' target='_blank' rel='noopener'>§23a Abs. 6 S. 2</a>;<br/>unverzügliche Übermittlung der<br/>ermittelten Angaben nach §19 Abs. 1 und<br/>der Übersichten an den Erstatter — <a href='{{ELI}}#art-z23a_abs-z5' target='_blank' rel='noopener'>§23a<br/>Abs. 5 S. 1-2</a>"]
+        vermerk["Prüfvermerk im Registerauszug"]
+        pruefung["Prüfung"]
+        ausgeraeumt{"Unstimmigkeit ausgeräumt?"}
+        abschluss["Abschluss und Übermittlung"]
     end
 
     subgraph VR["Vereinigung (§20) / Rechtsgestaltung (§21)"]
-        auskunft["Informationen und Unterlagen auf<br/>Verlangen — <a href='{{ELI}}#art-z23a_abs-z3' target='_blank' rel='noopener'>§23a Abs. 3 S. 2</a>; ggf. neue<br/>oder berichtigende Mitteilung — <a href='{{ELI}}#art-z23a_abs-z5' target='_blank' rel='noopener'>§23a<br/>Abs. 5 S. 4</a>"]
+        auskunft["Informationen und Unterlagen"]
     end
 
     subgraph BVA["Bundesverwaltungsamt"]
-        uebergabe["Erhält Meldung mit allen erforderlichen<br/>Unterlagen zur Verfolgung von<br/>Ordnungswidrigkeiten nach §56 Abs. 1 S.<br/>1 Nr. 54-66 — <a href='{{ELI}}#art-z23a_abs-z4' target='_blank' rel='noopener'>§23a Abs. 4</a>,<br/><a href='{{ELI}}#art-z56_abs-z5' target='_blank' rel='noopener'>§56 Abs. 5 S. 2</a>"]
+        uebergabe["Verfolgung von<br/>Ordnungswidrigkeiten"]
     end
 
     start --> ausnahme
@@ -34,7 +91,7 @@ swimlane-beta TD
     auskunft -.-> ausgeraeumt
     pruefung --> ausgeraeumt
     ausgeraeumt -->|"Ja"| abschluss
-    ausgeraeumt -->|"Nein: Angaben nicht zutreffend<br/>oder Prüfung wegen unklarer<br/>Sachlage nicht abschließbar"| uebergabe
+    ausgeraeumt -->|"Nein"| uebergabe
     uebergabe -->|"Unstimmigkeit ausgeräumt"| abschluss
     abschluss --> erhalt
     keineMeldung ~~~ meldung

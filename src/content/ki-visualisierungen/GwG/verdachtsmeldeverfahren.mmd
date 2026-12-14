@@ -1,35 +1,91 @@
 ---
 summary: "Das Verdachtsmeldeverfahren nach §43 GwG mit Verpflichtetem, Zentralstelle für Finanztransaktionsuntersuchungen (FIU) und Staatsanwaltschaft: Meldung, Analyse und Weiterleitung sowie das Durchführungsverbot für gemeldete Transaktionen nach §46 GwG."
+nodes: {
+  "start": {
+    "details": "Tatsachen deuten auf Geldwäsche, Terrorismusfinanzierung oder eine fehlende Offenlegung nach § 11 VI S.3 hin.",
+    "refs": [{ "label": "§43 I", "href": "{{ELI}}#art-z43_abs-z1" }]
+  },
+  "berater": {
+    "details": "Ist der Verpflichtete Rechtsanwalt oder Steuerberater (§ 2 I Nr. 10 und 12) und stammt die Information aus Rechtsberatung oder Prozessvertretung? Die Ausnahme gilt nur, wenn kein Missbrauch bekannt ist.",
+    "refs": [{ "label": "§43 II", "href": "{{ELI}}#art-z43_abs-z2" }]
+  },
+  "transaktion": {
+    "details": "Betrifft der Sachverhalt eine noch nicht durchgeführte Transaktion?",
+    "refs": [{ "label": "§46 I", "href": "{{ELI}}#art-z46_abs-z1" }]
+  },
+  "aufschub": {
+    "details": "Ist ein Aufschub der Transaktion unmöglich oder würde er die Verfolgung einer mutmaßlichen Straftat behindern?",
+    "refs": [{ "label": "§46 II", "href": "{{ELI}}#art-z46_abs-z2" }]
+  },
+  "sofort": {
+    "details": "Die Transaktion darf sofort durchgeführt werden; die Meldung ist unverzüglich nachzuholen.",
+    "refs": [{ "label": "§46 II", "href": "{{ELI}}#art-z46_abs-z2" }]
+  },
+  "meldung": {
+    "details": "Unverzügliche elektronische Meldung an die FIU. Vertragspartner und Dritte dürfen darüber nicht informiert werden.",
+    "refs": [
+      { "label": "§43 I", "href": "{{ELI}}#art-z43_abs-z1" },
+      { "label": "§45 I", "href": "{{ELI}}#art-z45_abs-z1" },
+      { "label": "§47 I", "href": "{{ELI}}#art-z47_abs-z1" }
+    ]
+  },
+  "frist": {
+    "details": "Liegt die Zustimmung von FIU oder Staatsanwaltschaft vor, oder ist der 3. Werktag nach Abgang der Meldung verstrichen (Samstag ist kein Werktag), ohne dass FIU oder Staatsanwaltschaft die Durchführung untersagt haben?",
+    "refs": [
+      { "label": "§46 I", "href": "{{ELI}}#art-z46_abs-z1" },
+      { "label": "§40 I", "href": "{{ELI}}#art-z40_abs-z1" }
+    ]
+  },
+  "eingang": {
+    "details": "Bestätigt unverzüglich den Eingang der Meldung.",
+    "refs": [{ "label": "§41 I", "href": "{{ELI}}#art-z41_abs-z1" }]
+  },
+  "analyse": {
+    "refs": [{ "label": "§30 II", "href": "{{ELI}}#art-z30_abs-z2" }]
+  },
+  "befund": {
+    "details": "Wurde ein Zusammenhang mit Geldwäsche, Terrorismusfinanzierung oder einer sonstigen Straftat festgestellt?",
+    "refs": [{ "label": "§32 II", "href": "{{ELI}}#art-z32_abs-z2" }]
+  },
+  "weiterleitung": {
+    "details": "Übermittelt das Analyseergebnis und sachdienliche Informationen unverzüglich an die Strafverfolgungsbehörden.",
+    "refs": [{ "label": "§32 II", "href": "{{ELI}}#art-z32_abs-z2" }]
+  },
+  "staEntscheidung": {
+    "details": "Stimmt die Staatsanwaltschaft der Durchführung zu oder untersagt sie sie?",
+    "refs": [{ "label": "§46 I", "href": "{{ELI}}#art-z46_abs-z1" }]
+  }
+}
 ---
 swimlane-beta TD
     subgraph VP["Verpflichteter"]
-        start(["Tatsachen deuten auf Geldwäsche,<br/>Terrorismusfinanzierung oder fehlende<br/>Offenlegung nach §11 Abs. 6 S. 3 hin<br/>— <a href='{{ELI}}#art-z43_abs-z1' target='_blank' rel='noopener'>§43 Abs. 1</a>"])
-        berater{"Verpflichteter nach §2 Abs. 1<br/>Nr. 10/12<br/>(Rechtsanwalt/Steuerberater)<br/>und Information aus<br/>Rechtsberatung/Prozessvertretung?<br/>— <a href='{{ELI}}#art-z43_abs-z2' target='_blank' rel='noopener'>§43 Abs. 2</a>"}
+        start(["Verdachtsmomente liegen vor"])
+        berater{"Ausnahme Rechtsberatung?"}
         keineMeldung(["Keine Meldepflicht"])
-        transaktion{"Betrifft der Sachverhalt eine<br/>noch nicht durchgeführte<br/>Transaktion? — <a href='{{ELI}}#art-z46_abs-z1' target='_blank' rel='noopener'>§46 Abs. 1</a>"}
-        aufschub{"Aufschub der Transaktion<br/>unmöglich oder würde<br/>Verfolgung einer mutmaßlichen<br/>Straftat behindern? — <a href='{{ELI}}#art-z46_abs-z2' target='_blank' rel='noopener'>§46 Abs.<br/>2</a>"}
-        sofort["Transaktion darf sofort durchgeführt<br/>werden; Meldung ist unverzüglich<br/>nachzuholen — <a href='{{ELI}}#art-z46_abs-z2' target='_blank' rel='noopener'>§46 Abs. 2</a>"]
-        meldung["Unverzügliche elektronische Meldung an<br/>die FIU — <a href='{{ELI}}#art-z43_abs-z1' target='_blank' rel='noopener'>§43 Abs. 1</a>, <a href='{{ELI}}#art-z45_abs-z1' target='_blank' rel='noopener'>§45 Abs. 1</a>;<br/>Vertragspartner und Dritte dürfen nicht<br/>informiert werden — <a href='{{ELI}}#art-z47_abs-z1' target='_blank' rel='noopener'>§47 Abs. 1</a>"]
-        frist{"Zustimmung von FIU oder<br/>Staatsanwaltschaft erhalten,<br/>oder 3. Werktag nach Abgang<br/>der Meldung verstrichen<br/>(Samstag kein Werktag), ohne<br/>dass FIU oder<br/>Staatsanwaltschaft die<br/>Durchführung untersagt haben?<br/>— <a href='{{ELI}}#art-z46_abs-z1' target='_blank' rel='noopener'>§46 Abs. 1</a>, <a href='{{ELI}}#art-z40_abs-z1' target='_blank' rel='noopener'>§40 Abs. 1</a>"}
-        durchfuehren(["Transaktion darf durchgeführt werden"])
-        untersagt(["Transaktion darf nicht durchgeführt werden"])
+        transaktion{"Transaktion noch offen?"}
+        aufschub{"Aufschub unmöglich?"}
+        sofort["Sofortige Durchführung"]
+        meldung["Meldung an die FIU"]
+        frist{"Durchführung freigegeben?"}
+        durchfuehren(["Durchführung erlaubt"])
+        untersagt(["Durchführung verboten"])
     end
 
     subgraph FIU["Zentralstelle für Finanztransaktionsuntersuchungen (FIU)"]
-        eingang["Bestätigt unverzüglich den Eingang der<br/>Meldung — <a href='{{ELI}}#art-z41_abs-z1' target='_blank' rel='noopener'>§41 Abs. 1</a>"]
-        analyse["Analysiert die Meldung risikoorientiert<br/>— <a href='{{ELI}}#art-z30_abs-z2' target='_blank' rel='noopener'>§30 Abs. 2</a>"]
-        befund{"Zusammenhang mit Geldwäsche,<br/>Terrorismusfinanzierung oder<br/>sonstiger Straftat<br/>festgestellt? — <a href='{{ELI}}#art-z32_abs-z2' target='_blank' rel='noopener'>§32 Abs. 2</a>"}
-        weiterleitung["Übermittelt Analyseergebnis und<br/>sachdienliche Informationen unverzüglich<br/>an die Strafverfolgungsbehörden — <a href='{{ELI}}#art-z32_abs-z2' target='_blank' rel='noopener'>§32<br/>Abs. 2</a>"]
-        keineWeiterleitung(["Keine Übermittlung an<br/>Strafverfolgungsbehörden"])
+        eingang["Eingangsbestätigung"]
+        analyse["Risikoorientierte Analyse"]
+        befund{"Bezug zu einer Straftat?"}
+        weiterleitung["Übermittlung an<br/>Strafverfolgungsbehörden"]
+        keineWeiterleitung(["Keine Übermittlung"])
     end
 
     subgraph StA["Staatsanwaltschaft"]
-        staEntscheidung{"Zustimmung zur Durchführung<br/>oder Untersagung? — <a href='{{ELI}}#art-z46_abs-z1' target='_blank' rel='noopener'>§46 Abs. 1</a>"}
+        staEntscheidung{"Zustimmung oder<br/>Untersagung?"}
     end
 
     start --> berater
-    berater -->|"Ja, kein Missbrauch bekannt"| keineMeldung
-    berater -->|"Nein oder Missbrauch bekannt"| transaktion
+    berater -->|"Ja"| keineMeldung
+    berater -->|"Nein"| transaktion
     transaktion -->|Nein| meldung
     transaktion -->|Ja| aufschub
     aufschub -->|Ja| sofort
