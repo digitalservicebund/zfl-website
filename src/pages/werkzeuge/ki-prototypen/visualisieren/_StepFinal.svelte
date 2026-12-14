@@ -13,6 +13,14 @@
   import { ChatState } from "./_chatState.svelte.ts";
   import { createRefineChatBackend } from "./_chatBackend.ts";
 
+  interface Props {
+    toggleSidebar: () => void;
+    // When collapsed, only the header is shown, floating above the canvas
+    expanded?: boolean;
+  }
+
+  const { toggleSidebar, expanded = true }: Props = $props();
+
   const wizard = getWizardContext();
 
   const chat = new ChatState(createRefineChatBackend(wizard), [
@@ -47,93 +55,126 @@
 <div class="flex flex-1 min-h-0 flex-col gap-32">
   <div class="flex flex-1 min-h-0 flex-col gap-32">
     {#if wizard.selectedExample}
-      <h2 class="kern-heading-medium mb-0 p-0">
-        {wizard.selectedExample.title}
-      </h2>
-    {/if}
-    <div class="kern-form-input w-full">
-      <label class="kern-label" for="vis-option">Teilbereich</label>
-      <Select
-        items={wizard.visOptions}
-        bind:selected={wizard.selectedVisOption}
-        getLabel={(option) => option.name}
-        id="vis-option"
-        class="w-full"
-      >
-        {#snippet option(option)}
-          {@const Icon = visTypeIcons[option.visType]}
-          <Icon class="size-24 shrink-0 text-cosmic-blue-400" />
-          <span class="truncate">{option.name}</span>
-        {/snippet}
-      </Select>
-    </div>
-    {#if wizard.isLoading}
-      <LoadingIndicator message={wizard.loadingStatusMessage} />
-    {:else if wizard.mermaidError}
-      <p class="kern-error" role="alert">{wizard.mermaidError}</p>
-    {:else}
+      <!-- Positioned against #wizard (the nearest positioned ancestor) when
+           collapsed, so only the button floats in the canvas' top left corner -->
       <div
-        bind:this={chatScrollEl}
-        class="scrollable-chat scroll-shadow flex-1 min-h-0 overflow-y-auto"
+        class={[
+          "flex justify-between gap-8 items-center",
+          !expanded &&
+            "absolute left-16 top-16 z-30 rounded-sm bg-white shadow-md",
+        ]}
       >
-        {#if wizard.summary}
-          <p>{wizard.summary}</p>
+        {#if expanded}
+          <h2 class="kern-heading-medium mb-0 p-0">
+            {wizard.selectedExample.title}
+          </h2>
         {/if}
-        {#if wizard.versions.length > 0}
-          <!-- The generated diagram, like the version chips in the chat
-               below; flex keeps the chip from stretching to the full width -->
-          <div class="flex mb-16">
-            <ChipBtn
-              standalone
-              selected={wizard.versionIndex === 0}
-              onclick={() => wizard.showVersion(0)}
-              aria-label="Version 1 anzeigen"
-            >
-              Version 1
-            </ChipBtn>
-          </div>
-        {/if}
-        {#if wizard.selectedExample}
-          <p class="kern-body kern-body--muted">
-            Quelle:
-            <a
-              href={resolveSourceUrl(wizard.selectedExample.source)}
-              target="_blank"
-            >
-              {wizard.selectedExample.short}
-            </a>
-            {#if wizard.selectedVisOption?.articles.length}
-              {wizard.selectedVisOption.articles.join(", ")}
-            {/if}
-          </p>
-        {/if}
-        <!-- Refining the diagram via chat needs the live AI backend -->
-        {#if liveAi}
-          <ChatMessages
-            messages={chat.messages}
-            status={chat.status}
-            versionIndex={wizard.versionIndex}
-            onShowVersion={(index) => wizard.showVersion(index)}
-          />
-        {/if}
+        <button
+          type="button"
+          class="kern-btn kern-btn--tertiary"
+          onclick={toggleSidebar}
+          aria-expanded={expanded}
+        >
+          <!-- Points the way the sidebar will move -->
+          <span
+            class="kern-icon {expanded
+              ? 'kern-icon--keyboard-double-arrow-left'
+              : 'kern-icon--keyboard-double-arrow-right'} kern-icon--default"
+            aria-hidden="true"
+          ></span>
+          <span class="kern-label kern-sr-only">
+            Seitenmenü öffnen/schließen
+          </span>
+        </button>
       </div>
     {/if}
-  </div>
-  <div class="space-y-24">
-    {#if !wizard.isLoading && wizard.mermaidSource}
-      {#if liveAi}
-        <ChatInput
-          onSubmit={(text) => chat.send(text)}
-          onStop={() => chat.stop()}
-          isBusy={chat.isBusy}
-        />
+    {#if expanded}
+      <div class="kern-form-input w-full">
+        <label class="kern-label" for="vis-option">Teilbereich</label>
+        <Select
+          items={wizard.visOptions}
+          bind:selected={wizard.selectedVisOption}
+          getLabel={(option) => option.name}
+          id="vis-option"
+          class="w-full"
+        >
+          {#snippet option(option)}
+            {@const Icon = visTypeIcons[option.visType]}
+            <Icon class="size-24 shrink-0 text-cosmic-blue-400" />
+            <span class="truncate">{option.name}</span>
+          {/snippet}
+        </Select>
+      </div>
+      {#if wizard.isLoading}
+        <LoadingIndicator message={wizard.loadingStatusMessage} />
+      {:else if wizard.mermaidError}
+        <p class="kern-error" role="alert">{wizard.mermaidError}</p>
+      {:else}
+        <div
+          bind:this={chatScrollEl}
+          class="scrollable-chat scroll-shadow flex-1 min-h-0 overflow-y-auto"
+        >
+          {#if wizard.summary}
+            <p>{wizard.summary}</p>
+          {/if}
+          {#if wizard.versions.length > 0}
+            <!-- The generated diagram, like the version chips in the chat
+               below; flex keeps the chip from stretching to the full width -->
+            <div class="flex mb-16">
+              <ChipBtn
+                standalone
+                selected={wizard.versionIndex === 0}
+                onclick={() => wizard.showVersion(0)}
+                aria-label="Version 1 anzeigen"
+              >
+                Version 1
+              </ChipBtn>
+            </div>
+          {/if}
+          {#if wizard.selectedExample}
+            <p class="kern-body kern-body--muted">
+              Quelle:
+              <a
+                href={resolveSourceUrl(wizard.selectedExample.source)}
+                target="_blank"
+              >
+                {wizard.selectedExample.short}
+              </a>
+              {#if wizard.selectedVisOption?.articles.length}
+                {wizard.selectedVisOption.articles.join(", ")}
+              {/if}
+            </p>
+          {/if}
+          <!-- Refining the diagram via chat needs the live AI backend -->
+          {#if liveAi}
+            <ChatMessages
+              messages={chat.messages}
+              status={chat.status}
+              versionIndex={wizard.versionIndex}
+              onShowVersion={(index) => wizard.showVersion(index)}
+            />
+          {/if}
+        </div>
       {/if}
-      <p class="kern-body--small kern-body--muted flex items-center gap-4">
-        <IconInfo class="size-16 shrink-0" aria-hidden="true" />
-        KI-generierte Inhalte. Diese können falsch sein.
-      </p>
     {/if}
   </div>
+  {#if expanded}
+    <div class="space-y-24">
+      {#if !wizard.isLoading && wizard.mermaidSource}
+        {#if liveAi}
+          <ChatInput
+            onSubmit={(text) => chat.send(text)}
+            onStop={() => chat.stop()}
+            isBusy={chat.isBusy}
+          />
+        {/if}
+        <p class="kern-body--small kern-body--muted flex items-center gap-4">
+          <IconInfo class="size-16 shrink-0" aria-hidden="true" />
+          KI-generierte Inhalte. Diese können falsch sein.
+        </p>
+      {/if}
+    </div>
+  {/if}
 </div>
 
 <style>

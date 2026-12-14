@@ -436,31 +436,15 @@
 
   let showCanvas = $derived(wizard.currentStep === steps.length);
 
+  // The sidebar only collapses on the final step, next to the canvas
+  let isSidebarExpanded = $state(true);
+  let isSidebarCollapsed = $derived(showCanvas && !isSidebarExpanded);
+
   let lawTitle = $derived(
     wizard.selectedLawType === "existing"
       ? wizard.selectedExample?.title
       : wizard.analyzedDraftText && "Eigenes Vorhaben",
   );
-
-  let wizardEl: HTMLDivElement | undefined = $state();
-  // Unsupported e.g. on iPhone Safari, where the button is hidden
-  const canFullscreen =
-    typeof document !== "undefined" && document.fullscreenEnabled;
-  let isFullscreen = $state(false);
-
-  // Synced from the fullscreenchange event rather than set in
-  // toggleFullscreen, so leaving fullscreen via Esc also restores the sidebar.
-  function onFullscreenChange() {
-    isFullscreen = document.fullscreenElement === wizardEl;
-  }
-
-  function toggleFullscreen() {
-    if (document.fullscreenElement) {
-      document.exitFullscreen();
-    } else {
-      wizardEl?.requestFullscreen();
-    }
-  }
 
   function downloadRulemapXml() {
     if (!wizard.mermaidSource || !wizard.selectedVisOption) return;
@@ -633,8 +617,6 @@
   </li>
 {/snippet}
 
-<svelte:document onfullscreenchange={onFullscreenChange} />
-
 <div class="flex h-full flex-col">
   <header
     class="border-lavender-base flex flex-wrap items-center justify-between gap-x-16 gap-y-8 border-b-2 bg-white px-16 py-16 sm:px-24"
@@ -707,23 +689,32 @@
   </header>
   <main class="min-h-0 flex-1">
     <div
-      bind:this={wizardEl}
       id="wizard"
       class={[
         // Explicit rows keep chat and canvas at the wizard's height; auto rows
         // would grow with the chat's content. On mobile, chat and canvas stack
         // and split the height.
-        "grid grid-cols-1 grid-rows-[minmax(0,1fr)] h-full overflow-hidden transition-[grid-template-columns] duration-300 ease-in-out sm:grid-cols-[1fr_0fr] data-show-canvas:sm:grid-cols-[1fr_2fr]",
+        // relative: anchors StepFinal's floating header when collapsed
+        "relative grid grid-cols-1 grid-rows-[minmax(0,1fr)] h-full overflow-hidden transition-[grid-template-columns,grid-template-rows] duration-300 ease-in-out",
+        !showCanvas
+          ? "sm:grid-cols-[1fr_0fr]"
+          : isSidebarCollapsed
+            ? "sm:grid-cols-[0fr_1fr]"
+            : "sm:grid-cols-[1fr_2fr]",
         showCanvas &&
-          !isFullscreen &&
-          "max-sm:grid-rows-[minmax(0,1fr)_minmax(0,1fr)]",
+          (isSidebarCollapsed
+            ? "max-sm:grid-rows-[minmax(0,0fr)_minmax(0,1fr)]"
+            : "max-sm:grid-rows-[minmax(0,1fr)_minmax(0,1fr)]"),
       ]}
-      data-show-canvas={showCanvas || undefined}
     >
       <div
         id="vis-chat"
-        class="min-w-0 py-md px-16 sm:px-24 w-full max-w-900 mx-auto max-h-full overflow-auto"
-        class:hidden={isFullscreen}
+        class={[
+          "min-w-0 w-full max-w-900 mx-auto max-h-full overflow-auto",
+          // Without padding when collapsed: it would keep the element 48px
+          // wide (or tall on mobile) despite its 0fr track
+          !isSidebarCollapsed && "py-md px-16 sm:px-24",
+        ]}
       >
         <div class="flex flex-col h-full gap-32">
           {#if wizard.currentStep !== steps.length}
@@ -755,7 +746,10 @@
             {:else if wizard.currentStep === 2}
               <Step2 />
             {:else if wizard.currentStep === steps.length}
-              <StepFinal />
+              <StepFinal
+                expanded={isSidebarExpanded}
+                toggleSidebar={() => (isSidebarExpanded = !isSidebarExpanded)}
+              />
             {/if}
           </div>
         </div>
@@ -763,10 +757,7 @@
       {#if showCanvas}
         <div
           id="vis-canvas"
-          class={[
-            "relative w-full h-full min-w-0 flex flex-col justify-center items-center bg-lavender-200",
-            isFullscreen && "sm:col-span-2",
-          ]}
+          class="relative w-full h-full min-w-0 flex flex-col justify-center items-center bg-lavender-200"
         >
           {#if wizard.isLoading}
             <div class="flex w-full h-full items-center justify-center p-16">
@@ -779,8 +770,6 @@
                 ? `${wizard.selectedExample?.title ?? "Eigenes Vorhaben"}: ${wizard.selectedVisOption.name}`
                 : "Visualisierung"}
               onFlip={canFlip ? flipDirection : undefined}
-              {isFullscreen}
-              onToggleFullscreen={canFullscreen ? toggleFullscreen : undefined}
               keepView={keepDiagramView}
               onRender={(svgEl) => (legendLanes = extractLanes(svgEl))}
             >

@@ -5,17 +5,12 @@
   import IconZoomIn from "~icons/ic/outline-plus";
   import IconZoomOut from "~icons/ic/outline-minus";
   import IconRotate from "~icons/ic/outline-rotate-90-degrees-cw";
-  import IconFullscreen from "~icons/ic/outline-fullscreen";
-  import IconFullscreenExit from "~icons/ic/outline-fullscreen-exit";
 
   interface Props {
     svg: string;
     title?: string;
     // Shows a button to flip the diagram's direction when provided
     onFlip?: () => void;
-    isFullscreen?: boolean;
-    // Shows a button to toggle fullscreen mode when provided
-    onToggleFullscreen?: () => void;
     // Keeps zoom and scroll position when the svg changes instead of fitting
     // the new diagram, e.g. after a small edit
     keepView?: boolean;
@@ -35,8 +30,6 @@
     svg,
     title = "Visualisierung",
     onFlip,
-    isFullscreen = false,
-    onToggleFullscreen,
     keepView = false,
     topLeft,
     topRight,
@@ -385,27 +378,6 @@
 
   <div class="absolute right-16 top-16 z-20 flex flex-col gap-8 items-end">
     {@render topRight?.()}
-    {#if onToggleFullscreen}
-      <button
-        type="button"
-        class="group kern-btn kern-btn--secondary kern-btn--only-icon"
-        onclick={onToggleFullscreen}
-        aria-label={isFullscreen ? "Vollbild beenden" : "Vollbild"}
-      >
-        {#if isFullscreen}
-          <IconFullscreenExit
-            class="text-cosmic-blue-base text-xl"
-            aria-hidden="true"
-          />
-        {:else}
-          <IconFullscreen
-            class="text-cosmic-blue-base text-xl"
-            aria-hidden="true"
-          />
-        {/if}
-        {@render tooltip(isFullscreen ? "Vollbild beenden" : "Vollbild")}
-      </button>
-    {/if}
     <button
       type="button"
       class="group kern-btn kern-btn--secondary kern-btn--only-icon"
