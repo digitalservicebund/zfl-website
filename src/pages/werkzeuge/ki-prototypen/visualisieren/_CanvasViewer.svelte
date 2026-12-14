@@ -19,6 +19,8 @@
     // Keeps zoom and scroll position when the svg changes instead of fitting
     // the new diagram, e.g. after a small edit
     keepView?: boolean;
+    // Extra controls in the top left corner
+    topLeft?: Snippet;
     // Extra controls in the top right corner, e.g. a version select
     topRight?: Snippet;
     // Extra controls in the bottom left corner, e.g. a legend. Gets the
@@ -36,6 +38,7 @@
     isFullscreen = false,
     onToggleFullscreen,
     keepView = false,
+    topLeft,
     topRight,
     bottomLeft,
     onRender,
@@ -367,14 +370,21 @@
 {#snippet tooltip(label: string)}
   <span
     aria-hidden="true"
-    class="pointer-events-none absolute left-full top-1/2 ml-8 -translate-y-1/2 whitespace-nowrap rounded bg-gray-900 px-8 py-4 text-sm text-white opacity-0 shadow-md transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100"
+    class="pointer-events-none absolute right-full top-1/2 mr-8 -translate-y-1/2 whitespace-nowrap rounded bg-gray-900 px-8 py-4 text-sm text-white opacity-0 shadow-md transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100"
   >
     {label}
   </span>
 {/snippet}
 
 <div class="relative flex h-full w-full flex-col overflow-hidden">
-  <div class="absolute left-16 top-16 z-20 flex flex-col gap-8">
+  {#if topLeft}
+    <div class="absolute left-16 top-16 z-20 flex flex-col gap-8">
+      {@render topLeft()}
+    </div>
+  {/if}
+
+  <div class="absolute right-16 top-16 z-20 flex flex-col gap-8 items-end">
+    {@render topRight?.()}
     {#if onToggleFullscreen}
       <button
         type="button"
@@ -426,12 +436,6 @@
       </button>
     {/if}
   </div>
-
-  {#if topRight}
-    <div class="absolute right-16 top-16 z-20">
-      {@render topRight()}
-    </div>
-  {/if}
 
   {#if bottomLeft}
     <!-- Spans the viewer's height so the content can grow upwards and scroll
