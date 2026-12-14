@@ -1,5 +1,6 @@
 import { liveAi } from "@/config/features";
 import { getContext, setContext } from "svelte";
+import type { NodeDetails } from "./_mmdFrontmatter.ts";
 import { steps } from "./_steps.ts";
 import type { LawExample, VisOption, VisType } from "./_types";
 
@@ -44,6 +45,10 @@ export class WizardState {
   versions = $state.raw<DiagramVersion[]>([]);
   versionIndex = $state(0);
   summary = $state("");
+  /** Details per node ID, shown when a node is clicked (see .mmd
+   * frontmatter). Shared by all versions: a chat refinement that keeps a
+   * node's ID keeps its details. */
+  nodeDetails = $state.raw<Record<string, NodeDetails>>({});
   isLoading = $state(false);
   mermaidError = $state<string>();
 

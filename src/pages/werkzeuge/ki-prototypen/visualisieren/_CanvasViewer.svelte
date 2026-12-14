@@ -24,7 +24,18 @@
     // Called with the diagram's SVG element whenever a new svg is in the
     // DOM, e.g. to read computed styles from it
     onRender?: (svgEl: SVGSVGElement) => void;
+    // Whether the node with this ID (from the Mermaid source) has details.
+    // Those nodes become clickable and open `nodePopover` next to them.
+    hasNodeDetails?: (key: string) => boolean;
+    nodePopover?: Snippet<[NodePopoverContext]>;
   }
+
+  type NodePopoverContext = {
+    key: string;
+    // The node's visible text
+    label: string;
+    close: () => void;
+  };
 
   let {
     svg,
@@ -35,6 +46,8 @@
     topRight,
     bottomLeft,
     onRender,
+    hasNodeDetails,
+    nodePopover,
   }: Props = $props();
 
   const PINCH_SENSITIVITY = 2;
@@ -48,8 +61,15 @@
   // Extra scrollable margin around the diagram, as a fraction of its own
   // size on each side, so there's room to freely scroll/drag past its edges.
   const PADDING_RATIO = 0.5;
+  // A press that moves less than this is a click, not a drag
+  const CLICK_TOLERANCE = 4;
+  const POPOVER_WIDTH = 320;
+  const POPOVER_GAP = 12;
+  const POPOVER_MARGIN = 16;
 
+  let rootEl: HTMLDivElement | undefined = $state();
   let canvasEl: HTMLDivElement | undefined = $state();
+  let popoverEl: HTMLDivElement | undefined = $state();
   let contentEl: HTMLDivElement | undefined = $state();
   let sizerEl: HTMLDivElement | undefined = $state();
 
@@ -68,6 +88,12 @@
   } | null = null;
   const pointers = new SvelteMap<number, { x: number; y: number }>();
   let pinchDistance: number | null = null;
+  // Where a single-pointer press started, to tell a click from a drag
+  let press: { x: number; y: number; node: Element | undefined } | null = null;
+
+  let selectedNode:
+    { key: string; label: string; element: SVGGElement } | undefined = $state();
+  let popoverPosition = $state({ left: 0, top: 0 });
 
   // Node to keep in place across a kept-view update, with its screen
   // position in the previous render
@@ -83,6 +109,31 @@
     if (!svg) return;
     if (viewAnchor) keepViewAt(viewAnchor);
     else resetView();
+  });
+
+  // Nodes with details become buttons that open the popover
+  $effect(() => {
+    if (!svg) return;
+    const isInteractive = hasNodeDetails;
+    untrack(() => {
+      selectedNode = undefined;
+      if (!contentEl || !isInteractive) return;
+      for (const node of contentEl.querySelectorAll<SVGGElement>("g.node")) {
+        const key = diagramNodeKey(node);
+        if (!key || !isInteractive(key)) continue;
+        node.classList.add("node-interactive");
+        node.setAttribute("tabindex", "0");
+        node.setAttribute("role", "button");
+        node.setAttribute("aria-haspopup", "dialog");
+        node.setAttribute("aria-label", `${nodeLabel(node)}: Details anzeigen`);
+      }
+    });
+  });
+
+  // Follows the node while zooming
+  $effect(() => {
+    void scale;
+    if (selectedNode) untrack(positionPopover);
   });
 
   $effect(() => {
@@ -220,6 +271,76 @@
     centerScroll();
   }
 
+  // The bold part if there is one (e.g. an actor's name above its role),
+  // otherwise the whole label, its lines joined with spaces
+  function nodeLabel(node: Element): string {
+    const clone = node.cloneNode(true) as Element;
+    for (const br of clone.querySelectorAll("br")) br.replaceWith(" ");
+    const text = (clone.querySelector("b, strong") ?? clone).textContent;
+    return text?.replaceAll(/\s+/g, " ").trim() ?? "";
+  }
+
+  function interactiveNodeAt(
+    target: EventTarget | null,
+  ): SVGGElement | undefined {
+    if (!(target instanceof Element)) return undefined;
+    return target.closest<SVGGElement>("g.node.node-interactive") ?? undefined;
+  }
+
+  async function openNode(node: SVGGElement) {
+    const key = diagramNodeKey(node);
+    if (!key) return;
+    selectedNode?.element.classList.remove("node-selected");
+    node.classList.add("node-selected");
+    node.setAttribute("aria-expanded", "true");
+    selectedNode = { key, label: nodeLabel(node), element: node };
+    await tick();
+    positionPopover();
+  }
+
+  function closeNode({ restoreFocus = false } = {}) {
+    if (!selectedNode) return;
+    const { element } = selectedNode;
+    element.classList.remove("node-selected");
+    element.removeAttribute("aria-expanded");
+    selectedNode = undefined;
+    if (restoreFocus) element.focus();
+  }
+
+  // Next to the node, on its right if there's room, else on its left; kept
+  // inside the viewer
+  function positionPopover() {
+    if (!selectedNode || !rootEl) return;
+    const root = rootEl.getBoundingClientRect();
+    const node = selectedNode.element.getBoundingClientRect();
+    const height = popoverEl?.offsetHeight ?? 0;
+
+    let left = node.right - root.left + POPOVER_GAP;
+    if (left + POPOVER_WIDTH > root.width - POPOVER_MARGIN) {
+      left = node.left - root.left - POPOVER_GAP - POPOVER_WIDTH;
+    }
+    const maxLeft = root.width - POPOVER_WIDTH - POPOVER_MARGIN;
+    const maxTop = root.height - height - POPOVER_MARGIN;
+    popoverPosition = {
+      left: Math.max(POPOVER_MARGIN, Math.min(left, maxLeft)),
+      top: Math.max(POPOVER_MARGIN, Math.min(node.top - root.top, maxTop)),
+    };
+  }
+
+  function onKeyDown(event: KeyboardEvent) {
+    if (event.key === "Escape" && selectedNode) {
+      event.preventDefault();
+      closeNode({ restoreFocus: true });
+      return;
+    }
+    if (event.key !== "Enter" && event.key !== " ") return;
+    const node = interactiveNodeAt(event.target);
+    if (!node) return;
+    event.preventDefault();
+    if (selectedNode?.element === node) closeNode();
+    else void openNode(node);
+  }
+
   function clampScale(value: number): number {
     return Math.min(Math.max(value, MIN_SCALE), MAX_SCALE);
   }
@@ -292,6 +413,14 @@
 
     (event.currentTarget as HTMLElement).setPointerCapture(event.pointerId);
     pointers.set(event.pointerId, { x: event.clientX, y: event.clientY });
+    press =
+      pointers.size === 1
+        ? {
+            x: event.clientX,
+            y: event.clientY,
+            node: interactiveNodeAt(event.target),
+          }
+        : null;
 
     if (pointers.size === 2) {
       dragOrigin = null;
@@ -333,6 +462,22 @@
   }
 
   function onPointerUp(event: PointerEvent) {
+    // Pointer capture retargets the event to the canvas, so the node comes
+    // from the pointerdown
+    if (
+      press &&
+      event.type === "pointerup" &&
+      Math.hypot(event.clientX - press.x, event.clientY - press.y) <
+        CLICK_TOLERANCE
+    ) {
+      const node = press.node;
+      if (node instanceof SVGGElement && selectedNode?.element !== node) {
+        void openNode(node);
+      } else {
+        closeNode();
+      }
+    }
+    press = null;
     pointers.delete(event.pointerId);
     pinchDistance = null;
     if (pointers.size === 1 && canvasEl) {
@@ -369,7 +514,10 @@
   </span>
 {/snippet}
 
-<div class="relative flex h-full w-full flex-col overflow-hidden">
+<div
+  bind:this={rootEl}
+  class="relative flex h-full w-full flex-col overflow-hidden"
+>
   {#if topLeft}
     <div class="absolute left-16 top-16 z-20 flex flex-col gap-8">
       {@render topLeft()}
@@ -436,6 +584,8 @@
     onpointerup={onPointerUp}
     onpointercancel={onPointerUp}
     onwheel={onWheel}
+    onkeydown={onKeyDown}
+    onscroll={positionPopover}
   >
     <div
       bind:this={sizerEl}
@@ -451,6 +601,24 @@
       </div>
     </div>
   </div>
+
+  {#if selectedNode && nodePopover}
+    <div
+      bind:this={popoverEl}
+      role="dialog"
+      tabindex="-1"
+      aria-label={selectedNode.label}
+      onkeydown={onKeyDown}
+      class="absolute z-30 rounded-sm bg-white p-16 shadow-md"
+      style={`left: ${popoverPosition.left}px; top: ${popoverPosition.top}px; width: ${POPOVER_WIDTH}px;`}
+    >
+      {@render nodePopover({
+        key: selectedNode.key,
+        label: selectedNode.label,
+        close: () => closeNode({ restoreFocus: true }),
+      })}
+    </div>
+  {/if}
 </div>
 
 <style lang="postcss">
@@ -474,6 +642,22 @@
       filter: drop-shadow(0 0 4px var(--color-cosmic-blue-base))
         drop-shadow(0 0 12px var(--color-cosmic-blue-base));
     }
+  }
+
+  /* Nodes with details (see hasNodeDetails) */
+  .viewer-canvas :global(.node-interactive) {
+    cursor: pointer;
+  }
+
+  .viewer-canvas :global(.node-interactive:hover > :is(rect, path, polygon)),
+  .viewer-canvas :global(.node-selected > :is(rect, path, polygon)) {
+    stroke: var(--color-cosmic-blue-base) !important;
+    stroke-width: 2.5px !important;
+  }
+
+  .viewer-canvas :global(.node-interactive:focus-visible) {
+    outline: 3px solid var(--color-cosmic-blue-base);
+    outline-offset: 4px;
   }
 
   @media (prefers-reduced-motion: reduce) {

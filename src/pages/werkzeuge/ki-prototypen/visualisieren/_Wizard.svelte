@@ -221,12 +221,14 @@
     wizard.selectedVisOption !== undefined &&
       wizard.selectedVisOption.visType !== "actors",
   );
+  const hasNodeDetails = $derived(Object.keys(wizard.nodeDetails).length > 0);
   let renderCount = 0;
   let saveDialogEl: HTMLDialogElement | undefined = $state();
   let editDialogEl: HTMLDialogElement | undefined = $state();
   let resetDialogEl: HTMLDialogElement | undefined = $state();
 
   $effect(() => {
+    wizard.nodeDetails = {};
     if (!wizard.selectedVisOption) {
       wizard.mermaidSource = "";
       wizard.summary = "";
@@ -261,6 +263,7 @@
         if (cancelled) return;
         const parsed = parseMmdFrontmatter(resolveNormLinks(source, lawSource));
         wizard.summary = parsed.summary;
+        wizard.nodeDetails = parsed.nodes;
         wizard.startVersions(parsed.body);
       });
 
@@ -772,12 +775,65 @@
               onFlip={canFlip ? flipDirection : undefined}
               keepView={keepDiagramView}
               onRender={(svgEl) => (legendLanes = extractLanes(svgEl))}
+              hasNodeDetails={(key) => Object.hasOwn(wizard.nodeDetails, key)}
             >
+              {#snippet nodePopover({ key, label, close })}
+                {@const node = wizard.nodeDetails[key]}
+                <div class="flex items-start justify-between gap-8">
+                  <h2 class="kern-heading-small p-0">{label}</h2>
+                  <button
+                    type="button"
+                    class="kern-btn kern-btn--tertiary kern-btn--only-icon -mr-8 -mt-8 shrink-0"
+                    onclick={close}
+                    aria-label="Details schließen"
+                  >
+                    <span
+                      class="kern-icon kern-icon--close kern-icon--default"
+                      aria-hidden="true"
+                    ></span>
+                  </button>
+                </div>
+                {#if typeof node?.details === "string"}
+                  <p class="kern-body mt-8">{node.details}</p>
+                {:else if node?.details?.length}
+                  <ul class="kern-body mt-8 list-disc space-y-8 pl-20">
+                    {#each node.details as item, index (index)}
+                      <li>
+                        {item.text}
+                        {#if item.refs?.length}
+                          —
+                          {#each item.refs as ref, refIndex (ref.label)}
+                            {#if refIndex > 0},
+                            {/if}
+                            <a href={ref.href} target="_blank" rel="noopener">
+                              {ref.label}
+                            </a>
+                          {/each}
+                        {/if}
+                      </li>
+                    {/each}
+                  </ul>
+                {/if}
+                {#if node?.refs?.length}
+                  <ul
+                    class="list-unstyled mt-8 flex flex-wrap gap-x-16 gap-y-4"
+                  >
+                    {#each node.refs as ref (ref.label)}
+                      <li class="kern-body">
+                        <a href={ref.href} target="_blank" rel="noopener">
+                          {ref.label}
+                        </a>
+                      </li>
+                    {/each}
+                  </ul>
+                {/if}
+              {/snippet}
               {#snippet bottomLeft()}
-                {#if legendLanes.length > 0 || showLegendSymbols}
+                {#if legendLanes.length > 0 || showLegendSymbols || hasNodeDetails}
                   <DiagramLegend
                     lanes={legendLanes}
                     showSymbols={showLegendSymbols}
+                    showDetailsHint={hasNodeDetails}
                   />
                 {/if}
               {/snippet}

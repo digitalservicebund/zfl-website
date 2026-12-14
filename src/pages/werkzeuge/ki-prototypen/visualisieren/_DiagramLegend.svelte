@@ -2,9 +2,18 @@
   import type { LegendLane } from "./_diagramLegend.ts";
   import IconExpandLess from "~icons/ic/outline-expand-less";
   import IconExpandMore from "~icons/ic/outline-expand-more";
+  import IconClick from "~icons/ic/outline-ads-click";
 
-  let { lanes, showSymbols }: { lanes: LegendLane[]; showSymbols: boolean } =
-    $props();
+  let {
+    lanes,
+    showSymbols,
+    showDetailsHint = false,
+  }: {
+    lanes: LegendLane[];
+    showSymbols: boolean;
+    // For diagrams whose nodes open details when clicked
+    showDetailsHint?: boolean;
+  } = $props();
 
   // An item is marked either by a node shape or by a color swatch
   type LegendItem = { id: string; label: string } & (
@@ -81,6 +90,17 @@
     hidden={!isOpen}
   >
     <div class="flex flex-col gap-16">
+      {#if showDetailsHint}
+        <p class="kern-body flex items-center gap-8">
+          <span class="flex h-20 w-32 shrink-0 justify-center">
+            <IconClick
+              class="text-cosmic-blue-base text-xl"
+              aria-hidden="true"
+            />
+          </span>
+          anklicken für Details
+        </p>
+      {/if}
       {#each groups as group (group.title)}
         <div>
           <p class="kern-label kern-label--small mb-8">{group.title}</p>
