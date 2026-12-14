@@ -1,7 +1,6 @@
 <script lang="ts">
   import type { ChatMessage } from "./_chatBackend.ts";
   import type { ChatStatus } from "./_chatState.svelte.ts";
-  import ChipBtn from "@/pages/werkzeuge/ki-prototypen/_shared/ChipBtn.svelte";
 
   let {
     messages,
@@ -33,16 +32,24 @@
         </p>
         {#if message.versionIndex !== undefined && onShowVersion}
           {@const index = message.versionIndex}
-          <!-- flex keeps the chip from stretching to the full width -->
+          <!-- flex keeps the badge from stretching to the full width -->
           <div class="flex">
-            <ChipBtn
-              standalone
-              selected={index === versionIndex}
+            <!-- Same markup as KernBadge.astro (not usable from Svelte),
+                 wrapped in a button like FilterButton.astro -->
+            <button
+              type="button"
+              class="shrink-0"
               onclick={() => onShowVersion(index)}
+              aria-current={index === versionIndex ? "true" : undefined}
               aria-label={`Version ${index + 1} anzeigen`}
             >
-              Version {index + 1}
-            </ChipBtn>
+              <span
+                class="kern-badge kern-badge--filter interactive"
+                data-inactive={index === versionIndex ? undefined : "true"}
+              >
+                <span class="kern-label">Version {index + 1}</span>
+              </span>
+            </button>
           </div>
         {/if}
       </div>

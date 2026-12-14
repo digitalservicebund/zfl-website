@@ -2,7 +2,6 @@
   import { untrack } from "svelte";
   import { liveAi } from "@/config/features";
   import Select from "@/pages/werkzeuge/ki-prototypen/_shared/Select.svelte";
-  import ChipBtn from "@/pages/werkzeuge/ki-prototypen/_shared/ChipBtn.svelte";
   import LoadingIndicator from "@/pages/werkzeuge/ki-prototypen/_shared/LoadingIndicator.svelte";
   import IconInfo from "~icons/ic/outline-info";
   import { resolveSourceUrl } from "@/pages/werkzeuge/ki-prototypen/_shared/source.ts";
@@ -117,18 +116,27 @@
           {#if wizard.summary}
             <p>{wizard.summary}</p>
           {/if}
-          {#if wizard.versions.length > 0}
-            <!-- The generated diagram, like the version chips in the chat
-               below; flex keeps the chip from stretching to the full width -->
+          <!-- Only useful next to the chat's versions, which need the live AI -->
+          {#if liveAi && wizard.versions.length > 0}
+            <!-- The generated diagram, like the version badges in the chat
+               below; flex keeps the badge from stretching to the full width -->
             <div class="flex mb-16">
-              <ChipBtn
-                standalone
-                selected={wizard.versionIndex === 0}
+              <!-- Same markup as KernBadge.astro (not usable from Svelte),
+                   wrapped in a button like FilterButton.astro -->
+              <button
+                type="button"
+                class="shrink-0"
                 onclick={() => wizard.showVersion(0)}
+                aria-current={wizard.versionIndex === 0 ? "true" : undefined}
                 aria-label="Version 1 anzeigen"
               >
-                Version 1
-              </ChipBtn>
+                <span
+                  class="kern-badge kern-badge--filter interactive"
+                  data-inactive={wizard.versionIndex === 0 ? undefined : "true"}
+                >
+                  <span class="kern-label">Version 1</span>
+                </span>
+              </button>
             </div>
           {/if}
           {#if wizard.selectedExample}
