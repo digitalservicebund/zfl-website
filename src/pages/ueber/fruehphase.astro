@@ -168,8 +168,8 @@ const anzahlSchritte = 3;
 
       <div class="grid grid-cols-1 gap-32 xl:grid-cols-2">
         <div
-          class="grid transition-opacity"
-          :class="{ 'opacity-60': !showStep(1) }"
+          class="grid *:transition-colors"
+          :class="{ '*:border-transparent *:bg-white/60': !showStep(1) }"
         >
           <KernCard
             title="Problem, aktuelle Umsetzung und Bestandsrecht verstehen"
@@ -206,8 +206,8 @@ const anzahlSchritte = 3;
         </div>
 
         <div
-          class="grid transition-opacity"
-          :class="{ 'opacity-60': !showStep(2) }"
+          class="grid *:transition-colors"
+          :class="{ '*:border-transparent *:bg-white/60': !showStep(2) }"
         >
           <KernCard
             title="Zielzustand definieren"
@@ -230,8 +230,8 @@ const anzahlSchritte = 3;
         </div>
 
         <div
-          class="grid transition-opacity"
-          :class="{ 'opacity-60': !showStep(3) }"
+          class="grid *:transition-colors"
+          :class="{ '*:border-transparent *:bg-white/60': !showStep(3) }"
         >
           <KernCard
             title="Lösungsansätze mit der Praxis entwickeln und prüfen"

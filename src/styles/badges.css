@@ -2,6 +2,21 @@
   &.interactive[data-inactive="true"] {
     opacity: 0.4;
   }
+
+  &.kern-badge--filter.interactive[data-inactive="true"] {
+    opacity: 1;
+    --kern-color-layout-text-default: var(
+      --kern-color-layout-text-muted-contextual,
+      #51577a
+    );
+    background-color: var(--kern-color-layout-background-default, #ffffff);
+    border: 1px solid var(--kern-color-layout-border-contextual, #6e7597);
+    color: var(--kern-color-layout-text-muted-contextual, #51577a);
+
+    & .kern-label {
+      color: var(--kern-color-layout-text-muted-contextual, #51577a);
+    }
+  }
 }
 .kern-badge--gemerkte_werkzeuge,
 .kern-badge--seite {
