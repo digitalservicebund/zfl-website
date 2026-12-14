@@ -1,22 +1,27 @@
 [
   {
-    "date": "Mo, 26.10.2026",
+    "date": "Mi, 20.01.2027",
     "time": "10:00-11:30",
     "location": "online"
   },
   {
-    "date": "Di, 17.11.2026",
+    "date": "Mo, 01.02.2027",
     "time": "13:00-14:30",
     "location": "online"
   },
   {
-    "date": "Mi, 02.12.2026",
+    "date": "Di, 16.02.2027",
     "time": "13:00-14:30",
     "location": "online"
   },
   {
-    "date": "Mo, 14.12.2026",
+    "date": "Mi, 03.03.2027",
     "time": "10:00-11:30",
+    "location": "online"
+  },
+  {
+    "date": "Mo, 15.03.2027",
+    "time": "13:00-14:30",
     "location": "online"
   }
 ]
