@@ -6,7 +6,7 @@ visOptions:
     visType: flowchart
     filename: voraussetzungen
     articles: ["§3", "§4", "§6"]
-    patterns: [requirements, application]
+    patterns: [application]
   - name: Zuständigkeitsprüfung
     visType: flowchart
     filename: zustaendigkeit

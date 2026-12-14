@@ -6,7 +6,7 @@ visOptions:
     visType: flowchart
     filename: foerderfaehigkeit
     articles: ["§§1-3"]
-    patterns: [requirements]
+    patterns: [entitlement]
   - name: Antragsverfahren
     visType: swimlane
     filename: antragsverfahren

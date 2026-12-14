@@ -6,12 +6,12 @@ visOptions:
     visType: flowchart
     filename: geltungsbereich
     articles: ["§1", "§2", "§11"]
-    patterns: [scope, requirements]
+    patterns: [scope]
   - name: Kürzungsrecht
     visType: flowchart
     filename: kuerzungsrecht
     articles: ["§12"]
-    patterns: [requirements, calculation]
+    patterns: [entitlement, calculation]
   - name: Kostenverteilung
     visType: flowchart
     filename: kostenverteilung

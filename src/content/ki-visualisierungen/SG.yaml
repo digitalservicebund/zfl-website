@@ -12,4 +12,4 @@ visOptions:
     visType: flowchart
     filename: entlassung
     articles: ["§46", "§47", "§55"]
-    patterns: [requirements, application]
+    patterns: [application]

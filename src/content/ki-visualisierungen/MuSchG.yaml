@@ -6,7 +6,7 @@ visOptions:
     visType: swimlane
     filename: kuendigungsverbot
     articles: ["§17"]
-    patterns: [requirements, duties]
+    patterns: [application, duties]
   - name: Mitteilung und Benachrichtigung
     visType: swimlane
     filename: mitteilung_benachrichtigung
@@ -21,6 +21,7 @@ visOptions:
     visType: flowchart
     filename: schutzfristen
     articles: ["§3"]
+    patterns: [duties]
   - name: Schutzmaßnahmen-Rangfolge
     visType: flowchart
     filename: schutzmassnahmen_rangfolge

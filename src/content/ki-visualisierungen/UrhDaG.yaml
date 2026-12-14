@@ -6,7 +6,7 @@ visOptions:
     visType: flowchart
     filename: anwendbarkeit
     articles: ["§2", "§3", "§7"]
-    patterns: [scope, requirements]
+    patterns: [scope]
   - name: Automatisierter Upload-Filter
     visType: flowchart
     filename: upload_filter

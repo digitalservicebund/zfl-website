@@ -21,17 +21,17 @@ visOptions:
     visType: flowchart
     filename: sonn_feiertage
     articles: ["§§9-11"]
-    patterns: [requirements, duties]
+    patterns: [duties]
   - name: Notfall-Abweichungen
     visType: flowchart
     filename: notfall_abweichungen
     articles: ["§14"]
-    patterns: [requirements, duties]
+    patterns: [duties]
   - name: Umsetzung auf Tagesarbeitsplatz
     visType: swimlane
     filename: umsetzung_tagesarbeitsplatz
     articles: ["§6"]
-    patterns: [requirements, participation]
+    patterns: [entitlement, participation]
   - name: Akteure und Zuständigkeiten
     visType: actors
     filename: akteure

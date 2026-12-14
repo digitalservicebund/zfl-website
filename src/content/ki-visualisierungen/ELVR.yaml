@@ -6,7 +6,7 @@ visOptions:
     visType: flowchart
     filename: "anwendungsbereich"
     articles: ["Art. 2"]
-    patterns: [scope, requirements]
+    patterns: [scope]
   - name: "Verwertungsnachweis"
     visType: swimlane
     filename: "verwertungsnachweis"
@@ -36,7 +36,7 @@ visOptions:
     visType: flowchart
     filename: "reparaturwillen"
     articles: ["Art. 37", "Anhang I"]
-    patterns: [scope, requirements]
+    patterns: [scope, application]
   - name: "Akteure und Zuständigkeiten"
     visType: actors
     filename: "akteure"

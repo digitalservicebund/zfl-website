@@ -11,7 +11,6 @@ visOptions:
     visType: flowchart
     filename: sozial_ungerechtfertigt
     articles: ["§1"]
-    patterns: [requirements]
   - name: Klagefristen-Kette
     visType: flowchart
     filename: klagefristen

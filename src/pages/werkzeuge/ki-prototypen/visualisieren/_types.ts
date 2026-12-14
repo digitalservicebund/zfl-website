@@ -5,15 +5,16 @@ export const visType = z.enum(["flowchart", "swimlane", "actors"]);
 
 export type VisType = z.infer<typeof visType>;
 
-/** The kind of rule a diagram shows, so drafters can find how other laws
- * structure the same instrument. A diagram can show several. Actor
+/** The regulatory instrument a diagram shows (Regelungsinstrument), so
+ * drafters can find how other laws use the same instrument. A diagram can
+ * show several, or none if no instrument fits: tags are never forced. Actor
  * overviews get none: the "actors" vis type already covers them.
- * Listed in the order of a legal review: scope and requirements first, then
+ * Listed in the order of a legal review: scope first, then entitlements and
  * procedures, duties and consequences. Deadlines are deliberately no
  * category: almost every procedure has some, and the text search finds them. */
 export const regulatoryPattern = z.enum([
   "scope",
-  "requirements",
+  "entitlement",
   "application",
   "participation",
   "notification",
@@ -22,21 +23,23 @@ export const regulatoryPattern = z.enum([
   "calculation",
   "remedy",
   "enforcement",
+  "sanctions",
 ]);
 
 export type RegulatoryPattern = z.infer<typeof regulatoryPattern>;
 
 export const regulatoryPatternLabels = {
-  scope: "Anwendungsbereich & Einordnung",
-  requirements: "Tatbestand & Ausnahmen",
-  application: "Antrag, Genehmigung & Widerruf",
-  participation: "Beteiligung & Mitwirkung",
-  notification: "Melde- & Anzeigepflichten",
-  duties: "Ge-, Verbote & Sorgfaltspflichten",
-  digital: "Daten & digitale Verfahren",
-  calculation: "Berechnung",
-  remedy: "Rechtsbehelf & Streitbeilegung",
+  scope: "Anwendungsbereich & Begriffsbestimmungen",
+  entitlement: "Anspruch & Leistung",
+  application: "Antrags- & Genehmigungsverfahren",
+  participation: "Anhörung & Beteiligung",
+  notification: "Anzeige-, Melde- & Informationspflichten",
+  duties: "Gebote & Verbote",
+  digital: "Datenverarbeitung & elektronische Verfahren",
+  calculation: "Berechnung & Bemessung",
+  remedy: "Rechtsschutz & Streitbeilegung",
   enforcement: "Aufsicht & Durchsetzung",
+  sanctions: "Sanktionen (Bußgeld & Strafe)",
 } as const satisfies Record<RegulatoryPattern, string>;
 
 export const visOptionType = z.object({

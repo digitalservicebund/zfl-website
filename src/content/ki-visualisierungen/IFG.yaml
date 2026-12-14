@@ -6,7 +6,7 @@ visOptions:
     visType: flowchart
     filename: anwendbarkeit
     articles: ["§1", "§2"]
-    patterns: [scope, requirements]
+    patterns: [scope]
   - name: Antragsverfahren
     visType: swimlane
     filename: antragsverfahren
@@ -16,7 +16,7 @@ visOptions:
     visType: flowchart
     filename: ausschlussgruende
     articles: ["§§3-6"]
-    patterns: [requirements]
+    patterns: [entitlement]
   - name: Beteiligung Dritter
     visType: swimlane
     filename: drittbeteiligung

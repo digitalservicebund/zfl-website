@@ -6,7 +6,7 @@ visOptions:
     visType: flowchart
     filename: anwendbarkeit
     articles: ["§4", "§5", "§22"]
-    patterns: [scope, requirements]
+    patterns: [scope]
   - name: Registrierung kritischer Anlagen
     visType: swimlane
     filename: registrierung

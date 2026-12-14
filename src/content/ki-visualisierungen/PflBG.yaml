@@ -16,7 +16,7 @@ visOptions:
     visType: flowchart
     filename: partielle_berufsausuebung
     articles: ["§48a", "§48b"]
-    patterns: [requirements, application]
+    patterns: [application]
   - name: Erlaubnis zum Führen der Berufsbezeichnung
     visType: flowchart
     filename: erlaubnis
@@ -26,7 +26,6 @@ visOptions:
     visType: flowchart
     filename: ausbildungszugang
     articles: ["§11", "§12"]
-    patterns: [requirements]
   - name: Akteure bei Anerkennung und Berufszugang
     visType: actors
     filename: akteure

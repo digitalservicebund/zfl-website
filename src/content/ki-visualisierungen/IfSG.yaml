@@ -26,7 +26,7 @@ visOptions:
     visType: flowchart
     filename: entschaedigung
     articles: ["§56"]
-    patterns: [requirements, calculation]
+    patterns: [entitlement, calculation]
   - name: Akteure im Meldewesen
     visType: actors
     filename: akteure

@@ -23,22 +23,22 @@ visOptions:
     visType: flowchart
     filename: unzulaessigkeit_dublin
     articles: ["§29", "§34a"]
-    patterns: [requirements]
+    patterns: [application]
   - name: Offensichtlich unbegründet & Klagefristen
     visType: flowchart
     filename: offensichtlich_unbegruendet_klagefristen
     articles: ["§29a", "§30", "§36", "§74", "§75"]
-    patterns: [requirements, remedy]
+    patterns: [application, remedy]
   - name: Sicherer Herkunfts-/Drittstaat
     visType: flowchart
     filename: sicherer_herkunftsstaat_drittstaat
     articles: ["§26a", "§27", "§29a", "§29b"]
-    patterns: [requirements]
+    patterns: [application]
   - name: Folgeantrag-Prüfung
     visType: flowchart
     filename: folgeantrag
     articles: ["§29", "§34", "§34a", "§71"]
-    patterns: [requirements, application]
+    patterns: [application]
   - name: Akteure im Asylverfahren
     visType: actors
     filename: akteure

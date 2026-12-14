@@ -6,7 +6,7 @@ visOptions:
     visType: flowchart
     filename: anspruchsvoraussetzungen
     articles: ["§1"]
-    patterns: [requirements]
+    patterns: [entitlement]
   - name: Basiselterngeld, Plus & Bonus
     visType: flowchart
     filename: basiselterngeld_plus_bonus
@@ -16,7 +16,7 @@ visOptions:
     visType: flowchart
     filename: bezugsdauer_partnermonate
     articles: ["§4"]
-    patterns: [requirements, calculation]
+    patterns: [entitlement, calculation]
   - name: Elternzeit-Anmeldeverfahren
     visType: flowchart
     filename: elternzeit_anmeldung

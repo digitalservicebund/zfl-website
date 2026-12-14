@@ -48,7 +48,7 @@ const beegAnspruch = entry("BEEG", "Anspruchsvoraussetzungen Elterngeld", {
   lawTitle: "Gesetz zum Elterngeld und zur Elternzeit",
   summary: "Prüfung der Anspruchsvoraussetzungen für Elterngeld",
   owners: ["BMBFSFJ"],
-  patterns: ["requirements"],
+  patterns: ["entitlement"],
 });
 const beegAntrag = entry("BEEG", "Elterngeld-Antragsverfahren", {
   lawTitle: "Gesetz zum Elterngeld und zur Elternzeit",
@@ -175,7 +175,7 @@ describe("ownerOptions", () => {
 describe("patternOptions", () => {
   it("lists each used pattern once, in the order they're defined", () => {
     expect(patternOptions(entries)).toEqual([
-      "requirements",
+      "entitlement",
       "application",
       "participation",
     ]);

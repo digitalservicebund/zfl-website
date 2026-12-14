@@ -20,7 +20,7 @@ visOptions:
     visType: flowchart
     filename: vorgezogener_antrag
     articles: ["§2"]
-    patterns: [requirements, application]
+    patterns: [application]
   - name: Rechtsfolgen & Aktenführung
     visType: flowchart
     filename: rechtsfolgen_aktenfuehrung

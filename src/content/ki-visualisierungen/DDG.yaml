@@ -11,7 +11,7 @@ visOptions:
     visType: flowchart
     filename: haftungsprivileg
     articles: ["§7", "§8"]
-    patterns: [requirements]
+    patterns: [entitlement]
   - name: Beschlagnahmeverfahren
     visType: swimlane
     filename: beschlagnahme

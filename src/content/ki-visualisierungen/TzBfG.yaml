@@ -6,22 +6,21 @@ visOptions:
     visType: flowchart
     filename: befristung_zulaessigkeit
     articles: ["§14", "§16"]
-    patterns: [requirements]
   - name: Anspruch auf Arbeitszeitverringerung
     visType: swimlane
     filename: verringerung_arbeitszeit
     articles: ["§8"]
-    patterns: [requirements]
+    patterns: [entitlement]
   - name: Brückenteilzeit
     visType: flowchart
     filename: bruecken_teilzeit
     articles: ["§8", "§9a"]
-    patterns: [requirements]
+    patterns: [entitlement]
   - name: Verlängerung der Arbeitszeit
     visType: flowchart
     filename: verlaengerung_arbeitszeit
     articles: ["§9"]
-    patterns: [requirements]
+    patterns: [entitlement]
   - name: Folgen unwirksamer Befristung
     visType: flowchart
     filename: unwirksame_befristung

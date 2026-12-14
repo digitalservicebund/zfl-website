@@ -10,7 +10,6 @@ visOptions:
     visType: flowchart
     filename: kostenvorschusspflicht
     articles: ["§12", "§14", "§17", "§18"]
-    patterns: [requirements]
   - name: Streitwertfestsetzung
     visType: swimlane
     filename: streitwertfestsetzung

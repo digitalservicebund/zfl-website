@@ -26,7 +26,6 @@ visOptions:
     visType: flowchart
     filename: wahlvorstand
     articles: ["§1", "§14a", "§§16-17a"]
-    patterns: [scope]
   - name: Akteure der Betriebsverfassung
     visType: actors
     filename: akteure

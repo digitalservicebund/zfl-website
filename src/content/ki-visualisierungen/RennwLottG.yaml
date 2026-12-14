@@ -11,7 +11,7 @@ visOptions:
     visType: flowchart
     filename: straftat_owi
     articles: ["§4", "§5"]
-    patterns: [enforcement]
+    patterns: [sanctions]
   - name: Zuordnung der Spielsteuerart
     visType: flowchart
     filename: steuerartenzuordnung
@@ -21,12 +21,12 @@ visOptions:
     visType: flowchart
     filename: lotteriesteuerbefreiung
     articles: ["§28", "§32"]
-    patterns: [requirements, notification]
+    patterns: [notification]
   - name: Besteuerungsverfahren
     visType: swimlane
     filename: besteuerungsverfahren
     articles: ["§12", "§13", "§58", "§59"]
-    patterns: [notification, enforcement]
+    patterns: [notification]
   - name: Zuweisungsverfahren
     visType: swimlane
     filename: zuweisungsverfahren

@@ -11,7 +11,7 @@ visOptions:
     visType: flowchart
     filename: haftung_fluggast
     articles: ["§§44-47", "§49a"]
-    patterns: [requirements]
+    patterns: [entitlement]
   - name: Schlichtungsverfahren Fluggastrechte
     visType: flowchart
     filename: schlichtungsverfahren
@@ -26,7 +26,7 @@ visOptions:
     visType: flowchart
     filename: bussgeld_drohnenbetrieb
     articles: ["§58"]
-    patterns: [enforcement]
+    patterns: [sanctions]
   - name: Akteure der Luftverwaltung
     visType: actors
     filename: akteure

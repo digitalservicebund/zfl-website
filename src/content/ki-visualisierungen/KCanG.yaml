@@ -6,12 +6,12 @@ visOptions:
     visType: flowchart
     filename: besitzmengen
     articles: ["§3", "§34", "§36"]
-    patterns: [enforcement]
+    patterns: [sanctions]
   - name: Privater Eigenanbau
     visType: flowchart
     filename: privater_eigenanbau
     articles: ["§9", "§10", "§34", "§36"]
-    patterns: [requirements]
+    patterns: [duties]
   - name: Erlaubnisverfahren Anbauvereinigung
     visType: flowchart
     filename: anbauvereinigung_erlaubnis
@@ -21,7 +21,7 @@ visOptions:
     visType: flowchart
     filename: straf_bussgeld
     articles: ["§34", "§35", "§35a", "§36"]
-    patterns: [enforcement]
+    patterns: [sanctions]
   - name: Tilgungsverfahren Bundeszentralregister
     visType: swimlane
     filename: tilgungsverfahren

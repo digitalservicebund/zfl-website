@@ -6,7 +6,7 @@ visOptions:
     visType: flowchart
     filename: gaststaetten
     articles: ["§4"]
-    patterns: [requirements, duties]
+    patterns: [duties]
   - name: Abgabe alkoholischer Getränke
     visType: flowchart
     filename: alkoholabgabe

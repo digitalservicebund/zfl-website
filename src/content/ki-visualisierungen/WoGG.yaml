@@ -6,12 +6,12 @@ visOptions:
     visType: flowchart
     filename: berechtigung
     articles: ["§3"]
-    patterns: [requirements]
+    patterns: [entitlement]
   - name: Ausschluss vom Wohngeld
     visType: flowchart
     filename: ausschluss
     articles: ["§7", "§8"]
-    patterns: [requirements]
+    patterns: [entitlement]
   - name: Wohngeldantrag und Bewilligung
     visType: flowchart
     filename: antragsverfahren

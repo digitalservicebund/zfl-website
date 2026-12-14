@@ -6,7 +6,6 @@ visOptions:
     visType: flowchart
     filename: testablauf
     articles: ["§1"]
-    patterns: [requirements]
   - name: Verfahrenswege (Bundesamt/Land)
     visType: swimlane
     filename: verfahrenswege

@@ -26,7 +26,7 @@ visOptions:
     visType: flowchart
     filename: sanktionen
     articles: ["§§20-22"]
-    patterns: [enforcement]
+    patterns: [sanctions]
   - name: Akteure und Zuständigkeiten
     visType: actors
     filename: akteure
