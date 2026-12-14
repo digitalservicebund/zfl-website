@@ -146,27 +146,117 @@ Der Summary-Text muss auf einer einzigen Zeile stehen (keine `<br/>` oder
 echte Zeilenumbrüche), in doppelten Anführungszeichen; enthaltene `"` als
 `\"` und `\` als `\\` escapen.
 
-Stilkonventionen für das Diagramm selbst (siehe existierende Dateien unter
-`src/content/ki-visualisierungen/{Abkuerzung}/*.mmd` für Beispiele):
+### Kurzlabels und Details
+
+In allen Diagrammen (`flowchart`, `swimlane`, `actors`) tragen die Knoten
+nur **Kurzlabels**, damit sich Ablauf bzw. Akteursgefüge auf einen Blick
+erfassen lassen. Der vollständige Inhalt (Tatbestandsmerkmale, Fristen,
+Ausnahmen, Nebenpflichten, Zuständigkeiten) und die Paragraphenverweise
+stehen im Frontmatter-Feld `nodes`. Im Wizard öffnet ein Klick auf den
+Knoten diese Details mit den verlinkten Verweisen. Ergänzungen für
+Akteursübersichten stehen in deren Konventionen unten.
+
+```
+---
+summary: "Das Antragsverfahren für … nach dem …: Antrag, Prüfung und Entscheidung."
+nodes: {
+  "antrag": {
+    "details": "Schriftlich beim örtlich zuständigen Amt, mit den Angaben auf den Formblättern.",
+    "refs": [{ "label": "§46 I, II", "href": "{{ELI}}#art-z46_abs-z1" }]
+  },
+  "frist": {
+    "details": "Ist der Antrag binnen 3 Monaten nach Beginn des Leistungsbezugs gestellt? Ein verspäteter Antrag wirkt nur für die letzten 3 Monate zurück.",
+    "refs": [
+      { "label": "§4 II S.1", "href": "{{ELI}}#art-z4_abs-z2" },
+      { "label": "§4 II S.2", "href": "{{ELI}}#art-z4_abs-z2" }
+    ]
+  }
+}
+---
+flowchart TD
+    antrag(["Antrag stellen"])
+    frist{"Antrag rechtzeitig?"}
+    ...
+```
+
+`nodes`:
+
+- **Format:** `nodes` ist der **letzte** Schlüssel im Frontmatter und als
+  JSON-Objekt geschrieben (gültiges Flow-YAML, wird aber mit `JSON.parse`
+  gelesen): alle Schlüssel und Strings in doppelten Anführungszeichen, keine
+  Kommas nach dem letzten Element, keine Kommentare. Ungültiges JSON lässt
+  der Wizard stillschweigend fallen, dann fehlen alle Details. Einrückung
+  2 Leerzeichen, `refs` mit nur einem Verweis auf einer Zeile.
+- **Schlüssel** sind die Knoten-IDs aus dem Diagramm, in der Reihenfolge
+  ihrer Definition. Jeder Knoten mit rechtlichem Inhalt bekommt einen
+  Eintrag; nur reine Ausgangslagen ohne Norm (z.B. Startknoten „Steuerbescheid
+  wird bekanntgegeben“) oder selbsterklärende Knoten („Antrag geht ein“)
+  dürfen fehlen. Ein Eintrag hat `details`, `refs` oder beides.
+- **`details`:** 1-3 Sätze Klartext (kein HTML, keine `<br/>`, keine Links),
+  die alles enthalten, was das Kurzlabel weglässt: sämtliche
+  Tatbestandsmerkmale, Fristen, Formvorgaben, Ausnahmen und Rechtsfolgen,
+  nah am Normtext. Bei Entscheidungen die vollständige Frage. Fasst das
+  Label Alternativen zusammen (z.B. „Schutz zuerkannt?“), nennt `details`
+  sie alle („Asylberechtigung, Flüchtlingseigenschaft oder subsidiärer
+  Schutz“). Verweise auf andere Gesetze hier als Text („Mitwirkung nach
+  § 60 SGB I“), nicht in `refs`. Sagt das Label schon alles, `details`
+  weglassen statt es zu wiederholen.
+  Besteht der Inhalt aus mehreren eigenständigen Punkten mit je eigener
+  Norm (z.B. die Zuständigkeiten eines Akteurs, oder mehrere Regeln in einem
+  Prozessschritt), `details` stattdessen als Liste schreiben, jeder Punkt
+  mit eigenen Verweisen; der Wizard zeigt sie als Aufzählung:
+  `"details": [{ "text": "Verbindungsstelle", "refs": [{ "label": "§23", "href": "{{ELI}}#art-z23" }] }, …]`.
+  Ein Listenpunkt pro Zeile; `refs` auf Knotenebene entfällt dann meist.
+- **`refs`:** Liste der Paragraphen-/Artikelverweise des Knotens als
+  `{ "label": "§17 I S.1", "href": "{{ELI}}#art-z17_abs-z1" }`, in der
+  Reihenfolge, in der `details` sie anspricht. `label` in der üblichen
+  Kurzschreibweise (`§17 I S.1`, `Art. 6 I lit. a`), innerhalb einer
+  Verweisliste eindeutig (der Wizard nutzt es als Schlüssel; zwei Absätze
+  desselben Paragraphen also mit verschiedenen Labels, auch wenn `href`
+  gleich ist). `href` nach den Verlinkungskonventionen unten. Jede
+  inhaltliche Aussage in `details` muss durch einen Verweis gedeckt sein,
+  damit die Diagramme rechtlich nachvollziehbar bleiben.
+
+Kurzlabels:
+
+- Der Schritt, die Frage oder das Ergebnis in wenigen Worten, möglichst auf
+  einer Zeile: Schritte und Start/Ende bis ~30 Zeichen (höchstens ~40, dann
+  mit einem `<br/>` umbrechen), Rauten bis ~25 Zeichen als kurze Frage
+  („Frist gewahrt?“, „Einspruch statthaft?“). Substantivisch oder mit
+  Infinitiv („Anhörung“, „Antrag stellen“, „Entscheidung über den
+  Asylantrag“).
+- Keine Paragraphenverweise, keine Links, keine Klammerzusätze im Label.
+- In Swimlanes den Akteur nicht wiederholen; die Bahn nennt ihn schon
+  („Anhörung“ statt „Bundesamt hört an“).
+- Das Kurzlabel muss als Zusammenfassung zutreffen und darf nichts
+  behaupten, was nicht im Normtext steht; verkürzen ja, verfälschen nein.
+  Die Präzision liegt in `details`.
+
+Verbindungsbeschriftungen:
+
+- Nur `Ja`/`Nein` oder eine kurze Bedingung bis ~25 Zeichen („Nein oder
+  teilweise“, „nach Ergänzung“), keine Verweise und Links. Lange
+  Beschriftungen ziehen Knoten und Bahnen auseinander.
+- Bedingungen oder Folgen mit Normbezug, die bisher in der Beschriftung
+  standen, in die `details` des Knotens verschieben, von dem die Verbindung
+  ausgeht oder zu dem sie führt (z.B. „sonst gilt der Antrag nach 5 Tagen als
+  nicht gestellt — §20 I“ in die Details von „Weiterleitung an
+  Aufnahmeeinrichtung“).
+
+Nach dem Schreiben jede Datei prüfen:
+`node .claude/skills/gesetz-visualisieren/check-details.mjs src/content/ki-visualisierungen/{Abkuerzung}/*.mmd`
+(Fehler: ungültiges JSON, Schlüssel ohne Knoten, doppelte Verweislabels,
+Links im Diagramm; Warnungen: Knoten ohne Details, zu lange Labels).
+
+### Weitere Stilkonventionen
+
+Siehe existierende Dateien unter
+`src/content/ki-visualisierungen/{Abkuerzung}/*.mmd` für Beispiele
+(nach der Kurzlabel-Konvention z.B. `AsylG/asylverfahren_ablauf.mmd`,
+`AO/einspruchsverfahren.mmd`):
 
 - Knotenlabels in doppelten Anführungszeichen, Zeilenumbrüche mit `<br/>`
-  (nicht `\n`), damit lange Texte lesbar bleiben.
-- Zeilenlänge (sichtbarer Text ohne HTML-Tags) pro `<br/>`-Zeile:
-  - **Rauten `{"..."}`: ~25-30 Zeichen.** Mermaid bemisst die Raute an der
-    Textbox; lange Zeilen ergeben riesige, flache Rauten mit viel Leerraum.
-  - **Alle anderen Knoten und Verbindungsbeschriftungen: ~40 Zeichen**, bevorzugt
-    an inhaltlichen Grenzen umbrechen (eine Aussage mit ihrem Verweis pro
-    Zeile).
-  - Keine Silbentrennung per `-<br/>` und keine sehr kurzen Zeilen
-    (< ~20 Zeichen) — das macht Knoten unnötig schmal und hoch.
-  - Den Verweis nicht vom Paragraphenzeichen trennen (`— §17 I S.1` bleibt
-    zusammen).
-  - Gilt für Prozessdiagramme (`flowchart`, `swimlane`). Wizard und
-    `render-check.mjs` brechen erst ab 400px automatisch um (bei
-    `flowchart LR` schon ab 200px). Für Akteursknoten siehe die
-    Akteurs-Konventionen unten.
-- Jede inhaltliche Aussage mit Paragraphen-/Artikelverweis versehen
-  (z.B. `— §4 S.4`), damit die Diagramme rechtlich nachvollziehbar bleiben.
+  (nicht `\n`). Keine Silbentrennung per `-<br/>`.
 - Formen: In Prozessdiagrammen (`flowchart`, `swimlane`) nur diese drei
   Knotenformen verwenden (die Legende im Wizard erklärt genau diese):
   - **Start/Ende `id(["..."])`**: Auslöser bzw. Ausgangslage, und jeder
@@ -182,36 +272,35 @@ Stilkonventionen für das Diagramm selbst (siehe existierende Dateien unter
   - **Entscheidung `id{"..."}`**: Alternativen; jede ausgehende Verbindung
     beschriftet (`-->|Ja|`, `-->|Nein|`).
   - Keine anderen Formen (auch nicht `id("...")` oder `@{ shape: … }`).
-    Voraussetzungen und Dauerpflichten außerhalb des Ablaufs als
-    Hinweisknoten (siehe unten); sie zählen nicht als Endknoten.
+    Voraussetzungen und Dauerpflichten außerhalb des Ablaufs in die
+    `details` des Knotens, zu dem sie gehören (siehe unten).
 - Terminale Endzustände farblich hervorheben:
   `style <Knoten> fill:#d4edda,stroke:#2d8a4a` (positiv/grün),
   `style <Knoten> fill:#f8d7da,stroke:#c0392b` (negativ/rot),
   `style <Knoten> fill:#fff3cd,stroke:#c9a227` (Zwischenschritt/gelb).
 - Nur den Prozess selbst modellieren, keine Meta-Kommentare im Diagramm.
-- Ergänzende Hinweise (z.B. Rechte Dritter, Nebenpflichten) als eigenen
-  Knoten mit gestrichelter Linie anhängen
-  (`Knoten -.- Hinweis["..."]`, `style Hinweis fill:#f5f5f5,stroke:#999`)
-  statt den Hauptablauf damit zu überfrachten.
-- Jeden Paragraphenverweis (nur den Verweis, nicht das ganze Knotenlabel)
-  als Link auf die Norm setzen:
-  `<a href='{{ELI}}#art-zN_abs-zM' target='_blank' rel='noopener'>§N M</a>`
-  (Anker-ID aus dem in Schritt 2 geladenen HTML übernehmen, nicht raten).
-  `{{ELI}}` ist ein Platzhalter, den die Wizard-Komponente zur Laufzeit
-  auflöst — nicht die volle URL eintragen. Einfache statt doppelte
-  Anführungszeichen im `<a>`-Tag verwenden, da das Knotenlabel selbst in
-  doppelten Anführungszeichen steht. Bezieht sich ein Knoten auf mehrere
-  Absätze oder nur pauschal auf den ganzen Paragraphen, stattdessen auf
-  den Paragraphen-Anker `{{ELI}}#art-zN` verlinken — **nicht** auf den Pfad
+- Ergänzende Hinweise (z.B. Rechte Dritter, Nebenpflichten, Mitwirkung
+  weiterer Stellen) in die `details` des Knotens aufnehmen, zu dem sie
+  gehören, statt als eigenen Hinweisknoten mit gestrichelter Linie
+  (`-.-`). Das hält den Hauptablauf schlank, und die Information bleibt
+  einen Klick entfernt.
+- **Verlinkung:** Jeden Paragraphenverweis als `href` in `refs` auf die
+  Norm verlinken. Ziel ist `{{ELI}}#art-zN_abs-zM` (Anker-ID aus dem in Schritt 2
+  geladenen HTML übernehmen, nicht raten). `{{ELI}}` ist ein Platzhalter,
+  den die Wizard-Komponente zur Laufzeit auflöst — nicht die volle URL
+  eintragen. Bezieht sich ein Verweis auf mehrere Absätze oder nur
+  pauschal auf den ganzen Paragraphen, stattdessen auf den
+  Paragraphen-Anker `{{ELI}}#art-zN` verlinken — **nicht** auf den Pfad
   `{{ELI}}/art-zN`: den liefert RIS nur unter einer datierten Fassungs-ELI,
-  unter der Werk-ELI ergibt er 404. Verweise auf andere Gesetze nicht
-  verlinken.
-  Paragraphen ohne nummerierte Absätze haben im HTML den Anker
-  `art-zN_abs-z` (leere Absatznummer) — darauf verlinken
-  (`{{ELI}}#art-zN_abs-z`), wie in den bestehenden Diagrammen.
-  Das gilt für `flowchart` und `swimlane` gleichermaßen (Swimlanes nutzen
-  dieselbe Knotensyntax).
-- Nach dem Schreiben alle Anker gegen das HTML aus Schritt 2 prüfen:
+  unter der Werk-ELI ergibt er 404. Paragraphen ohne nummerierte Absätze
+  haben im HTML den Anker `art-zN_abs-z` (leere Absatznummer) — darauf
+  verlinken (`{{ELI}}#art-zN_abs-z`). Verweise auf andere Gesetze nicht
+  verlinken. Bei Gesetzen außerhalb von RIS (`source` ist eine volle URL,
+  z.B. gesetze-im-internet.de) die Seite des Paragraphen verlinken wie in
+  den bestehenden Diagrammen des Gesetzes; dort teilen sich alle Absätze
+  eines Paragraphen dieselbe URL.
+- Nach dem Schreiben alle Anker gegen das HTML aus Schritt 2 prüfen (das
+  Skript findet sie auch in `refs`):
   `node .claude/skills/gesetz-visualisieren/check-anchors.mjs <gesetz.html> src/content/ki-visualisierungen/{Abkuerzung}/*.mmd`
   (meldet jeden Link, dessen Anker-ID im HTML fehlt).
 - Jedes Diagramm (nicht nur Swimlanes) mit `render-check.mjs` rendern und
@@ -240,8 +329,8 @@ https://mermaid.ai/open-source/syntax/swimlanes.html
   pro Knoten und Bahn, Endknoten rutschen nach unten), was schnell zu langen
   Umwegverbindungen führt. Vor dem Erstellen `swimlane-layout.md` in diesem
   Skill-Verzeichnis lesen, die dortigen Techniken anwenden (u.a. Hinweise
-  ins Label statt als eigenen Knoten, unsichtbare Verbindungen `~~~`, keine
-  Rückverbindungen) und jede Swimlane mit `render-check.mjs` rendern und
+  in die `details` statt als eigenen Knoten, unsichtbare Verbindungen `~~~`,
+  keine Rückverbindungen) und jede Swimlane mit `render-check.mjs` rendern und
   visuell prüfen.
 
 Zusätzlich für die Akteursübersicht (`actors`):
@@ -264,18 +353,27 @@ Zusätzlich für die Akteursübersicht (`actors`):
   zwingend der Hauptadressat des Gesetzes, z.B. KCanG: zuständige Behörde
   statt Anbauvereinigung). Gibt es keinen klaren Mittelpunkt, keinen
   Akteur als zentral markieren.
-- Ein Knoten pro Akteur: erste Zeile der Name in `<b>…</b>`, danach eine
-  Zeile pro Zuständigkeit/Pflicht/Befugnis, jede mit eigenem
-  Paragraphenverweis (statt alle Verweise gesammelt am Ende); höchstens
-  5 Zeilen insgesamt. Innerhalb einer Zeile keine weiteren `<br/>` setzen
-  (abweichend von der Zeilenlängen-Regel oben) — der Renderer bricht ab
-  400px selbst um, so bleibt jede Zuständigkeit meist auf einer Zeile.
-  Beispiel:
-  `KDD["<b>Koordinierungsstelle für digitale Dienste</b><br/>Durchsetzung des DSA — <a href='{{ELI}}#art-z14_abs-z1' target='_blank' rel='noopener'>§14 I</a><br/>völlig unabhängig — <a href='{{ELI}}#art-z15' target='_blank' rel='noopener'>§15</a>"]`
-- Verbindungen sind Beziehungen und immer beschriftet: Beziehungsart + genau
-  **ein** verlinkter Paragraphenverweis (weitere Verweise als Klartext),
-  kurz halten (lange Beschriftungen ziehen die Verbindungen auseinander), z.B.
-  `BNetzA -->|"beherbergt — <a href='{{ELI}}#art-z14_abs-z1' target='_blank' rel='noopener'>§14 I</a>"| KDD`.
+- Ein Knoten pro Akteur. Label: der Name in `<b>…</b>` (bei langen Namen
+  mit `<br/>` auf zwei Zeilen à ~25-30 Zeichen), optional darunter eine
+  Zeile mit der Kernrolle in wenigen Worten, ohne Verweis („Durchsetzung
+  des DSA“, „Wettbewerbsaufsicht“), wenn der Name sie nicht schon sagt.
+  Die Kernrolle hält die Übersicht ohne Klicken verständlich; ohne sie
+  bleibt nur ein Netz aus Namen. Der Wizard nutzt den fett gesetzten Namen
+  als Überschrift der Details. Beispiel:
+  `KDD["<b>Koordinierungsstelle für<br/>digitale Dienste</b><br/>Durchsetzung des DSA"]`
+- Zuständigkeiten, Pflichten und Befugnisse als Liste in `details`
+  (höchstens ~5 Punkte), jeder Punkt mit eigenem Verweis, z.B.
+  `{ "text": "völlig unabhängig", "refs": [{ "label": "§15", "href": "{{ELI}}#art-z15" }] }`.
+- Verbindungen sind Beziehungen und immer beschriftet, kurz und ohne
+  Verweis (`-->|beherbergt|`, `<-->|Zusammenarbeit|`); lange
+  Beschriftungen ziehen die Verbindungen auseinander. Die Beziehung mit
+  ihrem Verweis zusätzlich als Listenpunkt in die `details` eines der
+  beiden Akteure: des nicht zentralen (bei Beziehungen zum zentralen
+  Akteur), sonst des handelnden. So zeigt ein Klick auf einen Akteur
+  dessen Verhältnis zum Mittelpunkt, und der zentrale Akteur behält nur
+  seine eigenen Zuständigkeiten. Beispiel: `KDD <-->|Zusammenarbeit| BzKJ`
+  und in den Details der BzKJ
+  `{ "text": "Zusammenarbeit und Datenaustausch mit der Koordinierungsstelle", "refs": [{ "label": "§18 I", … }, { "label": "§18 III", … }] }`.
   - `-->` gerichtete Beziehungen (Aufsicht, Weisung, Anordnung, Meldung,
     Bericht, Beauftragung).
   - `<-->` gegenseitige Beziehungen (Zusammenarbeit, Informationsaustausch).
@@ -286,9 +384,9 @@ Zusätzlich für die Akteursübersicht (`actors`):
     Jede solche Verbindung in Gegenrichtung läuft aber als Bogen um das ganze
     Diagramm (die Anordnung folgt allein der Verbindungsrichtung; Reihenfolge
     von Knoten, Gruppen und Verbindungen im Quelltext ändert daran nichts). Ist
-    eine der beiden Richtungen nur eine Nebenbeziehung, sie stattdessen als
-    Zeile in den Knoten des handelnden Akteurs aufnehmen (z.B. BetrVG:
-    „beantragt Maßnahmen beim BR — §70 I“ im Knoten der JAV) und nur die
+    eine der beiden Richtungen nur eine Nebenbeziehung, sie stattdessen nur
+    als Listenpunkt in die `details` des handelnden Akteurs aufnehmen (z.B.
+    BetrVG: „beantragt Maßnahmen beim BR — §70 I“ bei der JAV) und nur die
     Hauptbeziehung als Verbindung zeichnen.
   - Verbindungen möglichst in eine Richtung laufen lassen (von den Akteuren, die
     einrichten, beaufsichtigen oder anordnen, zu denen, die ausführen), dann
@@ -323,9 +421,8 @@ Zusätzlich für die Akteursübersicht (`actors`):
   Parlamente, Regierungen und Ministerien, `gremium` für Beiräte,
   Ausschüsse und EU-Gremien. Knoten-IDs dürfen nicht wie eine
   `classDef` heißen (z.B. nicht `behoerde`).
-- Die Verlinkungskonventionen oben gelten unverändert (bei EU-Rechtsakten
-  ohne ELI Verweise als Klartext wie in den übrigen Diagrammen des
-  Gesetzes).
+- Die Verlinkungskonventionen oben gelten (bei EU-Rechtsakten ohne ELI
+  Verweise als Klartext wie in den übrigen Diagrammen des Gesetzes).
 - Beispiel: `src/content/ki-visualisierungen/DDG/akteure.mmd`.
 
 Speichern:
@@ -380,15 +477,15 @@ Speichern:
      entscheiden, ob die Norm tragend oder nur begleitend ist.
      Dedupliziert, jeweils mit dem im Gesetzestext verwendeten Präfix
      (z.B. `"§29a"` bei deutschen Gesetzen/Verordnungen, `"Art. 17"` bei
-     EU-Rechtsakten — Schreibweise wie in den Knotenlabels der `.mmd`-Datei
-     übernehmen). Mindestens drei unmittelbar aufeinanderfolgende Paragraphen/
+     EU-Rechtsakten — Schreibweise wie in den Verweislabels (`refs`) der
+     `.mmd`-Datei übernehmen). Mindestens drei unmittelbar aufeinanderfolgende Paragraphen/
      Artikel zu einem Bereich zusammenfassen statt einzeln aufzulisten, z.B.
      `"§7", "§8", "§9"` → `"§§7-9"` (Doppel-Paragraphenzeichen bei
      Bereichen deutscher Normen) und `"Art. 3", "Art. 4", "Art. 5"` →
      `"Art. 3-5"`. Bei nur zwei aufeinanderfolgenden oder bei Lücken in der
      Nummerierung einzeln auflisten (z.B. `"§7", "§9"` bleibt getrennt, da
      §8 fehlt).
-     Aus den `art-zN`-Ankern der `{{ELI}}`-Links der so identifizierten
+     Aus den `art-zN`-Ankern der `{{ELI}}`-Links (in `refs`) der so identifizierten
      Hauptparagraphen ableiten (nur die Zahl+Buchstabe vor `_abs-z`, nicht
      die Absatznummer) und mit "§" versehen, außer bei EU-Rechtsakten
      (siehe Schritt 2/4-Linkkonvention), dort das im Diagramm verwendete

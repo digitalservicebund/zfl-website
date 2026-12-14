@@ -35,12 +35,12 @@ Parse-Fehlerfreiheit sagt nichts über lange Umwege oder Verbindungen aus dem Ni
    Jeden Pin einzeln durch Rendern prüfen — ein Pin kann den Weg einer
    anderen Verbindung blockieren und das Layout verschlechtern.
 
-2. **Hinweise ins Label statt als eigenen Knoten.** Gestrichelte
+2. **Hinweise in die Details statt als eigenen Knoten.** Gestrichelte
    Hinweisknoten (`-.- hinweis`) belegen in Swimlanes eine eigene Zeile und
-   landen oft am unteren Rand. Stattdessen als Klammerzusatz ins Label des
-   zugehörigen Knotens aufnehmen, z.B.
-   `(auch Gesamtstrafen — <a …>§40 II</a>)`. Das weicht bewusst von der
-   Hinweis-Konvention für `flowchart` in `SKILL.md` ab.
+   landen oft am unteren Rand. Stattdessen in die `details` des zugehörigen
+   Knotens aufnehmen (mit dem Verweis in dessen `refs`), z.B. „auch
+   Gesamtstrafen — §40 II“. Seit der Kurzlabel-Konvention (siehe
+   `SKILL.md`) gilt das für `flowchart` ebenso.
 3. **Zusammenfassen, wo die Rechtslogik es erlaubt:**
    - kumulative Voraussetzungen (Nr. 1 _und_ Nr. 2) in eine Entscheidung,
    - gleichartige alternative Ergebnisse in einen Knoten mit beschrifteten
@@ -53,10 +53,11 @@ Parse-Fehlerfreiheit sagt nichts über lange Umwege oder Verbindungen aus dem Ni
    langen Bögen. Stattdessen einen (gelben) Endknoten, z.B. „Beanstandung
    wird dem Versender mitgeteilt“.
 6. **Weitreichende bahnübergreifende Verbindungen in den Text verlagern.** Wirkt
-   ein Akteur auf eine Entscheidung weit unten ein, seine Mitwirkung ins
-   Label der Entscheidung aufnehmen und nur die Verbindung des zuletzt handelnden
-   Akteurs behalten (z.B. GwG: Untersagung durch die FIU nach §40 im Label
-   der Fristentscheidung, Verbindung nur von der Staatsanwaltschaft).
+   ein Akteur auf eine Entscheidung weit unten ein, seine Mitwirkung in die
+   `details` der Entscheidung aufnehmen und nur die Verbindung des zuletzt
+   handelnden Akteurs behalten (z.B. GwG: Untersagung durch die FIU nach §40
+   in den Details der Fristentscheidung, Verbindung nur von der
+   Staatsanwaltschaft).
 7. **Bedingte Fortsetzung über beschriftete Verbindungen.** Hängt der weitere Weg
    davon ab, über welchen Zweig ein gemeinsamer Knoten erreicht wurde, die
    Verbindung beschriften statt den Knoten zu duplizieren, z.B.
@@ -85,8 +86,11 @@ Parse-Fehlerfreiheit sagt nichts über lange Umwege oder Verbindungen aus dem Ni
     „Entbindung per einstweiliger Verfügung, wenn …“), statt einer
     Ja/Nein-Raute in der Gerichtsbahn, die fast immer lange Umlaufverbindungen
     erzeugt.
-13. **Wartezeiten ins Verbindungslabel** statt als eigener Knoten, z.B. IFG
-    §8 II S.2: `-->|"Ja: zwei Wochen nach<br/>Bekanntgabe der Anordnung"|`.
+13. **Wartezeiten ins Verbindungslabel** statt als eigener Knoten, kurz
+    gefasst (bis ~25 Zeichen, ohne Verweis), z.B. IFG §8 II S.2:
+    `-->|"Ja: nach 2 Wochen"|`; die genaue Frist („zwei Wochen nach
+    Bekanntgabe der Anordnung“) mit Verweis in die `details` des Knotens,
+    von dem die Verbindung ausgeht.
 14. **Gemeinsam handelnde Akteure in eine Bahn**, wenn sie im Verfahren nur
     zusammen auftreten (z.B. BetrVG §76: „Arbeitgeber und Betriebsrat“
     gegenüber der Einigungsstelle). Spart Bahnwechsel.
