@@ -55,6 +55,7 @@
           "descriptionContentType": "text",
           "hasOpenChoice": true,
           "id": "f683955c-a32f-4f7b-b215-2d6c5bb31624",
+          "optional": true,
           "question": "Warum besuchen Sie diese Webseite?",
           "shuffleOptions": true,
           "type": "multiple_choice"

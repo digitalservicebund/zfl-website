@@ -2,18 +2,19 @@
 import SurveyChoices from "./_SurveyChoices.astro";
 
 /**
- * The current question of a survey: its text, description, answer fields and
- * error message. Only works inside the `survey` Alpine component of
- * Survey.astro.
+ * The current question of a survey: its text (marked "Optional" if it may be
+ * skipped), description, answer fields and error message. Only works inside
+ * the `survey` Alpine component of Survey.astro.
  */
 ---
 
 <fieldset class="kern-fieldset" aria-describedby="survey-error">
-  <legend
-    id="survey-question"
-    class="kern-title"
-    x-text="question.question"
-  ></legend>
+  <legend class="kern-title">
+    <span id="survey-question" x-text="question.question"></span>
+    <span class="kern-label__optional" x-show="question.optional">
+      - Optional
+    </span>
+  </legend>
   <div
     class="kern-hint"
     x-show="question.description"

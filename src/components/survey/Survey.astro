@@ -16,8 +16,9 @@ import SurveyThankYou from "./_SurveyThankYou.astro";
  * the survey's thank-you message from PostHog, which the user can close.
  *
  * Supports `single_choice`, `multiple_choice` (incl. open choice and shuffled
- * options) and `open` questions. Surveys containing other question types are
- * not shown.
+ * options) and `open` questions. Questions marked `optional` in PostHog are
+ * labelled as such and can be skipped without an answer. Surveys containing
+ * other question types are not shown.
  *
  * The `_Survey*.astro` parts are plain markup bound to this component's Alpine
  * state, so they only work inside it.

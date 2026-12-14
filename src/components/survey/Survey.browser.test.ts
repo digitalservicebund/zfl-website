@@ -149,6 +149,37 @@ describe("answering", () => {
     await expect.element(alert()).not.toBeInTheDocument();
   });
 
+  it("marks optional questions and lets the user skip them", async () => {
+    await mount(
+      makeSurvey([
+        {
+          type: "multiple_choice",
+          question: "Warum sind Sie hier?",
+          choices: ["Neugier", "Arbeit"],
+          optional: true,
+        },
+        { type: "open", question: "Was fehlt Ihnen?" },
+      ]),
+    );
+
+    const optional = page.getByText("- Optional");
+    await expect.element(optional).toBeVisible();
+
+    await button("Weiter").click();
+
+    await expect.element(region("Was fehlt Ihnen?")).toBeVisible();
+    await expect.element(alert()).not.toBeInTheDocument();
+    await expect.element(optional).not.toBeVisible();
+
+    await page.getByRole("textbox", { name: "Ihre Antwort" }).fill("Beispiele");
+    await button("Senden").click();
+
+    const sent = client.capture.mock.lastCall!;
+    expect(sent[0]).toBe("survey sent");
+    expect(sent[1]).toMatchObject({ $survey_response_1: "Beispiele" });
+    expect(sent[1]).not.toHaveProperty("$survey_response");
+  });
+
   it("shows a text field for the open choice while it is selected", async () => {
     await mount(twoQuestions);
     const openChoice = page.getByRole("checkbox", { name: "Sonstiges" });
@@ -208,8 +239,8 @@ describe("thank-you message", () => {
     await expect.element(region("Was fehlt Ihnen?")).not.toBeInTheDocument();
     const thanks = alert();
     await expect.element(thanks).toBeVisible();
-    await expect.element(thanks).toHaveTextContent("Danke für Ihr Feedback.");
-    await expect.element(thanks).toHaveTextContent("Das hilft uns sehr.");
+    await expect.element(thanks).toMatchTextContent("Danke für Ihr Feedback.");
+    await expect.element(thanks).toMatchTextContent("Das hilft uns sehr.");
     const closeButton = button("Hinweis schließen");
     await expect.element(closeButton).toHaveFocus();
 
