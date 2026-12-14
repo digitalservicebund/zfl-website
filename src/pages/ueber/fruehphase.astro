@@ -24,6 +24,7 @@ import allgemeinImage from "@/images/Trainings.jpg";
 import begleitungImage from "@/images/sticky-notes.jpg";
 import schulungImage from "@/images/computer.jpg";
 import IconCheckCircle from "~icons/ic/baseline-check-circle";
+import IconMessage from "~icons/ic/baseline-message";
 import { werkzeuge_ressourcen_flussdiagramme } from "@/config/routes";
 import { anleitungFokusgruppe202602_pdf } from "@/config/downloads";
 
@@ -258,6 +259,25 @@ const anzahlSchritte = 3;
               </p>
             </div>
           </KernCard>
+        </div>
+
+        <div class="bg-lavender-surface-highlight flex items-start gap-24 self-start rounded-sm p-32">
+          <span
+            class="text-cosmic-blue-base mt-(--kern-metric-baseline-heading-medium-padding-top) flex h-62 w-65 shrink-0 items-center justify-center rounded-xs bg-white"
+            aria-hidden="true"
+          >
+            <IconMessage class="size-40" />
+          </span>
+          <div class="min-w-0 space-y-16">
+            <h3 class="kern-heading-medium">
+              Vertiefende Informationen zu den Methoden folgen Anfang 2027
+            </h3>
+            <p class="kern-body">
+              Wenn Sie aktuell an einem Vorhaben arbeiten und sich zur frühen
+              Phase austauschen möchten, wenden Sie sich gerne an{" "}
+              <a href={ZFL_EMAIL.url}>{ZFL_EMAIL.display}</a>.
+            </p>
+          </div>
         </div>
       </div>
     </section>
