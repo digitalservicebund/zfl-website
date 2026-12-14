@@ -1,0 +1,33 @@
+---
+import IconClose from "~icons/ic/round-close";
+
+/**
+ * The thank-you message shown after a survey is sent, styled as a KERN
+ * success alert with a close button. Header and description come from the
+ * survey's appearance settings in PostHog. Only works inside the `survey`
+ * Alpine component of Survey.astro.
+ */
+---
+
+<div
+  x-show="completed"
+  class="kern-alert kern-alert--success fixed right-16 bottom-16 left-16 z-50 shadow-lg sm:left-auto sm:w-400"
+  role="alert"
+>
+  <div class="kern-alert__header">
+    <span class="kern-icon kern-icon--success" aria-hidden="true"></span>
+    <span class="kern-title" x-text="thankYouHeader"></span>
+    <button
+      type="button"
+      x-ref="thankYouClose"
+      class="kern-btn kern-btn--tertiary kern-btn--only-icon -my-8 ml-auto"
+      @click="close()"
+    >
+      <IconClose class="size-24" aria-hidden="true" />
+      <span class="kern-label kern-sr-only">Hinweis schließen</span>
+    </button>
+  </div>
+  <div class="kern-alert__body" x-show="thankYouDescription">
+    <p class="kern-body" x-text="thankYouDescription"></p>
+  </div>
+</div>

@@ -1,0 +1,42 @@
+---
+/**
+ * The choices of a `single_choice` or `multiple_choice` question, incl. the
+ * text field of an open choice while it is selected. Only works inside the
+ * `survey` Alpine component of Survey.astro.
+ */
+---
+
+<template x-for="(choice, i) in choices" :key="`${index}-${choice}`">
+  <div>
+    <div class="kern-form-check">
+      <input
+        :type="isSingle ? 'radio' : 'checkbox'"
+        :class="isSingle ? 'kern-form-check__radio' : 'kern-form-check__checkbox'"
+        :id="`survey-q${index}-c${i}`"
+        :name="`survey-q${index}`"
+        :value="choice"
+        x-model="selected"
+      />
+      <label
+        class="kern-label"
+        :for="`survey-q${index}-c${i}`"
+        x-text="choice"
+      ></label>
+    </div>
+    <template x-if="isOpenChoice(choice) && isSelected(choice)">
+      <div class="kern-form-input">
+        <label
+          class="kern-label kern-sr-only"
+          :for="`survey-q${index}-open`"
+          x-text="`${choice}: bitte angeben`"
+        ></label>
+        <textarea
+          class="kern-form-input__input"
+          rows="3"
+          :id="`survey-q${index}-open`"
+          x-model="openText"
+        ></textarea>
+      </div>
+    </template>
+  </div>
+</template>

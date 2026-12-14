@@ -13,13 +13,17 @@ vi.mock("./surveyClient", () => ({
   loadSurveyClient: () => Promise.resolve(client as SurveyClient),
 }));
 
-function makeSurvey(questions: Partial<SurveyQuestion>[]): Survey {
+function makeSurvey(
+  questions: Partial<SurveyQuestion>[],
+  appearance: Survey["appearance"] = null,
+): Survey {
   return {
     id: "survey-1",
     name: "Test survey",
     type: "api",
     start_date: "2026-01-01",
     end_date: null,
+    appearance,
     questions: questions.map((q, i) => ({
       id: `q${i}`,
       question: `Q${i}`,
@@ -176,22 +180,64 @@ describe("surveyData", () => {
     );
   });
 
-  it("reports a dismissal with partial answers", async () => {
+  it("shows the thank-you message after sending until it is closed", async () => {
+    const { component } = await setup(
+      makeSurvey([{ type: "open" }], {
+        displayThankYouMessage: true,
+        thankYouMessageHeader: "Danke!",
+        thankYouMessageDescription: "Das hilft uns sehr.",
+      }),
+    );
+
+    component.text = "Antwort";
+    component.submit();
+
+    expect(component.open).toBe(true);
+    expect(component.completed).toBe(true);
+    expect(component.thankYouHeader).toBe("Danke!");
+    expect(component.thankYouDescription).toBe("Das hilft uns sehr.");
+    expect(client.capture).toHaveBeenLastCalledWith(
+      "survey sent",
+      expect.anything(),
+    );
+    expect(localStorage.getItem("hasInteractedWithSurvey_survey-1")).toBe(
+      "true",
+    );
+
+    component.close();
+
+    expect(component.open).toBe(false);
+  });
+
+  it("falls back to a default thank-you header", async () => {
+    const { component } = await setup(
+      makeSurvey([{ type: "open" }], { displayThankYouMessage: true }),
+    );
+
+    expect(component.thankYouHeader).toBe("Vielen Dank für Ihr Feedback!");
+    expect(component.thankYouDescription).toBe("");
+  });
+
+  it("minimizes and expands without losing progress", async () => {
     const { component } = await setup(
       makeSurvey([{ type: "open" }, { type: "open" }]),
     );
 
     component.text = "Antwort";
     component.submit();
-    component.dismiss();
+    component.text = "Entwurf";
+    component.minimize();
 
-    expect(component.open).toBe(false);
-    expect(client.capture).toHaveBeenLastCalledWith(
-      "survey dismissed",
-      expect.objectContaining({
-        $survey_response: "Antwort",
-        $survey_partially_completed: true,
-      }),
-    );
+    expect(component.minimized).toBe(true);
+    expect(component.open).toBe(true);
+    expect(localStorage.length).toBe(0);
+    expect(client.capture).toHaveBeenCalledTimes(1);
+
+    component.expand();
+
+    expect(component.minimized).toBe(false);
+    expect(component.index).toBe(1);
+    expect(component.text).toBe("Entwurf");
+    expect(component.responses).toEqual({ q0: "Antwort" });
   });
 });

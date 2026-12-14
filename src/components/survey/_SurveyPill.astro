@@ -1,0 +1,19 @@
+---
+import IconFeedback from "~icons/ic/outline-feedback";
+
+/**
+ * The pill a minimized survey collapses into, anchored to the bottom right of
+ * the screen. Only works inside the `survey` Alpine component of Survey.astro.
+ */
+---
+
+<button
+  type="button"
+  x-show="minimized"
+  x-ref="pill"
+  class="kern-btn kern-btn--primary fixed right-16 bottom-16 z-50 rounded-full shadow-lg"
+  @click="expand()"
+>
+  <IconFeedback class="size-24" aria-hidden="true" />
+  <span class="kern-label">Umfrage fortsetzen</span>
+</button>

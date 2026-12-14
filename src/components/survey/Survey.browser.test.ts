@@ -34,13 +34,17 @@ vi.mock("./surveyClient", () => ({
 
 const SURVEY_ID = "survey-1";
 
-function makeSurvey(questions: Partial<SurveyQuestion>[]): Survey {
+function makeSurvey(
+  questions: Partial<SurveyQuestion>[],
+  appearance: Survey["appearance"] = null,
+): Survey {
   return {
     id: SURVEY_ID,
     name: "Test survey",
     type: "api",
     start_date: "2026-01-01",
     end_date: null,
+    appearance,
     questions: questions.map((q, i) => ({
       id: `q${i}`,
       question: `Frage ${i}`,
@@ -74,7 +78,7 @@ async function mount(survey: Survey) {
 }
 
 const region = (name: string) => page.getByRole("region", { name });
-const button = (name: string) => page.getByRole("button", { name });
+const button = (name: string | RegExp) => page.getByRole("button", { name });
 const alert = () => page.getByRole("alert");
 
 beforeAll(() => {
@@ -188,22 +192,84 @@ describe("answering", () => {
   });
 });
 
-describe("closing", () => {
-  it("hides the survey and reports the partial answers when dismissed", async () => {
+describe("thank-you message", () => {
+  it("replaces the survey after sending and can be closed", async () => {
+    await mount(
+      makeSurvey([{ type: "open", question: "Was fehlt Ihnen?" }], {
+        displayThankYouMessage: true,
+        thankYouMessageHeader: "Danke für Ihr Feedback.",
+        thankYouMessageDescription: "Das hilft uns sehr.",
+      }),
+    );
+
+    await page.getByRole("textbox", { name: "Ihre Antwort" }).fill("Beispiele");
+    await button("Senden").click();
+
+    await expect.element(region("Was fehlt Ihnen?")).not.toBeInTheDocument();
+    const thanks = alert();
+    await expect.element(thanks).toBeVisible();
+    await expect.element(thanks).toHaveTextContent("Danke für Ihr Feedback.");
+    await expect.element(thanks).toHaveTextContent("Das hilft uns sehr.");
+    const closeButton = button("Hinweis schließen");
+    await expect.element(closeButton).toHaveFocus();
+
+    await closeButton.click();
+
+    await expect.element(thanks).not.toBeInTheDocument();
+  });
+
+  it("isn't shown if disabled in PostHog", async () => {
+    await mount(makeSurvey([{ type: "open", question: "Was fehlt Ihnen?" }]));
+
+    await page.getByRole("textbox", { name: "Ihre Antwort" }).fill("Beispiele");
+    await button("Senden").click();
+
+    await expect.element(region("Was fehlt Ihnen?")).not.toBeInTheDocument();
+    await expect.element(alert()).not.toBeInTheDocument();
+  });
+});
+
+describe("minimizing", () => {
+  it("collapses into a pill and expands where the user left off", async () => {
     await mount(twoQuestions);
     await page.getByRole("checkbox", { name: "Neugier" }).click();
     await button("Weiter").click();
+    await page.getByRole("radio", { name: "Presse" }).click();
 
-    await button("Umfrage schließen").click();
+    await button("Umfrage minimieren").click();
 
     await expect.element(region("Wer sind Sie?")).not.toBeInTheDocument();
-    expect(client.capture).toHaveBeenLastCalledWith(
-      "survey dismissed",
-      expect.objectContaining({
-        $survey_response: ["Neugier"],
-        $survey_partially_completed: true,
-      }),
-    );
+    const pill = button("Umfrage fortsetzen");
+    await expect.element(pill).toBeVisible();
+    await expect.element(pill).toHaveFocus();
+    const { right, bottom } = pill.element().getBoundingClientRect();
+    expect(window.innerWidth - right).toBe(16);
+    expect(window.innerHeight - bottom).toBe(16);
+
+    await pill.click();
+
+    await expect.element(region("Wer sind Sie?")).toBeVisible();
+    await expect.element(pill).not.toBeInTheDocument();
+    await expect
+      .element(page.getByRole("radio", { name: "Presse" }))
+      .toBeChecked();
+    await expect
+      .element(page.getByRole("radio", { name: "Legistin" }))
+      .toHaveFocus();
+    // Minimizing isn't an interaction that hides the survey for good
+    expect(
+      localStorage.getItem(`hasInteractedWithSurvey_${SURVEY_ID}`),
+    ).toBeNull();
+    expect(client.capture).toHaveBeenCalledTimes(1);
+  });
+});
+
+describe("closing", () => {
+  it("has no close button", async () => {
+    await mount(twoQuestions);
+
+    await expect.element(region("Warum sind Sie hier?")).toBeVisible();
+    await expect.element(button(/schließen/)).not.toBeInTheDocument();
   });
 
   it("isn't shown again once the user has interacted with it", async () => {
@@ -211,7 +277,8 @@ describe("closing", () => {
     await mount(twoQuestions);
 
     await expect.poll(() => client.getSurveys.mock.calls.length).toBe(1);
-    await expect.element(button("Umfrage schließen")).not.toBeInTheDocument();
+    await expect.element(button("Umfrage minimieren")).not.toBeInTheDocument();
+    await expect.element(button("Umfrage fortsetzen")).not.toBeInTheDocument();
     expect(client.capture).not.toHaveBeenCalled();
   });
 });

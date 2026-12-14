@@ -1,0 +1,45 @@
+---
+import SurveyChoices from "./_SurveyChoices.astro";
+
+/**
+ * The current question of a survey: its text, description, answer fields and
+ * error message. Only works inside the `survey` Alpine component of
+ * Survey.astro.
+ */
+---
+
+<fieldset class="kern-fieldset" aria-describedby="survey-error">
+  <legend
+    id="survey-question"
+    class="kern-title"
+    x-text="question.question"
+  ></legend>
+  <div
+    class="kern-hint"
+    x-show="question.description"
+    x-text="question.description"
+  ></div>
+
+  <div class="kern-fieldset__body" x-ref="answers">
+    <SurveyChoices />
+
+    <template x-if="!isChoice">
+      <div class="kern-form-input">
+        <label class="kern-label kern-sr-only" :for="`survey-q${index}-text`">
+          Ihre Antwort
+        </label>
+        <textarea
+          class="kern-form-input__input"
+          rows="3"
+          :id="`survey-q${index}-text`"
+          x-model="text"
+        ></textarea>
+      </div>
+    </template>
+  </div>
+
+  <p id="survey-error" class="kern-error" role="alert" x-show="showError">
+    <span class="kern-icon kern-icon--danger" aria-hidden="true"></span>
+    <span class="kern-body">Bitte beantworten Sie die Frage.</span>
+  </p>
+</fieldset>

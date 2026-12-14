@@ -22,7 +22,9 @@ function component<T extends { [K in keyof T]: T[K] }>(
 /**
  * Alpine.js component for Survey.astro. Loads the first survey it can
  * display, shows its questions one at a time and reports `survey shown`/
- * `sent`/`dismissed` events in the same shape as PostHog's own survey UI.
+ * `sent` events in the same shape as PostHog's own survey UI. It can't be
+ * dismissed, only minimized to a pill and expanded again. Once sent, it shows
+ * the survey's thank-you message (if enabled) until the user closes it.
  *
  * Register with: Alpine.data("survey", surveyData)
  */
@@ -32,6 +34,10 @@ export function surveyData() {
   return component({
     survey: null as Survey | null,
     open: false,
+    // Collapsed into a pill at the bottom right; the answers so far are kept.
+    minimized: false,
+    // Sent; shows the thank-you message until the user closes it.
+    completed: false,
     index: 0,
     responses: {} as Responses,
     // Stored rather than a getter, which would reshuffle on every render.
@@ -130,33 +136,58 @@ export function surveyData() {
 
       if (!this.isLast) {
         this.showQuestion(this.index + 1);
-        this.$nextTick(() => {
-          this.$refs.answers
-            ?.querySelector<HTMLElement>("input, textarea")
-            ?.focus();
-        });
+        this.focusAnswers();
         return;
       }
 
-      this.close();
+      markInteracted(this.survey!.id);
       client?.capture("survey sent", {
         ...surveyProperties(this.survey!, this.responses),
         $survey_submission_id: crypto.randomUUID(),
         $survey_completed: true,
       });
+
+      if (!this.survey!.appearance?.displayThankYouMessage) {
+        this.close();
+        return;
+      }
+      this.completed = true;
+      // The focused submit button is gone, so move focus to the message.
+      this.$nextTick(() => this.$refs.thankYouClose?.focus());
     },
 
-    dismiss() {
-      this.close();
-      client?.capture("survey dismissed", {
-        ...surveyProperties(this.survey!, this.responses),
-        $survey_partially_completed: Object.keys(this.responses).length > 0,
+    get thankYouHeader() {
+      return (
+        this.survey?.appearance?.thankYouMessageHeader ||
+        "Vielen Dank für Ihr Feedback!"
+      );
+    },
+
+    get thankYouDescription() {
+      return this.survey?.appearance?.thankYouMessageDescription ?? "";
+    },
+
+    minimize() {
+      this.minimized = true;
+      this.$nextTick(() => this.$refs.pill?.focus());
+    },
+
+    expand() {
+      this.minimized = false;
+      this.focusAnswers();
+    },
+
+    /** Focuses the current question's first input once it is rendered. */
+    focusAnswers() {
+      this.$nextTick(() => {
+        this.$refs.answers
+          ?.querySelector<HTMLElement>("input, textarea")
+          ?.focus();
       });
     },
 
     close() {
       this.open = false;
-      markInteracted(this.survey!.id);
     },
   });
 }
