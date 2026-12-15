@@ -188,13 +188,13 @@ fileignoreconfig:
   - filename: src/pages/werkzeuge/ki-prototypen/visualisieren/_wizardState.svelte.ts
     allowed_patterns: [WIZARD_CONTEXT_KEY]
   - filename: src/content/ki-visualisierungen/IfSG/akteure.mmd
-    checksum: 8ed420901c336366a4640faafb146e447203e5287a24e336293a8b17dcecd713
+    checksum: a8a24ad33760669e47e7c809caefda24e25409240c30b096caec441c63c03ba8
   - filename: src/content/ki-visualisierungen/BKleingG/pachthoehe.mmd
     ignore_detectors: [filecontent]
   - filename: src/content/ki-visualisierungen/MuSchG/mitteilung_benachrichtigung.mmd
     checksum: af939badebd409324d6987bbcf78c825c394726d0525afa25e0bffd62261c3cc
   - filename: src/content/ki-visualisierungen/MuSchG/schutzmassnahmen_rangfolge.mmd
-    checksum: a28293b7a78918188efb0ff0411579a360f214a6897e5728e3bb6e9c84b37a5b
+    checksum: a76906750892ea04877d821db5f6ff34c9a2f0606d1a258f5449e499e686e7cd
   - filename: src/content/ki-visualisierungen/URV/registrierung.mmd
     checksum: e6934e2754a29156feb7abcca69a3adcc582c8a44d4584d250d1697aaf9ad7ab
   - filename: src/content/ki-visualisierungen/BEHG/emissionsberichterstattung.mmd

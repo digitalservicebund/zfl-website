@@ -1,29 +1,99 @@
 ---
 summary: "Die Ermittlung der gemeinsamen Bezugsdauer des Basiselterngeldes nach dem BEEG bei Frühgeburten sowie die Voraussetzungen für einen gleichzeitigen oder zeitlich versetzten Bezug durch beide Elternteile."
+nodes: {
+  "A": {
+    "details": "Ermittlung der gemeinsamen Bezugsdauer für ein Kind.",
+    "refs": [{ "label": "§4 III", "href": "{{ELI}}#art-z4_abs-z3" }]
+  },
+  "B": {
+    "details": "Wurde das Kind mindestens 6 Wochen vor dem voraussichtlichen Entbindungstermin geboren?",
+    "refs": [{ "label": "§4 V Nr. 1", "href": "{{ELI}}#art-z4_abs-z5" }]
+  },
+  "D": {
+    "details": "12 Monatsbeträge Basiselterngeld gemeinsam, zuzüglich 2 Partnermonate bei Einkommensminderung eines Elternteils in 2 Lebensmonaten.",
+    "refs": [{ "label": "§4 III", "href": "{{ELI}}#art-z4_abs-z3" }]
+  },
+  "E": {
+    "details": "Wurde das Kind mindestens 8 Wochen vor dem Entbindungstermin geboren?",
+    "refs": [{ "label": "§4 V Nr. 2", "href": "{{ELI}}#art-z4_abs-z5" }]
+  },
+  "F": {
+    "details": "13 Monatsbeträge Basiselterngeld gemeinsam.",
+    "refs": [{ "label": "§4 V Nr. 1", "href": "{{ELI}}#art-z4_abs-z5" }]
+  },
+  "G": {
+    "details": "Wurde das Kind mindestens 12 Wochen vor dem Entbindungstermin geboren?",
+    "refs": [{ "label": "§4 V Nr. 3", "href": "{{ELI}}#art-z4_abs-z5" }]
+  },
+  "H": {
+    "details": "14 Monatsbeträge Basiselterngeld gemeinsam.",
+    "refs": [{ "label": "§4 V Nr. 2", "href": "{{ELI}}#art-z4_abs-z5" }]
+  },
+  "I": {
+    "details": "Wurde das Kind mindestens 16 Wochen vor dem Entbindungstermin geboren?",
+    "refs": [{ "label": "§4 V Nr. 4", "href": "{{ELI}}#art-z4_abs-z5" }]
+  },
+  "J": {
+    "details": "15 Monatsbeträge Basiselterngeld gemeinsam.",
+    "refs": [{ "label": "§4 V Nr. 3", "href": "{{ELI}}#art-z4_abs-z5" }]
+  },
+  "K": {
+    "details": "16 Monatsbeträge Basiselterngeld gemeinsam.",
+    "refs": [{ "label": "§4 V Nr. 4", "href": "{{ELI}}#art-z4_abs-z5" }]
+  },
+  "L": {
+    "details": "Wollen beide Elternteile gleichzeitig Basiselterngeld beziehen?",
+    "refs": [{ "label": "§4 VI", "href": "{{ELI}}#art-z4_abs-z6" }]
+  },
+  "M": {
+    "details": "Liegt einer der ersten 12 Lebensmonate vor, oder eine Ausnahme (Mehrlinge, Frühgeburt, Behinderung, Geschwisterbonus)?",
+    "refs": [{ "label": "§4 VI", "href": "{{ELI}}#art-z4_abs-z6" }]
+  },
+  "N": {
+    "refs": [{ "label": "§4 VI", "href": "{{ELI}}#art-z4_abs-z6" }]
+  },
+  "O": {
+    "details": "Gleichzeitiger Bezug ist unzulässig, die Monate müssen versetzt genommen werden."
+  }
+}
 ---
 flowchart TD
-    A(["Ermittlung der gemeinsamen Bezugsdauer<br/>für ein Kind — <a href='{{ELI}}#art-z4_abs-z3' target='_blank' rel='noopener'>§4 Abs. 3</a>"]) --> B{"Kind mind. 6 Wochen vor dem<br/>voraussichtlichen<br/>Entbindungstermin geboren?<br/>— <a href='{{ELI}}#art-z4_abs-z5' target='_blank' rel='noopener'>§4 Abs. 5 Nr. 1</a>"}
-    B -->|Nein| D["12 Monatsbeträge Basiselterngeld<br/>gemeinsam, zzgl. 2 Partnermonate bei<br/>Einkommensminderung eines Elternteils in<br/>2 Lebensmonaten — <a href='{{ELI}}#art-z4_abs-z3' target='_blank' rel='noopener'>§4 Abs. 3</a>"]
-    B -->|Ja| E{"Mind. 8 Wochen vor dem<br/>Entbindungstermin geboren?<br/>— <a href='{{ELI}}#art-z4_abs-z5' target='_blank' rel='noopener'>§4 Abs. 5 Nr. 2</a>"}
-    E -->|Nein| F["13 Monatsbeträge Basiselterngeld<br/>gemeinsam — <a href='{{ELI}}#art-z4_abs-z5' target='_blank' rel='noopener'>§4 Abs. 5 Nr. 1</a>"]
-    E -->|Ja| G{"Mind. 12 Wochen vor dem<br/>Entbindungstermin geboren?<br/>— <a href='{{ELI}}#art-z4_abs-z5' target='_blank' rel='noopener'>§4 Abs. 5 Nr. 3</a>"}
-    G -->|Nein| H["14 Monatsbeträge Basiselterngeld<br/>gemeinsam — <a href='{{ELI}}#art-z4_abs-z5' target='_blank' rel='noopener'>§4 Abs. 5 Nr. 2</a>"]
-    G -->|Ja| I{"Mind. 16 Wochen vor dem<br/>Entbindungstermin geboren?<br/>— <a href='{{ELI}}#art-z4_abs-z5' target='_blank' rel='noopener'>§4 Abs. 5 Nr. 4</a>"}
-    I -->|Nein| J["15 Monatsbeträge Basiselterngeld<br/>gemeinsam — <a href='{{ELI}}#art-z4_abs-z5' target='_blank' rel='noopener'>§4 Abs. 5 Nr. 3</a>"]
-    I -->|Ja| K["16 Monatsbeträge Basiselterngeld<br/>gemeinsam — <a href='{{ELI}}#art-z4_abs-z5' target='_blank' rel='noopener'>§4 Abs. 5 Nr. 4</a>"]
+    A(["Gemeinsame Bezugsdauer<br/>ermitteln"])
+    B{"Mind. 6 Wochen zu früh?"}
+    D["12 Monatsbeträge,<br/>ggf. 2 Partnermonate"]
+    E{"Mind. 8 Wochen zu früh?"}
+    F["13 Monatsbeträge"]
+    G{"Mind. 12 Wochen zu früh?"}
+    H["14 Monatsbeträge"]
+    I{"Mind. 16 Wochen zu früh?"}
+    J["15 Monatsbeträge"]
+    K["16 Monatsbeträge"]
+    L{"Gleichzeitiger Bezug<br/>gewünscht?"}
+    M{"Erste 12 Lebensmonate<br/>oder Ausnahme?"}
+    N["Gleichzeitiger Bezug zulässig"]
+    O["Versetzter Bezug nötig"]
+    P["Zeitlich versetzter Bezug"]
+    Z(["Bezugsdauer und -verteilung<br/>festgelegt"])
 
-    D --> L{"Wollen beide Elternteile<br/>gleichzeitig Basiselterngeld<br/>beziehen? — <a href='{{ELI}}#art-z4_abs-z6' target='_blank' rel='noopener'>§4 Abs. 6</a>"}
+    A --> B
+    B -->|Nein| D
+    B -->|Ja| E
+    E -->|Nein| F
+    E -->|Ja| G
+    G -->|Nein| H
+    G -->|Ja| I
+    I -->|Nein| J
+    I -->|Ja| K
+    D --> L
     F --> L
     H --> L
     J --> L
     K --> L
-
-    L -->|"Ja"| M{"Liegt einer der ersten 12<br/>Lebensmonate vor, oder eine<br/>Ausnahme (Mehrlinge,<br/>Frühgeburt, Behinderung,<br/>Geschwisterbonus)? — <a href='{{ELI}}#art-z4_abs-z6' target='_blank' rel='noopener'>§4 Abs. 6</a>"}
-    M -->|Ja| N["Gleichzeitiger Bezug zulässig — <a href='{{ELI}}#art-z4_abs-z6' target='_blank' rel='noopener'>§4 Abs.<br/>6</a>"]
-    M -->|Nein| O["Gleichzeitiger Bezug unzulässig, Monate<br/>müssen versetzt genommen werden"]
-    L -->|Nein| P["Eltern beziehen zeitlich versetzt"]
-
-    N --> Z(["Bezugsdauer und -verteilung festgelegt"])
+    L -->|"Ja"| M
+    M -->|Ja| N
+    M -->|Nein| O
+    L -->|Nein| P
+    N --> Z
     O --> Z
     P --> Z
 

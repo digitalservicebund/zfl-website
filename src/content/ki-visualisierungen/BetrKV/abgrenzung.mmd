@@ -1,29 +1,86 @@
 ---
 summary: "Wie eine Kostenart nach der Betriebskostenverordnung von nicht umlagefähigen Verwaltungs- und Instandhaltungskosten abzugrenzen und dem Betriebskostenkatalog des §2 zuzuordnen ist, um als auf den Mieter umlagefähige Betriebskosten zu gelten."
+nodes: {
+  "A": {
+    "details": "Die Kostenart entsteht dem Eigentümer oder Erbbauberechtigten durch das Eigentum oder den bestimmungsmäßigen Gebrauch des Grundstücks bzw. Gebäudes.",
+    "refs": [{ "label": "§1 I S.1", "href": "{{ELI}}#art-z1_abs-z1" }]
+  },
+  "B": {
+    "details": "Entsteht die Kostenart laufend, also wiederkehrend?",
+    "refs": [{ "label": "§1 I S.1", "href": "{{ELI}}#art-z1_abs-z1" }]
+  },
+  "Z1": {
+    "details": "Z.B. bei einer einmaligen Anschaffung.",
+    "refs": [{ "label": "§1 I S.1", "href": "{{ELI}}#art-z1_abs-z1" }]
+  },
+  "C": {
+    "details": "Handelt es sich um Kosten für Personal und Einrichtungen der Verwaltung, für Aufsicht, Jahresabschlussprüfung oder Geschäftsführung?",
+    "refs": [{ "label": "§1 II Nr.1", "href": "{{ELI}}#art-z1_abs-z2" }]
+  },
+  "Z2": {
+    "details": "Verwaltungskosten sind keine Betriebskosten und nicht umlagefähig.",
+    "refs": [{ "label": "§1 II Nr.1", "href": "{{ELI}}#art-z1_abs-z2" }]
+  },
+  "D": {
+    "details": "Handelt es sich um Instandhaltungs- oder Instandsetzungskosten, also Kosten zur Beseitigung von Abnutzungs-, Alterungs- oder Witterungsschäden?",
+    "refs": [{ "label": "§1 II Nr.2", "href": "{{ELI}}#art-z1_abs-z2" }]
+  },
+  "Z3": {
+    "details": "Instandhaltungs- und Instandsetzungskosten sind keine Betriebskosten und nicht umlagefähig.",
+    "refs": [{ "label": "§1 II Nr.2", "href": "{{ELI}}#art-z1_abs-z2" }]
+  },
+  "E": {
+    "details": "Ist die Kostenart in einer der 17 Positionen des Katalogs erfasst? Ist keine konkrete Position einschlägig, die Kostenart aber vergleichbar laufend, kommt Nr. 17 in Betracht.",
+    "refs": [{ "label": "§2 Nr.1-17", "href": "{{ELI}}#art-z2_abs-z" }]
+  },
+  "F": {
+    "refs": [{ "label": "§2 Nr.17", "href": "{{ELI}}#art-z2_abs-z" }]
+  },
+  "G": {
+    "details": "Umlagefähige Betriebskosten gemäß der konkreten Nr. 1-16.",
+    "refs": [{ "label": "§2", "href": "{{ELI}}#art-z2_abs-z" }]
+  },
+  "H": {
+    "details": "Hat der Eigentümer oder Erbbauberechtigte die Sach- oder Arbeitsleistung selbst erbracht?",
+    "refs": [{ "label": "§1 I S.2, 3", "href": "{{ELI}}#art-z1_abs-z1" }]
+  },
+  "I": {
+    "details": "Ansatz wie die Leistung eines Dritten, jedoch ohne dessen Umsatzsteuer.",
+    "refs": [{ "label": "§1 I S.2, 3", "href": "{{ELI}}#art-z1_abs-z1" }]
+  }
+}
 ---
 flowchart TD
-    A(["Kostenart entsteht dem Eigentümer/<br/>Erbbauberechtigten durch Eigentum bzw.<br/>bestimmungsmäßigen Gebrauch des<br/>Grundstücks/Gebäudes — <a href='{{ELI}}#art-z1_abs-z1' target='_blank' rel='noopener'>§1 I S.1</a>"]) --> B{"Entsteht die Kostenart laufend<br/>(wiederkehrend)? — <a href='{{ELI}}#art-z1_abs-z1' target='_blank' rel='noopener'>§1 I S.1</a>"}
+    A(["Kosten des Eigentümers<br/>für Grundstück oder Gebäude"])
+    B{"Laufend entstehend?"}
+    Z1(["Keine Betriebskosten"])
+    C{"Verwaltungskosten?"}
+    Z2(["Keine Betriebskosten"])
+    D{"Instandhaltung oder<br/>Instandsetzung?"}
+    Z3(["Keine Betriebskosten"])
+    E{"Im Katalog erfasst?"}
+    F["Sonstige Betriebskosten"]
+    G["Konkrete Katalogposition"]
+    H{"Eigenleistung?"}
+    I["Ansatz wie Drittleistung"]
+    J["Ansatz der tatsächlichen<br/>Kosten des Dritten"]
+    Z4(["Umlagefähige Betriebskosten"])
 
-    B -->|Nein, nur einmalig| Z1(["Keine Betriebskosten (z.B. einmalige<br/>Anschaffung)"])
-    B -->|Ja| C{"Verwaltungskosten?<br/>Personal/Einrichtungen der<br/>Verwaltung, Aufsicht,<br/>Jahresabschlussprüfung,<br/>Geschäftsführung — <a href='{{ELI}}#art-z1_abs-z2' target='_blank' rel='noopener'>§1 II Nr.1</a>"}
-
-    C -->|Ja| Z2(["Keine Betriebskosten, nicht umlagefähig<br/>— <a href='{{ELI}}#art-z1_abs-z2' target='_blank' rel='noopener'>§1 II Nr.1</a>"])
-    C -->|Nein| D{"Instandhaltungs-/<br/>Instandsetzungskosten?<br/>Beseitigung von Abnutzungs-,<br/>Alterungs- oder<br/>Witterungsschäden — <a href='{{ELI}}#art-z1_abs-z2' target='_blank' rel='noopener'>§1 II Nr.2</a>"}
-
-    D -->|Ja| Z3(["Keine Betriebskosten, nicht umlagefähig<br/>— <a href='{{ELI}}#art-z1_abs-z2' target='_blank' rel='noopener'>§1 II Nr.2</a>"])
-    D -->|Nein| E{"Kostenart in einer der 17<br/>Positionen des Katalogs<br/>erfasst? — <a href='{{ELI}}#art-z2_abs-z' target='_blank' rel='noopener'>§2 Nr.1-17</a>"}
-
-    E -->|Nein, aber vergleichbar<br/>laufende Kostenart| F["Sonstige Betriebskosten — <a href='{{ELI}}#art-z2_abs-z' target='_blank' rel='noopener'>§2 Nr.17</a>"]
-    E -->|Ja, konkrete<br/>Position einschlägig| G["Umlagefähige Betriebskosten gem.<br/>konkreter Nr. 1-16 — <a href='{{ELI}}#art-z2_abs-z' target='_blank' rel='noopener'>§2</a>"]
-
-    F --> H{"Sach- oder Arbeitsleistung<br/>durch<br/>Eigentümer/Erbbauberechtigten<br/>selbst erbracht? — <a href='{{ELI}}#art-z1_abs-z1' target='_blank' rel='noopener'>§1 I S.2, 3</a>"}
+    A --> B
+    B -->|"Nein, nur einmalig"| Z1
+    B -->|Ja| C
+    C -->|Ja| Z2
+    C -->|Nein| D
+    D -->|Ja| Z3
+    D -->|Nein| E
+    E -->|"Nein, aber vergleichbar"| F
+    E -->|"Ja: Nr. 1-16"| G
+    F --> H
     G --> H
-
-    H -->|Ja| I["Ansatz wie Drittleistung (ohne<br/>Umsatzsteuer des Dritten) — <a href='{{ELI}}#art-z1_abs-z1' target='_blank' rel='noopener'>§1 I S.2, 3</a>"]
-    H -->|Nein| J["Ansatz der tatsächlichen Kosten des<br/>Dritten"]
-
-    I --> Z4(["Umlagefähige Betriebskosten"])
-    J --> Z4(["Umlagefähige Betriebskosten"])
+    H -->|Ja| I
+    H -->|Nein| J
+    I --> Z4
+    J --> Z4
 
     style Z1 fill:#f8d7da,stroke:#c0392b
     style Z2 fill:#f8d7da,stroke:#c0392b

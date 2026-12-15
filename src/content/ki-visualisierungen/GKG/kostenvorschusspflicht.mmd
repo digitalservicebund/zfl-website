@@ -1,39 +1,96 @@
 ---
 summary: "Das Prüfschema, ob eine Klage nach § 12 GKG erst nach Zahlung der Verfahrensgebühr zugestellt wird, welche Ausnahmen nach §§ 12 und 14 GKG (u.a. Prozesskostenhilfe) die Vorschusspflicht entfallen lassen und wann ein Auslagenvorschuss nach § 17 GKG hinzukommt."
+nodes: {
+  "START": {
+    "details": "Eine Klage in einem bürgerlichen Rechtsstreit wird eingereicht.",
+    "refs": [{ "label": "§12 I", "href": "{{ELI}}#art-z12_abs-z1" }]
+  },
+  "AUSNAHME12": {
+    "details": "Greift eine Ausnahme des § 12 II ein: Widerklage, europäisches Bagatellverfahren, Arbeitnehmererfindungs-Patentstreit oder Restitutionsklage nach § 580 Nr.8 ZPO?",
+    "refs": [{ "label": "§12 II", "href": "{{ELI}}#art-z12_abs-z2" }]
+  },
+  "ZUSTELLUNG_OHNE": {
+    "details": "Die Zustellung erfolgt ohne vorherige Zahlung.",
+    "refs": [{ "label": "§12 II", "href": "{{ELI}}#art-z12_abs-z2" }]
+  },
+  "AUSNAHME14": {
+    "details": "Liegt ein Ausnahmetatbestand des § 14 vor?"
+  },
+  "KEINE_ABHAENGIG1": {
+    "details": "Prozesskostenhilfe ist bewilligt: §§ 12, 13 gelten nicht, keine Abhängigmachung.",
+    "refs": [{ "label": "§14 Nr.1", "href": "{{ELI}}#art-z14" }]
+  },
+  "KEINE_ABHAENGIG2": {
+    "details": "Dem Antragsteller steht Gebührenfreiheit zu: §§ 12, 13 gelten nicht, keine Abhängigmachung.",
+    "refs": [{ "label": "§14 Nr.2", "href": "{{ELI}}#art-z14" }]
+  },
+  "KEINE_ABHAENGIG3": {
+    "details": "Die Rechtsverfolgung ist nicht aussichtslos oder mutwillig, und Zahlungsschwierigkeiten oder ein drohender Schaden durch Verzögerung sind glaubhaft gemacht: §§ 12, 13 gelten nicht, keine Abhängigmachung.",
+    "refs": [{ "label": "§14 Nr.3", "href": "{{ELI}}#art-z14" }]
+  },
+  "GRUNDSATZ": {
+    "details": "Die Klage soll erst nach Zahlung der Verfahrensgebühr zugestellt werden.",
+    "refs": [{ "label": "§12 I S.1", "href": "{{ELI}}#art-z12_abs-z1" }]
+  },
+  "ERWEITERUNG": {
+    "details": "Wird der Klageantrag später erweitert?"
+  },
+  "KEINE_HANDLUNG": {
+    "details": "Vor Zahlung der Gebühr erfolgt keine weitere gerichtliche Handlung, auch in der Rechtsmittelinstanz.",
+    "refs": [{ "label": "§12 I S.2", "href": "{{ELI}}#art-z12_abs-z1" }]
+  },
+  "AUSLAGEN": {
+    "details": "Wird zusätzlich eine mit Auslagen verbundene Handlung beantragt?"
+  },
+  "VORSCHUSS_AUSLAGEN": {
+    "details": "Der Antragsteller muss einen kostendeckenden Vorschuss zahlen; das Gericht soll die Vornahme der Handlung davon abhängig machen.",
+    "refs": [{ "label": "§17 I", "href": "{{ELI}}#art-z17_abs-z1" }]
+  },
+  "FORTDAUER": {
+    "details": "Die Vorschusspflicht bleibt bestehen, auch wenn die Kosten später einem anderen auferlegt oder von einem anderen übernommen werden.",
+    "refs": [{ "label": "§18", "href": "{{ELI}}#art-z18" }]
+  }
+}
 ---
 flowchart TD
-    START(["Klage in einem bürgerlichen Rechtsstreit<br/>eingereicht — <a href='{{ELI}}#art-z12_abs-z1' target='_blank' rel='noopener'>§12 I</a>"])
+    START(["Klage eingereicht"])
+    AUSNAHME12{"Sonderfall ohne<br/>Vorauszahlung?"}
+    ZUSTELLUNG_OHNE["Zustellung ohne<br/>vorherige Zahlung"]
+    AUSNAHME14{"Befreiung von der<br/>Abhängigmachung?"}
+    KEINE_ABHAENGIG1["Keine Abhängigmachung"]
+    KEINE_ABHAENGIG2["Keine Abhängigmachung"]
+    KEINE_ABHAENGIG3["Keine Abhängigmachung"]
+    GRUNDSATZ["Zustellung erst<br/>nach Zahlung"]
+    ERWEITERUNG{"Klageerweiterung?"}
+    KEINE_HANDLUNG["Keine Handlung<br/>vor Zahlung"]
+    ZAHLUNG_ERFOLGT["Verfahrensgebühr wird gezahlt"]
+    ZUSTELLUNG_MIT["Klage wird zugestellt"]
+    AUSLAGEN{"Auslagenpflichtige<br/>Handlung beantragt?"}
+    VORSCHUSS_AUSLAGEN["Auslagenvorschuss"]
+    KEIN_AUSLAGENVORSCHUSS["Kein Auslagenvorschuss"]
+    FORTDAUER(["Vorschusspflicht<br/>bleibt bestehen"])
 
-    START --> AUSNAHME12{"Greift eine Ausnahme des § 12<br/>II ein? (Widerklage, europ.<br/>Bagatellverfahren,<br/>Arbeitnehmererfindungs-Patentstreit,<br/>Restitutionsklage § 580 Nr.8<br/>ZPO) — <a href='{{ELI}}#art-z12_abs-z2' target='_blank' rel='noopener'>§12 II</a>"}
-
-    AUSNAHME12 -->|Ja| ZUSTELLUNG_OHNE["Zustellung erfolgt ohne vorherige<br/>Zahlung — <a href='{{ELI}}#art-z12_abs-z2' target='_blank' rel='noopener'>§12 II</a>"]
-
-    AUSNAHME12 -->|Nein| AUSNAHME14{"Liegt ein Ausnahmetatbestand<br/>des § 14 vor?"}
-
-    AUSNAHME14 -->|"Prozesskostenhilfe bewilligt"| KEINE_ABHAENGIG1["§§ 12, 13 gelten nicht:<br/>keine Abhängigmachung — <a href='{{ELI}}#art-z14' target='_blank' rel='noopener'>§14 Nr.1</a>"]
-    AUSNAHME14 -->|"Gebührenfreiheit zusteht"| KEINE_ABHAENGIG2["§§ 12, 13 gelten nicht:<br/>keine Abhängigmachung — <a href='{{ELI}}#art-z14' target='_blank' rel='noopener'>§14 Nr.2</a>"]
-    AUSNAHME14 -->|"Rechtsverfolgung nicht<br/>aussichtslos/mutwillig und<br/>Zahlungsschwierigkeiten oder<br/>drohender Schaden durch<br/>Verzögerung glaubhaft gemacht"| KEINE_ABHAENGIG3["§§ 12, 13 gelten nicht:<br/>keine Abhängigmachung — <a href='{{ELI}}#art-z14' target='_blank' rel='noopener'>§14 Nr.3</a>"]
-    AUSNAHME14 -->|"Kein Ausnahmetatbestand<br/>erfüllt"| GRUNDSATZ["Klage soll erst nach Zahlung der<br/>Verfahrensgebühr zugestellt werden — <a href='{{ELI}}#art-z12_abs-z1' target='_blank' rel='noopener'>§12<br/>I S.1</a>"]
-
-    GRUNDSATZ --> ERWEITERUNG{"Wird der Klageantrag später<br/>erweitert?"}
-    ERWEITERUNG -->|Ja| KEINE_HANDLUNG["Vor Zahlung der Gebühr keine weitere<br/>gerichtliche Handlung (auch in der<br/>Rechtsmittelinstanz) — <a href='{{ELI}}#art-z12_abs-z1' target='_blank' rel='noopener'>§12 I S.2</a>"]
-    ERWEITERUNG -->|Nein| ZAHLUNG_ERFOLGT["Verfahrensgebühr wird gezahlt"]
+    START --> AUSNAHME12
+    AUSNAHME12 -->|Ja| ZUSTELLUNG_OHNE
+    AUSNAHME12 -->|Nein| AUSNAHME14
+    AUSNAHME14 -->|"PKH bewilligt"| KEINE_ABHAENGIG1
+    AUSNAHME14 -->|"Gebührenfreiheit"| KEINE_ABHAENGIG2
+    AUSNAHME14 -->|"Glaubhaftmachung"| KEINE_ABHAENGIG3
+    AUSNAHME14 -->|"Keine Ausnahme"| GRUNDSATZ
+    GRUNDSATZ --> ERWEITERUNG
+    ERWEITERUNG -->|Ja| KEINE_HANDLUNG
+    ERWEITERUNG -->|Nein| ZAHLUNG_ERFOLGT
     KEINE_HANDLUNG --> ZAHLUNG_ERFOLGT
-
-    ZAHLUNG_ERFOLGT --> ZUSTELLUNG_MIT["Klage wird zugestellt"]
-
-    ZUSTELLUNG_MIT --> AUSLAGEN{"Wird zusätzlich eine mit<br/>Auslagen verbundene Handlung<br/>beantragt?"}
-    AUSLAGEN -->|Ja| VORSCHUSS_AUSLAGEN["Antragsteller muss kostendeckenden<br/>Vorschuss zahlen; Gericht soll Vornahme<br/>davon abhängig machen — <a href='{{ELI}}#art-z17_abs-z1' target='_blank' rel='noopener'>§17 I</a>"]
-    AUSLAGEN -->|Nein| KEIN_AUSLAGENVORSCHUSS["Kein zusätzlicher Auslagenvorschuss<br/>nötig"]
-
+    ZAHLUNG_ERFOLGT --> ZUSTELLUNG_MIT
+    ZUSTELLUNG_MIT --> AUSLAGEN
+    AUSLAGEN -->|Ja| VORSCHUSS_AUSLAGEN
+    AUSLAGEN -->|Nein| KEIN_AUSLAGENVORSCHUSS
     ZUSTELLUNG_OHNE --> FORTDAUER
     KEINE_ABHAENGIG1 --> FORTDAUER
     KEINE_ABHAENGIG2 --> FORTDAUER
     KEINE_ABHAENGIG3 --> FORTDAUER
     VORSCHUSS_AUSLAGEN --> FORTDAUER
     KEIN_AUSLAGENVORSCHUSS --> FORTDAUER
-
-    FORTDAUER(["Vorschusspflicht bleibt bestehen, auch<br/>wenn die Kosten später einem anderen<br/>auferlegt oder von einem anderen<br/>übernommen werden — <a href='{{ELI}}#art-z18' target='_blank' rel='noopener'>§18</a>"])
 
     style ZUSTELLUNG_OHNE fill:#d4edda,stroke:#2d8a4a
     style KEINE_ABHAENGIG1 fill:#d4edda,stroke:#2d8a4a

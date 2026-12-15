@@ -1,25 +1,99 @@
 ---
 summary: "Die Entlassung von Berufssoldaten und Soldaten auf Zeit nach dem Soldatengesetz: Entlassung kraft Gesetzes, auf eigenen Antrag mit Mindestdienstzeit und Härtefallregel oder von Amts wegen, jeweils mit Zuständigkeit, Anhörung und Fristen bis zum Entlassungstag."
+nodes: {
+  "kraft": {
+    "details": "Entlassen kraft Gesetzes ist, wer die Eigenschaft als Deutscher verliert; das BMVg stellt den Tag der Beendigung fest. Ebenso bei Ernennung zum Beamten. Für Soldaten auf Zeit gilt dies entsprechend.",
+    "refs": [
+      { "label": "§46 I", "href": "https://www.gesetze-im-internet.de/sg/__46.html" },
+      { "label": "§46 IIIa", "href": "https://www.gesetze-im-internet.de/sg/__46.html" },
+      { "label": "§55 I", "href": "https://www.gesetze-im-internet.de/sg/__55.html" }
+    ]
+  },
+  "mindest": {
+    "details": "Hat der Berufssoldat die Mindestdienstzeit abgeleistet? Nach Studium oder Fachausbildung beträgt sie die dreifache Dauer, höchstens 10 Jahre; Berufsoffiziere mindestens 6 Dienstjahre.",
+    "refs": [
+      { "label": "§46 III-V", "href": "https://www.gesetze-im-internet.de/sg/__46.html" },
+      { "label": "§46 III", "href": "https://www.gesetze-im-internet.de/sg/__46.html" },
+      { "label": "§46 V", "href": "https://www.gesetze-im-internet.de/sg/__46.html" }
+    ]
+  },
+  "haerte": {
+    "details": "Würde das Verbleiben im Dienst eine besondere persönliche, häusliche, berufliche oder wirtschaftliche Härte bedeuten?",
+    "refs": [
+      { "label": "§46 VI", "href": "https://www.gesetze-im-internet.de/sg/__46.html" },
+      { "label": "§55 III", "href": "https://www.gesetze-im-internet.de/sg/__55.html" }
+    ]
+  },
+  "keinAnspruch": {
+    "details": "Kein Anspruch auf Entlassung: Das Dienstverhältnis besteht fort."
+  },
+  "verlangen": {
+    "details": "Das Entlassungsverlangen ist schriftlich beim Disziplinarvorgesetzten zu erklären.",
+    "refs": [
+      { "label": "§46 VII S.1", "href": "https://www.gesetze-im-internet.de/sg/__46.html" },
+      { "label": "§55 VI S.5", "href": "https://www.gesetze-im-internet.de/sg/__55.html" }
+    ]
+  },
+  "ruecknahme": {
+    "details": "Wird das Verlangen binnen 2 Wochen nach Zugang zurückgenommen?",
+    "refs": [{ "label": "§46 VII S.2", "href": "https://www.gesetze-im-internet.de/sg/__46.html" }]
+  },
+  "zurueck": {
+    "details": "Das Verlangen ist zurückgenommen; keine Entlassung."
+  },
+  "grund": {
+    "details": [
+      { "text": "Entlassungsgründe von Amts wegen, u.a. Ernennungshindernis, Täuschung, Eidverweigerung, Anerkennung als Kriegsdienstverweigerer", "refs": [{ "label": "§46 II, IIa", "href": "https://www.gesetze-im-internet.de/sg/__46.html" }] },
+      { "text": "bei Soldaten auf Zeit zusätzlich Dienstunfähigkeit", "refs": [{ "label": "§55 II", "href": "https://www.gesetze-im-internet.de/sg/__55.html" }] },
+      { "text": "bei Soldaten auf Zeit mangelnde Eignung oder Dienstpflichtverletzung in den ersten 4 Dienstjahren", "refs": [{ "label": "§55 IV, V", "href": "https://www.gesetze-im-internet.de/sg/__55.html" }] }
+    ]
+  },
+  "anhoerung": {
+    "details": "Der Soldat wird angehört. Bei Täuschung oder Vorstrafe muss die Verfügung binnen 6 Monaten ab Kenntnis ergehen.",
+    "refs": [
+      { "label": "§47 II", "href": "https://www.gesetze-im-internet.de/sg/__47.html" },
+      { "label": "§47 III", "href": "https://www.gesetze-im-internet.de/sg/__47.html" }
+    ]
+  },
+  "verfuegung": {
+    "details": "Die Entlassung verfügt die Stelle, die für die Ernennung zuständig wäre.",
+    "refs": [
+      { "label": "§47 I", "href": "https://www.gesetze-im-internet.de/sg/__47.html" },
+      { "label": "§55 VI S.1", "href": "https://www.gesetze-im-internet.de/sg/__55.html" }
+    ]
+  },
+  "zeitpunkt": {
+    "details": "Auf Antrag gilt der beantragte Zeitpunkt; ein Aufschub ist höchstens 3 Monate möglich. Von Amts wegen gelten teils Mindestfristen für die Zustellung, z.B. 3 Monate bei Dienstunfähigkeit.",
+    "refs": [
+      { "label": "§46 VII S.3", "href": "https://www.gesetze-im-internet.de/sg/__46.html" },
+      { "label": "§47 IV", "href": "https://www.gesetze-im-internet.de/sg/__47.html" },
+      { "label": "§55 VI S.3-4", "href": "https://www.gesetze-im-internet.de/sg/__55.html" }
+    ]
+  },
+  "ende": {
+    "details": "Entlassung zum Entlassungstag: Das Dienstverhältnis endet."
+  }
+}
 ---
 flowchart TD
     start(["Entlassung eines Berufssoldaten<br/>oder Soldaten auf Zeit"])
     anlass{"Was führt zur<br/>Entlassung?"}
-    kraft["Entlassen kraft Gesetzes bei Verlust der<br/>Eigenschaft als Deutscher; BMVg stellt den<br/>Tag der Beendigung fest — <a href='https://www.gesetze-im-internet.de/sg/__46.html' target='_blank' rel='noopener'>§46 I</a><br/>oder bei Ernennung zum Beamten — <a href='https://www.gesetze-im-internet.de/sg/__46.html' target='_blank' rel='noopener'>§46 IIIa</a><br/>(Soldaten auf Zeit entsprechend — <a href='https://www.gesetze-im-internet.de/sg/__55.html' target='_blank' rel='noopener'>§55 I</a>)"]
+    kraft["Entlassung kraft Gesetzes"]
 
     status{"Berufssoldat?"}
-    mindest{"Mindestdienstzeit abgeleistet?<br/>— <a href='https://www.gesetze-im-internet.de/sg/__46.html' target='_blank' rel='noopener'>§46 III-V</a>"}
-    haerte{"Verbleiben im Dienst eine<br/>besondere Härte (persönlich,<br/>häuslich, beruflich oder<br/>wirtschaftlich)?<br/>— <a href='https://www.gesetze-im-internet.de/sg/__46.html' target='_blank' rel='noopener'>§46 VI</a>, <a href='https://www.gesetze-im-internet.de/sg/__55.html' target='_blank' rel='noopener'>§55 III</a>"}
-    keinAnspruch(["Kein Anspruch auf Entlassung:<br/>Dienstverhältnis besteht fort"])
-    verlangen["Schriftliches Entlassungsverlangen<br/>beim Disziplinarvorgesetzten<br/>— <a href='https://www.gesetze-im-internet.de/sg/__46.html' target='_blank' rel='noopener'>§46 VII S.1</a>, <a href='https://www.gesetze-im-internet.de/sg/__55.html' target='_blank' rel='noopener'>§55 VI S.5</a>"]
-    ruecknahme{"Binnen 2 Wochen nach Zugang<br/>zurückgenommen?<br/>— <a href='https://www.gesetze-im-internet.de/sg/__46.html' target='_blank' rel='noopener'>§46 VII S.2</a>"}
-    zurueck(["Verlangen zurückgenommen:<br/>keine Entlassung"])
+    mindest{"Mindestdienstzeit<br/>abgeleistet?"}
+    haerte{"Besondere Härte?"}
+    keinAnspruch(["Kein Anspruch<br/>auf Entlassung"])
+    verlangen["Schriftliches<br/>Entlassungsverlangen"]
+    ruecknahme{"Binnen 2 Wochen<br/>zurückgenommen?"}
+    zurueck(["Keine Entlassung"])
 
-    grund["Entlassungsgrund von Amts wegen, u.a.<br/>Ernennungshindernis, Täuschung,<br/>Eidverweigerung, Anerkennung als<br/>Kriegsdienstverweigerer — <a href='https://www.gesetze-im-internet.de/sg/__46.html' target='_blank' rel='noopener'>§46 II, IIa</a>;<br/>bei Soldaten auf Zeit zusätzlich<br/>Dienstunfähigkeit — <a href='https://www.gesetze-im-internet.de/sg/__55.html' target='_blank' rel='noopener'>§55 II</a>, mangelnde<br/>Eignung oder Dienstpflichtverletzung in<br/>den ersten 4 Dienstjahren — <a href='https://www.gesetze-im-internet.de/sg/__55.html' target='_blank' rel='noopener'>§55 IV, V</a>"]
-    anhoerung["Anhörung des Soldaten — <a href='https://www.gesetze-im-internet.de/sg/__47.html' target='_blank' rel='noopener'>§47 II</a><br/>(bei Täuschung oder Vorstrafe Verfügung<br/>binnen 6 Monaten ab Kenntnis — <a href='https://www.gesetze-im-internet.de/sg/__47.html' target='_blank' rel='noopener'>§47 III</a>)"]
+    grund["Entlassungsgrund<br/>von Amts wegen"]
+    anhoerung["Anhörung des Soldaten"]
 
-    verfuegung["Entlassungsverfügung durch die Stelle,<br/>die für die Ernennung zuständig wäre<br/>— <a href='https://www.gesetze-im-internet.de/sg/__47.html' target='_blank' rel='noopener'>§47 I</a>, <a href='https://www.gesetze-im-internet.de/sg/__55.html' target='_blank' rel='noopener'>§55 VI S.1</a>"]
-    zeitpunkt["Entlassungstag: auf Antrag der beantragte<br/>Zeitpunkt, Aufschub höchstens 3 Monate<br/>— <a href='https://www.gesetze-im-internet.de/sg/__46.html' target='_blank' rel='noopener'>§46 VII S.3</a>; von Amts wegen teils<br/>Mindestfristen für die Zustellung, z.B.<br/>3 Monate bei Dienstunfähigkeit<br/>— <a href='https://www.gesetze-im-internet.de/sg/__47.html' target='_blank' rel='noopener'>§47 IV</a>, <a href='https://www.gesetze-im-internet.de/sg/__55.html' target='_blank' rel='noopener'>§55 VI S.3-4</a>"]
-    ende(["Entlassung zum Entlassungstag:<br/>Dienstverhältnis endet"])
+    verfuegung["Entlassungsverfügung"]
+    zeitpunkt["Entlassungstag bestimmen"]
+    ende(["Dienstverhältnis endet"])
 
     start --> anlass
     anlass -->|"kraft Gesetzes"| kraft
@@ -40,9 +114,6 @@ flowchart TD
     verfuegung --> zeitpunkt
     zeitpunkt --> ende
 
-    mindest -.- hinweisMindest["Nach Studium oder Fachausbildung<br/>dreifache Dauer, höchstens 10 Jahre<br/>— <a href='https://www.gesetze-im-internet.de/sg/__46.html' target='_blank' rel='noopener'>§46 III</a>; Berufsoffiziere<br/>mindestens 6 Dienstjahre — <a href='https://www.gesetze-im-internet.de/sg/__46.html' target='_blank' rel='noopener'>§46 V</a>"]
-
     style ende fill:#d4edda,stroke:#2d8a4a
     style keinAnspruch fill:#f8d7da,stroke:#c0392b
     style zurueck fill:#fff3cd,stroke:#c9a227
-    style hinweisMindest fill:#f5f5f5,stroke:#999

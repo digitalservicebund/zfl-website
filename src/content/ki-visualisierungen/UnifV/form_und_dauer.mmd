@@ -1,16 +1,77 @@
 ---
 summary: "Die Form und Geltungsdauer der Genehmigung zum Tragen der Uniform nach § 6 UnifV, die je nach Anlass mündlich oder schriftlich erteilt wird und befristet oder unbefristet gilt."
+nodes: {
+  "B": {
+    "details": "Liegt ein Anlass nach § 3 Nr. 6 vor und ist die Zuziehung ausnahmsweise nur mündlich erfolgt?",
+    "refs": [{ "label": "§3 Nr. 6", "href": "{{ELI}}#art-z3" }]
+  },
+  "C": {
+    "details": "Die Genehmigung kann ebenfalls mündlich erteilt werden. Angaben zur Erreichbarkeit der genehmigenden Stelle sind bereitzuhalten.",
+    "refs": [
+      { "label": "§6 I S.3", "href": "{{ELI}}#art-z6_abs-z1" },
+      { "label": "§6 IV S.3", "href": "{{ELI}}#art-z6_abs-z4" }
+    ]
+  },
+  "D": {
+    "details": "Die Genehmigung bedarf der Schriftform.",
+    "refs": [{ "label": "§6 I S.1", "href": "{{ELI}}#art-z6_abs-z1" }]
+  },
+  "E": {
+    "details": "Anlass nach § 3 Nr. 6 (dienstliche Veranstaltung)?",
+    "refs": [{ "label": "§3 Nr. 6", "href": "{{ELI}}#art-z3" }]
+  },
+  "F": {
+    "details": "Die Genehmigung kann mit der Entscheidung über die Zuziehung verbunden werden; sie gilt nur für den bestimmten Anlass.",
+    "refs": [
+      { "label": "§6 I S.2", "href": "{{ELI}}#art-z6_abs-z1" },
+      { "label": "§6 II S.1", "href": "{{ELI}}#art-z6_abs-z2" }
+    ]
+  },
+  "G": {
+    "details": "Anlass nach § 3 Nr. 1 bis 4? Andernfalls liegt ein Anlass nach Nr. 5 vor.",
+    "refs": [{ "label": "§3 Nr. 1-4", "href": "{{ELI}}#art-z3" }]
+  },
+  "H": {
+    "details": "Die Genehmigung wird unbefristet erteilt und umfasst Hin- und Rückreise.",
+    "refs": [
+      { "label": "§6 II S.1", "href": "{{ELI}}#art-z6_abs-z2" },
+      { "label": "§6 II S.2", "href": "{{ELI}}#art-z6_abs-z2" }
+    ]
+  },
+  "I": {
+    "details": "Die Genehmigung gilt nur für den bestimmten Anlass und umfasst Hin- und Rückreise.",
+    "refs": [
+      { "label": "§6 II S.1", "href": "{{ELI}}#art-z6_abs-z2" },
+      { "label": "§6 II S.2", "href": "{{ELI}}#art-z6_abs-z2" }
+    ]
+  },
+  "J": {
+    "details": "Der Genehmigungsbescheid ist beim Uniformtragen mitzuführen und auf Verlangen der Polizei oder der Feldjäger vorzuzeigen.",
+    "refs": [{ "label": "§6 IV S.1-2", "href": "{{ELI}}#art-z6_abs-z4" }]
+  }
+}
 ---
 flowchart TD
-    A(["Genehmigung wird erteilt"]) --> B{"Anlass nach <a href='{{ELI}}#art-z3' target='_blank' rel='noopener'>§3 Nr. 6</a> und<br/>Zuziehung ausnahmsweise nur<br/>mündlich erfolgt?"}
-    B -->|Ja| C["Genehmigung kann ebenfalls mündlich<br/>erteilt werden — <a href='{{ELI}}#art-z6_abs-z1' target='_blank' rel='noopener'>§6 Abs. 1 S. 3</a><br/>Angaben zur Erreichbarkeit der<br/>genehmigenden Stelle bereithalten — <a href='{{ELI}}#art-z6_abs-z4' target='_blank' rel='noopener'>§6<br/>Abs. 4 S. 3</a>"]
-    B -->|Nein| D["Genehmigung bedarf der Schriftform — <a href='{{ELI}}#art-z6_abs-z1' target='_blank' rel='noopener'>§6<br/>Abs. 1 S. 1</a>"]
-    D --> E{"Anlass nach <a href='{{ELI}}#art-z3' target='_blank' rel='noopener'>§3 Nr. 6</a>?"}
-    E -->|Ja| F["Genehmigung kann mit der Entscheidung<br/>über die Zuziehung verbunden werden — <a href='{{ELI}}#art-z6_abs-z1' target='_blank' rel='noopener'>§6<br/>Abs. 1 S. 2</a><br/>gilt nur für den bestimmten Anlass — <a href='{{ELI}}#art-z6_abs-z2' target='_blank' rel='noopener'>§6<br/>Abs. 2 S. 1</a>"]
-    E -->|Nein| G{"Anlass nach <a href='{{ELI}}#art-z3' target='_blank' rel='noopener'>§3 Nr. 1 bis 4</a>?"}
-    G -->|Ja| H["Genehmigung wird unbefristet erteilt<br/>— <a href='{{ELI}}#art-z6_abs-z2' target='_blank' rel='noopener'>§6 Abs. 2 S. 1</a><br/>umfasst Hin- und Rückreise — <a href='{{ELI}}#art-z6_abs-z2' target='_blank' rel='noopener'>§6 Abs. 2<br/>S. 2</a>"]
-    G -->|Nein: Nr. 5| I["Genehmigung gilt nur für den bestimmten<br/>Anlass — <a href='{{ELI}}#art-z6_abs-z2' target='_blank' rel='noopener'>§6 Abs. 2 S. 1</a><br/>umfasst Hin- und Rückreise — <a href='{{ELI}}#art-z6_abs-z2' target='_blank' rel='noopener'>§6 Abs. 2<br/>S. 2</a>"]
-    C --> J(["Genehmigungsbescheid ist beim<br/>Uniformtragen mitzuführen und auf<br/>Verlangen der Polizei/Feldjäger<br/>vorzuzeigen — <a href='{{ELI}}#art-z6_abs-z4' target='_blank' rel='noopener'>§6 Abs. 4 S. 1-2</a>"])
+    A(["Genehmigung wird erteilt"])
+    B{"Zuziehung nur mündlich?"}
+    C["Mündliche Genehmigung"]
+    D["Schriftliche Genehmigung"]
+    E{"Dienstliche Veranstaltung?"}
+    F["Verbindung mit der Zuziehung"]
+    G{"Anlass nach Nr. 1 bis 4?"}
+    H["Unbefristete Genehmigung"]
+    I["Genehmigung nur für<br/>den Anlass"]
+    J(["Bescheid mitführen"])
+
+    A --> B
+    B -->|Ja| C
+    B -->|Nein| D
+    D --> E
+    E -->|Ja| F
+    E -->|Nein| G
+    G -->|Ja| H
+    G -->|"Nein: Nr. 5"| I
+    C --> J
     F --> J
     H --> J
     I --> J

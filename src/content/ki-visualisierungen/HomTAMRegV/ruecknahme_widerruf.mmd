@@ -1,24 +1,97 @@
 ---
 summary: "Unter welchen Voraussetzungen die Registrierung eines homöopathischen Tierarzneimittels zurückgenommen, widerrufen oder zum Ruhen gebracht wird und welche Folgen dies für das Inverkehrbringen hat."
+nodes: {
+  "B": {
+    "details": "Hat ein Versagungsgrund nach § 1 V Nr. 2-9 bereits bei der Erteilung vorgelegen?",
+    "refs": [
+      { "label": "§6 I", "href": "{{ELI}}#art-z6_abs-z1" },
+      { "label": "§1 V Nr. 2-9", "href": "{{ELI}}#art-z1_abs-z5" }
+    ]
+  },
+  "C": {
+    "details": "Die Registrierung ist zurückzunehmen (gebundene Entscheidung).",
+    "refs": [{ "label": "§6 I", "href": "{{ELI}}#art-z6_abs-z1" }]
+  },
+  "D": {
+    "details": "Hat der Versagungsgrund nach § 1 V Nr. 1 vorgelegen oder wurden im Antrag bzw. in den Unterlagen unrichtige Angaben gemacht?",
+    "refs": [{ "label": "§6 II", "href": "{{ELI}}#art-z6_abs-z2" }]
+  },
+  "E": {
+    "details": "Die Registrierung kann zurückgenommen werden (Ermessen).",
+    "refs": [{ "label": "§6 II", "href": "{{ELI}}#art-z6_abs-z2" }]
+  },
+  "F": {
+    "details": "Ist ein Versagungsgrund nach § 1 V nachträglich eingetreten?",
+    "refs": [{ "label": "§6 III", "href": "{{ELI}}#art-z6_abs-z3" }]
+  },
+  "G": {
+    "details": "Die Registrierung ist zu widerrufen (gebundene Entscheidung).",
+    "refs": [{ "label": "§6 III", "href": "{{ELI}}#art-z6_abs-z3" }]
+  },
+  "H": {
+    "details": "Liegt ein sonstiger Widerrufsgrund vor, u. a. Auflage nicht erfüllt, Pharmakovigilanz-System oder -Pflichten verletzt, homöopathisches Zubereitungsverfahren nicht eingehalten?",
+    "refs": [{ "label": "§6 IV", "href": "{{ELI}}#art-z6_abs-z4" }]
+  },
+  "I": {
+    "details": "Die Bundesoberbehörde kann zur Antragstellung auf Änderung der Registrierung auffordern.",
+    "refs": [{ "label": "§6 VI", "href": "{{ELI}}#art-z6_abs-z6" }]
+  },
+  "J": {
+    "details": "Die Registrierung kann widerrufen werden (Ermessen).",
+    "refs": [{ "label": "§6 IV", "href": "{{ELI}}#art-z6_abs-z4" }]
+  },
+  "O": {
+    "details": "Die Inhaberin oder der Inhaber verzichtet auf die Registrierung (Erlöschen entsprechend § 9 V TAMG).",
+    "refs": [{ "label": "§7", "href": "{{ELI}}#art-z7" }]
+  },
+  "L": {
+    "details": "Statt Rücknahme oder Widerruf ist auch ein befristetes Ruhen der Registrierung möglich.",
+    "refs": [{ "label": "§6 V", "href": "{{ELI}}#art-z6_abs-z5" }]
+  },
+  "M": {
+    "details": "Das Tierarzneimittel darf nicht mehr auf dem Markt bereitgestellt werden; die Rückgabe an die Inhaberin oder den Inhaber der Registrierung bleibt zulässig.",
+    "refs": [{ "label": "§6 VII", "href": "{{ELI}}#art-z6_abs-z7" }]
+  },
+  "N": {
+    "refs": [{ "label": "§8", "href": "{{ELI}}#art-z8" }]
+  }
+}
 ---
 flowchart TD
-    A(["Nach Erteilung der Registrierung festgestellter Sachverhalt"]) --> B{"Hat ein Versagungsgrund nach<br/>§1 Abs. 5 Nr. 2-9 bereits bei<br/>der Erteilung vorgelegen? — <a href='{{ELI}}#art-z6_abs-z1' target='_blank' rel='noopener'>§6<br/>Abs. 1</a>"}
-    B -->|Ja| C["Registrierung ist zurückzunehmen<br/>(gebunden) — <a href='{{ELI}}#art-z6_abs-z1' target='_blank' rel='noopener'>§6 Abs. 1</a>"]
-    B -->|Nein| D{"Hat der Versagungsgrund nach<br/>§1 Abs. 5 Nr. 1 vorgelegen<br/>oder wurden im Antrag bzw. den<br/>Unterlagen unrichtige Angaben<br/>gemacht? — <a href='{{ELI}}#art-z6_abs-z2' target='_blank' rel='noopener'>§6 Abs. 2</a>"}
-    D -->|Ja| E["Registrierung kann zurückgenommen werden<br/>(Ermessen) — <a href='{{ELI}}#art-z6_abs-z2' target='_blank' rel='noopener'>§6 Abs. 2</a>"]
-    D -->|Nein| F{"Ist ein Versagungsgrund nach<br/>§1 Abs. 5 nachträglich<br/>eingetreten? — <a href='{{ELI}}#art-z6_abs-z3' target='_blank' rel='noopener'>§6 Abs. 3</a>"}
-    F -->|Ja| G["Registrierung ist zu widerrufen<br/>(gebunden) — <a href='{{ELI}}#art-z6_abs-z3' target='_blank' rel='noopener'>§6 Abs. 3</a>"]
-    F -->|Nein| H{"Liegt ein sonstiger<br/>Widerrufsgrund vor? (u.a.<br/>Auflage nicht erfüllt,<br/>Pharmakovigilanz-System/-Pflichten<br/>verletzt, homöopathisches<br/>Zubereitungsverfahren nicht<br/>eingehalten) — <a href='{{ELI}}#art-z6_abs-z4' target='_blank' rel='noopener'>§6 Abs. 4</a>"}
-    H -->|Ja, behebbar| I(["Bundesoberbehörde kann zur<br/>Antragstellung auf Änderung der<br/>Registrierung auffordern — <a href='{{ELI}}#art-z6_abs-z6' target='_blank' rel='noopener'>§6 Abs. 6</a>"])
-    H -->|Ja| J["Registrierung kann widerrufen werden<br/>(Ermessen) — <a href='{{ELI}}#art-z6_abs-z4' target='_blank' rel='noopener'>§6 Abs. 4</a>"]
-    H -->|Nein| K(["Registrierung bleibt bestehen"])
-    O(["Inhaberin/Inhaber verzichtet auf die<br/>Registrierung (Erlöschen entsprechend §9<br/>Abs. 5 TAMG) — <a href='{{ELI}}#art-z7' target='_blank' rel='noopener'>§7</a>"]) --> N
-    C --> L["Statt Rücknahme/Widerruf ist auch ein<br/>befristetes Ruhen der Registrierung<br/>möglich — <a href='{{ELI}}#art-z6_abs-z5' target='_blank' rel='noopener'>§6 Abs. 5</a>"]
+    A(["Sachverhalt nach Erteilung<br/>der Registrierung festgestellt"])
+    B{"Versagungsgrund schon<br/>bei Erteilung?"}
+    C["Rücknahme zwingend"]
+    D{"Nr. 1 oder unrichtige<br/>Angaben?"}
+    E["Rücknahme nach Ermessen"]
+    F{"Versagungsgrund<br/>nachträglich eingetreten?"}
+    G["Widerruf zwingend"]
+    H{"Sonstiger Widerrufsgrund?"}
+    I(["Aufforderung zur Änderung"])
+    J["Widerruf nach Ermessen"]
+    K(["Registrierung bleibt bestehen"])
+    O(["Verzicht auf die Registrierung"])
+    L["Alternativ befristetes Ruhen"]
+    M["Keine Bereitstellung<br/>auf dem Markt"]
+    N(["Bekanntmachung im<br/>Bundesanzeiger"])
+
+    A --> B
+    B -->|Ja| C
+    B -->|Nein| D
+    D -->|Ja| E
+    D -->|Nein| F
+    F -->|Ja| G
+    F -->|Nein| H
+    H -->|"Ja, behebbar"| I
+    H -->|Ja| J
+    H -->|Nein| K
+    O --> N
+    C --> L
     E --> L
     G --> L
     J --> L
-    L --> M["Tierarzneimittel darf nicht mehr auf dem<br/>Markt bereitgestellt werden;<br/>Rückgabe an Inhaberin/Inhaber der<br/>Registrierung bleibt zulässig — <a href='{{ELI}}#art-z6_abs-z7' target='_blank' rel='noopener'>§6 Abs.<br/>7</a>"]
-    M --> N(["Bekanntmachung im Bundesanzeiger — <a href='{{ELI}}#art-z8' target='_blank' rel='noopener'>§8</a>"])
+    L --> M
+    M --> N
+
     style C fill:#f8d7da,stroke:#c0392b
     style E fill:#f8d7da,stroke:#c0392b
     style G fill:#f8d7da,stroke:#c0392b

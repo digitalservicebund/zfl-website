@@ -1,34 +1,79 @@
 ---
 summary: "Die Anhörung des Betriebsrats vor jeder Kündigung: Mitteilung der Gründe durch den Arbeitgeber, Fristen für Bedenken und Widerspruch des Betriebsrats und der Weiterbeschäftigungsanspruch des Arbeitnehmers bis zum Abschluss des Kündigungsschutzprozesses."
+nodes: {
+  "anhoerung": {
+    "details": "Der Arbeitgeber hört den Betriebsrat an und teilt ihm die Gründe für die Kündigung mit. Eine ohne Anhörung ausgesprochene Kündigung ist unwirksam.",
+    "refs": [
+      { "label": "§102 I S.1-2", "href": "{{ELI}}#art-z102_abs-z1" },
+      { "label": "§102 I S.3", "href": "{{ELI}}#art-z102_abs-z1" }
+    ]
+  },
+  "kuendigung": {
+    "details": "Bei Zustimmung, bloßen Bedenken oder Schweigen des Betriebsrats kann die Kündigung ausgesprochen werden; ein Weiterbeschäftigungsanspruch nach § 102 V besteht nicht.",
+    "refs": [{ "label": "§102 V", "href": "{{ELI}}#art-z102_abs-z5" }]
+  },
+  "stellungnahme": {
+    "details": "Bedenken teilt der Betriebsrat schriftlich mit Gründen mit: bei ordentlicher Kündigung binnen einer Woche, bei außerordentlicher Kündigung unverzüglich, spätestens binnen 3 Tagen. Er soll ggf. vorher den Arbeitnehmer hören. Schweigt er bei ordentlicher Kündigung, gilt seine Zustimmung als erteilt.",
+    "refs": [
+      { "label": "§102 II S.1, S.3", "href": "{{ELI}}#art-z102_abs-z2" },
+      { "label": "§102 II S.4", "href": "{{ELI}}#art-z102_abs-z2" },
+      { "label": "§102 II S.2", "href": "{{ELI}}#art-z102_abs-z2" }
+    ]
+  },
+  "widerspruch": {
+    "details": "Hat der Betriebsrat einer ordentlichen Kündigung fristgerecht aus einem der Gründe nach § 102 III Nr. 1 bis 5 widersprochen?",
+    "refs": [{ "label": "§102 III", "href": "{{ELI}}#art-z102_abs-z3" }]
+  },
+  "erhalt": {
+    "details": "Kündigt der Arbeitgeber trotz Widerspruchs, erhält der Arbeitnehmer mit der Kündigung eine Abschrift der Stellungnahme des Betriebsrats.",
+    "refs": [{ "label": "§102 IV", "href": "{{ELI}}#art-z102_abs-z4" }]
+  },
+  "klage": {
+    "details": "Hat der Arbeitnehmer Klage nach dem Kündigungsschutzgesetz erhoben und die Weiterbeschäftigung verlangt?",
+    "refs": [{ "label": "§102 V S.1", "href": "{{ELI}}#art-z102_abs-z5" }]
+  },
+  "keinAnspruch": {
+    "details": "Kein Weiterbeschäftigungsanspruch nach § 102 V.",
+    "refs": [{ "label": "§102 V", "href": "{{ELI}}#art-z102_abs-z5" }]
+  },
+  "weiterbeschaeftigung": {
+    "details": "Weiterbeschäftigung nach Ablauf der Kündigungsfrist bis zum rechtskräftigen Abschluss des Rechtsstreits, bei unveränderten Arbeitsbedingungen.",
+    "refs": [{ "label": "§102 V S.1", "href": "{{ELI}}#art-z102_abs-z5" }]
+  },
+  "gericht": {
+    "details": "Auf Antrag des Arbeitgebers Entbindung von der Weiterbeschäftigungspflicht durch einstweilige Verfügung, wenn die Klage aussichtslos oder mutwillig erscheint, die Weiterbeschäftigung zu einer unzumutbaren wirtschaftlichen Belastung führen würde oder der Widerspruch offensichtlich unbegründet war.",
+    "refs": [{ "label": "§102 V S.2 Nr. 1-3", "href": "{{ELI}}#art-z102_abs-z5" }]
+  }
+}
 ---
 swimlane-beta TD
     subgraph AG["Arbeitgeber"]
-        start(["Kündigung eines Arbeitnehmers<br/>beabsichtigt"])
-        anhoerung["Anhörung des Betriebsrats:<br/>Mitteilung der Kündigungsgründe — <a href='{{ELI}}#art-z102_abs-z1' target='_blank' rel='noopener'>§102 I S.1-2</a><br/>(ohne Anhörung ausgesprochene<br/>Kündigung unwirksam — <a href='{{ELI}}#art-z102_abs-z1' target='_blank' rel='noopener'>§102 I S.3</a>)"]
-        kuendigung(["Kündigung kann ausgesprochen werden<br/>(kein Weiterbeschäftigungsanspruch<br/>nach <a href='{{ELI}}#art-z102_abs-z5' target='_blank' rel='noopener'>§102 V</a>)"])
+        start(["Kündigung beabsichtigt"])
+        anhoerung["Anhörung des Betriebsrats"]
+        kuendigung(["Kündigung möglich"])
     end
 
     subgraph BR["Betriebsrat"]
-        stellungnahme["Bedenken schriftlich mit Gründen:<br/>ordentliche Kündigung: binnen 1 Woche,<br/>außerordentliche: unverzüglich, max. 3 Tage — <a href='{{ELI}}#art-z102_abs-z2' target='_blank' rel='noopener'>§102 II S.1, S.3</a><br/>(soll ggf. vorher den AN hören — <a href='{{ELI}}#art-z102_abs-z2' target='_blank' rel='noopener'>§102 II S.4</a>;<br/>Schweigen bei ordentlicher Kündigung<br/>= Zustimmung — <a href='{{ELI}}#art-z102_abs-z2' target='_blank' rel='noopener'>§102 II S.2</a>)"]
-        widerspruch{"Fristgerechter Widerspruch<br/>gegen ordentliche Kündigung<br/>(Gründe Nr. 1-5)? — <a href='{{ELI}}#art-z102_abs-z3' target='_blank' rel='noopener'>§102 III</a>"}
+        stellungnahme["Stellungnahme"]
+        widerspruch{"Widerspruch?"}
     end
 
     subgraph AN["Arbeitnehmer"]
-        erhalt["Erhält Kündigung mit Abschrift<br/>der Stellungnahme des BR — <a href='{{ELI}}#art-z102_abs-z4' target='_blank' rel='noopener'>§102 IV</a>"]
-        klage{"KSchG-Klage erhoben und<br/>Weiterbeschäftigung<br/>verlangt? — <a href='{{ELI}}#art-z102_abs-z5' target='_blank' rel='noopener'>§102 V S.1</a>"}
-        keinAnspruch(["Kein Weiterbeschäftigungs-<br/>anspruch nach <a href='{{ELI}}#art-z102_abs-z5' target='_blank' rel='noopener'>§102 V</a>"])
-        weiterbeschaeftigung(["Weiterbeschäftigung nach Ablauf der<br/>Kündigungsfrist bis zum rechtskräftigen<br/>Abschluss, zu unveränderten<br/>Arbeitsbedingungen — <a href='{{ELI}}#art-z102_abs-z5' target='_blank' rel='noopener'>§102 V S.1</a>"])
+        erhalt["Erhält Kündigung mit<br/>Stellungnahme"]
+        klage{"Klage und Weiter-<br/>beschäftigung verlangt?"}
+        keinAnspruch(["Kein Weiterbeschäftigungs-<br/>anspruch"])
+        weiterbeschaeftigung(["Weiterbeschäftigung"])
     end
 
     subgraph ArbG["Arbeitsgericht"]
-        gericht(["Entbindung per einstweiliger Verfügung,<br/>wenn Klage aussichtslos oder mutwillig,<br/>unzumutbare wirtschaftliche Belastung<br/>oder Widerspruch offensichtlich<br/>unbegründet — <a href='{{ELI}}#art-z102_abs-z5' target='_blank' rel='noopener'>§102 V S.2 Nr. 1-3</a>"])
+        gericht(["Entbindung von der<br/>Weiterbeschäftigung"])
     end
 
     start --> anhoerung
     anhoerung --> stellungnahme
     stellungnahme --> widerspruch
-    widerspruch -->|"Nein: Zustimmung,<br/>Bedenken oder Schweigen"| kuendigung
-    widerspruch -->|"Ja: Kündigung trotz<br/>Widerspruch"| erhalt
+    widerspruch -->|"Nein"| kuendigung
+    widerspruch -->|"Ja, Kündigung trotzdem"| erhalt
     erhalt --> klage
     klage -->|Nein| keinAnspruch
     klage -->|Ja| weiterbeschaeftigung

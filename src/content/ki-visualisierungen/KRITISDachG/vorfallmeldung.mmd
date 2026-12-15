@@ -1,25 +1,69 @@
 ---
 summary: "Der Meldeweg bei Vorfällen nach §18 KRITIS-Dachgesetz: Erstmeldung des Betreibers binnen 24 Stunden an die gemeinsame Meldestelle von BSI und BBK, Aktualisierung und Abschlussbericht, Rückmeldung des BBK sowie Weitergabe an zuständige Behörden, Länder und EU-Ebene."
+nodes: {
+  "start": {
+    "details": "Ereignis, das die kritische Dienstleistung erheblich beeinträchtigt oder beeinträchtigen könnte, z. B. Ausfall der Versorgung in einem Krankenhaus; reine IT-Sicherheitsvorfälle sind nicht erfasst.",
+    "refs": [{ "label": "§2 Nr. 9", "href": "{{ELI}}#art-z2_abs-z" }]
+  },
+  "erstmeldung": {
+    "details": "Erstmeldung an das BBK über die gemeinsame Meldestelle von BSI und BBK: unverzüglich, spätestens 24 Stunden nach Kenntnis, mit Zahl der Betroffenen, Dauer und Gebiet. Andere Meldepflichten bleiben bestehen.",
+    "refs": [
+      { "label": "§18 I S.1", "href": "{{ELI}}#art-z18_abs-z1" },
+      { "label": "§18 II", "href": "{{ELI}}#art-z18_abs-z2" },
+      { "label": "§18 I S.4", "href": "{{ELI}}#art-z18_abs-z1" }
+    ]
+  },
+  "update": {
+    "details": "Bei andauerndem Vorfall.",
+    "refs": [{ "label": "§18 I S.2", "href": "{{ELI}}#art-z18_abs-z1" }]
+  },
+  "bericht": {
+    "details": "Spätestens 1 Monat nach Kenntnis.",
+    "refs": [{ "label": "§18 I S.3", "href": "{{ELI}}#art-z18_abs-z1" }]
+  },
+  "eingang": {
+    "details": "Eingangsbestätigung und sachdienliche Folgeinformationen (z. B. Leitlinien zur Reaktion), unverzüglich.",
+    "refs": [{ "label": "§18 VI", "href": "{{ELI}}#art-z18_abs-z6" }]
+  },
+  "auswertung": {
+    "details": "Bei öffentlichem Interesse gegebenenfalls Information der Öffentlichkeit.",
+    "refs": [{ "label": "§18 IX", "href": "{{ELI}}#art-z18_abs-z9" }]
+  },
+  "zb": {
+    "details": "Zuständige Behörden, zentrale Ansprechpartner der Länder und Ministerien nach § 11 I erhalten Auswertungen und Lagebilder.",
+    "refs": [
+      { "label": "§18 VII", "href": "{{ELI}}#art-z18_abs-z7" },
+      { "label": "§18 VIII", "href": "{{ELI}}#art-z18_abs-z8" }
+    ]
+  },
+  "anlauf": {
+    "details": "Bei (möglichen) erheblichen Auswirkungen in mindestens einem anderen Mitgliedstaat unterrichtet das BBK die zentralen Anlaufstellen der betroffenen Mitgliedstaaten. Bei Auswirkungen in mindestens 6 Mitgliedstaaten zusätzlich Meldung an die Europäische Kommission.",
+    "refs": [
+      { "label": "§18 IV", "href": "{{ELI}}#art-z18_abs-z4" },
+      { "label": "§18 V", "href": "{{ELI}}#art-z18_abs-z5" }
+    ]
+  }
+}
 ---
 swimlane-beta TD
     subgraph BT["Betreiber kritischer Anlagen"]
-        start(["Vorfall: Ereignis, das die kritische<br/>Dienstleistung erheblich beeinträchtigt<br/>oder beeinträchtigen könnte, z.B. Ausfall<br/>der Versorgung in einem Krankenhaus<br/>(ohne reine IT-Sicherheitsvorfälle) — <a href='{{ELI}}#art-z2_abs-z' target='_blank' rel='noopener'>§2 Nr. 9</a>"])
-        erstmeldung["Erstmeldung an das BBK über die<br/>gemeinsame Meldestelle von BSI und BBK:<br/>unverzüglich, spätestens 24 Stunden nach<br/>Kenntnis — <a href='{{ELI}}#art-z18_abs-z1' target='_blank' rel='noopener'>§18 I S.1</a>; mit Zahl der<br/>Betroffenen, Dauer und Gebiet — <a href='{{ELI}}#art-z18_abs-z2' target='_blank' rel='noopener'>§18 II</a><br/>(andere Meldepflichten bleiben — <a href='{{ELI}}#art-z18_abs-z1' target='_blank' rel='noopener'>§18 I S.4</a>)"]
-        update["Bei andauerndem Vorfall: Erstmeldung<br/>aktualisieren — <a href='{{ELI}}#art-z18_abs-z1' target='_blank' rel='noopener'>§18 I S.2</a>"]
-        bericht(["Ausführlicher Bericht spätestens<br/>1 Monat nach Kenntnis — <a href='{{ELI}}#art-z18_abs-z1' target='_blank' rel='noopener'>§18 I S.3</a>"])
+        start(["Vorfall tritt ein"])
+        erstmeldung["Erstmeldung binnen<br/>24 Stunden"]
+        update["Erstmeldung aktualisieren"]
+        bericht(["Ausführlicher Bericht"])
     end
 
     subgraph BBK["BBK"]
-        eingang["Eingangsbestätigung und sachdienliche<br/>Folgeinformationen (z.B. Leitlinien zur<br/>Reaktion) unverzüglich — <a href='{{ELI}}#art-z18_abs-z6' target='_blank' rel='noopener'>§18 VI</a>"]
-        auswertung["Auswertungen und Lagebilder; bei<br/>öffentlichem Interesse ggf. Information<br/>der Öffentlichkeit — <a href='{{ELI}}#art-z18_abs-z9' target='_blank' rel='noopener'>§18 IX</a>"]
+        eingang["Eingangsbestätigung"]
+        auswertung["Auswertungen und Lagebilder"]
     end
 
     subgraph ZB["Zuständige Behörden und Länder"]
-        zb(["Zuständige Behörden, zentrale<br/>Ansprechpartner der Länder und<br/>Ministerien nach §11 I<br/>erhalten Auswertungen und Lagebilder<br/>— <a href='{{ELI}}#art-z18_abs-z7' target='_blank' rel='noopener'>§18 VII</a>, <a href='{{ELI}}#art-z18_abs-z8' target='_blank' rel='noopener'>VIII</a>"])
+        zb(["Erhalten Auswertungen<br/>und Lagebilder"])
     end
 
     subgraph EU["EU-Ebene"]
-        anlauf(["BBK unterrichtet die zentralen<br/>Anlaufstellen der betroffenen<br/>Mitgliedstaaten — <a href='{{ELI}}#art-z18_abs-z4' target='_blank' rel='noopener'>§18 IV</a>; bei Auswirkungen<br/>in mind. 6 Mitgliedstaaten zusätzlich<br/>Meldung an die Europäische Kommission<br/>— <a href='{{ELI}}#art-z18_abs-z5' target='_blank' rel='noopener'>§18 V</a>"])
+        anlauf(["Unterrichtung der<br/>Mitgliedstaaten"])
     end
 
     start --> erstmeldung
@@ -27,7 +71,7 @@ swimlane-beta TD
     erstmeldung --> update
     update --> bericht
     eingang --> auswertung
-    eingang -->|"bei (möglichen) erheblichen<br/>Auswirkungen in mind. einem<br/>anderen Mitgliedstaat — <a href='{{ELI}}#art-z18_abs-z4' target='_blank' rel='noopener'>§18 IV</a>"| anlauf
+    eingang -->|"Auswirkung im EU-Ausland"| anlauf
     auswertung --> zb
 
     style bericht fill:#d4edda,stroke:#2d8a4a

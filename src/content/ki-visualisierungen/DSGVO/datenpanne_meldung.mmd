@@ -1,33 +1,74 @@
 ---
 summary: "Der Ablauf bei einer Verletzung des Schutzes personenbezogener Daten mit Auftragsverarbeiter, Verantwortlichem, Aufsichtsbehörde und betroffener Person: die Meldung an die Aufsichtsbehörde binnen 72 Stunden nach Art. 33 DSGVO und die Benachrichtigung der betroffenen Person nach Art. 34 DSGVO."
+nodes: {
+  "avMeldung": {
+    "details": "Der Auftragsverarbeiter meldet die Verletzung dem Verantwortlichen unverzüglich nach Bekanntwerden (Art. 33 Abs. 2)."
+  },
+  "start": {
+    "details": "Eine Verletzung des Schutzes personenbezogener Daten wird bekannt."
+  },
+  "dokumentation": {
+    "details": "Dokumentation der Verletzung, ihrer Folgen und der ergriffenen Abhilfemaßnahmen (Art. 33 Abs. 5)."
+  },
+  "risiko": {
+    "details": "Führt die Verletzung voraussichtlich nicht zu einem Risiko für die Rechte und Freiheiten natürlicher Personen? (Art. 33 Abs. 1)"
+  },
+  "meldung": {
+    "details": "Meldung an die zuständige Aufsichtsbehörde unverzüglich und möglichst binnen 72 Stunden, sonst mit Begründung der Verzögerung. Inhalt: Art der Verletzung, Kontaktstelle, Folgen und Abhilfemaßnahmen (Art. 33 Abs. 1, 3)."
+  },
+  "hohesRisiko": {
+    "details": "Hat die Verletzung voraussichtlich ein hohes Risiko für die Rechte und Freiheiten der betroffenen Person zur Folge? (Art. 34 Abs. 1)"
+  },
+  "ausnahmeAB": {
+    "details": "Wurden vorab Schutzvorkehrungen getroffen (z. B. Verschlüsselung) oder wurde das hohe Risiko nachträglich beseitigt? Dann ist keine Benachrichtigung erforderlich (Art. 34 Abs. 3 lit. a, b)."
+  },
+  "aufwand": {
+    "details": "Wäre die Benachrichtigung mit unverhältnismäßigem Aufwand verbunden? (Art. 34 Abs. 3 lit. c)"
+  },
+  "benachrichtigung": {
+    "details": "Benachrichtigung der betroffenen Person unverzüglich, in klarer und einfacher Sprache (Art. 34 Abs. 1–2)."
+  },
+  "bekanntmachung": {
+    "details": "Öffentliche Bekanntmachung statt Einzelbenachrichtigung (Art. 34 Abs. 3 lit. c)."
+  },
+  "eingang": {
+    "details": "Die Meldung geht bei der Aufsichtsbehörde ein (Art. 33 Abs. 1)."
+  },
+  "nachholen": {
+    "details": "Verlangt die Aufsichtsbehörde, die Benachrichtigung der betroffenen Person nachzuholen? (Art. 34 Abs. 4)"
+  },
+  "informiert": {
+    "details": "Die betroffene Person ist über die Verletzung und ihre Folgen informiert (Art. 34 Abs. 2, 3 lit. c)."
+  }
+}
 ---
 swimlane-beta TD
     subgraph AV["Auftragsverarbeiter"]
-        avKenntnis(["Verletzung wird beim Auftragsverarbeiter<br/>bekannt"])
-        avMeldung["Meldung an den Verantwortlichen<br/>unverzüglich nach Bekanntwerden — Art.<br/>33 Abs. 2"]
+        avKenntnis(["Verletzung wird bekannt"])
+        avMeldung["Meldung an Verantwortlichen"]
     end
 
     subgraph VA["Verantwortlicher"]
-        start(["Verletzung des Schutzes<br/>personenbezogener Daten wird bekannt"])
-        dokumentation["Dokumentation der Verletzung, ihrer<br/>Folgen und Abhilfemaßnahmen — Art. 33<br/>Abs. 5"]
-        risiko{"Voraussichtlich kein Risiko<br/>für Rechte und Freiheiten<br/>natürlicher Personen? — Art.<br/>33 Abs. 1"}
-        keineMeldung(["Keine Meldung an die Aufsichtsbehörde<br/>erforderlich"])
-        meldung["Meldung an zuständige Aufsichtsbehörde<br/>unverzüglich, möglichst binnen 72<br/>Stunden, sonst mit Begründung der<br/>Verzögerung:<br/>Art der Verletzung, Kontaktstelle,<br/>Folgen und Abhilfemaßnahmen — Art. 33<br/>Abs. 1, 3"]
-        hohesRisiko{"Voraussichtlich hohes Risiko<br/>für Rechte und Freiheiten der<br/>betroffenen Person? — Art. 34<br/>Abs. 1"}
-        ausnahmeAB{"Schutzvorkehrungen vorab<br/>getroffen (z.B.<br/>Verschlüsselung) oder hohes<br/>Risiko nachträglich beseitigt?<br/>— Art. 34 Abs. 3 lit. a, b"}
-        aufwand{"Benachrichtigung mit<br/>unverhältnismäßigem Aufwand<br/>verbunden? — Art. 34 Abs. 3<br/>lit. c"}
-        benachrichtigung["Benachrichtigung der betroffenen Person<br/>unverzüglich, in klarer und einfacher<br/>Sprache — Art. 34 Abs. 1–2"]
-        bekanntmachung["Öffentliche Bekanntmachung statt<br/>Einzelbenachrichtigung — Art. 34 Abs. 3<br/>lit. c"]
+        start(["Verletzung wird bekannt"])
+        dokumentation["Dokumentation"]
+        risiko{"Voraussichtlich<br/>kein Risiko?"}
+        keineMeldung(["Keine Meldung erforderlich"])
+        meldung["Meldung an Aufsichtsbehörde"]
+        hohesRisiko{"Voraussichtlich<br/>hohes Risiko?"}
+        ausnahmeAB{"Schutzvorkehrungen<br/>oder Risiko beseitigt?"}
+        aufwand{"Unverhältnismäßiger<br/>Aufwand?"}
+        benachrichtigung["Benachrichtigung der<br/>betroffenen Person"]
+        bekanntmachung["Öffentliche Bekanntmachung"]
     end
 
     subgraph AB["Aufsichtsbehörde"]
-        eingang["Meldung geht ein — Art. 33 Abs. 1"]
-        nachholen{"Verlangt die Aufsichtsbehörde,<br/>die Benachrichtigung<br/>nachzuholen? — Art. 34 Abs. 4"}
+        eingang["Meldung geht ein"]
+        nachholen{"Nachholung verlangt?"}
         abgeschlossen(["Verfahren abgeschlossen"])
     end
 
     subgraph BP["Betroffene Person"]
-        informiert(["Ist über die Verletzung und ihre Folgen<br/>informiert — Art. 34 Abs. 2, 3 lit. c"])
+        informiert(["Person ist informiert"])
     end
 
     avKenntnis --> avMeldung

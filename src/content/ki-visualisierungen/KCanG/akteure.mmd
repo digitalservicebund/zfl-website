@@ -1,45 +1,114 @@
 ---
 summary: "Die Akteure des KCanG und ihre Beziehungen: Die zuständige Landesbehörde erteilt Erlaubnisse für Anbauvereinigungen und überwacht sie, arbeitet mit Behörden anderer Länder zusammen und liefert Daten für die vom Bundesministerium für Gesundheit verantwortete Evaluation; daneben stehen Präventionsaufgaben von BZgA, Präventionsbeauftragten und Suchtberatung."
+nodes: {
+  "zustBehoerde": {
+    "details": [
+      { "text": "Erlaubnis und Überwachung der Anbauvereinigungen", "refs": [{ "label": "§33 I", "href": "{{ELI}}#art-z33_abs-z1" }] }
+    ]
+  },
+  "andereLaender": {
+    "details": [
+      { "text": "Kontrollen bei länderübergreifender Erlaubnis", "refs": [{ "label": "§33 I", "href": "{{ELI}}#art-z33_abs-z1" }] },
+      { "text": "Zusammenarbeit mit der zuständigen Behörde (auch § 33 II)", "refs": [{ "label": "§33 I", "href": "{{ELI}}#art-z33_abs-z1" }] }
+    ]
+  },
+  "landesregierung": {
+    "details": [
+      { "text": "bestimmen die zuständigen Behörden", "refs": [{ "label": "§33 III", "href": "{{ELI}}#art-z33_abs-z3" }] },
+      { "text": "können die Zahl der Anbauvereinigungen begrenzen", "refs": [{ "label": "§30", "href": "{{ELI}}#art-z30" }] }
+    ]
+  },
+  "av": {
+    "details": [
+      { "text": "Verein oder Genossenschaft für gemeinschaftlichen Eigenanbau", "refs": [{ "label": "§1 Nr. 13", "href": "{{ELI}}#art-z1" }] },
+      { "text": "Weitergabe an die Mitglieder und deren Information (auch § 21 III)", "refs": [{ "label": "§11 I", "href": "{{ELI}}#art-z11_abs-z1" }, { "label": "§19", "href": "{{ELI}}#art-z19" }] },
+      { "text": "Erlaubnis, Auflagen und Widerruf durch die zuständige Behörde", "refs": [{ "label": "§11 III", "href": "{{ELI}}#art-z11_abs-z3" }, { "label": "§13 IV", "href": "{{ELI}}#art-z13" }, { "label": "§15 I", "href": "{{ELI}}#art-z15_abs-z1" }] },
+      { "text": "Überwachung und Anordnungen durch die Behörde; Berichte und Meldungen an sie", "refs": [{ "label": "§27", "href": "{{ELI}}#art-z27" }, { "label": "§28", "href": "{{ELI}}#art-z28" }, { "label": "§26", "href": "{{ELI}}#art-z26" }, { "label": "§29", "href": "{{ELI}}#art-z29" }] },
+      { "text": "ermöglicht Befragungen für die Evaluation", "refs": [{ "label": "§43 IV", "href": "{{ELI}}#art-z43_abs-z4" }] }
+    ]
+  },
+  "vorstand": {
+    "details": [
+      { "text": "vertritt die Vereinigung, muss Mitglied sein", "refs": [{ "label": "§16 VI", "href": "{{ELI}}#art-z16_abs-z6" }] },
+      { "text": "muss zuverlässig sein", "refs": [{ "label": "§12 I", "href": "{{ELI}}#art-z12_abs-z1" }] },
+      { "text": "ernennt die oder den Präventionsbeauftragten", "refs": [{ "label": "§23 IV", "href": "{{ELI}}#art-z23_abs-z4" }] }
+    ]
+  },
+  "praevention": {
+    "details": [
+      { "text": "Ansprechperson für Suchtprävention, berät die Mitglieder", "refs": [{ "label": "§23 IV", "href": "{{ELI}}#art-z23_abs-z4" }] },
+      { "text": "sichert das Jugendschutzkonzept", "refs": [{ "label": "§23 IV", "href": "{{ELI}}#art-z23_abs-z4" }] }
+    ]
+  },
+  "mitglieder": {
+    "details": [
+      { "text": "volljährig, Wohnsitz in Deutschland", "refs": [{ "label": "§16 I", "href": "{{ELI}}#art-z16_abs-z1" }] },
+      { "text": "wirken aktiv beim Anbau mit", "refs": [{ "label": "§17 II", "href": "{{ELI}}#art-z17_abs-z2" }] }
+    ]
+  },
+  "bmg": {
+    "details": [
+      { "text": "verantwortet die Evaluation des Gesetzes", "refs": [{ "label": "§43 II", "href": "{{ELI}}#art-z43_abs-z2" }] },
+      { "text": "erhält jährlich Daten der zuständigen Behörden", "refs": [{ "label": "§43 III", "href": "{{ELI}}#art-z43_abs-z3" }] }
+    ]
+  },
+  "dritte": {
+    "details": [
+      { "text": "führen im Auftrag die Evaluation durch, legen Berichte vor", "refs": [{ "label": "§43 II", "href": "{{ELI}}#art-z43_abs-z2" }] }
+    ]
+  },
+  "bzga": {
+    "details": [
+      { "text": "digitale Informationsplattform, Prävention, Beratung", "refs": [{ "label": "§8 I", "href": "{{ELI}}#art-z8_abs-z1" }] },
+      { "text": "Informationsmaterial für Anbauvereinigungen", "refs": [{ "label": "§8 II", "href": "{{ELI}}#art-z8_abs-z2" }] }
+    ]
+  },
+  "sucht": {
+    "details": [
+      { "text": "Zugang zum Suchthilfesystem bei riskantem Konsum; Kooperation mit den Anbauvereinigungen", "refs": [{ "label": "§23 V", "href": "{{ELI}}#art-z23_abs-z5" }] }
+    ]
+  }
+}
 ---
 flowchart TD
-    zustBehoerde["<b>Zuständige Behörde</b><br/>Erlaubnis und Überwachung der Anbauvereinigungen — <a href='{{ELI}}#art-z33_abs-z1' target='_blank' rel='noopener'>§33 I</a>"]
+    zustBehoerde["<b>Zuständige Behörde</b><br/>Erlaubnis und Überwachung"]
 
     subgraph Laender["Länder"]
-        andereLaender["<b>Behörden anderer Länder</b><br/>Kontrollen bei länderübergreifender Erlaubnis — <a href='{{ELI}}#art-z33_abs-z1' target='_blank' rel='noopener'>§33 I</a>"]
-        landesregierung["<b>Landesregierungen</b><br/>Bestimmen die zuständigen Behörden — <a href='{{ELI}}#art-z33_abs-z3' target='_blank' rel='noopener'>§33 III</a><br/>Können Zahl der Anbauvereinigungen begrenzen — <a href='{{ELI}}#art-z30' target='_blank' rel='noopener'>§30</a>"]
+        andereLaender["<b>Behörden anderer Länder</b><br/>länderübergreifende Kontrollen"]
+        landesregierung["<b>Landesregierungen</b>"]
     end
 
     subgraph AVG["Anbauvereinigung"]
-        av["<b>Anbauvereinigung</b><br/>Verein oder Genossenschaft für gemeinschaftlichen Eigenanbau — <a href='{{ELI}}#art-z1' target='_blank' rel='noopener'>§1 Nr. 13</a><br/>Weitergabe an Mitglieder — <a href='{{ELI}}#art-z11_abs-z1' target='_blank' rel='noopener'>§11 I</a>"]
-        vorstand["<b>Vorstand</b><br/>Vertritt die Vereinigung, muss Mitglied sein — <a href='{{ELI}}#art-z16_abs-z6' target='_blank' rel='noopener'>§16 VI</a><br/>Muss zuverlässig sein — <a href='{{ELI}}#art-z12_abs-z1' target='_blank' rel='noopener'>§12 I</a>"]
-        praevention["<b>Präventionsbeauftragte/r</b><br/>Ansprechperson für Suchtprävention — <a href='{{ELI}}#art-z23_abs-z4' target='_blank' rel='noopener'>§23 IV</a><br/>Sichert das Jugendschutzkonzept — <a href='{{ELI}}#art-z23_abs-z4' target='_blank' rel='noopener'>§23 IV</a>"]
-        mitglieder["<b>Mitglieder</b><br/>Volljährig, Wohnsitz in Deutschland — <a href='{{ELI}}#art-z16_abs-z1' target='_blank' rel='noopener'>§16 I</a><br/>Wirken aktiv beim Anbau mit — <a href='{{ELI}}#art-z17_abs-z2' target='_blank' rel='noopener'>§17 II</a>"]
+        av["<b>Anbauvereinigung</b><br/>gemeinschaftlicher Eigenanbau"]
+        vorstand["<b>Vorstand</b>"]
+        praevention["<b>Präventionsbeauftragte/r</b><br/>Suchtprävention"]
+        mitglieder["<b>Mitglieder</b>"]
     end
 
     subgraph Bund["Bund"]
-        bmg["<b>Bundesministerium für Gesundheit</b><br/>Verantwortet die Evaluation des Gesetzes — <a href='{{ELI}}#art-z43_abs-z2' target='_blank' rel='noopener'>§43 II</a>"]
-        dritte["<b>Unabhängige Dritte</b><br/>Führen die Evaluation durch, legen Berichte vor — <a href='{{ELI}}#art-z43_abs-z2' target='_blank' rel='noopener'>§43 II</a>"]
-        bzga["<b>Bundeszentrale für gesundheitliche Aufklärung</b><br/>Digitale Informationsplattform, Prävention, Beratung — <a href='{{ELI}}#art-z8_abs-z1' target='_blank' rel='noopener'>§8 I</a>"]
+        bmg["<b>Bundesministerium<br/>für Gesundheit</b><br/>Evaluation"]
+        dritte["<b>Unabhängige Dritte</b><br/>führen Evaluation durch"]
+        bzga["<b>Bundeszentrale für<br/>gesundheitliche Aufklärung</b><br/>Prävention und Beratung"]
     end
 
     subgraph Weitere["Weitere Akteure"]
-        sucht["<b>Suchtberatungsstellen vor Ort</b><br/>Zugang zum Suchthilfesystem bei riskantem Konsum — <a href='{{ELI}}#art-z23_abs-z5' target='_blank' rel='noopener'>§23 V</a>"]
+        sucht["<b>Suchtberatungsstellen vor Ort</b>"]
     end
 
-    zustBehoerde -->|"Erlaubnis, Auflagen, Widerruf — <a href='{{ELI}}#art-z11_abs-z3' target='_blank' rel='noopener'>§11 III</a>, §13 IV, §15 I"| av
-    zustBehoerde -->|"Überwachung, Anordnungen — <a href='{{ELI}}#art-z27' target='_blank' rel='noopener'>§27</a>, §28"| av
-    av -->|"Berichte, Meldungen — <a href='{{ELI}}#art-z26' target='_blank' rel='noopener'>§26</a>, §29"| zustBehoerde
-    zustBehoerde <-->|"Zusammenarbeit — <a href='{{ELI}}#art-z33_abs-z1' target='_blank' rel='noopener'>§33 I</a>, §33 II"| andereLaender
-    landesregierung -->|"bestimmt Zuständigkeit — <a href='{{ELI}}#art-z33_abs-z3' target='_blank' rel='noopener'>§33 III</a>"| zustBehoerde
-    zustBehoerde -->|"jährliche Datenübermittlung — <a href='{{ELI}}#art-z43_abs-z3' target='_blank' rel='noopener'>§43 III</a>"| bmg
-    bmg -->|"Beauftragung — <a href='{{ELI}}#art-z43_abs-z2' target='_blank' rel='noopener'>§43 II</a>"| dritte
-    av -.-|"ermöglicht Befragungen — <a href='{{ELI}}#art-z43_abs-z4' target='_blank' rel='noopener'>§43 IV</a>"| dritte
-    bzga -->|"Informationsmaterial — <a href='{{ELI}}#art-z8_abs-z2' target='_blank' rel='noopener'>§8 II</a>"| av
-    vorstand -->|"Ernennung — <a href='{{ELI}}#art-z23_abs-z4' target='_blank' rel='noopener'>§23 IV</a>"| praevention
-    praevention -->|"Beratung zur Suchtprävention — <a href='{{ELI}}#art-z23_abs-z4' target='_blank' rel='noopener'>§23 IV</a>"| mitglieder
-    av -->|"Weitergabe und Information — <a href='{{ELI}}#art-z19' target='_blank' rel='noopener'>§19</a>, §21 III"| mitglieder
-    vorstand -.-|"muss Mitglied sein — <a href='{{ELI}}#art-z16_abs-z6' target='_blank' rel='noopener'>§16 VI</a>"| mitglieder
-    av <-->|"Kooperation — <a href='{{ELI}}#art-z23_abs-z5' target='_blank' rel='noopener'>§23 V</a>"| sucht
+    zustBehoerde -->|"Erlaubnis, Widerruf"| av
+    zustBehoerde -->|"Überwachung, Anordnungen"| av
+    av -->|"Berichte, Meldungen"| zustBehoerde
+    zustBehoerde <-->|Zusammenarbeit| andereLaender
+    landesregierung -->|"bestimmt Zuständigkeit"| zustBehoerde
+    zustBehoerde -->|"jährliche Daten"| bmg
+    bmg -->|Beauftragung| dritte
+    av -.-|"ermöglicht Befragungen"| dritte
+    bzga -->|Informationsmaterial| av
+    vorstand -->|Ernennung| praevention
+    praevention -->|Beratung| mitglieder
+    av -->|"Weitergabe, Information"| mitglieder
+    vorstand -.-|"muss Mitglied sein"| mitglieder
+    av <-->|Kooperation| sucht
 
     classDef zentral fill:#fff3cd,stroke:#c9a227,stroke-width:2px
     classDef behoerde fill:#e8f0fe,stroke:#3b6fd4

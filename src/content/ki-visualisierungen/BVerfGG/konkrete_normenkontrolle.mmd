@@ -1,29 +1,83 @@
 ---
 summary: "Das Vorlageverfahren der konkreten Normenkontrolle nach Art. 100 GG mit vorlegendem Gericht, Kammer, Senat und Äußerungsberechtigten: Vorlage und Begründung, Zulässigkeitsprüfung durch die Kammer und die auf die Rechtsfrage beschränkte Entscheidung des Senats."
+nodes: {
+  "start": {
+    "details": "Ein Gericht hält ein Gesetz, auf dessen Gültigkeit es bei der Entscheidung ankommt, für verfassungswidrig (Art. 100 Abs. 1 GG)."
+  },
+  "v100": {
+    "details": "Sind die Voraussetzungen des Art. 100 Abs. 1 GG gegeben?",
+    "refs": [{ "label": "§80 I", "href": "{{ELI}}#art-z80_abs-z1" }]
+  },
+  "vorlage": {
+    "details": "Das Gericht holt unmittelbar die Entscheidung des Bundesverfassungsgerichts ein, unabhängig von einer Rüge der Prozessbeteiligten. Es begründet, inwiefern seine Entscheidung von der Gültigkeit der Rechtsvorschrift abhängt und mit welcher übergeordneten Rechtsnorm sie unvereinbar ist, und fügt die Akten bei.",
+    "refs": [
+      { "label": "§80 I", "href": "{{ELI}}#art-z80_abs-z1" },
+      { "label": "§80 III", "href": "{{ELI}}#art-z80_abs-z3" },
+      { "label": "§80 II", "href": "{{ELI}}#art-z80_abs-z2" }
+    ]
+  },
+  "vorbehalt": {
+    "details": "Stammt der Antrag von einem Landesverfassungsgericht oder einem obersten Gerichtshof des Bundes?",
+    "refs": [{ "label": "§81a S.2", "href": "{{ELI}}#art-z81a" }]
+  },
+  "kammer": {
+    "details": "Stellt die Kammer durch einstimmigen Beschluss die Unzulässigkeit des Antrags fest?",
+    "refs": [{ "label": "§81a S.1", "href": "{{ELI}}#art-z81a" }]
+  },
+  "senat": {
+    "details": "Der Senat entscheidet, in den Fällen des § 81a S.2 auch über die Unzulässigkeit.",
+    "refs": [{ "label": "§81a S.2", "href": "{{ELI}}#art-z81a" }]
+  },
+  "rechtsfrage": {
+    "details": "Der Senat entscheidet nur über die Rechtsfrage: Ist die Rechtsvorschrift mit dem Grundgesetz bzw. sonstigem Bundesrecht unvereinbar (§ 78 i.V.m. § 82 I)?",
+    "refs": [
+      { "label": "§81", "href": "{{ELI}}#art-z81" },
+      { "label": "§82 I", "href": "{{ELI}}#art-z82_abs-z1" }
+    ]
+  },
+  "nichtig": {
+    "details": "Der Senat erklärt das Gesetz für nichtig, ggf. auch weitere Bestimmungen desselben Gesetzes aus denselben Gründen.",
+    "refs": [{ "label": "§78", "href": "{{ELI}}#art-z78" }]
+  },
+  "bindung": {
+    "details": "Die Entscheidung bindet alle Gerichte und Behörden. Sie hat Gesetzeskraft; die Entscheidungsformel wird im Bundesgesetzblatt veröffentlicht.",
+    "refs": [
+      { "label": "§31 I", "href": "{{ELI}}#art-z31_abs-z1" },
+      { "label": "§31 II", "href": "{{ELI}}#art-z31_abs-z2" }
+    ]
+  },
+  "aeusserung": {
+    "details": [
+      { "text": "Verfassungsorgane nach § 77: Äußerung binnen Frist und Beitritt in jeder Lage des Verfahrens", "refs": [{ "label": "§82 I", "href": "{{ELI}}#art-z82_abs-z1" }, { "label": "§82 II", "href": "{{ELI}}#art-z82_abs-z2" }] },
+      { "text": "Beteiligte des Ausgangsverfahrens: Äußerung, Ladung zur mündlichen Verhandlung", "refs": [{ "label": "§82 III", "href": "{{ELI}}#art-z82_abs-z3" }] },
+      { "text": "ggf. Stellungnahme oberster Gerichtshöfe auf Ersuchen des Bundesverfassungsgerichts", "refs": [{ "label": "§82 IV", "href": "{{ELI}}#art-z82_abs-z4" }] }
+    ]
+  }
+}
 ---
 swimlane-beta TD
     subgraph VG["Vorlegendes Gericht"]
-        start(["Gericht hält ein Gesetz, auf dessen<br/>Gültigkeit es bei der Entscheidung<br/>ankommt, für verfassungswidrig (Art. 100<br/>Abs. 1 GG)"])
-        v100{"Voraussetzungen des Art. 100<br/>Abs. 1 GG gegeben? — <a href='{{ELI}}#art-z80_abs-z1' target='_blank' rel='noopener'>§80 I</a>"}
-        keineVorlage(["Keine Vorlage an das<br/>Bundesverfassungsgericht"])
-        vorlage["Holt unmittelbar die Entscheidung des<br/>BVerfG ein — <a href='{{ELI}}#art-z80_abs-z1' target='_blank' rel='noopener'>§80 I</a>; Begründung:<br/>inwiefern die Entscheidung von der<br/>Gültigkeit der Rechtsvorschrift abhängt<br/>und mit welcher übergeordneten<br/>Rechtsnorm sie unvereinbar ist, Akten<br/>beigefügt — <a href='{{ELI}}#art-z80_abs-z2' target='_blank' rel='noopener'>§80 II</a><br/>(unabhängig von einer Rüge der<br/>Prozessbeteiligten — <a href='{{ELI}}#art-z80_abs-z3' target='_blank' rel='noopener'>§80 III</a>)"]
+        start(["Gesetz für verfassungswidrig<br/>gehalten"])
+        v100{"Vorlagevoraussetzungen<br/>erfüllt?"}
+        keineVorlage(["Keine Vorlage"])
+        vorlage["Vorlage an das BVerfG"]
     end
 
     subgraph K["Kammer"]
-        vorbehalt{"Antrag von einem<br/>Landesverfassungsgericht oder<br/>einem obersten Gerichtshof des<br/>Bundes? — <a href='{{ELI}}#art-z81a' target='_blank' rel='noopener'>§81a S.2</a>"}
-        kammer{"Kammer stellt durch<br/>einstimmigen Beschluss die<br/>Unzulässigkeit des Antrags<br/>fest? — <a href='{{ELI}}#art-z81a' target='_blank' rel='noopener'>§81a S.1</a>"}
+        vorbehalt{"Vorlage eines LVerfG oder<br/>obersten Bundesgerichts?"}
+        kammer{"Einstimmig unzulässig?"}
         unzulaessig(["Antrag unzulässig"])
     end
 
     subgraph S["Senat"]
-        senat["Entscheidung durch den Senat (in den<br/>Fällen des <a href='{{ELI}}#art-z81a' target='_blank' rel='noopener'>§81a S.2</a><br/>auch über die Unzulässigkeit)"]
-        rechtsfrage{"Entscheidet nur über die<br/>Rechtsfrage — <a href='{{ELI}}#art-z81' target='_blank' rel='noopener'>§81</a>:<br/>Rechtsvorschrift mit dem<br/>Grundgesetz bzw. sonstigem<br/>Bundesrecht unvereinbar? — §78<br/>i.V.m. <a href='{{ELI}}#art-z82_abs-z1' target='_blank' rel='noopener'>§82 I</a>"}
-        nichtig["Erklärt das Gesetz für nichtig, ggf.<br/>auch weitere Bestimmungen desselben<br/>Gesetzes aus denselben Gründen — <a href='{{ELI}}#art-z78' target='_blank' rel='noopener'>§78</a>"]
-        bindung(["Entscheidung bindet alle Gerichte und<br/>Behörden — <a href='{{ELI}}#art-z31_abs-z1' target='_blank' rel='noopener'>§31 I</a>; hat Gesetzeskraft,<br/>Veröffentlichung der Entscheidungsformel<br/>im Bundesgesetzblatt — <a href='{{ELI}}#art-z31_abs-z2' target='_blank' rel='noopener'>§31 II</a>"])
+        senat["Entscheidung durch den Senat"]
+        rechtsfrage{"Rechtsvorschrift<br/>unvereinbar?"}
+        nichtig["Nichtigerklärung"]
+        bindung(["Bindungswirkung<br/>und Gesetzeskraft"])
     end
 
     subgraph AE["Äußerungsberechtigte"]
-        aeusserung["Verfassungsorgane nach §77: Äußerung<br/>binnen Frist — <a href='{{ELI}}#art-z82_abs-z1' target='_blank' rel='noopener'>§82 I</a>, Beitritt in jeder<br/>Lage des Verfahrens — <a href='{{ELI}}#art-z82_abs-z2' target='_blank' rel='noopener'>§82 II</a>;<br/>Beteiligte des Ausgangsverfahrens:<br/>Äußerung, Ladung zur mündlichen<br/>Verhandlung — <a href='{{ELI}}#art-z82_abs-z3' target='_blank' rel='noopener'>§82 III</a>;<br/>ggf. Stellungnahme oberster Gerichtshöfe<br/>auf Ersuchen des BVerfG — <a href='{{ELI}}#art-z82_abs-z4' target='_blank' rel='noopener'>§82 IV</a>"]
+        aeusserung["Äußerung und Beitritt"]
     end
 
     start --> v100
@@ -38,7 +92,7 @@ swimlane-beta TD
     aeusserung -.-> rechtsfrage
     senat --> rechtsfrage
     rechtsfrage -->|Ja| nichtig
-    rechtsfrage -->|"Nein: Rechtsvorschrift<br/>vereinbar"| bindung
+    rechtsfrage -->|"Nein: vereinbar"| bindung
     nichtig --> bindung
     keineVorlage ~~~ vorlage
 

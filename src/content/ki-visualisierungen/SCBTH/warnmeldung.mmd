@@ -1,28 +1,90 @@
 ---
 summary: "Wann eine zuständige nationale Behörde eine Warnmeldung über das Frühwarn- und Reaktionssystem (EWRS) übermitteln muss und wie die Kommission daraufhin Informationen und eine Risikobewertung durch ECDC oder andere Agenturen der Union bereitstellt."
+nodes: {
+  "start": {
+    "details": "Entstehung oder Entwicklung einer schwerwiegenden grenzüberschreitenden Gesundheitsgefahr.",
+    "refs": [{ "label": "Art. 2 Abs. 1", "href": "{{ELI}}#002.001" }]
+  },
+  "krit": {
+    "details": "Bedingungen, jeweils tatsächlich oder potenziell: a) für Ort und Zeitpunkt ungewöhnlich oder unerwartet, erhebliche Morbidität oder Mortalität, rasch anwachsend oder über den nationalen Reaktionskapazitäten; b) mehr als ein Mitgliedstaat betroffen; c) koordinierte Reaktion auf Unionsebene erforderlich.",
+    "refs": [{ "label": "Art. 19 Abs. 1", "href": "{{ELI}}#019.001" }]
+  },
+  "erfuellt": {
+    "details": "Sind alle drei Bedingungen a, b und c erfüllt?",
+    "refs": [{ "label": "Art. 19 Abs. 1", "href": "{{ELI}}#019.001" }]
+  },
+  "who": {
+    "details": "Wird eine mögliche gesundheitliche Notlage von internationaler Tragweite an die WHO gemeldet, ohne volle Interoperabilität mit dem EWRS?",
+    "refs": [{ "label": "Art. 19 Abs. 2", "href": "{{ELI}}#019.002" }]
+  },
+  "keine": {
+    "details": "Keine Pflicht zur Warnmeldung nach Art. 19.",
+    "refs": [{ "label": "Art. 19", "href": "{{ELI}}#art_19" }]
+  },
+  "warn": {
+    "details": "Bei einer WHO-Meldung gleichzeitig. Mit allen relevanten Informationen, z.B. Auslöser, Ort, Übertragungswege, Risiken, Maßnahmen und Bedarf an Gegenmaßnahmen. Personenbezogene Daten zur Kontaktnachverfolgung nur über die selektive Mitteilungsfunktion.",
+    "refs": [
+      { "label": "Art. 19 Abs. 1", "href": "{{ELI}}#019.001" },
+      { "label": "Art. 19 Abs. 3", "href": "{{ELI}}#019.003" },
+      { "label": "Art. 28 Abs. 2", "href": "{{ELI}}#028.002" }
+    ]
+  },
+  "update": {
+    "details": "Die Mitgliedstaaten aktualisieren die Informationen, sobald neue Daten verfügbar sind. Weiter mit der Koordinierung der Reaktion im Gesundheitssicherheitsausschuss nach Art. 21.",
+    "refs": [
+      { "label": "Art. 19 Abs. 5", "href": "{{ELI}}#019.005" },
+      { "label": "Art. 21", "href": "{{ELI}}#art_21" }
+    ]
+  },
+  "info": {
+    "details": "Die Kommission stellt alle für die Koordinierung nützlichen Informationen über das EWRS bereit. Sie kann auch selbst Warnmeldungen übermitteln.",
+    "refs": [
+      { "label": "Art. 19 Abs. 4", "href": "{{ELI}}#019.004" },
+      { "label": "Art. 19 Abs. 1", "href": "{{ELI}}#019.001" }
+    ]
+  },
+  "bedarf": {
+    "details": "Ist eine Risikobewertung für die Koordinierung notwendig, auf Ersuchen des Ausschusses nach Art. 4 oder auf eigene Initiative? Sonst erfolgt keine Risikobewertung.",
+    "refs": [{ "label": "Art. 20 Abs. 1", "href": "{{ELI}}#020.001" }]
+  },
+  "mandat": {
+    "details": "Liegt die Bewertung im Mandat einer Agentur oder Einrichtung der Union?",
+    "refs": [{ "label": "Art. 20 Abs. 3", "href": "{{ELI}}#020.003" }]
+  },
+  "adhoc": {
+    "refs": [{ "label": "Art. 20 Abs. 3", "href": "{{ELI}}#020.003" }]
+  },
+  "bereit": {
+    "details": "Unverzüglich über das EWRS an die nationalen Behörden und an den Gesundheitssicherheitsausschuss; vor einer Veröffentlichung 24 Stunden vorab an die Behörden, außer bei Dringlichkeit.",
+    "refs": [{ "label": "Art. 20 Abs. 4", "href": "{{ELI}}#020.004" }]
+  },
+  "bewertung": {
+    "details": "Je nach Gefahr durch ECDC, EMA, EFSA, ECHA, Europäische Umweltagentur oder EMCDDA; mit Europol bei terroristischen oder kriminellen Aktivitäten, mit der EMA bei Bezug zu Arzneimitteln.",
+    "refs": [{ "label": "Art. 20 Abs. 1 Buchst. a-f", "href": "{{ELI}}#020.001" }]
+  }
+}
 ---
 swimlane-beta TD
     subgraph NB["Zuständige nationale Behörde"]
-        start(["Entstehung oder Entwicklung einer<br/>schwerwiegenden grenzüberschreitenden<br/>Gesundheitsgefahr — <a href='{{ELI}}#002.001' target='_blank' rel='noopener'>Art. 2 Abs. 1</a>"])
-        krit["Bedingungen für eine Warnmeldung (jeweils<br/>tatsächlich oder potenziell): a) für Ort<br/>und Zeitpunkt ungewöhnlich oder<br/>unerwartet, erhebliche Morbidität oder<br/>Mortalität, rasch anwachsend oder über<br/>den nationalen Reaktionskapazitäten;<br/>b) mehr als ein Mitgliedstaat betroffen;<br/>c) koordinierte Reaktion auf Unionsebene<br/>erforderlich — <a href='{{ELI}}#019.001' target='_blank' rel='noopener'>Art. 19 Abs. 1</a>"]
-        erfuellt{"Alle drei Bedingungen<br/>a, b und c erfüllt?<br/>— <a href='{{ELI}}#019.001' target='_blank' rel='noopener'>Art. 19 Abs. 1</a>"}
-        who{"Meldung einer möglichen<br/>gesundheitlichen Notlage<br/>von internationaler<br/>Tragweite an die WHO ohne<br/>volle Interoperabilität<br/>mit dem EWRS?<br/>— <a href='{{ELI}}#019.002' target='_blank' rel='noopener'>Art. 19 Abs. 2</a>"}
-        keine(["Keine Pflicht zur Warnmeldung nach <a href='{{ELI}}#art_19' target='_blank' rel='noopener'>Art. 19</a>"])
-        warn["Warnmeldung über das EWRS (bei WHO-<br/>Meldung gleichzeitig) — <a href='{{ELI}}#019.001' target='_blank' rel='noopener'>Art. 19 Abs. 1</a><br/>mit allen relevanten Informationen, z.B.<br/>Auslöser, Ort, Übertragungswege, Risiken,<br/>Maßnahmen, Bedarf an Gegenmaßnahmen<br/>— <a href='{{ELI}}#019.003' target='_blank' rel='noopener'>Art. 19 Abs. 3</a> (personenbezogene Daten<br/>zur Kontaktnachverfolgung nur über die<br/>selektive Mitteilungsfunktion<br/>— <a href='{{ELI}}#028.002' target='_blank' rel='noopener'>Art. 28 Abs. 2</a>)"]
-        update(["Mitgliedstaaten aktualisieren die<br/>Informationen, sobald neue Daten<br/>verfügbar sind — <a href='{{ELI}}#019.005' target='_blank' rel='noopener'>Art. 19 Abs. 5</a>; weiter mit<br/>der Koordinierung der Reaktion im<br/>Gesundheitssicherheitsausschuss — <a href='{{ELI}}#art_21' target='_blank' rel='noopener'>Art. 21</a>"])
+        start(["Schwerwiegende grenzüberschreitende<br/>Gesundheitsgefahr"])
+        krit["Prüfung der Bedingungen"]
+        erfuellt{"Bedingungen a, b<br/>und c erfüllt?"}
+        who{"WHO-Meldung ohne<br/>Interoperabilität?"}
+        keine(["Keine Warnmeldepflicht"])
+        warn["Warnmeldung über das EWRS"]
+        update(["Aktualisierung und<br/>Koordinierung"])
     end
 
     subgraph KOM["Kommission"]
-        info["Bereitstellung aller für die Koordinierung<br/>nützlichen Informationen über das EWRS<br/>— <a href='{{ELI}}#019.004' target='_blank' rel='noopener'>Art. 19 Abs. 4</a> (die Kommission kann<br/>auch selbst Warnmeldungen übermitteln<br/>— <a href='{{ELI}}#019.001' target='_blank' rel='noopener'>Art. 19 Abs. 1</a>)"]
-        bedarf{"Risikobewertung für die<br/>Koordinierung notwendig,<br/>auf Ersuchen des Ausschusses<br/>nach Art. 4 oder auf eigene<br/>Initiative? — <a href='{{ELI}}#020.001' target='_blank' rel='noopener'>Art. 20 Abs. 1</a>"}
-        mandat{"Liegt die Bewertung im<br/>Mandat einer Agentur oder<br/>Einrichtung der Union?<br/>— <a href='{{ELI}}#020.003' target='_blank' rel='noopener'>Art. 20 Abs. 3</a>"}
-        adhoc["Ad-hoc-Risikobewertung durch die<br/>Kommission — <a href='{{ELI}}#020.003' target='_blank' rel='noopener'>Art. 20 Abs. 3</a>"]
-        bereit["Risikobewertung unverzüglich über das<br/>EWRS an die nationalen Behörden und an<br/>den Gesundheitssicherheitsausschuss; vor<br/>Veröffentlichung 24 Stunden vorab an die<br/>Behörden, außer bei Dringlichkeit<br/>— <a href='{{ELI}}#020.004' target='_blank' rel='noopener'>Art. 20 Abs. 4</a>"]
+        info["Bereitstellung von<br/>Informationen"]
+        bedarf{"Risikobewertung<br/>notwendig?"}
+        mandat{"Mandat einer Agentur?"}
+        adhoc["Ad-hoc-Risikobewertung"]
+        bereit["Übermittlung der<br/>Risikobewertung"]
     end
 
     subgraph AG["ECDC und weitere Agenturen der Union"]
-        bewertung["Risikobewertung je nach Gefahr durch<br/>ECDC, EMA, EFSA, ECHA, Europäische<br/>Umweltagentur oder EMCDDA<br/>— <a href='{{ELI}}#020.001' target='_blank' rel='noopener'>Art. 20 Abs. 1 Buchst. a-f</a> (mit<br/>Europol bei terroristischen oder<br/>kriminellen Aktivitäten, mit der EMA<br/>bei Bezug zu Arzneimitteln)"]
-
+        bewertung["Risikobewertung"]
     end
 
     start --> krit
@@ -34,7 +96,7 @@ swimlane-beta TD
     warn --> info
     info --> bedarf
     bedarf -->|Ja| mandat
-    bedarf -->|"Nein: keine Risikobewertung"| update
+    bedarf -->|Nein| update
     mandat -->|Ja| bewertung
     mandat -->|Nein| adhoc
     bewertung --> bereit

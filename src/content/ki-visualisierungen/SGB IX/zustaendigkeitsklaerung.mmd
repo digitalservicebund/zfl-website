@@ -1,50 +1,128 @@
 ---
 summary: "Die Zuständigkeitsklärung bei Anträgen auf Leistungen zur Teilhabe nach dem SGB IX: Prüfung und Weiterleitung durch den erstangegangenen Träger, Bedarfsfeststellung und Beteiligung weiterer Träger durch den leistenden Träger, Entscheidungsfristen und Genehmigungsfiktion."
+nodes: {
+  "antrag": {
+    "details": "Antrag auf Leistungen zur Teilhabe bei einem Rehabilitationsträger.",
+    "refs": [{ "label": "§14 I S.1", "href": "https://www.gesetze-im-internet.de/sgb_9_2018/__14.html" }]
+  },
+  "selbst": {
+    "details": "Die Leistung gilt als genehmigt; beschaffen Leistungsberechtigte sie selbst, erstattet der leistende Träger die Aufwendungen. Das gilt nicht, wenn das Fehlen des Anspruchs bekannt war, und nicht für Eingliederungshilfe, Jugendhilfe u.a.",
+    "refs": [
+      { "label": "§18 III, IV", "href": "https://www.gesetze-im-internet.de/sgb_9_2018/__18.html" },
+      { "label": "§18 V", "href": "https://www.gesetze-im-internet.de/sgb_9_2018/__18.html" },
+      { "label": "§18 VII", "href": "https://www.gesetze-im-internet.de/sgb_9_2018/__18.html" }
+    ]
+  },
+  "pruef": {
+    "details": "Ist der Träger für die Leistung insgesamt nicht zuständig? Er prüft das binnen 2 Wochen nach Antragseingang; andernfalls bleibt er als leistender Träger zuständig.",
+    "refs": [{ "label": "§14 I S.1", "href": "https://www.gesetze-im-internet.de/sgb_9_2018/__14.html" }]
+  },
+  "weiter": {
+    "details": "Der Träger leitet den Antrag unverzüglich an den nach seiner Auffassung zuständigen Träger weiter und unterrichtet den Antragsteller. Ist die Ursache der Behinderung unklar, leitet er an den Träger weiter, der die Leistung ohne Rücksicht auf die Ursache erbringt.",
+    "refs": [
+      { "label": "§14 I S.2", "href": "https://www.gesetze-im-internet.de/sgb_9_2018/__14.html" },
+      { "label": "§14 I S.3", "href": "https://www.gesetze-im-internet.de/sgb_9_2018/__14.html" }
+    ]
+  },
+  "eingang": {
+    "details": "Der Antrag geht beim zweitangegangenen Träger ein; die Fristen beginnen neu. Eine weitere Weiterleitung ist nur im Einvernehmen möglich und setzt keine neuen Fristen in Gang.",
+    "refs": [
+      { "label": "§14 II S.4", "href": "https://www.gesetze-im-internet.de/sgb_9_2018/__14.html" },
+      { "label": "§14 III", "href": "https://www.gesetze-im-internet.de/sgb_9_2018/__14.html" }
+    ]
+  },
+  "bedarf": {
+    "details": "Der leistende Träger stellt den Rehabilitationsbedarf unverzüglich und umfassend fest.",
+    "refs": [{ "label": "§14 II S.1", "href": "https://www.gesetze-im-internet.de/sgb_9_2018/__14.html" }]
+  },
+  "mehrere": {
+    "details": "Sind Leistungen oder Feststellungen weiterer Träger nötig?",
+    "refs": [{ "label": "§15 I, II", "href": "https://www.gesetze-im-internet.de/sgb_9_2018/__15.html" }]
+  },
+  "gutachten": {
+    "details": "Ist ein Gutachten erforderlich? Ist keins nötig, gilt eine Entscheidungsfrist von 3 Wochen ab Antragseingang.",
+    "refs": [
+      { "label": "§14 II S.2-3", "href": "https://www.gesetze-im-internet.de/sgb_9_2018/__14.html" },
+      { "label": "§14 II S.2", "href": "https://www.gesetze-im-internet.de/sgb_9_2018/__14.html" }
+    ]
+  },
+  "zweiMonate": {
+    "details": "Wird binnen 2 Monaten ab Antragseingang entschieden oder bis zu dem Tag, der in einer begründeten Mitteilung genannt ist? Sonst greift die Genehmigungsfiktion.",
+    "refs": [{ "label": "§18 I-III", "href": "https://www.gesetze-im-internet.de/sgb_9_2018/__18.html" }]
+  },
+  "entscheidung": {
+    "details": "Der leistende Träger entscheidet über den Antrag und erbringt die Leistungen.",
+    "refs": [
+      { "label": "§14 II S.1", "href": "https://www.gesetze-im-internet.de/sgb_9_2018/__14.html" },
+      { "label": "§15 III", "href": "https://www.gesetze-im-internet.de/sgb_9_2018/__15.html" }
+    ]
+  },
+  "sachv": {
+    "details": "Der Träger beauftragt unverzüglich einen Sachverständigen, in der Regel mit drei Sachverständigen zur Auswahl. Das Gutachten wird binnen 2 Wochen nach Auftragserteilung erstellt; die Entscheidung folgt binnen 2 Wochen ab Vorliegen des Gutachtens.",
+    "refs": [
+      { "label": "§17 I", "href": "https://www.gesetze-im-internet.de/sgb_9_2018/__17.html" },
+      { "label": "§17 II S.1", "href": "https://www.gesetze-im-internet.de/sgb_9_2018/__17.html" },
+      { "label": "§14 II S.3", "href": "https://www.gesetze-im-internet.de/sgb_9_2018/__14.html" }
+    ]
+  },
+  "beteiligt": {
+    "details": "Die weiteren Träger entscheiden über abgetrennte Leistungen selbst oder liefern binnen 2 Wochen Feststellungen, die den leistenden Träger binden. Die Entscheidungsfrist beträgt dann 6 Wochen ab Antragseingang, mit Teilhabeplankonferenz 2 Monate.",
+    "refs": [
+      { "label": "§15 I S.2", "href": "https://www.gesetze-im-internet.de/sgb_9_2018/__15.html" },
+      { "label": "§15 II S.2", "href": "https://www.gesetze-im-internet.de/sgb_9_2018/__15.html" },
+      { "label": "§15 IV", "href": "https://www.gesetze-im-internet.de/sgb_9_2018/__15.html" }
+    ]
+  },
+  "erstattung": {
+    "details": "Fiel die Leistung in die Zuständigkeit eines anderen Trägers, erstattet dieser dem leistenden Träger die Aufwendungen zuzüglich 5 % Verwaltungskostenpauschale.",
+    "refs": [{ "label": "§16 I-III", "href": "https://www.gesetze-im-internet.de/sgb_9_2018/__16.html" }]
+  }
+}
 ---
 swimlane-beta TD
     subgraph LB["Leistungsberechtigte"]
-        antrag(["Antrag auf Leistungen zur Teilhabe<br/>bei einem Rehabilitationsträger<br/>— <a href='https://www.gesetze-im-internet.de/sgb_9_2018/__14.html' target='_blank' rel='noopener'>§14 I S.1</a>"])
-        selbst(["Leistung gilt als genehmigt; bei<br/>Selbstbeschaffung erstattet der leistende<br/>Träger die Aufwendungen — <a href='https://www.gesetze-im-internet.de/sgb_9_2018/__18.html' target='_blank' rel='noopener'>§18 III, IV</a><br/>(nicht bei bekannt fehlendem Anspruch<br/>— <a href='https://www.gesetze-im-internet.de/sgb_9_2018/__18.html' target='_blank' rel='noopener'>§18 V</a>; nicht für Eingliederungshilfe,<br/>Jugendhilfe u.a. — <a href='https://www.gesetze-im-internet.de/sgb_9_2018/__18.html' target='_blank' rel='noopener'>§18 VII</a>)"])
+        antrag(["Antrag auf Teilhabeleistungen"])
+        selbst(["Genehmigungsfiktion"])
     end
 
     subgraph T1["Erstangegangener Rehabilitationsträger"]
-        pruef{"Für die Leistung insgesamt<br/>nicht zuständig?<br/>(Prüfung binnen 2 Wochen<br/>nach Antragseingang<br/>— <a href='https://www.gesetze-im-internet.de/sgb_9_2018/__14.html' target='_blank' rel='noopener'>§14 I S.1</a>)"}
-        weiter["Leitet den Antrag unverzüglich an den<br/>nach seiner Auffassung zuständigen Träger<br/>weiter und unterrichtet den Antragsteller<br/>— <a href='https://www.gesetze-im-internet.de/sgb_9_2018/__14.html' target='_blank' rel='noopener'>§14 I S.2</a> (Ursache der Behinderung<br/>unklar: an den ursachenunabhängig<br/>leistenden Träger — <a href='https://www.gesetze-im-internet.de/sgb_9_2018/__14.html' target='_blank' rel='noopener'>§14 I S.3</a>)"]
+        pruef{"Insgesamt nicht zuständig?"}
+        weiter["Weiterleitung des Antrags"]
     end
 
     subgraph LR["Leistender Rehabilitationsträger"]
-        eingang["Antrag geht beim zweitangegangenen<br/>Träger ein; Fristen beginnen neu<br/>— <a href='https://www.gesetze-im-internet.de/sgb_9_2018/__14.html' target='_blank' rel='noopener'>§14 II S.4</a> (weitere Weiterleitung<br/>nur im Einvernehmen, ohne neue Fristen<br/>— <a href='https://www.gesetze-im-internet.de/sgb_9_2018/__14.html' target='_blank' rel='noopener'>§14 III</a>)"]
-        bedarf["Stellt den Rehabilitationsbedarf<br/>unverzüglich und umfassend fest<br/>— <a href='https://www.gesetze-im-internet.de/sgb_9_2018/__14.html' target='_blank' rel='noopener'>§14 II S.1</a>"]
-        mehrere{"Leistungen oder Feststellungen<br/>weiterer Träger nötig?<br/>— <a href='https://www.gesetze-im-internet.de/sgb_9_2018/__15.html' target='_blank' rel='noopener'>§15 I, II</a>"}
-        gutachten{"Gutachten erforderlich?<br/>— <a href='https://www.gesetze-im-internet.de/sgb_9_2018/__14.html' target='_blank' rel='noopener'>§14 II S.2-3</a>"}
-        zweiMonate{"Entscheidung binnen<br/>2 Monaten ab Antragseingang<br/>oder bis zu dem in einer<br/>begründeten Mitteilung<br/>genannten Tag? — <a href='https://www.gesetze-im-internet.de/sgb_9_2018/__18.html' target='_blank' rel='noopener'>§18 I-III</a>"}
-        entscheidung(["Entscheidung über den Antrag<br/>und Erbringung der Leistungen<br/>— <a href='https://www.gesetze-im-internet.de/sgb_9_2018/__14.html' target='_blank' rel='noopener'>§14 II S.1</a>, <a href='https://www.gesetze-im-internet.de/sgb_9_2018/__15.html' target='_blank' rel='noopener'>§15 III</a>"])
+        eingang["Antrag geht ein"]
+        bedarf["Feststellung des<br/>Rehabilitationsbedarfs"]
+        mehrere{"Weitere Träger nötig?"}
+        gutachten{"Gutachten erforderlich?"}
+        zweiMonate{"Entscheidung fristgerecht?"}
+        entscheidung(["Entscheidung und Leistung"])
     end
 
     subgraph SV["Sachverständige"]
-        sachv["Erstellt das Gutachten binnen<br/>2 Wochen nach Auftragserteilung<br/>— <a href='https://www.gesetze-im-internet.de/sgb_9_2018/__17.html' target='_blank' rel='noopener'>§17 II S.1</a>"]
+        sachv["Gutachten binnen 2 Wochen"]
     end
 
     subgraph BT["Weitere Rehabilitationsträger"]
-        beteiligt["Entscheiden über abgetrennte Leistungen<br/>selbst — <a href='https://www.gesetze-im-internet.de/sgb_9_2018/__15.html' target='_blank' rel='noopener'>§15 I S.2</a> oder liefern<br/>Feststellungen binnen 2 Wochen, die den<br/>leistenden Träger binden — <a href='https://www.gesetze-im-internet.de/sgb_9_2018/__15.html' target='_blank' rel='noopener'>§15 II S.2</a>"]
-        erstattung(["Zuständiger Träger erstattet dem<br/>leistenden Träger die Aufwendungen<br/>(+ 5 % Verwaltungskostenpauschale)<br/>— <a href='https://www.gesetze-im-internet.de/sgb_9_2018/__16.html' target='_blank' rel='noopener'>§16 I-III</a>"])
+        beteiligt["Beteiligung weiterer Träger"]
+        erstattung(["Erstattung der Aufwendungen"])
     end
 
     antrag --> pruef
     pruef -->|Ja| weiter
     weiter --> eingang
-    pruef -->|"Nein: bleibt als leistender<br/>Träger zuständig"| bedarf
+    pruef -->|"Nein: bleibt zuständig"| bedarf
     eingang --> bedarf
     bedarf --> mehrere
     mehrere -->|Ja| beteiligt
     mehrere -->|Nein| gutachten
-    gutachten -->|"Ja: unverzüglicher Auftrag,<br/>i.d.R. drei Sachverständige<br/>zur Auswahl — <a href='https://www.gesetze-im-internet.de/sgb_9_2018/__17.html' target='_blank' rel='noopener'>§17 I</a>"| sachv
-    gutachten -->|"Nein: Frist 3 Wochen<br/>ab Antragseingang<br/>— <a href='https://www.gesetze-im-internet.de/sgb_9_2018/__14.html' target='_blank' rel='noopener'>§14 II S.2</a>"| zweiMonate
-    sachv -->|"Frist 2 Wochen ab<br/>Vorliegen des Gutachtens<br/>— <a href='https://www.gesetze-im-internet.de/sgb_9_2018/__14.html' target='_blank' rel='noopener'>§14 II S.3</a>"| zweiMonate
-    beteiligt -->|"Frist 6 Wochen ab Antragseingang,<br/>mit Teilhabeplankonferenz<br/>2 Monate — <a href='https://www.gesetze-im-internet.de/sgb_9_2018/__15.html' target='_blank' rel='noopener'>§15 IV</a>"| zweiMonate
+    gutachten -->|Ja| sachv
+    gutachten -->|"Nein: 3 Wochen"| zweiMonate
+    sachv -->|"2 Wochen"| zweiMonate
+    beteiligt -->|"6 Wochen bzw. 2 Monate"| zweiMonate
     zweiMonate -->|Ja| entscheidung
-    zweiMonate -->|"Nein: Genehmigungsfiktion<br/>— <a href='https://www.gesetze-im-internet.de/sgb_9_2018/__18.html' target='_blank' rel='noopener'>§18 III</a>"| selbst
-    entscheidung -.->|"Leistung fiel in die Zuständigkeit<br/>eines anderen Trägers"| erstattung
+    zweiMonate -->|Nein| selbst
+    entscheidung -.->|"anderer Träger zuständig"| erstattung
 
     style entscheidung fill:#d4edda,stroke:#2d8a4a
     style selbst fill:#fff3cd,stroke:#c9a227

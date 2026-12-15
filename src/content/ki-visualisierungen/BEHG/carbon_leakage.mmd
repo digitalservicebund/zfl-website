@@ -1,20 +1,87 @@
 ---
 summary: "Wie ein von Carbon Leakage betroffenes Unternehmen nach §11 BEHG eine Billigkeitsleistung wegen unzumutbarer Härte beantragen kann und wie eine Rechtsverordnung zu Carbon-Leakage-Schutzmaßnahmen im Zustimmungsverfahren des Bundestages zustande kommt."
+nodes: {
+  "A": {
+    "details": "Die Einführung des Brennstoffemissionshandels führt für ein betroffenes Unternehmen (und verbundene Unternehmen) zu einer unzumutbaren Härte.",
+    "refs": [{ "label": "§11 Abs. 1 S. 1", "href": "{{ELI}}#art-z11_abs-z1" }]
+  },
+  "B": {
+    "details": "Ist das Unternehmen selbst Verantwortlicher im Sinne des § 3 Nr. 3?",
+    "refs": [{ "label": "§11 Abs. 1 S. 2", "href": "{{ELI}}#art-z11_abs-z1" }]
+  },
+  "Z1": {
+    "details": "Kein Anspruch auf Billigkeitsleistung.",
+    "refs": [{ "label": "§11 Abs. 1 S. 2", "href": "{{ELI}}#art-z11_abs-z1" }]
+  },
+  "C": {
+    "details": "Machen die Brennstoffkosten mehr als 20 % der betriebswirtschaftlichen Gesamtkosten oder die Zusatzkosten mehr als 20 % der Bruttowertschöpfung aus?",
+    "refs": [{ "label": "§11 Abs. 1 S. 3", "href": "{{ELI}}#art-z11_abs-z1" }]
+  },
+  "Z2": {
+    "details": "In der Regel liegt keine unzumutbare Härte vor.",
+    "refs": [{ "label": "§11 Abs. 1 S. 3", "href": "{{ELI}}#art-z11_abs-z1" }]
+  },
+  "D": {
+    "details": "Antrag auf Billigkeitsleistung bei der zuständigen Behörde.",
+    "refs": [{ "label": "§11 Abs. 1 S. 1", "href": "{{ELI}}#art-z11_abs-z1" }]
+  },
+  "E": {
+    "details": "Liegt eine beihilferechtliche Genehmigung der Europäischen Kommission im Einzelfall vor?",
+    "refs": [{ "label": "§11 Abs. 1 S. 4", "href": "{{ELI}}#art-z11_abs-z1" }]
+  },
+  "Z3": {
+    "details": "Keine Auszahlung, bis die Genehmigung vorliegt."
+  },
+  "F": {
+    "details": "Eine finanzielle Kompensation in erforderlicher Höhe wird gewährt.",
+    "refs": [{ "label": "§11 Abs. 1 S. 1", "href": "{{ELI}}#art-z11_abs-z1" }]
+  },
+  "G": {
+    "details": "Rechtsverordnung zu Carbon-Leakage-Schutzmaßnahmen, vorrangig durch finanzielle Förderung klimafreundlicher Investitionen.",
+    "refs": [{ "label": "§11 Abs. 3 S. 1-2", "href": "{{ELI}}#art-z11_abs-z3" }]
+  },
+  "H": {
+    "details": "Befasst sich der Bundestag innerhalb von 6 Sitzungswochen seit Eingang mit der Rechtsverordnung?",
+    "refs": [{ "label": "§11 Abs. 3 S. 3-4", "href": "{{ELI}}#art-z11_abs-z3" }]
+  },
+  "I": {
+    "details": "Die Zustimmung ist erteilt; ohne Befassung binnen der Frist gilt sie als erteilt.",
+    "refs": [{ "label": "§11 Abs. 3 S. 4", "href": "{{ELI}}#art-z11_abs-z3" }]
+  },
+  "Z4": {
+    "details": "Die Rechtsverordnung kann nicht in Kraft treten."
+  }
+}
 ---
 flowchart TD
-    A(["Unzumutbare Härte durch Einführung des<br/>Brennstoffemissionshandels für ein<br/>betroffenes Unternehmen (und verbundenes<br/>Unternehmen) — <a href='{{ELI}}#art-z11_abs-z1' target='_blank' rel='noopener'>§11 Abs. 1 S. 1</a>"]) --> B{"Ist das Unternehmen selbst<br/>Verantwortlicher i.S.d. §3 Nr.<br/>3? — <a href='{{ELI}}#art-z11_abs-z1' target='_blank' rel='noopener'>§11 Abs. 1 S. 2</a>"}
-    B -->|Ja| Z1(["Kein Anspruch auf Billigkeitsleistung<br/>— <a href='{{ELI}}#art-z11_abs-z1' target='_blank' rel='noopener'>§11 Abs. 1 S. 2</a>"])
-    B -->|Nein| C{"Brennstoffkosten &gt; 20% der<br/>betriebswirtschaftlichen<br/>Gesamtkosten oder Zusatzkosten<br/>&gt; 20% der<br/>Bruttowertschöpfung? — <a href='{{ELI}}#art-z11_abs-z1' target='_blank' rel='noopener'>§11<br/>Abs. 1 S. 3</a>"}
-    C -->|Nein| Z2(["In der Regel keine unzumutbare Härte<br/>— <a href='{{ELI}}#art-z11_abs-z1' target='_blank' rel='noopener'>§11 Abs. 1 S. 3</a>"])
-    C -->|Ja| D["Antrag auf Billigkeitsleistung bei<br/>zuständiger Behörde — <a href='{{ELI}}#art-z11_abs-z1' target='_blank' rel='noopener'>§11 Abs. 1 S. 1</a>"]
-    D --> E{"Beihilferechtliche Genehmigung<br/>im Einzelfall durch die<br/>Europäische Kommission? — <a href='{{ELI}}#art-z11_abs-z1' target='_blank' rel='noopener'>§11<br/>Abs. 1 S. 4</a>"}
-    E -->|Nein| Z3(["Keine Auszahlung, bis Genehmigung<br/>vorliegt"])
-    E -->|Ja| F(["Finanzielle Kompensation in<br/>erforderlicher Höhe wird gewährt — <a href='{{ELI}}#art-z11_abs-z1' target='_blank' rel='noopener'>§11<br/>Abs. 1 S. 1</a>"])
-    G(["Rechtsverordnung zu<br/>Carbon-Leakage-Schutzmaßnahmen,<br/>vorrangig finanzielle Förderung<br/>klimafreundlicher Investitionen — <a href='{{ELI}}#art-z11_abs-z3' target='_blank' rel='noopener'>§11<br/>Abs. 3 S. 1-2</a>"]) --> H{"Befasst sich der Bundestag<br/>innerhalb von 6 Sitzungswochen<br/>seit Eingang mit der RVO?<br/>— <a href='{{ELI}}#art-z11_abs-z3' target='_blank' rel='noopener'>§11 Abs. 3 S. 3-4</a>"}
-    H -->|"Nein"| I["Zustimmung des Bundestages gilt als<br/>erteilt — <a href='{{ELI}}#art-z11_abs-z3' target='_blank' rel='noopener'>§11 Abs. 3 S. 4</a>"]
+    A(["Unzumutbare Härte<br/>für ein Unternehmen"])
+    B{"Selbst Verantwortlicher?"}
+    Z1(["Kein Anspruch"])
+    C{"Kostenschwelle von<br/>20 % überschritten?"}
+    Z2(["In der Regel<br/>keine Härte"])
+    D["Antrag auf<br/>Billigkeitsleistung"]
+    E{"Genehmigung der<br/>EU-Kommission?"}
+    Z3(["Keine Auszahlung<br/>bis zur Genehmigung"])
+    F(["Finanzielle Kompensation"])
+    G(["Rechtsverordnung zu<br/>Schutzmaßnahmen"])
+    H{"Befassung binnen<br/>6 Sitzungswochen?"}
+    I["Zustimmung des Bundestages"]
+    Z4(["Kein Inkrafttreten"])
+    Z5(["Schutzmaßnahmen wirksam"])
+
+    A --> B
+    B -->|Ja| Z1
+    B -->|Nein| C
+    C -->|Nein| Z2
+    C -->|Ja| D
+    D --> E
+    E -->|Nein| Z3
+    E -->|Ja| F
+    G --> H
+    H -->|Nein| I
     H -->|"Ja, Zustimmung erteilt"| I
-    H -->|"Ja, Zustimmung verweigert"| Z4(["Rechtsverordnung kann nicht in Kraft<br/>treten"])
-    I --> Z5(["Carbon-Leakage-Schutzmaßnahmen werden<br/>wirksam"])
+    H -->|"Ja, verweigert"| Z4
+    I --> Z5
 
     style Z1 fill:#f8d7da,stroke:#c0392b
     style Z2 fill:#f8d7da,stroke:#c0392b

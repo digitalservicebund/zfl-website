@@ -1,31 +1,86 @@
 ---
 summary: "Die Anzeige- und Nachweispflichten bei unbeabsichtigter Zerstörung oder Verlust, geplanter Vernichtung sowie beabsichtigter Zerstörung von Schaumwein im Steuerlager oder während der Beförderung und deren Auswirkung auf die Steuerpflicht."
+nodes: {
+  "C": {
+    "details": "Ist Schaumwein unbeabsichtigt vollständig zerstört oder ganz oder teilweise unwiederbringlich verloren gegangen, zeigt der Steuerlagerinhaber dies dem Hauptzollamt unverzüglich an und weist es anhand betrieblicher Unterlagen nach.",
+    "refs": [{ "label": "§10 I", "href": "{{ELI}}#art-z10_abs-z1" }]
+  },
+  "D": {
+    "details": "Lässt das Hauptzollamt Vereinfachungen zu bzw. trifft es Anordnungen zur Nachweisführung?",
+    "refs": [{ "label": "§10 I S.2", "href": "{{ELI}}#art-z10_abs-z1" }]
+  },
+  "F": {
+    "details": "Ein regulärer Nachweis anhand betrieblicher Unterlagen ist erforderlich."
+  },
+  "H": {
+    "details": "Kein steuerbarer Verlust; auf die zerstörte oder verlorene Menge fällt keine Steuer an."
+  },
+  "I": {
+    "details": "Die Menge gilt nicht als nachgewiesen zerstört oder verloren; eine Besteuerung ist möglich."
+  },
+  "J": {
+    "details": "Bei einer geplanten Vernichtung nach § 23 Abs. 2 Nr. 4 des Gesetzes zeigt der Steuerlagerinhaber die Vernichtung mindestens 1 Woche im Voraus an und weist sie anhand betrieblicher Unterlagen nach.",
+    "refs": [{ "label": "§10 II", "href": "{{ELI}}#art-z10_abs-z2" }]
+  },
+  "K": {
+    "details": "Verzichtet das Hauptzollamt auf eine amtliche Überwachung?",
+    "refs": [{ "label": "§10 II S.3", "href": "{{ELI}}#art-z10_abs-z2" }]
+  },
+  "L": {
+    "refs": [{ "label": "§10 II S.3", "href": "{{ELI}}#art-z10_abs-z2" }]
+  },
+  "N": {
+    "details": "Bei einer beabsichtigten Zerstörung während einer Beförderung unter Steueraussetzung zeigt der Versender die Zerstörung an.",
+    "refs": [{ "label": "§10 III", "href": "{{ELI}}#art-z10_abs-z3" }]
+  },
+  "O": {
+    "details": "Erkennt das Hauptzollamt die vorgelegten Nachweise an?"
+  },
+  "P": {
+    "details": "Die für die Beförderung geleistete Sicherheit nach § 18 wird freigegeben.",
+    "refs": [
+      { "label": "§18", "href": "{{ELI}}#art-z18" },
+      { "label": "§10 III S.3", "href": "{{ELI}}#art-z10_abs-z3" }
+    ]
+  }
+}
 ---
 flowchart TD
-    A(["Schaumwein im Steuerlager oder während<br/>der Beförderung betroffen"]) --> B{"Art des Ereignisses?"}
+    A(["Schaumwein im Steuerlager<br/>oder bei Beförderung betroffen"])
+    B{"Art des Ereignisses?"}
+    C["Anzeige und Nachweis"]
+    D{"Vereinfachungen zugelassen?"}
+    E["Vereinfachter Nachweis genügt"]
+    F["Regulärer Nachweis"]
+    G{"Nachweis anerkannt?"}
+    H(["Keine Steuer auf die Menge"])
+    I(["Besteuerung möglich"])
+    J["Anzeige der Vernichtung"]
+    K{"Verzicht auf Überwachung?"}
+    L["Amtlich überwachte<br/>Vernichtung"]
+    M["Vernichtung ohne<br/>amtliche Überwachung"]
+    N["Anzeige der Zerstörung"]
+    O{"Nachweise anerkannt?"}
+    P(["Freigabe der Sicherheit"])
 
-    B -->|Unbeabsichtigt vollständig<br/>zerstört oder ganz/teilweise<br/>unwiederbringlich verloren| C["Steuerlagerinhaber zeigt dies dem<br/>Hauptzollamt unverzüglich an und weist<br/>es anhand betrieblicher Unterlagen nach<br/>— <a href='{{ELI}}#art-z10_abs-z1' target='_blank' rel='noopener'>§10 I</a>"]
-
-    C --> D{"Hauptzollamt lässt<br/>Vereinfachungen zu bzw. trifft<br/>Anordnungen zur<br/>Nachweisführung? — <a href='{{ELI}}#art-z10_abs-z1' target='_blank' rel='noopener'>§10 I S.2</a>"}
-    D -->|Ja| E["Vereinfachter Nachweis genügt"]
-    D -->|Nein| F["Regulärer Nachweis anhand betrieblicher<br/>Unterlagen erforderlich"]
+    A --> B
+    B -->|"Unbeabsichtigter Verlust"| C
+    C --> D
+    D -->|Ja| E
+    D -->|Nein| F
     E --> G
-    F --> G{"Nachweis vom Hauptzollamt<br/>anerkannt?"}
-    G -->|Ja| H(["Kein steuerbarer Verlust;<br/>keine Steuer auf zerstörte/ verlorene<br/>Menge"])
-    G -->|Nein| I(["Menge gilt nicht als nachgewiesen<br/>zerstört/ verloren; Besteuerung möglich"])
-
-    B -->|Geplante Vernichtung<br/>nach §23 Abs. 2 Nr. 4<br/>des Gesetzes| J["Steuerlagerinhaber zeigt die Vernichtung<br/>mind. 1 Woche im Voraus an und weist sie<br/>anhand betrieblicher Unterlagen nach<br/>— <a href='{{ELI}}#art-z10_abs-z2' target='_blank' rel='noopener'>§10 II</a>"]
-
-    J --> K{"Hauptzollamt verzichtet auf<br/>amtliche Überwachung? — <a href='{{ELI}}#art-z10_abs-z2' target='_blank' rel='noopener'>§10 II<br/>S.3</a>"}
-    K -->|Nein| L["Vernichtung wird amtlich überwacht — <a href='{{ELI}}#art-z10_abs-z2' target='_blank' rel='noopener'>§10<br/>II S.3</a>"]
-    K -->|Ja| M["Vernichtung ohne amtliche Überwachung"]
+    F --> G
+    G -->|Ja| H
+    G -->|Nein| I
+    B -->|"Geplante Vernichtung"| J
+    J --> K
+    K -->|Nein| L
+    K -->|Ja| M
     L --> H
     M --> H
-
-    B -->|Beabsichtigte Zerstörung<br/>bei Beförderung unter<br/>Steueraussetzung| N["Anzeige der beabsichtigten Zerstörung<br/>durch den Versender — <a href='{{ELI}}#art-z10_abs-z3' target='_blank' rel='noopener'>§10 III</a>"]
-
-    N --> O{"Vorgelegte Nachweise vom<br/>Hauptzollamt anerkannt?"}
-    O -->|Ja| P(["Für die Beförderung geleistete<br/>Sicherheit nach <a href='{{ELI}}#art-z18' target='_blank' rel='noopener'>§18</a> wird freigegeben<br/>— <a href='{{ELI}}#art-z10_abs-z3' target='_blank' rel='noopener'>§10 III S.3</a>"])
+    B -->|"Zerstörung bei Beförderung"| N
+    N --> O
+    O -->|Ja| P
     O -->|Nein| I
 
     style H fill:#d4edda,stroke:#2d8a4a

@@ -1,32 +1,105 @@
 ---
 summary: "Der Ablauf der Amtshilfe zwischen Behörden nach dem VwVfG: Abgrenzung, Ersuchen, Verbots- und Verweigerungsgründe der ersuchten Behörde, Streitentscheidung durch die Aufsichtsbehörde, Durchführung und Kostenerstattung."
+nodes: {
+  "aufsicht": {
+    "details": "Es entscheidet die gemeinsame fachlich zuständige Aufsichtsbehörde, sonst die Aufsichtsbehörde der ersuchten Behörde: Besteht eine Pflicht zur Amtshilfe?",
+    "refs": [{ "label": "§5 V S.2", "href": "{{ELI}}#art-z5_abs-z5" }]
+  },
+  "pflicht": {
+    "details": "Die ersuchte Behörde muss die Amtshilfe leisten.",
+    "refs": [{ "label": "§5 V S.2", "href": "{{ELI}}#art-z5_abs-z5" }]
+  },
+  "start": {
+    "details": "Die Behörde benötigt Hilfe, z.B. weil sie die Amtshandlung rechtlich oder tatsächlich nicht selbst vornehmen kann, ihr Tatsachen oder Beweismittel fehlen oder ihr Aufwand wesentlich größer wäre.",
+    "refs": [{ "label": "§5 I", "href": "{{ELI}}#art-z5_abs-z1" }]
+  },
+  "abgrenzung": {
+    "details": "Besteht ein Weisungsverhältnis, oder ist die Hilfe eine eigene Aufgabe der anderen Behörde?",
+    "refs": [{ "label": "§4 II", "href": "{{ELI}}#art-z4_abs-z2" }]
+  },
+  "keineAH": {
+    "details": "Keine Amtshilfe: Hilfe im Weisungsweg oder als eigene Aufgabe.",
+    "refs": [{ "label": "§4 II", "href": "{{ELI}}#art-z4_abs-z2" }]
+  },
+  "ersuchen": {
+    "details": "Ersuchen um Amtshilfe, möglichst an eine Behörde der untersten Stufe des eigenen Verwaltungszweigs.",
+    "refs": [
+      { "label": "§4 I", "href": "{{ELI}}#art-z4_abs-z1" },
+      { "label": "§6", "href": "{{ELI}}#art-z6_abs-z" }
+    ]
+  },
+  "bestehen": {
+    "details": "Besteht die ersuchende Behörde auf der Amtshilfe?",
+    "refs": [{ "label": "§5 V S.2", "href": "{{ELI}}#art-z5_abs-z5" }]
+  },
+  "erstattung": {
+    "details": "Die ersuchende Behörde erstattet die Auslagen auf Anforderung; eine Verwaltungsgebühr fällt nicht an.",
+    "refs": [{ "label": "§8 I", "href": "{{ELI}}#art-z8_abs-z1" }]
+  },
+  "verbot": {
+    "details": "Ist die ersuchte Behörde rechtlich nicht in der Lage zu helfen, oder brächte die Hilfe erhebliche Nachteile für Bund oder Land?",
+    "refs": [{ "label": "§5 II S.1", "href": "{{ELI}}#art-z5_abs-z2" }]
+  },
+  "verbotEnd": {
+    "refs": [{ "label": "§5 II S.1", "href": "{{ELI}}#art-z5_abs-z2" }]
+  },
+  "ermessen": {
+    "details": "Kann eine andere Behörde wesentlich einfacher helfen, wäre der Aufwand unverhältnismäßig, wären eigene Aufgaben ernstlich gefährdet, oder steht Geheimhaltung entgegen?",
+    "refs": [
+      { "label": "§5 III", "href": "{{ELI}}#art-z5_abs-z3" },
+      { "label": "§5 II S.2", "href": "{{ELI}}#art-z5_abs-z2" }
+    ]
+  },
+  "mitteilung": {
+    "details": "Die ersuchte Behörde hält sich nicht für verpflichtet und teilt dies mit. Unzweckmäßigkeit ist kein Grund für die Ablehnung.",
+    "refs": [
+      { "label": "§5 V S.1", "href": "{{ELI}}#art-z5_abs-z5" },
+      { "label": "§5 IV", "href": "{{ELI}}#art-z5_abs-z4" }
+    ]
+  },
+  "durchfuehrung": {
+    "details": "Die ersuchte Behörde führt die Amtshilfe nach ihrem Recht durch und verantwortet die Durchführung; die ersuchende Behörde verantwortet die Rechtmäßigkeit der Maßnahme. Kosten Dritter stehen der ersuchten Behörde zu.",
+    "refs": [
+      { "label": "§7", "href": "{{ELI}}#art-z7" },
+      { "label": "§8 II", "href": "{{ELI}}#art-z8_abs-z2" }
+    ]
+  },
+  "kosten": {
+    "details": "Übersteigen die Auslagen 35 Euro, und gehören die Behörden verschiedenen Rechtsträgern an?",
+    "refs": [{ "label": "§8 I S.2-3", "href": "{{ELI}}#art-z8_abs-z1" }]
+  },
+  "keineKosten": {
+    "details": "Keine Erstattung der Auslagen; keine Verwaltungsgebühr.",
+    "refs": [{ "label": "§8 I", "href": "{{ELI}}#art-z8_abs-z1" }]
+  }
+}
 ---
 swimlane-beta TD
     subgraph AB["Aufsichtsbehörde"]
-        aufsicht{"Pflicht zur Amtshilfe?<br/>(gemeinsame fachliche<br/>Aufsicht, sonst die der<br/>ersuchten Behörde)<br/>— <a href='{{ELI}}#art-z5_abs-z5' target='_blank' rel='noopener'>§5 V S.2</a>"}
+        aufsicht{"Pflicht zur Amtshilfe?"}
         keinePflicht(["Keine Pflicht zur Amtshilfe"])
-        pflicht(["Ersuchte Behörde muss die Amtshilfe<br/>leisten — <a href='{{ELI}}#art-z5_abs-z5' target='_blank' rel='noopener'>§5 V S.2</a>"])
+        pflicht(["Amtshilfe ist zu leisten"])
     end
 
     subgraph EB["Ersuchende Behörde"]
-        start(["Benötigt Hilfe, z.B. weil sie die Amtshandlung<br/>rechtlich oder tatsächlich nicht selbst<br/>vornehmen kann, Tatsachen oder Beweismittel<br/>fehlen oder ihr Aufwand wesentlich größer<br/>wäre — <a href='{{ELI}}#art-z5_abs-z1' target='_blank' rel='noopener'>§5 I</a>"])
-        abgrenzung{"Weisungsverhältnis oder<br/>eigene Aufgabe der anderen<br/>Behörde? — <a href='{{ELI}}#art-z4_abs-z2' target='_blank' rel='noopener'>§4 II</a>"}
-        keineAH(["Keine Amtshilfe: Hilfe im Weisungsweg<br/>oder als eigene Aufgabe — <a href='{{ELI}}#art-z4_abs-z2' target='_blank' rel='noopener'>§4 II</a>"])
-        ersuchen["Ersuchen um Amtshilfe — <a href='{{ELI}}#art-z4_abs-z1' target='_blank' rel='noopener'>§4 I</a>;<br/>möglichst an Behörde der untersten Stufe<br/>des eigenen Verwaltungszweigs — <a href='{{ELI}}#art-z6_abs-z' target='_blank' rel='noopener'>§6</a>"]
-        bestehen{"Besteht auf der<br/>Amtshilfe? — <a href='{{ELI}}#art-z5_abs-z5' target='_blank' rel='noopener'>§5 V S.2</a>"}
-        verzicht(["Keine Amtshilfe durch diese Behörde"])
-        erstattung(["Erstattet Auslagen auf Anforderung;<br/>keine Verwaltungsgebühr — <a href='{{ELI}}#art-z8_abs-z1' target='_blank' rel='noopener'>§8 I</a>"])
+        start(["Benötigt Hilfe"])
+        abgrenzung{"Weisung oder<br/>eigene Aufgabe?"}
+        keineAH(["Keine Amtshilfe"])
+        ersuchen["Ersuchen um Amtshilfe"]
+        bestehen{"Besteht auf Amtshilfe?"}
+        verzicht(["Keine Amtshilfe durch<br/>diese Behörde"])
+        erstattung(["Erstattung der Auslagen"])
     end
 
     subgraph EH["Ersuchte Behörde"]
         eingang["Ersuchen geht ein"]
-        verbot{"Rechtlich nicht in der<br/>Lage oder erhebliche<br/>Nachteile für Bund oder<br/>Land? — <a href='{{ELI}}#art-z5_abs-z2' target='_blank' rel='noopener'>§5 II S.1</a>"}
-        verbotEnd(["Hilfe darf nicht geleistet werden<br/>— <a href='{{ELI}}#art-z5_abs-z2' target='_blank' rel='noopener'>§5 II S.1</a>"])
-        ermessen{"Verweigerungsgrund? Andere<br/>Behörde wesentlich einfacher,<br/>unverhältnismäßiger Aufwand,<br/>eigene Aufgaben ernstlich<br/>gefährdet — <a href='{{ELI}}#art-z5_abs-z3' target='_blank' rel='noopener'>§5 III</a> —<br/>oder Geheimhaltung<br/>— <a href='{{ELI}}#art-z5_abs-z2' target='_blank' rel='noopener'>§5 II S.2</a>?"}
-        mitteilung["Hält sich nicht für verpflichtet und teilt<br/>dies mit — <a href='{{ELI}}#art-z5_abs-z5' target='_blank' rel='noopener'>§5 V S.1</a> (Unzweckmäßigkeit<br/>ist kein Grund — <a href='{{ELI}}#art-z5_abs-z4' target='_blank' rel='noopener'>§5 IV</a>)"]
-        durchfuehrung["Führt die Amtshilfe nach ihrem Recht durch<br/>und verantwortet die Durchführung; die<br/>ersuchende Behörde verantwortet die<br/>Rechtmäßigkeit der Maßnahme — <a href='{{ELI}}#art-z7' target='_blank' rel='noopener'>§7</a>;<br/>Kosten Dritter stehen ihr zu — <a href='{{ELI}}#art-z8_abs-z2' target='_blank' rel='noopener'>§8 II</a>"]
-        kosten{"Auslagen über 35 Euro<br/>und anderer Rechtsträger?<br/>— <a href='{{ELI}}#art-z8_abs-z1' target='_blank' rel='noopener'>§8 I S.2-3</a>"}
-        keineKosten(["Keine Erstattung; keine<br/>Verwaltungsgebühr — <a href='{{ELI}}#art-z8_abs-z1' target='_blank' rel='noopener'>§8 I</a>"])
+        verbot{"Rechtlich gehindert oder<br/>erhebliche Nachteile?"}
+        verbotEnd(["Hilfe darf nicht<br/>geleistet werden"])
+        ermessen{"Verweigerungsgrund?"}
+        mitteilung["Mitteilung der Ablehnung"]
+        durchfuehrung["Durchführung der Amtshilfe"]
+        kosten{"Auslagen über 35 Euro,<br/>anderer Rechtsträger?"}
+        keineKosten(["Keine Erstattung"])
     end
 
     start --> abgrenzung

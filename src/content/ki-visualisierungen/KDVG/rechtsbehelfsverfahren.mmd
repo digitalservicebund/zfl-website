@@ -1,28 +1,67 @@
 ---
 summary: "Der Rechtsweg gegen die Ablehnung eines Kriegsdienstverweigerungsantrags nach dem KDVG, von Widerspruch über die Klage vor dem Verwaltungsgericht bis zur Nichtzulassungs- bzw. Rechtswegbeschwerde vor dem Bundesverwaltungsgericht."
+nodes: {
+  "widerspruch": {
+    "details": "Ist Widerspruch eingelegt? Auch die gesetzliche Vertretung kann selbstständig Anträge stellen und Rechtsbehelfe einlegen.",
+    "refs": [{ "label": "§9 Abs. 2", "href": "{{ELI}}#art-z9_abs-z2" }]
+  },
+  "nzb": {
+    "details": "Ist Beschwerde gegen die Nichtzulassung der Revision (§ 135 in Verbindung mit § 133 VwGO) erhoben?",
+    "refs": [{ "label": "§10 Abs. 2 S. 2", "href": "{{ELI}}#art-z10_abs-z2" }]
+  },
+  "ablehnung": {
+    "refs": [{ "label": "§7", "href": "{{ELI}}#art-z7" }]
+  },
+  "abhilfe": {
+    "details": "Widerspruchsverfahren nach §§ 68 ff. VwGO, soweit das KDVG nichts anderes bestimmt; § 8 gilt entsprechend. Ist der Widerspruch erfolgreich?",
+    "refs": [
+      { "label": "§9 Abs. 1", "href": "{{ELI}}#art-z9_abs-z1" },
+      { "label": "§9 Abs. 3", "href": "{{ELI}}#art-z9_abs-z3" }
+    ]
+  },
+  "verfahren": {
+    "details": "Für das Verfahren vor dem Verwaltungsgericht gelten §§ 8 und 9 Abs. 2 entsprechend; § 67 VwGO bleibt unberührt. Die Beschwerde gegen Beschlüsse über den Rechtsweg nach § 17a Abs. 2 und 3 GVG ist zulässig; § 17a Abs. 4 S. 4 bis 6 GVG gilt entsprechend.",
+    "refs": [
+      { "label": "§10 Abs. 1", "href": "{{ELI}}#art-z10_abs-z1" },
+      { "label": "§10 Abs. 2 S. 2", "href": "{{ELI}}#art-z10_abs-z2" },
+      { "label": "§10 Abs. 2 S. 3", "href": "{{ELI}}#art-z10_abs-z2" }
+    ]
+  },
+  "urteil": {
+    "details": "Gibt das Verwaltungsgericht der Klage statt?"
+  },
+  "ausgeschlossen": {
+    "details": "Berufung gegen das Urteil und Beschwerde gegen andere Entscheidungen des Verwaltungsgerichts sind ausgeschlossen.",
+    "refs": [{ "label": "§10 Abs. 2 S. 1", "href": "{{ELI}}#art-z10_abs-z2" }]
+  },
+  "bverwg": {
+    "details": "Das Bundesverwaltungsgericht entscheidet über die Beschwerde; §§ 8 und 9 Abs. 2 gelten entsprechend.",
+    "refs": [{ "label": "§10 Abs. 1", "href": "{{ELI}}#art-z10_abs-z1" }]
+  }
+}
 ---
 swimlane-beta TD
     subgraph AS["Antragsteller/in"]
-        widerspruch{"Widerspruch eingelegt? (auch<br/>die gesetzliche Vertretung<br/>kann selbstständig Anträge<br/>stellen und Rechtsbehelfe<br/>einlegen — <a href='{{ELI}}#art-z9_abs-z2' target='_blank' rel='noopener'>§9 Abs. 2</a>)"}
-        bestandskraft(["Ablehnung wird bestandskräftig"])
-        nzb{"Beschwerde gegen die<br/>Nichtzulassung der Revision<br/>(§135 i.V.m. §133 VwGO)<br/>erhoben? — <a href='{{ELI}}#art-z10_abs-z2' target='_blank' rel='noopener'>§10 Abs. 2 S. 2</a>"}
-        rechtskraft(["Klageabweisung wird rechtskräftig"])
+        widerspruch{"Widerspruch eingelegt?"}
+        bestandskraft(["Ablehnung bestandskräftig"])
+        nzb{"Nichtzulassungsbeschwerde?"}
+        rechtskraft(["Klageabweisung rechtskräftig"])
     end
 
     subgraph BAFzA["Bundesamt für Familie und zivilgesellschaftliche Aufgaben"]
-        ablehnung(["Bundesamt lehnt den Antrag ab — <a href='{{ELI}}#art-z7' target='_blank' rel='noopener'>§7</a>"])
-        abhilfe{"Widerspruchsverfahren nach<br/>§§68 ff. VwGO, soweit das KDVG<br/>nichts anderes bestimmt — <a href='{{ELI}}#art-z9_abs-z1' target='_blank' rel='noopener'>§9<br/>Abs. 1</a><br/>(§8 entsprechend — <a href='{{ELI}}#art-z9_abs-z3' target='_blank' rel='noopener'>§9 Abs. 3</a>):<br/>Widerspruch erfolgreich?"}
+        ablehnung(["Ablehnung des Antrags"])
+        abhilfe{"Widerspruch erfolgreich?"}
         anerkannt(["Anerkennung als<br/>Kriegsdienstverweigerer/in"])
     end
 
     subgraph VG["Verwaltungsgericht"]
-        verfahren["Verfahren vor dem Verwaltungsgericht:<br/>§§8 und 9 Abs. 2 entsprechend, §67 VwGO<br/>bleibt unberührt — <a href='{{ELI}}#art-z10_abs-z1' target='_blank' rel='noopener'>§10 Abs. 1</a><br/>(Beschwerde gegen Beschlüsse über den<br/>Rechtsweg nach §17a Abs. 2 und 3 GVG<br/>zulässig — <a href='{{ELI}}#art-z10_abs-z2' target='_blank' rel='noopener'>§10 Abs. 2 S. 2</a>; §17a Abs. 4<br/>S. 4 bis 6 GVG entsprechend — §10 Abs. 2<br/>S. 3)"]
-        urteil{"Verwaltungsgericht gibt der<br/>Klage statt?"}
-        ausgeschlossen["Berufung gegen das Urteil und Beschwerde<br/>gegen andere Entscheidungen des<br/>Verwaltungsgerichts ausgeschlossen — <a href='{{ELI}}#art-z10_abs-z2' target='_blank' rel='noopener'>§10<br/>Abs. 2 S. 1</a>"]
+        verfahren["Klageverfahren"]
+        urteil{"Klage erfolgreich?"}
+        ausgeschlossen["Berufung ausgeschlossen"]
     end
 
     subgraph BVerwG["Bundesverwaltungsgericht"]
-        bverwg(["Bundesverwaltungsgericht entscheidet<br/>über die Beschwerde; §§8 und 9 Abs. 2<br/>entsprechend — <a href='{{ELI}}#art-z10_abs-z1' target='_blank' rel='noopener'>§10 Abs. 1</a>"])
+        bverwg(["Entscheidung über<br/>die Beschwerde"])
     end
 
     ablehnung --> widerspruch

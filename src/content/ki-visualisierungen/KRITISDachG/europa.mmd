@@ -1,29 +1,78 @@
 ---
 summary: "Wie ein Betreiber kritischer Anlagen zur kritischen Einrichtung von besonderer Bedeutung für Europa wird (§9 KRITIS-Dachgesetz), welche Informationen dann an die Europäische Kommission gehen und wie eine Beratungsmission nach §10 abläuft."
+nodes: {
+  "start": {
+    "details": "Gibt bei der Registrierung an, in oder für welche EU-Mitgliedstaaten er welche wesentlichen Dienste erbringt.",
+    "refs": [{ "label": "§8 I Nr. 6", "href": "{{ELI}}#art-z8_abs-z1" }]
+  },
+  "gilt": {
+    "details": "Ab Eingang der Mitteilung gelten die Pflichten nach §§ 12, 13 auch in seiner Eigenschaft als kritische Einrichtung von besonderer Bedeutung für Europa.",
+    "refs": [{ "label": "§9 III S.2", "href": "{{ELI}}#art-z9_abs-z3" }]
+  },
+  "mitwirkung": {
+    "details": "Unterstützt das BMI mit Informationen und gewährt der Beratungsmission Zugang zu Informationen, Systemen, Anlagen und Geschäftsräumen.",
+    "refs": [
+      { "label": "§10 II", "href": "{{ELI}}#art-z10_abs-z2" },
+      { "label": "§10 III", "href": "{{ELI}}#art-z10_abs-z3" }
+    ]
+  },
+  "beruecksichtigt": {
+    "details": "Berücksichtigt die Stellungnahme, die die Kommission auf Grundlage des Berichts der Beratungsmission abgibt, bei der Umsetzung der §§ 12, 13 und 18.",
+    "refs": [{ "label": "§10 V", "href": "{{ELI}}#art-z10_abs-z5" }]
+  },
+  "weiter1": {
+    "details": "Leitet die Angaben (§ 8 I Nr. 5) unverzüglich an die zuständige Behörde weiter.",
+    "refs": [{ "label": "§9 II S.1", "href": "{{ELI}}#art-z9_abs-z2" }]
+  },
+  "weiter2": {
+    "details": "Leitet die Mitteilung der Kommission unverzüglich an den Betreiber und die zuständige Behörde weiter.",
+    "refs": [{ "label": "§9 III S.1", "href": "{{ELI}}#art-z9_abs-z3" }]
+  },
+  "meldung": {
+    "details": "Teilt diese Informationen unverzüglich der Europäischen Kommission mit.",
+    "refs": [{ "label": "§9 II S.2", "href": "{{ELI}}#art-z9_abs-z2" }]
+  },
+  "info": {
+    "details": "Übermittelt im Benehmen mit dem zuständigen Fachministerium Teile der Risikoanalyse, die Liste der Maßnahmen und der Aufsichtsmaßnahmen, ohne Angaben, die wesentlichen nationalen Sicherheitsinteressen zuwiderlaufen.",
+    "refs": [{ "label": "§9 IV", "href": "{{ELI}}#art-z9_abs-z4" }]
+  },
+  "mission": {
+    "details": "Optional: Das BMI beantragt mit dem Fachministerium eine Beratungsmission bei der Kommission oder stimmt einem Vorschlag der Kommission bzw. dem Antrag eines Mitgliedstaats zu.",
+    "refs": [{ "label": "§10 I", "href": "{{ELI}}#art-z10_abs-z1" }]
+  },
+  "einstufung": {
+    "details": "Erbringt der Betreiber den Dienst für oder in mindestens 6 Mitgliedstaaten und liegt eine Mitteilung der Kommission über das BBK vor?",
+    "refs": [{ "label": "§9 I", "href": "{{ELI}}#art-z9_abs-z1" }]
+  },
+  "antrag": {
+    "details": "Antrag der Kommission oder eines betroffenen Mitgliedstaats auf Informationen.",
+    "refs": [{ "label": "§9 IV", "href": "{{ELI}}#art-z9_abs-z4" }]
+  }
+}
 ---
 swimlane-beta TD
     subgraph BT["Betreiber kritischer Anlagen"]
-        start(["Gibt bei der Registrierung an, in oder<br/>für welche EU-Mitgliedstaaten er welche<br/>wesentlichen Dienste erbringt<br/>— <a href='{{ELI}}#art-z8_abs-z1' target='_blank' rel='noopener'>§8 I Nr. 6</a>"])
-        gilt(["Ab Eingang der Mitteilung gelten die<br/>Pflichten nach §§12, 13 auch in seiner<br/>Eigenschaft als kritische Einrichtung von<br/>besonderer Bedeutung für Europa<br/>— <a href='{{ELI}}#art-z9_abs-z3' target='_blank' rel='noopener'>§9 III S.2</a>"])
-        mitwirkung["Unterstützt das BMI mit Informationen und<br/>gewährt der Beratungsmission Zugang zu<br/>Informationen, Systemen, Anlagen und<br/>Geschäftsräumen — <a href='{{ELI}}#art-z10_abs-z2' target='_blank' rel='noopener'>§10 II</a>, <a href='{{ELI}}#art-z10_abs-z3' target='_blank' rel='noopener'>III</a>"]
-        beruecksichtigt(["Berücksichtigt die Stellungnahme, die die<br/>Kommission auf Grundlage des Berichts der<br/>Beratungsmission abgibt, bei der<br/>Umsetzung der §§12, 13, 18 — <a href='{{ELI}}#art-z10_abs-z5' target='_blank' rel='noopener'>§10 V</a>"])
+        start(["Angaben zu EU-Diensten<br/>bei der Registrierung"])
+        gilt(["Pflichten gelten ab<br/>Eingang der Mitteilung"])
+        mitwirkung["Unterstützung der<br/>Beratungsmission"]
+        beruecksichtigt(["Stellungnahme<br/>berücksichtigen"])
     end
 
     subgraph BBK["BBK"]
-        weiter1["Leitet die Angaben (§8 I Nr. 5)<br/>unverzüglich an die zuständige Behörde<br/>weiter — <a href='{{ELI}}#art-z9_abs-z2' target='_blank' rel='noopener'>§9 II S.1</a>"]
-        weiter2["Leitet die Mitteilung der Kommission<br/>unverzüglich an den Betreiber und die<br/>zuständige Behörde weiter — <a href='{{ELI}}#art-z9_abs-z3' target='_blank' rel='noopener'>§9 III S.1</a>"]
+        weiter1["Angaben weiterleiten"]
+        weiter2["Mitteilung weiterleiten"]
     end
 
     subgraph BMI["Bundesministerium des Innern (BMI)"]
-        meldung["Teilt diese Informationen unverzüglich<br/>der Europäischen Kommission mit<br/>— <a href='{{ELI}}#art-z9_abs-z2' target='_blank' rel='noopener'>§9 II S.2</a>"]
-        info(["Übermittelt im Benehmen mit dem<br/>zuständigen Fachministerium Teile der<br/>Risikoanalyse, Liste der Maßnahmen und<br/>der Aufsichtsmaßnahmen (ohne Angaben<br/>gegen wesentliche nationale<br/>Sicherheitsinteressen) — <a href='{{ELI}}#art-z9_abs-z4' target='_blank' rel='noopener'>§9 IV</a>"])
-        mission(["Optional: beantragt eine Beratungsmission bei der<br/>Kommission oder stimmt einem Vorschlag<br/>der Kommission bzw. Antrag eines<br/>Mitgliedstaats zu (mit dem Fachministerium)<br/>— <a href='{{ELI}}#art-z10_abs-z1' target='_blank' rel='noopener'>§10 I</a>"])
+        meldung["Mitteilung an die Kommission"]
+        info(["Informationen übermitteln"])
+        mission(["Beratungsmission beantragen<br/>oder zustimmen"])
     end
 
     subgraph EU["Europäische Kommission und Mitgliedstaaten"]
-        einstufung{"Dienst für oder in mind.<br/>6 Mitgliedstaaten und<br/>Mitteilung der Kommission<br/>über das BBK? — <a href='{{ELI}}#art-z9_abs-z1' target='_blank' rel='noopener'>§9 I</a>"}
-        keine(["Keine kritische Einrichtung von<br/>besonderer Bedeutung für Europa"])
-        antrag(["Antrag der Kommission oder eines<br/>betroffenen Mitgliedstaats auf<br/>Informationen — <a href='{{ELI}}#art-z9_abs-z4' target='_blank' rel='noopener'>§9 IV</a>"])
+        einstufung{"Besondere Bedeutung<br/>für Europa?"}
+        keine(["Keine Einrichtung von<br/>besonderer Bedeutung"])
+        antrag(["Antrag auf Informationen"])
     end
 
     start --> weiter1

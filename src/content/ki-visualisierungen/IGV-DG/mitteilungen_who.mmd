@@ -1,29 +1,92 @@
 ---
 summary: "Der Informationsweg zwischen deutschen Behörden und der Weltgesundheitsorganisation nach §§3 und 4 IGV-DG: Information der entscheidungsbefugten Behörde, Entscheidung über Mitteilungen an die WHO, Versand über die nationale IGV-Anlaufstelle und Weiterleitung eingehender WHO-Informationen an inländische Behörden."
+nodes: {
+  "start": {
+    "details": "Zuständige Landesbehörden, Stellen der Bundeswehr, das Auswärtige Amt oder Bundesoberbehörden, die Gesundheitsgefahren überwachen, erlangen Kenntnis.",
+    "refs": [{ "label": "§4 II S.1", "href": "{{ELI}}#art-z4_abs-z2" }]
+  },
+  "anlass": {
+    "details": [
+      { "text": "Ereignis, das eine gesundheitliche Notlage von internationaler Tragweite darstellen könnte (Nr. 1)", "refs": [{ "label": "§4 II S.1 Nr. 1", "href": "{{ELI}}#art-z4_abs-z2" }] },
+      { "text": "eingeschleppte Krankheitsfälle, Vektoren oder verseuchte Güter, die eine grenzüberschreitende Ausbreitung einer bedrohlichen Krankheit befürchten lassen (Nr. 2)", "refs": [{ "label": "§4 II S.1 Nr. 2", "href": "{{ELI}}#art-z4_abs-z2" }] },
+      { "text": "zusätzliche Gesundheitsmaßnahmen über WHO-Empfehlungen hinaus, die den Verkehr mehr als nur unerheblich beeinträchtigen (Nr. 3)", "refs": [{ "label": "§4 II S.1 Nr. 3", "href": "{{ELI}}#art-z4_abs-z2" }] }
+    ]
+  },
+  "informieren": {
+    "details": "Unverzügliche Information der jeweils entscheidungsbefugten Behörde; auf deren Anforderung alle vorliegenden erforderlichen Informationen.",
+    "refs": [
+      { "label": "§4 II S.1", "href": "{{ELI}}#art-z4_abs-z2" },
+      { "label": "§4 II S.2", "href": "{{ELI}}#art-z4_abs-z2" }
+    ]
+  },
+  "erhalten": {
+    "details": "Die bestimmten Behörden erhalten die Information der WHO.",
+    "refs": [{ "label": "§4 I", "href": "{{ELI}}#art-z4_abs-z1" }]
+  },
+  "zust": {
+    "details": [
+      { "text": "übertragbare Krankheiten: Robert Koch-Institut (Nr. 1)", "refs": [{ "label": "§4 I Nr. 1", "href": "{{ELI}}#art-z4_abs-z1" }] },
+      { "text": "chemische Gefahren: Bundesamt für Bevölkerungsschutz und Katastrophenhilfe (Nr. 2)", "refs": [{ "label": "§4 I Nr. 2", "href": "{{ELI}}#art-z4_abs-z1" }] },
+      { "text": "radionukleare Gefahren: Bundesministerium für Umwelt, Naturschutz und nukleare Sicherheit (Nr. 3)", "refs": [{ "label": "§4 I Nr. 3", "href": "{{ELI}}#art-z4_abs-z1" }] }
+    ]
+  },
+  "entscheid": {
+    "details": "Ist eine Mitteilung an die WHO zu machen, insbesondere nach Art. 6 bis 12 IGV?",
+    "refs": [{ "label": "§4 I", "href": "{{ELI}}#art-z4_abs-z1" }]
+  },
+  "keine": {
+    "details": "Keine Mitteilung an die WHO; § 12 I IfSG bleibt unberührt.",
+    "refs": [{ "label": "§4 III", "href": "{{ELI}}#art-z4_abs-z3" }]
+  },
+  "weiterEB": {
+    "details": "Die entscheidungsbefugte Behörde entscheidet, an welche Behörden die Information weitergeleitet wird.",
+    "refs": [{ "label": "§4 I", "href": "{{ELI}}#art-z4_abs-z1" }]
+  },
+  "senden": {
+    "details": "Die Anlaufstelle ist das Gemeinsame Melde- und Lagezentrum von Bund und Ländern im BBK. Sie sendet die Mitteilung an die WHO (Aufgaben nach Art. 4 II IGV) und darf personenbezogene Daten verarbeiten und übermitteln.",
+    "refs": [
+      { "label": "§3 I S.1", "href": "{{ELI}}#art-z3_abs-z1" },
+      { "label": "§3 I S.2", "href": "{{ELI}}#art-z3_abs-z1" },
+      { "label": "§3 II", "href": "{{ELI}}#art-z3_abs-z2" }
+    ]
+  },
+  "eingangAS": {
+    "details": "Die Information der WHO geht über die nationale IGV-Anlaufstelle ein.",
+    "refs": [{ "label": "§4 I", "href": "{{ELI}}#art-z4_abs-z1" }]
+  },
+  "who": {
+    "details": "Die Mitteilung erreicht die IGV-Kontaktstelle der WHO.",
+    "refs": [{ "label": "§1 II Nr. 28", "href": "{{ELI}}#art-z1_abs-z2" }]
+  },
+  "whoInfo": {
+    "details": "Die WHO sendet Informationen an die nationale IGV-Anlaufstelle.",
+    "refs": [{ "label": "§4 I", "href": "{{ELI}}#art-z4_abs-z1" }]
+  }
+}
 ---
 swimlane-beta TD
     subgraph MB["Landesbehörden und weitere Stellen"]
-        start(["Zuständige Landesbehörden, Stellen der<br/>Bundeswehr, Auswärtiges Amt oder<br/>Bundesoberbehörden, die<br/>Gesundheitsgefahren überwachen, erlangen<br/>Kenntnis — <a href='{{ELI}}#art-z4_abs-z2' target='_blank' rel='noopener'>§4 II S.1</a>"])
-        anlass["Anlass: Ereignis, das eine gesundheitliche<br/>Notlage von internationaler Tragweite<br/>darstellen könnte (Nr. 1); eingeschleppte<br/>Krankheitsfälle, Vektoren oder verseuchte<br/>Güter, die eine grenzüberschreitende<br/>Ausbreitung einer bedrohlichen Krankheit<br/>befürchten lassen (Nr. 2); zusätzliche<br/>Gesundheitsmaßnahmen über<br/>WHO-Empfehlungen hinaus, die den Verkehr<br/>mehr als nur unerheblich beeinträchtigen<br/>(Nr. 3) — <a href='{{ELI}}#art-z4_abs-z2' target='_blank' rel='noopener'>§4 II S.1</a>"]
-        informieren["Informieren unverzüglich die jeweils<br/>entscheidungsbefugte Behörde — <a href='{{ELI}}#art-z4_abs-z2' target='_blank' rel='noopener'>§4 II S.1</a>;<br/>auf deren Anforderung alle vorliegenden<br/>erforderlichen Informationen — <a href='{{ELI}}#art-z4_abs-z2' target='_blank' rel='noopener'>§4 II S.2</a>"]
-        erhalten(["Bestimmte Behörden erhalten die<br/>Information der WHO — <a href='{{ELI}}#art-z4_abs-z1' target='_blank' rel='noopener'>§4 I</a>"])
+        start(["Kenntnis einer<br/>Gesundheitsgefahr"])
+        anlass["Meldeanlass"]
+        informieren["Entscheidungsbefugte<br/>Behörde informieren"]
+        erhalten(["Information der WHO<br/>erhalten"])
     end
 
     subgraph EB["Entscheidungsbefugte Behörde"]
-        zust["Zuständig je nach Bereich — <a href='{{ELI}}#art-z4_abs-z1' target='_blank' rel='noopener'>§4 I</a>:<br/>übertragbare Krankheiten:<br/>Robert Koch-Institut (Nr. 1),<br/>chemische Gefahren: Bundesamt für<br/>Bevölkerungsschutz und Katastrophenhilfe<br/>(Nr. 2), radionukleare Gefahren:<br/>Bundesministerium für Umwelt, Naturschutz<br/>und nukleare Sicherheit (Nr. 3)"]
-        entscheid{"Mitteilung an die WHO<br/>(insbesondere nach Art. 6<br/>bis 12 IGV)? — <a href='{{ELI}}#art-z4_abs-z1' target='_blank' rel='noopener'>§4 I</a>"}
-        keine(["Keine Mitteilung an die WHO<br/>(§12 I IfSG bleibt unberührt — <a href='{{ELI}}#art-z4_abs-z3' target='_blank' rel='noopener'>§4 III</a>)"])
-        weiterEB["Entscheidet, an welche Behörden die<br/>Information weitergeleitet wird — <a href='{{ELI}}#art-z4_abs-z1' target='_blank' rel='noopener'>§4 I</a>"]
+        zust["Zuständigkeit nach Bereich"]
+        entscheid{"Mitteilung an die WHO?"}
+        keine(["Keine Mitteilung"])
+        weiterEB["Über Weiterleitung<br/>entscheiden"]
     end
 
     subgraph AS["Nationale IGV-Anlaufstelle"]
-        senden["Gemeinsames Melde- und Lagezentrum von<br/>Bund und Ländern im BBK — <a href='{{ELI}}#art-z3_abs-z1' target='_blank' rel='noopener'>§3 I S.1</a>:<br/>sendet die Mitteilung an die WHO<br/>(Aufgaben nach Art. 4 II IGV — <a href='{{ELI}}#art-z3_abs-z1' target='_blank' rel='noopener'>§3 I S.2</a>);<br/>darf personenbezogene Daten verarbeiten<br/>und übermitteln — <a href='{{ELI}}#art-z3_abs-z2' target='_blank' rel='noopener'>§3 II</a>"]
-        eingangAS["Information der WHO geht über die<br/>nationale IGV-Anlaufstelle ein — <a href='{{ELI}}#art-z4_abs-z1' target='_blank' rel='noopener'>§4 I</a>"]
+        senden["Mitteilung an die<br/>WHO senden"]
+        eingangAS["WHO-Information<br/>geht ein"]
     end
 
     subgraph WHO["Weltgesundheitsorganisation"]
-        who(["Mitteilung erreicht die<br/>IGV-Kontaktstelle der WHO — <a href='{{ELI}}#art-z1_abs-z2' target='_blank' rel='noopener'>§1 II Nr. 28</a>"])
-        whoInfo(["WHO sendet Informationen an die<br/>nationale IGV-Anlaufstelle — <a href='{{ELI}}#art-z4_abs-z1' target='_blank' rel='noopener'>§4 I</a>"])
+        who(["Mitteilung erreicht<br/>IGV-Kontaktstelle"])
+        whoInfo(["Informationen an die<br/>Anlaufstelle"])
     end
 
     start --> anlass

@@ -1,33 +1,112 @@
 ---
 summary: "Das Fahreignungs-Bewertungssystem nach dem StVG: Bewertung rechtskräftig geahndeter Verkehrsverstöße mit Punkten, die stufenweisen Maßnahmen der Fahrerlaubnisbehörde von der Ermahnung bis zur Entziehung und der Punktabzug durch ein freiwilliges Fahreignungsseminar."
+nodes: {
+  "start": {
+    "details": "Eine Straftat oder Ordnungswidrigkeit mit Bezug zur Verkehrssicherheit wird rechtskräftig geahndet. Das System ist nicht anzuwenden, wenn sich die Entziehung bereits aus § 3 I ergibt; es gilt neben den Regeln zur Fahrerlaubnis auf Probe.",
+    "refs": [
+      { "label": "§4 II S.1, S.3", "href": "https://www.gesetze-im-internet.de/stvg/__4.html" },
+      { "label": "§3 I", "href": "https://www.gesetze-im-internet.de/stvg/__3.html" },
+      { "label": "§4 I S.3-4", "href": "https://www.gesetze-im-internet.de/stvg/__4.html" }
+    ]
+  },
+  "bewertung": {
+    "details": "Bewertung nach der Rechtsverordnung: 3 Punkte für eine Straftat mit Entziehung oder Sperre, 2 Punkte für eine sonstige Straftat oder besonders gefährdende Ordnungswidrigkeit, 1 Punkt für eine sonstige Ordnungswidrigkeit. Bei Tateinheit zählt nur die höchste Punktzahl.",
+    "refs": [
+      { "label": "§4 II S.2", "href": "https://www.gesetze-im-internet.de/stvg/__4.html" },
+      { "label": "§4 II S.4", "href": "https://www.gesetze-im-internet.de/stvg/__4.html" }
+    ]
+  },
+  "kba": {
+    "details": "Das Kraftfahrt-Bundesamt übermittelt bei Erreichen der Punktestände die Eintragungen aus dem Fahreignungsregister an die Fahrerlaubnisbehörde.",
+    "refs": [{ "label": "§4 VIII S.1", "href": "https://www.gesetze-im-internet.de/stvg/__4.html" }]
+  },
+  "stand": {
+    "details": "Maßgeblich ist der Punktestand bei Begehung der letzten Tat. Er umfasst nur Taten, deren Tilgungsfrist (§ 29) bei Begehung der letzten Tat noch nicht abgelaufen war; spätere Tilgungen bleiben unberücksichtigt.",
+    "refs": [
+      { "label": "§4 V S.5", "href": "https://www.gesetze-im-internet.de/stvg/__4.html" },
+      { "label": "§29", "href": "https://www.gesetze-im-internet.de/stvg/__29.html" },
+      { "label": "§4 V S.6-7", "href": "https://www.gesetze-im-internet.de/stvg/__4.html" }
+    ]
+  },
+  "vormerkung": {
+    "details": "Vormerkung, noch keine Maßnahme.",
+    "refs": [{ "label": "§4 IV", "href": "https://www.gesetze-im-internet.de/stvg/__4.html" }]
+  },
+  "ermahnung": {
+    "details": "Schriftliche Ermahnung mit Hinweis auf das freiwillige Fahreignungsseminar.",
+    "refs": [{ "label": "§4 V S.1 Nr.1, S.2", "href": "https://www.gesetze-im-internet.de/stvg/__4.html" }]
+  },
+  "vorstufe6": {
+    "refs": [{ "label": "§4 VI S.1", "href": "https://www.gesetze-im-internet.de/stvg/__4.html" }]
+  },
+  "ermahnungNach": {
+    "details": "Stattdessen wird ermahnt; der Punktestand sinkt auf 5 Punkte.",
+    "refs": [{ "label": "§4 VI S.2-3", "href": "https://www.gesetze-im-internet.de/stvg/__4.html" }]
+  },
+  "verwarnung": {
+    "details": "Schriftliche Verwarnung: Ein Seminar ist möglich, aber ohne Punktabzug. Bei 8 Punkten wird die Fahrerlaubnis entzogen.",
+    "refs": [{ "label": "§4 V S.1 Nr.2, S.2-3", "href": "https://www.gesetze-im-internet.de/stvg/__4.html" }]
+  },
+  "vorstufe8": {
+    "refs": [{ "label": "§4 VI S.1", "href": "https://www.gesetze-im-internet.de/stvg/__4.html" }]
+  },
+  "verwarnungNach": {
+    "details": "Stattdessen wird verwarnt; der Punktestand sinkt auf 7 Punkte.",
+    "refs": [{ "label": "§4 VI S.2-3", "href": "https://www.gesetze-im-internet.de/stvg/__4.html" }]
+  },
+  "entziehung": {
+    "details": "Der Inhaber gilt als ungeeignet; die Fahrerlaubnis ist zu entziehen. Widerspruch und Klage haben keine aufschiebende Wirkung.",
+    "refs": [
+      { "label": "§4 V S.1 Nr.3", "href": "https://www.gesetze-im-internet.de/stvg/__4.html" },
+      { "label": "§4 IX", "href": "https://www.gesetze-im-internet.de/stvg/__4.html" }
+    ]
+  },
+  "sperre": {
+    "details": "Eine neue Fahrerlaubnis wird frühestens 6 Monate nach Wirksamkeit der Entziehung erteilt, in der Regel mit Fahreignungsgutachten. Bei Neuerteilung werden frühere Punkte gelöscht.",
+    "refs": [
+      { "label": "§4 X", "href": "https://www.gesetze-im-internet.de/stvg/__4.html" },
+      { "label": "§4 III", "href": "https://www.gesetze-im-internet.de/stvg/__4.html" }
+    ]
+  },
+  "seminar": {
+    "details": "Seminar besucht und Bescheinigung binnen 2 Wochen vorgelegt?",
+    "refs": [{ "label": "§4 VII S.1", "href": "https://www.gesetze-im-internet.de/stvg/__4.html" }]
+  },
+  "abzugMoeglich": {
+    "details": "Punktestand 1 bis 5 und kein Abzug in den letzten 5 Jahren?",
+    "refs": [{ "label": "§4 VII S.1-2", "href": "https://www.gesetze-im-internet.de/stvg/__4.html" }]
+  },
+  "abzug": {
+    "details": "Abzug eines Punktes; maßgeblich ist das Ausstellungsdatum der Bescheinigung.",
+    "refs": [{ "label": "§4 VII S.1, S.3", "href": "https://www.gesetze-im-internet.de/stvg/__4.html" }]
+  },
+  "keinAbzug": {
+    "refs": [{ "label": "§4 VII", "href": "https://www.gesetze-im-internet.de/stvg/__4.html" }]
+  }
+}
 ---
 flowchart TD
-    start(["Straftat oder Ordnungswidrigkeit mit<br/>Bezug zur Verkehrssicherheit wird<br/>rechtskräftig geahndet — <a href='https://www.gesetze-im-internet.de/stvg/__4.html' target='_blank' rel='noopener'>§4 II S.1, S.3</a>"])
-    anwendbar["Nicht anzuwenden, wenn sich die Entziehung<br/>bereits aus <a href='https://www.gesetze-im-internet.de/stvg/__3.html' target='_blank' rel='noopener'>§3 I</a> ergibt; neben den Regeln<br/>zur Fahrerlaubnis auf Probe — <a href='https://www.gesetze-im-internet.de/stvg/__4.html' target='_blank' rel='noopener'>§4 I S.3-4</a>"]
-    bewertung["Bewertung nach der Rechtsverordnung:<br/>3 Punkte: Straftat mit Entziehung/Sperre,<br/>2 Punkte: sonstige Straftat oder besonders<br/>gefährdende Ordnungswidrigkeit,<br/>1 Punkt: sonstige Ordnungswidrigkeit<br/>— <a href='https://www.gesetze-im-internet.de/stvg/__4.html' target='_blank' rel='noopener'>§4 II S.2</a> (bei Tateinheit nur die<br/>höchste Punktzahl — <a href='https://www.gesetze-im-internet.de/stvg/__4.html' target='_blank' rel='noopener'>§4 II S.4</a>)"]
-    kba["Kraftfahrt-Bundesamt übermittelt bei<br/>Erreichen der Punktestände die Eintragungen<br/>aus dem Fahreignungsregister an die<br/>Fahrerlaubnisbehörde — <a href='https://www.gesetze-im-internet.de/stvg/__4.html' target='_blank' rel='noopener'>§4 VIII S.1</a>"]
-    stand{"Punktestand bei<br/>Begehung der letzten Tat?<br/>— <a href='https://www.gesetze-im-internet.de/stvg/__4.html' target='_blank' rel='noopener'>§4 V S.5</a>"}
-    vormerkung(["Vormerkung, noch keine<br/>Maßnahme — <a href='https://www.gesetze-im-internet.de/stvg/__4.html' target='_blank' rel='noopener'>§4 IV</a>"])
-    ermahnung["Schriftliche Ermahnung mit Hinweis auf<br/>das freiwillige Fahreignungsseminar<br/>— <a href='https://www.gesetze-im-internet.de/stvg/__4.html' target='_blank' rel='noopener'>§4 V S.1 Nr.1, S.2</a>"]
-    vorstufe6{"Ermahnung bereits<br/>ergriffen? — <a href='https://www.gesetze-im-internet.de/stvg/__4.html' target='_blank' rel='noopener'>§4 VI S.1</a>"}
-    ermahnungNach(["Stattdessen Ermahnung; Punktestand<br/>sinkt auf 5 Punkte — <a href='https://www.gesetze-im-internet.de/stvg/__4.html' target='_blank' rel='noopener'>§4 VI S.2-3</a>"])
-    verwarnung(["Schriftliche Verwarnung: Seminar möglich,<br/>aber ohne Punktabzug; bei 8 Punkten<br/>wird die Fahrerlaubnis entzogen<br/>— <a href='https://www.gesetze-im-internet.de/stvg/__4.html' target='_blank' rel='noopener'>§4 V S.1 Nr.2, S.2-3</a>"])
-    vorstufe8{"Verwarnung bereits<br/>ergriffen? — <a href='https://www.gesetze-im-internet.de/stvg/__4.html' target='_blank' rel='noopener'>§4 VI S.1</a>"}
-    verwarnungNach(["Stattdessen Verwarnung; Punktestand<br/>sinkt auf 7 Punkte — <a href='https://www.gesetze-im-internet.de/stvg/__4.html' target='_blank' rel='noopener'>§4 VI S.2-3</a>"])
-    entziehung["Gilt als ungeeignet, Fahrerlaubnis ist<br/>zu entziehen — <a href='https://www.gesetze-im-internet.de/stvg/__4.html' target='_blank' rel='noopener'>§4 V S.1 Nr.3</a><br/>(Widerspruch und Klage ohne<br/>aufschiebende Wirkung — <a href='https://www.gesetze-im-internet.de/stvg/__4.html' target='_blank' rel='noopener'>§4 IX</a>)"]
-    sperre(["Neue Fahrerlaubnis frühestens 6 Monate<br/>nach Wirksamkeit der Entziehung, in der<br/>Regel mit Fahreignungsgutachten<br/>— <a href='https://www.gesetze-im-internet.de/stvg/__4.html' target='_blank' rel='noopener'>§4 X</a>"])
-    seminar{"Seminar besucht und<br/>Bescheinigung binnen<br/>2 Wochen vorgelegt?<br/>— <a href='https://www.gesetze-im-internet.de/stvg/__4.html' target='_blank' rel='noopener'>§4 VII S.1</a>"}
-    abzugMoeglich{"Punktestand 1 bis 5 und<br/>kein Abzug in den letzten<br/>5 Jahren? — <a href='https://www.gesetze-im-internet.de/stvg/__4.html' target='_blank' rel='noopener'>§4 VII S.1-2</a>"}
-    abzug(["Abzug eines Punktes; maßgeblich ist das<br/>Ausstellungsdatum der Bescheinigung<br/>— <a href='https://www.gesetze-im-internet.de/stvg/__4.html' target='_blank' rel='noopener'>§4 VII S.1, S.3</a>"])
-    keinAbzug(["Kein Punktabzug — <a href='https://www.gesetze-im-internet.de/stvg/__4.html' target='_blank' rel='noopener'>§4 VII</a>"])
-    tilgung["Punktestand: nur Taten, deren Tilgungsfrist<br/>(<a href='https://www.gesetze-im-internet.de/stvg/__29.html' target='_blank' rel='noopener'>§29</a>) bei Begehung der letzten Tat noch<br/>nicht abgelaufen war; spätere Tilgungen<br/>bleiben unberücksichtigt — <a href='https://www.gesetze-im-internet.de/stvg/__4.html' target='_blank' rel='noopener'>§4 V S.6-7</a>"]
-    neuerteilung["Bei Neuerteilung einer Fahrerlaubnis<br/>werden frühere Punkte gelöscht — <a href='https://www.gesetze-im-internet.de/stvg/__4.html' target='_blank' rel='noopener'>§4 III</a>"]
+    start(["Verkehrsverstoß rechtskräftig<br/>geahndet"])
+    bewertung["Bewertung mit Punkten"]
+    kba["Übermittlung durch das<br/>Kraftfahrt-Bundesamt"]
+    stand{"Punktestand bei<br/>der letzten Tat?"}
+    vormerkung(["Vormerkung"])
+    ermahnung["Schriftliche Ermahnung"]
+    vorstufe6{"Ermahnung bereits<br/>ergriffen?"}
+    ermahnungNach(["Stattdessen Ermahnung"])
+    verwarnung(["Schriftliche Verwarnung"])
+    vorstufe8{"Verwarnung bereits<br/>ergriffen?"}
+    verwarnungNach(["Stattdessen Verwarnung"])
+    entziehung["Entziehung der Fahrerlaubnis"]
+    sperre(["Neuerteilung frühestens<br/>nach 6 Monaten"])
+    seminar{"Seminar besucht und<br/>Bescheinigung vorgelegt?"}
+    abzugMoeglich{"Punktabzug möglich?"}
+    abzug(["Abzug eines Punktes"])
+    keinAbzug(["Kein Punktabzug"])
 
     start --> bewertung
-    start -.- anwendbar
     bewertung --> kba
     kba --> stand
-    stand -.- tilgung
     stand -->|"1 bis 3 Punkte"| vormerkung
     stand -->|"4 oder 5 Punkte"| ermahnung
     stand -->|"6 oder 7 Punkte"| vorstufe6
@@ -37,7 +116,6 @@ flowchart TD
     vorstufe8 -->|Ja| entziehung
     vorstufe8 -->|Nein| verwarnungNach
     entziehung --> sperre
-    sperre -.- neuerteilung
     ermahnung -->|freiwillig| seminar
     seminar -->|Ja| abzugMoeglich
     seminar -->|Nein| keinAbzug
@@ -51,6 +129,3 @@ flowchart TD
     style keinAbzug fill:#fff3cd,stroke:#c9a227
     style sperre fill:#f8d7da,stroke:#c0392b
     style entziehung fill:#f8d7da,stroke:#c0392b
-    style anwendbar fill:#f5f5f5,stroke:#999
-    style tilgung fill:#f5f5f5,stroke:#999
-    style neuerteilung fill:#f5f5f5,stroke:#999

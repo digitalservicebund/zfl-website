@@ -1,29 +1,79 @@
 ---
 summary: "Der Weg von der Gewerbeanzeige über die Empfangsbescheinigung und Datenübermittlung bis zur Gewerbeuntersagung wegen Unzuverlässigkeit nach der GewO, einschließlich Anhörung der Kammern und Wiedergestattung."
+nodes: {
+  "anzeige": {
+    "details": "Zeigt den Beginn eines stehenden Gewerbes gleichzeitig der zuständigen Behörde an; ebenso Verlegung, Wechsel des Gegenstands, Namensänderung und Aufgabe.",
+    "refs": [
+      { "label": "§14 I S.1", "href": "https://www.gesetze-im-internet.de/gewo/__14.html" },
+      { "label": "§14 I S.2", "href": "https://www.gesetze-im-internet.de/gewo/__14.html" }
+    ]
+  },
+  "wieder": {
+    "details": "Kann die Fortführung durch einen Stellvertreter beantragen. Wiedergestattung auf Antrag, wenn keine Unzuverlässigkeit mehr vorliegt; vor Ablauf eines Jahres nur aus besonderen Gründen.",
+    "refs": [
+      { "label": "§35 II", "href": "https://www.gesetze-im-internet.de/gewo/__35.html" },
+      { "label": "§35 VI", "href": "https://www.gesetze-im-internet.de/gewo/__35.html" }
+    ]
+  },
+  "empfang": {
+    "details": "Bescheinigt den Empfang der Anzeige innerhalb von 3 Tagen und nutzt die Daten zur Überwachung der Gewerbeausübung.",
+    "refs": [
+      { "label": "§15 I", "href": "https://www.gesetze-im-internet.de/gewo/__15.html" },
+      { "label": "§14 V S.1", "href": "https://www.gesetze-im-internet.de/gewo/__14.html" }
+    ]
+  },
+  "sonder": {
+    "details": "Wenn Tatsachen auf Unzuverlässigkeit deuten: Ist eine Untersagung oder der Widerruf einer Zulassung nach einer besonderen Vorschrift möglich?",
+    "refs": [{ "label": "§35 VIII", "href": "https://www.gesetze-im-internet.de/gewo/__35.html" }]
+  },
+  "unzuv": {
+    "details": "Belegen Tatsachen die Unzuverlässigkeit und ist die Untersagung zum Schutz der Allgemeinheit oder der Beschäftigten erforderlich?",
+    "refs": [{ "label": "§35 I S.1", "href": "https://www.gesetze-im-internet.de/gewo/__35.html" }]
+  },
+  "sonderEnd": {
+    "details": "Das Verfahren richtet sich nach der Sondervorschrift; § 35 gilt aber für Vertretungs- und Leitungspersonen.",
+    "refs": [{ "label": "§35 VIII", "href": "https://www.gesetze-im-internet.de/gewo/__35.html" }]
+  },
+  "untersagung": {
+    "details": "Untersagt das Gewerbe ganz oder teilweise, gegebenenfalls erstreckt auf andere Gewerbe und Tätigkeiten. Die Behörde ist an die Feststellungen eines Strafurteils gebunden.",
+    "refs": [
+      { "label": "§35 I", "href": "https://www.gesetze-im-internet.de/gewo/__35.html" },
+      { "label": "§35 III", "href": "https://www.gesetze-im-internet.de/gewo/__35.html" }
+    ]
+  },
+  "daten": {
+    "details": "Regelmäßige Übermittlung, u. a. an IHK, Handwerkskammer und Finanzamt.",
+    "refs": [{ "label": "§14 VIII", "href": "https://www.gesetze-im-internet.de/gewo/__14.html" }]
+  },
+  "anhoer": {
+    "details": "Aufsichtsbehörden, IHK oder Handwerkskammer werden angehört. Bei Gefahr im Verzug entfällt die Anhörung; die Stellen werden dann unterrichtet.",
+    "refs": [{ "label": "§35 IV", "href": "https://www.gesetze-im-internet.de/gewo/__35.html" }]
+  }
+}
 ---
 swimlane-beta TD
     subgraph GT["Gewerbetreibender"]
-        anzeige(["Zeigt den Beginn eines stehenden<br/>Gewerbes gleichzeitig der zuständigen<br/>Behörde an — <a href='https://www.gesetze-im-internet.de/gewo/__14.html' target='_blank' rel='noopener'>§14 I S.1</a> (ebenso Verlegung,<br/>Wechsel des Gegenstands, Namensänderung,<br/>Aufgabe — <a href='https://www.gesetze-im-internet.de/gewo/__14.html' target='_blank' rel='noopener'>§14 I S.2</a>)"])
-        wieder(["Kann Fortführung durch einen<br/>Stellvertreter beantragen — <a href='https://www.gesetze-im-internet.de/gewo/__35.html' target='_blank' rel='noopener'>§35 II</a>;<br/>Wiedergestattung auf Antrag, wenn keine<br/>Unzuverlässigkeit mehr vorliegt, vor Ablauf<br/>eines Jahres nur aus besonderen Gründen<br/>— <a href='https://www.gesetze-im-internet.de/gewo/__35.html' target='_blank' rel='noopener'>§35 VI</a>"])
+        anzeige(["Gewerbeanzeige"])
+        wieder(["Stellvertretung oder<br/>Wiedergestattung"])
     end
 
     subgraph GB["Zuständige Behörde"]
-        empfang["Bescheinigt den Empfang der Anzeige<br/>innerhalb von 3 Tagen — <a href='https://www.gesetze-im-internet.de/gewo/__15.html' target='_blank' rel='noopener'>§15 I</a>;<br/>nutzt die Daten zur Überwachung der<br/>Gewerbeausübung — <a href='https://www.gesetze-im-internet.de/gewo/__14.html' target='_blank' rel='noopener'>§14 V S.1</a>"]
-        sonder{"Besondere Vorschrift zur<br/>Untersagung oder Widerruf<br/>einer Zulassung möglich?<br/>— <a href='https://www.gesetze-im-internet.de/gewo/__35.html' target='_blank' rel='noopener'>§35 VIII</a>"}
-        unzuv{"Belegen Tatsachen die<br/>Unzuverlässigkeit und ist<br/>Untersagung zum Schutz der<br/>Allgemeinheit oder der<br/>Beschäftigten erforderlich?<br/>— <a href='https://www.gesetze-im-internet.de/gewo/__35.html' target='_blank' rel='noopener'>§35 I S.1</a>"}
+        empfang["Empfangsbescheinigung"]
+        sonder{"Sondervorschrift<br/>anwendbar?"}
+        unzuv{"Unzuverlässig und Untersagung<br/>erforderlich?"}
         keine(["Keine Untersagung"])
-        sonderEnd(["Verfahren nach der Sondervorschrift<br/>(§35 gilt aber für Vertretungs- und<br/>Leitungspersonen) — <a href='https://www.gesetze-im-internet.de/gewo/__35.html' target='_blank' rel='noopener'>§35 VIII</a>"])
-        untersagung(["Untersagt das Gewerbe ganz oder<br/>teilweise, ggf. erstreckt auf andere<br/>Gewerbe und Tätigkeiten — <a href='https://www.gesetze-im-internet.de/gewo/__35.html' target='_blank' rel='noopener'>§35 I</a>;<br/>an Feststellungen eines Strafurteils<br/>gebunden — <a href='https://www.gesetze-im-internet.de/gewo/__35.html' target='_blank' rel='noopener'>§35 III</a>"])
+        sonderEnd(["Verfahren nach<br/>Sondervorschrift"])
+        untersagung(["Gewerbeuntersagung"])
     end
 
     subgraph ST["Kammern und weitere Stellen"]
-        daten(["Erhalten regelmäßig Daten aus der<br/>Gewerbeanzeige (u.a. IHK, Handwerkskammer,<br/>Finanzamt) — <a href='https://www.gesetze-im-internet.de/gewo/__14.html' target='_blank' rel='noopener'>§14 VIII</a>"])
-        anhoer["Aufsichtsbehörden, IHK oder<br/>Handwerkskammer werden angehört;<br/>entfällt bei Gefahr im Verzug<br/>(dann Unterrichtung) — <a href='https://www.gesetze-im-internet.de/gewo/__35.html' target='_blank' rel='noopener'>§35 IV</a>"]
+        daten(["Erhalten Daten aus<br/>der Gewerbeanzeige"])
+        anhoer["Anhörung"]
     end
 
     anzeige --> empfang
     empfang -.-> daten
-    empfang -->|"Tatsachen deuten auf<br/>Unzuverlässigkeit"| sonder
+    empfang -->|"Verdacht: unzuverlässig"| sonder
     sonder -->|Ja| sonderEnd
     sonder -->|Nein| unzuv
     unzuv -->|Nein| keine

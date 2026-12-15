@@ -1,30 +1,82 @@
 ---
 summary: "Die Koordinierung der Reaktion nach einer Warnmeldung: Konsultation der Mitgliedstaaten im Gesundheitssicherheitsausschuss, Abstimmung oder nachträgliche Information bei nationalen Maßnahmen und ergänzende Empfehlungen der Kommission zu gemeinsamen befristeten Maßnahmen."
+nodes: {
+  "start": {
+    "details": "Nach einer Warnmeldung nach Art. 19: Ersuchen der Kommission oder eines Mitgliedstaats.",
+    "refs": [{ "label": "Art. 21 Abs. 1", "href": "{{ELI}}#021.001" }]
+  },
+  "empf": {
+    "details": "Fakultativ: Empfehlungen zu gemeinsamen zeitlich befristeten Maßnahmen, gestützt insbesondere auf Empfehlungen von ECDC, WHO, Agenturen oder Beratendem Ausschuss. Die Maßnahmen müssen notwendig, geeignet und verhältnismäßig sein.",
+    "refs": [
+      { "label": "Art. 22 Abs. 1", "href": "{{ELI}}#022.001" },
+      { "label": "Art. 22 Abs. 2 Buchst. a-c", "href": "{{ELI}}#022.002" }
+    ]
+  },
+  "verteil": {
+    "details": "Die Empfehlung geht unverzüglich über das EWRS an die nationalen Behörden und an den Gesundheitssicherheitsausschuss; vor einer Veröffentlichung 24 Stunden vorab.",
+    "refs": [{ "label": "Art. 22 Abs. 2 Buchst. d", "href": "{{ELI}}#022.002" }]
+  },
+  "konsult": {
+    "details": "Die Mitgliedstaaten konsultieren sich und koordinieren im Benehmen mit der Kommission auf Grundlage der Informationen nach Art. 19 und der Risikobewertungen nach Art. 20: nationale Reaktionen, Risiko- und Krisenkommunikation, Stellungnahmen und Leitlinien, Unterstützung der IPCR. Annahme möglichst im Konsens, sonst mit Zweidrittelmehrheit.",
+    "refs": [
+      { "label": "Art. 21 Abs. 1", "href": "{{ELI}}#021.001" },
+      { "label": "Art. 4 Abs. 4", "href": "{{ELI}}#004.004" }
+    ]
+  },
+  "beabs": {
+    "details": "Der Mitgliedstaat beabsichtigt, Maßnahmen für die öffentliche Gesundheit zu ergreifen oder zu beenden. Bei Bedarf kann er über das ERCC um Unterstützung ersuchen.",
+    "refs": [
+      { "label": "Art. 21 Abs. 2", "href": "{{ELI}}#021.002" },
+      { "label": "Art. 21 Abs. 4", "href": "{{ELI}}#021.004" }
+    ]
+  },
+  "dringend": {
+    "details": "Ist der Schutz der öffentlichen Gesundheit so dringend, dass ein unverzüglicher Erlass der Maßnahmen notwendig ist?",
+    "refs": [
+      { "label": "Art. 21 Abs. 2", "href": "{{ELI}}#021.002" },
+      { "label": "Art. 21 Abs. 3", "href": "{{ELI}}#021.003" }
+    ]
+  },
+  "erlass": {
+    "refs": [
+      { "label": "Art. 21 Abs. 2", "href": "{{ELI}}#021.002" },
+      { "label": "Art. 21 Abs. 3", "href": "{{ELI}}#021.003" }
+    ]
+  },
+  "vorab": {
+    "details": "Vorab Unterrichtung, Konsultation und Abstimmung zu Art, Zweck und Umfang der Maßnahmen, insbesondere mit angrenzenden Mitgliedstaaten.",
+    "refs": [{ "label": "Art. 21 Abs. 2", "href": "{{ELI}}#021.002" }]
+  },
+  "nachher": {
+    "details": "Information unverzüglich nach dem Erlass über Art, Zweck und Umfang der Maßnahmen, insbesondere in grenzüberschreitenden Regionen.",
+    "refs": [{ "label": "Art. 21 Abs. 3", "href": "{{ELI}}#021.003" }]
+  }
+}
 ---
 swimlane-beta TD
     subgraph KOM["Kommission"]
-        start(["Nach einer Warnmeldung (Art. 19):<br/>Ersuchen der Kommission oder eines<br/>Mitgliedstaats — <a href='{{ELI}}#021.001' target='_blank' rel='noopener'>Art. 21 Abs. 1</a>"])
-        empf["Fakultativ: Empfehlungen zu gemeinsamen<br/>zeitlich befristeten Maßnahmen<br/>— <a href='{{ELI}}#022.001' target='_blank' rel='noopener'>Art. 22 Abs. 1</a>; gestützt insb. auf<br/>Empfehlungen von ECDC, WHO, Agenturen<br/>oder Beratendem Ausschuss; notwendig,<br/>geeignet, verhältnismäßig<br/>— <a href='{{ELI}}#022.002' target='_blank' rel='noopener'>Art. 22 Abs. 2 Buchst. a-c</a>"]
-        verteil(["Empfehlung unverzüglich über das EWRS an<br/>die nationalen Behörden und an den<br/>Gesundheitssicherheitsausschuss; vor<br/>Veröffentlichung 24 Stunden vorab<br/>— <a href='{{ELI}}#022.002' target='_blank' rel='noopener'>Art. 22 Abs. 2 Buchst. d</a>"])
+        start(["Ersuchen nach<br/>einer Warnmeldung"])
+        empf["Empfehlungen zu<br/>gemeinsamen Maßnahmen"]
+        verteil(["Übermittlung der Empfehlung"])
     end
 
     subgraph HSC["Gesundheitssicherheitsausschuss"]
-        konsult["Mitgliedstaaten konsultieren sich und<br/>koordinieren im Benehmen mit der<br/>Kommission auf Grundlage der Informationen<br/>nach Art. 19 und der Risikobewertungen<br/>nach Art. 20: nationale Reaktionen,<br/>Risiko- und Krisenkommunikation,<br/>Stellungnahmen und Leitlinien,<br/>Unterstützung der IPCR — <a href='{{ELI}}#021.001' target='_blank' rel='noopener'>Art. 21 Abs. 1</a><br/>(Annahme möglichst im Konsens, sonst mit<br/>Zweidrittelmehrheit — <a href='{{ELI}}#004.004' target='_blank' rel='noopener'>Art. 4 Abs. 4</a>)"]
+        konsult["Konsultation und<br/>Koordinierung"]
     end
 
     subgraph MS["Mitgliedstaat"]
-        beabs["Mitgliedstaat beabsichtigt, Maßnahmen für<br/>die öffentliche Gesundheit zu ergreifen<br/>oder zu beenden — <a href='{{ELI}}#021.002' target='_blank' rel='noopener'>Art. 21 Abs. 2</a> (bei<br/>Bedarf Ersuchen um Unterstützung über<br/>das ERCC — <a href='{{ELI}}#021.004' target='_blank' rel='noopener'>Art. 21 Abs. 4</a>)"]
-        dringend{"Schutz der öffentlichen<br/>Gesundheit so dringend,<br/>dass ein unverzüglicher<br/>Erlass notwendig ist?<br/>— <a href='{{ELI}}#021.002' target='_blank' rel='noopener'>Art. 21 Abs. 2</a>, <a href='{{ELI}}#021.003' target='_blank' rel='noopener'>Abs. 3</a>"}
-        erlass["Erlass der Maßnahmen — <a href='{{ELI}}#021.002' target='_blank' rel='noopener'>Art. 21 Abs. 2</a>, <a href='{{ELI}}#021.003' target='_blank' rel='noopener'>Abs. 3</a>"]
+        beabs["Maßnahmen beabsichtigt"]
+        dringend{"Unverzüglicher Erlass<br/>notwendig?"}
+        erlass["Erlass der Maßnahmen"]
     end
 
     subgraph AND["Andere Mitgliedstaaten und Kommission"]
-        vorab["Vorab Unterrichtung, Konsultation und<br/>Abstimmung zu Art, Zweck und Umfang,<br/>insb. mit angrenzenden Mitgliedstaaten<br/>— <a href='{{ELI}}#021.002' target='_blank' rel='noopener'>Art. 21 Abs. 2</a>"]
-        nachher(["Information unverzüglich nach dem<br/>Erlass über Art, Zweck und Umfang, insb.<br/>in grenzüberschreitenden Regionen<br/>— <a href='{{ELI}}#021.003' target='_blank' rel='noopener'>Art. 21 Abs. 3</a>"])
+        vorab["Vorherige Unterrichtung<br/>und Abstimmung"]
+        nachher(["Nachträgliche Information"])
     end
 
     start --> konsult
-    konsult -->|"Koordinierung der<br/>nationalen Reaktion"| beabs
+    konsult -->|"Koordinierung"| beabs
     start -.->|"ergänzend"| empf
     empf --> verteil
     beabs --> dringend
