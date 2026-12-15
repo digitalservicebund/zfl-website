@@ -1,0 +1,29 @@
+---
+/**
+ * One indicator per question, the current one highlighted. Clicking an
+ * indicator opens its question, unless that would skip a required question
+ * without an answer. Not shown for a single question. Only works inside the
+ * `survey` Alpine component of Survey.astro.
+ */
+---
+
+<ol x-show="survey.questions.length > 1" class="list-unstyled flex gap-8">
+  <template x-for="(_, i) in survey.questions" :key="i">
+    <li class="flex">
+      <!-- The 24px tall button keeps the 8px indicator easy to hit. -->
+      <button
+        type="button"
+        class="flex h-24 items-center enabled:cursor-pointer disabled:cursor-not-allowed"
+        :disabled="!canGoTo(i)"
+        :aria-current="i === index ? 'step' : null"
+        :aria-label="`Frage ${i + 1} von ${survey.questions.length}`"
+        @click="goTo(i)"
+      >
+        <span
+          class="bg-cosmic-blue-400 h-8 w-48 rounded-full"
+          :class="i === index ? '' : 'opacity-30'"
+        ></span>
+      </button>
+    </li>
+  </template>
+</ol>

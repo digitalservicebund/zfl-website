@@ -144,11 +144,6 @@ export function surveyData() {
       return this.index === this.survey!.questions.length - 1;
     },
 
-    get progress() {
-      const total = this.survey!.questions.length;
-      return total > 1 ? `Frage ${this.index + 1} von ${total}` : "";
-    },
-
     get buttonText() {
       return this.question.buttonText || (this.isLast ? "Senden" : "Weiter");
     },
@@ -168,6 +163,7 @@ export function surveyData() {
         : this.selected === choice;
     },
 
+    /** Shows the question at `index` with its earlier answer, if any. */
     showQuestion(index: number) {
       this.index = index;
       const question = this.question;
@@ -176,6 +172,56 @@ export function surveyData() {
       this.openEndedText = "";
       this.freeformText = "";
       this.showError = false;
+
+      const saved = question.id ? this.responses[question.id] : undefined;
+      if (saved === undefined) return;
+      if (!this.isChoice) {
+        this.freeformText = String(saved);
+        return;
+      }
+      // An answer that isn't one of the choices is the open choice's text.
+      const choiceOf = (answer: string) => {
+        if (this.choices.includes(answer)) return answer;
+        this.openEndedText = answer;
+        return this.choices.at(-1)!;
+      };
+      this.selected = Array.isArray(saved)
+        ? saved.map(choiceOf)
+        : choiceOf(saved);
+    },
+
+    /** Stores the current question's answer, or forgets a cleared one. */
+    keepResponse() {
+      const id = this.question.id;
+      if (!id) return;
+      const response = this.response();
+      if (response === undefined) delete this.responses[id];
+      else this.responses[id] = response;
+    },
+
+    /**
+     * Whether the step indicator for question `index` can be used: earlier
+     * questions always, later ones only if no required question in between,
+     * the current one included, is left without an answer.
+     */
+    canGoTo(index: number) {
+      return this.survey!.questions.slice(this.index, index).every(
+        (question, i) =>
+          question.optional ||
+          (i === 0
+            ? this.response()
+            : question.id && this.responses[question.id]) !== undefined,
+      );
+    },
+
+    /** Moves to another question, keeping the current answer. */
+    goTo(index: number) {
+      if (index === this.index || !this.canGoTo(index)) return;
+      this.keepResponse();
+      if (this.survey!.enable_partial_responses) this.send(false);
+      this.showQuestion(index);
+      this.persist();
+      this.focusAnswers();
     },
 
     /** The current question's answer, or `undefined` if there is none. */
@@ -190,15 +236,11 @@ export function surveyData() {
     },
 
     submit() {
-      const question = this.question;
-      const response = this.response();
-      if (response === undefined && !question.optional) {
+      if (this.response() === undefined && !this.question.optional) {
         this.showError = true;
         return;
       }
-      if (response !== undefined && question.id) {
-        this.responses[question.id] = response;
-      }
+      this.keepResponse();
 
       if (!this.isLast) {
         if (this.survey!.enable_partial_responses) this.send(false);

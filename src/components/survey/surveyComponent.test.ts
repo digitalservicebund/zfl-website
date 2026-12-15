@@ -59,7 +59,7 @@ describe("surveyData", () => {
     );
 
     expect(component.open).toBe(true);
-    expect(component.progress).toBe("Frage 1 von 2");
+    expect(component.index).toBe(0);
     expect(component.buttonText).toBe("Weiter");
     expect(client.capture).toHaveBeenCalledWith("survey shown", {
       $survey_id: "survey-1",
@@ -240,6 +240,89 @@ describe("surveyData", () => {
     expect(component.index).toBe(1);
     expect(component.freeformText).toBe("Entwurf");
     expect(component.responses).toEqual({ q0: "Antwort" });
+  });
+});
+
+describe("step indicators", () => {
+  beforeEach(() => {
+    localStorage.clear();
+    sessionStorage.clear();
+    client.capture.mockReset();
+  });
+
+  it("goes back to an earlier question with its answer", async () => {
+    const { component } = await setup(
+      makeSurvey([
+        {
+          type: "single_choice",
+          choices: ["Ja", "Nein", "Andere"],
+          hasOpenChoice: true,
+        },
+        { type: "open" },
+      ]),
+    );
+    component.selected = "Andere";
+    component.openEndedText = "Vielleicht";
+    component.submit();
+    component.freeformText = "Entwurf";
+
+    component.goTo(0);
+
+    expect(component.index).toBe(0);
+    expect(component.selected).toBe("Andere");
+    expect(component.openEndedText).toBe("Vielleicht");
+
+    component.goTo(1);
+
+    expect(component.index).toBe(1);
+    expect(component.freeformText).toBe("Entwurf");
+  });
+
+  it("doesn't skip ahead past a required question without an answer", async () => {
+    const { component } = await setup(
+      makeSurvey([{ type: "open" }, { type: "open" }, { type: "open" }]),
+    );
+
+    expect(component.canGoTo(1)).toBe(false);
+    component.goTo(1);
+    expect(component.index).toBe(0);
+
+    component.freeformText = "Erste";
+    expect(component.canGoTo(1)).toBe(true);
+    // Question 1 is required and not answered yet
+    expect(component.canGoTo(2)).toBe(false);
+
+    component.goTo(1);
+    expect(component.index).toBe(1);
+    expect(component.responses).toEqual({ q0: "Erste" });
+  });
+
+  it("skips ahead past optional questions", async () => {
+    const { component } = await setup(
+      makeSurvey([
+        { type: "open", optional: true },
+        { type: "open", optional: true },
+        { type: "open" },
+      ]),
+    );
+
+    component.goTo(2);
+
+    expect(component.index).toBe(2);
+  });
+
+  it("forgets an answer cleared before leaving the question", async () => {
+    const { component } = await setup(
+      makeSurvey([{ type: "open", optional: true }, { type: "open" }]),
+    );
+    component.freeformText = "Erste";
+    component.submit();
+    component.goTo(0);
+
+    component.freeformText = "";
+    component.goTo(1);
+
+    expect(component.responses).toEqual({});
   });
 });
 

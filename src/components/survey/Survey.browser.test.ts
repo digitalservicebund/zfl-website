@@ -100,7 +100,9 @@ describe("answering", () => {
 
     const first = region("Warum sind Sie hier?");
     await expect.element(first).toBeVisible();
-    await expect.element(page.getByText("Frage 1 von 2")).toBeVisible();
+    await expect
+      .element(button("Frage 1 von 2"))
+      .toHaveAttribute("aria-current", "step");
     expect(client.capture).toHaveBeenCalledWith("survey shown", {
       $survey_id: SURVEY_ID,
       $survey_name: "Test survey",
@@ -111,7 +113,9 @@ describe("answering", () => {
 
     const second = region("Wer sind Sie?");
     await expect.element(second).toBeVisible();
-    await expect.element(page.getByText("Frage 2 von 2")).toBeVisible();
+    await expect
+      .element(button("Frage 2 von 2"))
+      .toHaveAttribute("aria-current", "step");
     // Focus moves to the new question's first input
     await expect
       .element(page.getByRole("radio", { name: "Legistin" }))
@@ -211,9 +215,7 @@ describe("answering", () => {
   it("takes free text for an open question", async () => {
     await mount(makeSurvey([{ type: "open", question: "Was fehlt Ihnen?" }]));
 
-    await expect
-      .element(page.getByText(/Frage \d von/))
-      .not.toBeInTheDocument();
+    await expect.element(button(/Frage \d von/)).not.toBeInTheDocument();
     await page.getByRole("textbox", { name: "Ihre Antwort" }).fill("Beispiele");
     await button("Senden").click();
 
@@ -221,6 +223,48 @@ describe("answering", () => {
       "survey sent",
       expect.objectContaining({ $survey_response: "Beispiele" }),
     );
+  });
+});
+
+describe("step indicators", () => {
+  it("are styled as 48x8 bars, the current one fully opaque", async () => {
+    await mount(twoQuestions);
+    await expect.element(button("Frage 2 von 2")).toBeVisible();
+
+    const bars = [1, 2].map(
+      (n) => button(`Frage ${n} von 2`).element().firstElementChild!,
+    );
+    const [current, next] = bars.map((bar) => getComputedStyle(bar));
+    expect(bars[0].getBoundingClientRect()).toMatchObject({
+      width: 48,
+      height: 8,
+    });
+    expect(current.backgroundColor).toBe("rgb(121, 120, 190)");
+    expect(current.opacity).toBe("1");
+    expect(next.opacity).toBe("0.3");
+    expect(
+      bars[1].getBoundingClientRect().left -
+        bars[0].getBoundingClientRect().right,
+    ).toBe(8);
+  });
+
+  it("go back, and forward only once the required answer is given", async () => {
+    await mount(twoQuestions);
+    const first = button("Frage 1 von 2");
+    const second = button("Frage 2 von 2");
+
+    await expect.element(second).toBeDisabled();
+    await page.getByRole("checkbox", { name: "Arbeit" }).click();
+    await expect.element(second).toBeEnabled();
+
+    await second.click();
+    await expect.element(region("Wer sind Sie?")).toBeVisible();
+
+    await first.click();
+    await expect.element(region("Warum sind Sie hier?")).toBeVisible();
+    await expect
+      .element(page.getByRole("checkbox", { name: "Arbeit" }))
+      .toBeChecked();
   });
 });
 

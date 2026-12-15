@@ -3,6 +3,7 @@ import IconMinimize from "~icons/ic/round-minimize";
 import { tv } from "@/utils/tv";
 import SurveyPill from "./_SurveyPill.astro";
 import SurveyQuestion from "./_SurveyQuestion.astro";
+import SurveySteps from "./_SurveySteps.astro";
 import SurveyThankYou from "./_SurveyThankYou.astro";
 
 /**
@@ -21,7 +22,9 @@ import SurveyThankYou from "./_SurveyThankYou.astro";
  *
  * Supports `single_choice`, `multiple_choice` (incl. open choice and shuffled
  * options) and `open` questions. Questions marked `optional` in PostHog are
- * labelled as such and can be skipped without an answer. Surveys containing
+ * labelled as such and can be skipped without an answer. The step indicators
+ * in the header let the user go back to any question, and forward as long as
+ * no required question is left without an answer. Surveys containing
  * other question types are not shown.
  *
  * The `_Survey*.astro` parts are plain markup bound to this component's Alpine
@@ -54,7 +57,7 @@ const { class: className } = Astro.props;
         @change="persist()"
       >
         <div class="mb-16 flex items-start justify-between gap-16">
-          <p class="kern-label kern-label--small" x-text="progress"></p>
+          <SurveySteps />
           <button
             type="button"
             class="kern-btn kern-btn--tertiary kern-btn--only-icon -mt-8 -mr-8"
