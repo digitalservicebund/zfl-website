@@ -55,7 +55,7 @@
   const MIN_SCALE = 0.2;
   const MAX_SCALE = 8;
   // Upper bound for the initial fit, so small diagrams aren't blown up.
-  const MAX_INITIAL_SCALE = 2;
+  const MAX_INITIAL_SCALE = 1;
   // Share of the viewport the diagram fills along its fitted axis.
   const FIT_MARGIN = 0.9;
   // Extra scrollable margin around the diagram, as a fraction of its own
@@ -269,6 +269,25 @@
     applySizer(scale);
     await tick();
     centerScroll();
+    scrollToStart();
+  }
+
+  // Space kept between the canvas edge and the diagram's first node.
+  const START_MARGIN = 24;
+
+  // Diagrams longer than the viewport open at the start of their flow (top
+  // for TD, left for LR) instead of in the middle, so readers see where the
+  // process begins. The cross axis stays centered.
+  function scrollToStart() {
+    if (!canvasEl || !contentEl) return;
+    const canvasRect = canvasEl.getBoundingClientRect();
+    const contentRect = contentEl.getBoundingClientRect();
+    if (contentRect.height > canvasRect.height) {
+      canvasEl.scrollTop += contentRect.top - canvasRect.top - START_MARGIN;
+    }
+    if (contentRect.width > canvasRect.width) {
+      canvasEl.scrollLeft += contentRect.left - canvasRect.left - START_MARGIN;
+    }
   }
 
   // The bold part if there is one (e.g. an actor's name above its role),
