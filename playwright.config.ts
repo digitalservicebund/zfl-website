@@ -10,10 +10,9 @@ try {
 }
 
 const previewWebServer: PlaywrightTestConfig["webServer"] = {
-  command: "pnpm build && pnpm preview",
+  command: "pnpm build && pnpm preview --port 4399 --ignore-lock",
   timeout: 120 * 1000,
-  port: 4321,
-  reuseExistingServer: !process.env.CI,
+  port: 4399,
 };
 
 const dockerWebServer: PlaywrightTestConfig["webServer"] = {
@@ -40,6 +39,7 @@ export default defineConfig({
   forbidOnly: !!process.env.CI,
   /* Retry on CI only */
   retries: process.env.CI ? 2 : 0,
+  workers: process.env.CI ? 4 : undefined,
   /* Reporter to use. See https://playwright.dev/docs/test-reporters */
   reporter: "html",
   /* Shared settings for all the projects below. See https://playwright.dev/docs/api/class-testoptions. */

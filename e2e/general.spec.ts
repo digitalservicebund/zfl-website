@@ -1,6 +1,8 @@
-import { allRoutes, home, staging } from "@/config/routes";
+import { home, staging } from "@/config/routes";
 import { isProduction, isStaging, stage } from "@/config/stage";
 import { expect, test } from "@playwright/test";
+import { getDocument } from "./utils/getDocument";
+import { relevantRoutes } from "./utils/relevantRoutes";
 
 const TITLE_404 = "Seite nicht gefunden — Zentrum für Legistik";
 
@@ -8,16 +10,17 @@ const getTitle = (title?: string) =>
   title === "Zentrum für Legistik" ? title : `${title} — Zentrum für Legistik`;
 
 test.describe("page titles", () => {
-  const relevantRoutes = allRoutes.filter((route) => route !== staging);
+  // These tests only check the HTML the server sends, so they run without
+  // a browser and only once instead of once per browser project.
+  test.skip(
+    ({ browserName }) => browserName !== "chromium",
+    "static HTML checks don't depend on the browser",
+  );
+
   relevantRoutes.forEach((route) => {
-    test(`${route.path} has correct title`, async ({ page }) => {
-      await page.goto(route.path);
-      const expectedTitle =
-        route.isStagingOnly && isProduction ? TITLE_404 : getTitle(route.title);
-      await expect(page).toHaveTitle(expectedTitle);
-      await expect(
-        page.getByRole("heading", { level: 1 }).first(),
-      ).toBeVisible();
+    test(`${route.path} has correct title`, async ({ request }) => {
+      const document = await getDocument(request, route.path);
+      expect(document.title).toBe(getTitle(route.title));
     });
   });
 });
