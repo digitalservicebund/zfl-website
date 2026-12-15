@@ -10,10 +10,9 @@ try {
 }
 
 const previewWebServer: PlaywrightTestConfig["webServer"] = {
-  command: "pnpm build && pnpm preview",
+  command: "pnpm build && pnpm preview --port 4399 --ignore-lock",
   timeout: 120 * 1000,
-  port: 4321,
-  reuseExistingServer: !process.env.CI,
+  port: 4399,
 };
 
 const dockerWebServer: PlaywrightTestConfig["webServer"] = {
