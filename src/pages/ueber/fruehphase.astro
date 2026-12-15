@@ -19,7 +19,7 @@ import {
   werkzeuge_ressourcen_interviewleitfaden,
   werkzeuge_ressourcen_itSysteme,
   werkzeuge_ressourcen_technischeUmsetzbarkeit,
-  werkzeuge_kiInDerRechtsetzung,
+  werkzeuge_kiPrototypen_pflichten,
 } from "@/config/routes";
 import ueberblickImg from "@/images/fruehphase-ueberblick.png";
 import allgemeinImage from "@/images/Trainings.jpg";
@@ -32,9 +32,8 @@ import { anleitungFokusgruppe202602_pdf } from "@/config/downloads";
 
 export const frontmatter = {
   title: "Bessere Rechtsetzung beginnt in der frühen Phase",
-  navLabel: "Die neue Frühphase 2.0",
+  navLabel: "Frühe Phase der Rechtsetzung",
   sitemap: true,
-  isStagingOnly: true,
 };
 
 const anschlussPunkte = [
@@ -154,7 +153,7 @@ const anzahlSchritte = 3;
           id="phase-filter-hint"
           class="text-kern-text-muted-contextual text-base"
         >
-          Mehrfachauswahl möglich.
+          Mehrfachauswahl möglich
         </p>
         <div
           role="group"
@@ -177,7 +176,6 @@ const anzahlSchritte = 3;
             title="Problem, aktuelle Umsetzung und Bestandsrecht verstehen"
             headingLevel={3}
             subline="Sie analysieren die vorliegende Problemstellung, die bestehende Rechtslage, die aktuelle Umsetzung und wer betroffen ist. Dabei identifizieren Sie konkrete Hürden und die tatsächlichen Ursachen dahinter."
-            size="large"
           >
             <div slot="pre-header" class="mb-16">
               <StepNumber number={1} />
@@ -201,7 +199,7 @@ const anzahlSchritte = 3;
                 <strong>Hilfreiche Methoden: </strong>
                 <a href={werkzeuge_ressourcen_flussdiagramme.path}>Prozessvisualisierung</a>,{" "}
                 <a href={`${werkzeuge_ressourcen.path}#problemanalyse`}>Problemanalyse</a>,{" "}
-                <a href={werkzeuge_kiInDerRechtsetzung.path}>Bestandsrecht prüfen</a>,{" "}
+                <a href={werkzeuge_kiPrototypen_pflichten.path}>Bestandsrecht prüfen</a>,{" "}
                 <a href={werkzeuge_ressourcen_itSysteme.path}>IT-Systeme erfassen</a>,{" "}
                 <a href={werkzeuge_ressourcen_interviewleitfaden.path}>Interviews</a>
               </p>
@@ -217,7 +215,6 @@ const anzahlSchritte = 3;
             title="Zielzustand definieren"
             headingLevel={3}
             subline="Sie beschreiben, welche Veränderung Ihr Vorhaben in der Praxis bewirken soll. Zudem legen Sie Indikatoren fest, die zeigen, ob die angestrebte Wirkung eintritt. Dadurch schaffen Sie die Basis zur Entwicklung verschiedener Lösungsansätze."
-            size="large"
           >
             <div slot="pre-header" class="mb-16">
               <StepNumber number={2} />
@@ -249,7 +246,6 @@ const anzahlSchritte = 3;
             title="Lösungsansätze entwickeln und mit der Praxis prüfen"
             headingLevel={3}
             subline="Sie beziehen Perspektiven aus der Praxis und Verwaltung ein und entwickeln Lösungsansätze. Dabei prüfen Sie die Umsetzbarkeit und ob die angestrebte Wirkung erzielt wird. Bei Bedarf nehmen Sie Anpassungen vor."
-            size="large"
           >
             <div slot="pre-header" class="mb-16">
               <StepNumber number={3} />
@@ -367,7 +363,7 @@ const anzahlSchritte = 3;
           title="Schulungen"
           headingLevel={3}
           image={schulungImage}
-          imageAlt="Symboldbild: Ein Laptop zeigt die fünf Prinzipien des Digitalchecks"
+          imageAlt="Symbolbild: Ein Laptop zeigt die fünf Prinzipien des Digitalchecks"
         >
           <p class="kern-body">
             In unseren Schulungen lernen Sie Methoden und Werkzeuge für Ihre
