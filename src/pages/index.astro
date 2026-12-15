@@ -7,7 +7,7 @@ import { DIGITALCHECK_URL, ZFL_EMAIL, ZFL_PHONE } from "@/config/constants";
 import allgemeinImage from "@/images/Trainings.jpg";
 import zusammenarbeitImg from "@/images/Zusammenarbeit.png";
 import schulungImage from "@/images/computer.jpg";
-import fruehphaseImage from "@/images/fruehphase-mockup-cropped.png";
+import startseitenImg from "@/images/startseiten-overlay.png";
 import ansatzImg from "@/images/Ansatz.jpg";
 import stickyNotesImg from "@/images/sticky-notes.jpg";
 import {
@@ -15,8 +15,8 @@ import {
   begleitungen,
   werkzeuge,
   ueber,
-  bessereRechtsetzung,
   werkzeuge_kiInDerRechtsetzung,
+  ueber_fruehphase,
 } from "@/config/routes";
 import { mailto } from "@/utils/mailtoHelper";
 
@@ -76,19 +76,19 @@ export const frontmatter = {
     </section>
     <section>
       <ImageTextOverlay
-        image={fruehphaseImage}
-        imageAlt="Das Bild zeigt einen Laptop-Bildschirm mit einer Webseite des Zentrums für Legistik, die ein Prozess zur frühen Phase der Gesetzgebung zeigt."
-        linkHref={bessereRechtsetzung.path}
-        linkText="Darstellung öffnen"
+        image={startseitenImg}
+        linkHref={ueber_fruehphase.path}
+        linkText="Mehr erfahren"
         look="lavender"
       >
         <h3>
-          Wie gelingt eine praxistaugliche und bürokratiearme Rechtsetzung?
+          So gelingt praxistaugliche und wirksame Rechtsetzung in der frühen
+          Phase
         </h3>
         <p>
-          Das Zentrum für Legistik unterstützt Sie bereits in der
-          Konzeptionsphase, Regelungen neu zu gestalten. Diese Übersicht zeigt,
-          wie dies konkret aussehen könnte.
+          Die Angebote des Zentrum für Legistik unterstützen Sie während der
+          frühen Phase Ihrer Regelungsarbeit dabei, Ihre Vorhaben strukturiert
+          und methodisch zu gestalten.
         </p>
       </ImageTextOverlay>
     </section>
