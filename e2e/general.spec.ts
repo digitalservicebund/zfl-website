@@ -1,18 +1,13 @@
 import { home, staging } from "@/config/routes";
 import { isProduction, isStaging, stage } from "@/config/stage";
-import { type APIRequestContext, expect, test } from "@playwright/test";
-import { JSDOM } from "jsdom";
+import { expect, test } from "@playwright/test";
+import { getDocument } from "./utils/getDocument";
 import { relevantRoutes } from "./utils/relevantRoutes";
 
 const TITLE_404 = "Seite nicht gefunden — Zentrum für Legistik";
 
 const getTitle = (title?: string) =>
   title === "Zentrum für Legistik" ? title : `${title} — Zentrum für Legistik`;
-
-async function getDocument(request: APIRequestContext, path: string) {
-  const html = await (await request.get(path)).text();
-  return new JSDOM(html).window.document;
-}
 
 test.describe("page titles", () => {
   // These tests only check the HTML the server sends, so they run without
