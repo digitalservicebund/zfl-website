@@ -443,9 +443,9 @@
   let isSidebarExpanded = $state(true);
   let isSidebarCollapsed = $derived(showCanvas && !isSidebarExpanded);
 
-  let lawTitle = $derived(
+  let lawCrumbLabel = $derived(
     wizard.selectedLawType === "existing"
-      ? wizard.selectedExample?.title
+      ? wizard.selectedExample?.short
       : wizard.analyzedDraftText && "Eigenes Vorhaben",
   );
 
@@ -641,8 +641,8 @@
             </a>
           </li>
           {@render stepCrumb("Textauswahl", 1)}
-          {#if lawTitle && wizard.currentStep >= 2}
-            {@render stepCrumb(lawTitle, 2)}
+          {#if lawCrumbLabel && wizard.currentStep >= 2}
+            {@render stepCrumb(lawCrumbLabel, 2)}
           {/if}
           {#if wizard.selectedVisOption && wizard.currentStep === steps.length}
             {@render stepCrumb(wizard.selectedVisOption.name, steps.length)}
