@@ -75,7 +75,7 @@
     "@typescript-eslint/parser": "^8.75.0",
     "@vitest/browser-playwright": "^5.1.1",
     "astro-eslint-parser": "^3.2.0",
-    "eslint": "^10.15.0",
+    "eslint": "^10.17.0",
     "eslint-config-prettier": "^10.2.0",
     "eslint-plugin-astro": "^3.2.3",
     "eslint-plugin-svelte": "^3.24.1",
