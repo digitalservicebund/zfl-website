@@ -59,8 +59,8 @@ export function surveyData() {
     choices: [] as string[],
     // Radio buttons bind a string, checkboxes an array.
     selected: "" as string | string[],
-    openText: "",
-    text: "",
+    openEndedText: "",
+    freeformText: "",
     showError: false,
 
     async init() {
@@ -75,11 +75,11 @@ export function surveyData() {
         this.responses = progress.responses;
         this.minimized = progress.minimized;
         this.showQuestion(progress.index);
-        const { selected, openText, text } = progress.draft;
+        const { selected, openEndedText, freeformText } = progress.draft;
         // Radio buttons bind a string, checkboxes an array.
         if (Array.isArray(selected) !== this.isSingle) this.selected = selected;
-        this.openText = openText;
-        this.text = text;
+        this.openEndedText = openEndedText;
+        this.freeformText = freeformText;
       } else {
         this.submissionId = crypto.randomUUID();
         this.showQuestion(0);
@@ -106,8 +106,8 @@ export function surveyData() {
         responses: this.responses,
         draft: {
           selected: this.selected,
-          openText: this.openText,
-          text: this.text,
+          openEndedText: this.openEndedText,
+          freeformText: this.freeformText,
         },
         minimized: this.minimized,
       });
@@ -173,16 +173,16 @@ export function surveyData() {
       const question = this.question;
       this.choices = isChoiceQuestion(question) ? orderedChoices(question) : [];
       this.selected = this.isSingle ? "" : [];
-      this.openText = "";
-      this.text = "";
+      this.openEndedText = "";
+      this.freeformText = "";
       this.showError = false;
     },
 
     /** The current question's answer, or `undefined` if there is none. */
     response(): SurveyResponse | undefined {
-      if (!this.isChoice) return this.text.trim() || undefined;
+      if (!this.isChoice) return this.freeformText.trim() || undefined;
       const resolve = (choice: string) =>
-        (this.isOpenChoice(choice) && this.openText.trim()) || choice;
+        (this.isOpenChoice(choice) && this.openEndedText.trim()) || choice;
       if (!Array.isArray(this.selected)) {
         return this.selected ? resolve(this.selected) : undefined;
       }

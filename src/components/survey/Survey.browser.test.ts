@@ -184,20 +184,20 @@ describe("answering", () => {
   it("shows a text field for the open choice while it is selected", async () => {
     await mount(twoQuestions);
     const openChoice = page.getByRole("checkbox", { name: "Sonstiges" });
-    const openText = page.getByRole("textbox", {
+    const openEndedText = page.getByRole("textbox", {
       name: "Sonstiges: bitte angeben",
     });
 
     await expect.element(openChoice).toBeVisible();
-    await expect.element(openText).not.toBeInTheDocument();
+    await expect.element(openEndedText).not.toBeInTheDocument();
 
     await openChoice.click();
-    await openText.fill("Ein Projekt");
+    await openEndedText.fill("Ein Projekt");
     await openChoice.click();
-    await expect.element(openText).not.toBeInTheDocument();
+    await expect.element(openEndedText).not.toBeInTheDocument();
 
     await openChoice.click();
-    await openText.fill("Ein Projekt");
+    await openEndedText.fill("Ein Projekt");
     await button("Weiter").click();
     await page.getByRole("radio", { name: "Presse" }).click();
     await button("Senden").click();

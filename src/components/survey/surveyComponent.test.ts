@@ -109,10 +109,10 @@ describe("surveyData", () => {
     );
 
     component.selected = "Andere";
-    component.openText = "  Vielleicht ";
+    component.openEndedText = "  Vielleicht ";
     expect(component.response()).toBe("Vielleicht");
 
-    component.openText = "";
+    component.openEndedText = "";
     expect(component.response()).toBe("Andere");
   });
 
@@ -139,11 +139,11 @@ describe("surveyData", () => {
     answers.append(input);
     document.body.append(answers);
 
-    component.text = "Antwort";
+    component.freeformText = "Antwort";
     component.submit();
 
     expect(component.index).toBe(1);
-    expect(component.text).toBe("");
+    expect(component.freeformText).toBe("");
     expect(component.selected).toBe("");
     expect(component.choices).toEqual(["Ja", "Nein"]);
     expect(component.buttonText).toBe("Senden");
@@ -158,7 +158,7 @@ describe("surveyData", () => {
       ]),
     );
 
-    component.text = "Antwort";
+    component.freeformText = "Antwort";
     component.submit();
     component.selected = "Ja";
     component.submit();
@@ -190,7 +190,7 @@ describe("surveyData", () => {
       }),
     );
 
-    component.text = "Antwort";
+    component.freeformText = "Antwort";
     component.submit();
 
     expect(component.open).toBe(true);
@@ -224,9 +224,9 @@ describe("surveyData", () => {
       makeSurvey([{ type: "open" }, { type: "open" }]),
     );
 
-    component.text = "Antwort";
+    component.freeformText = "Antwort";
     component.submit();
-    component.text = "Entwurf";
+    component.freeformText = "Entwurf";
     component.minimize();
 
     expect(component.minimized).toBe(true);
@@ -238,7 +238,7 @@ describe("surveyData", () => {
 
     expect(component.minimized).toBe(false);
     expect(component.index).toBe(1);
-    expect(component.text).toBe("Entwurf");
+    expect(component.freeformText).toBe("Entwurf");
     expect(component.responses).toEqual({ q0: "Antwort" });
   });
 });
@@ -262,7 +262,7 @@ describe("partial responses", () => {
       partialSurvey([{ type: "open" }, { type: "open" }]),
     );
 
-    component.text = "Erste";
+    component.freeformText = "Erste";
     component.submit();
 
     expect(sentEvents()).toHaveLength(1);
@@ -274,7 +274,7 @@ describe("partial responses", () => {
       "true",
     );
 
-    component.text = "Zweite";
+    component.freeformText = "Zweite";
     component.submit();
 
     const [partial, final] = sentEvents().map(([, properties]) => properties);
@@ -303,7 +303,7 @@ describe("partial responses", () => {
       makeSurvey([{ type: "open" }, { type: "open" }]),
     );
 
-    component.text = "Erste";
+    component.freeformText = "Erste";
     component.submit();
 
     expect(sentEvents()).toHaveLength(0);
@@ -325,7 +325,7 @@ describe("progress across pages", () => {
 
   it("resumes the run on the next page, minimized if it was", async () => {
     const { component: pageA } = await setup(survey());
-    pageA.text = "Erste";
+    pageA.freeformText = "Erste";
     pageA.submit();
     pageA.minimize();
     client.capture.mockReset();
@@ -352,7 +352,7 @@ describe("progress across pages", () => {
     ]);
     const { component: pageA } = await setup(choices);
     pageA.selected = ["A", "Andere"];
-    pageA.openText = "Eigene";
+    pageA.openEndedText = "Eigene";
     pageA.persist();
 
     const { component: pageB } = await setup(choices);
@@ -366,7 +366,7 @@ describe("progress across pages", () => {
 
     // The draft is cleared when moving to the next question
     expect(pageC.index).toBe(1);
-    expect(pageC.text).toBe("");
+    expect(pageC.freeformText).toBe("");
   });
 
   it("keeps the minimized state before any answer", async () => {
@@ -381,7 +381,7 @@ describe("progress across pages", () => {
 
   it("forgets the run once completed", async () => {
     const { component } = await setup(makeSurvey([{ type: "open" }]));
-    component.text = "Antwort";
+    component.freeformText = "Antwort";
     component.submit();
 
     expect(sessionStorage.length).toBe(0);
@@ -391,7 +391,7 @@ describe("progress across pages", () => {
     const { component: first } = await setup(
       makeSurvey([{ type: "open" }, { type: "open" }]),
     );
-    first.text = "Erste";
+    first.freeformText = "Erste";
     first.submit();
     sessionStorage.clear();
 
@@ -403,9 +403,9 @@ describe("progress across pages", () => {
     expect(second.index).toBe(0);
     expect(second.submissionId).not.toBe(first.submissionId);
 
-    second.text = "Erste";
+    second.freeformText = "Erste";
     second.submit();
-    second.text = "Zweite";
+    second.freeformText = "Zweite";
     second.submit();
     sessionStorage.clear();
 
@@ -422,7 +422,7 @@ describe("progress across pages", () => {
       current_iteration,
     });
     const { component } = await setup(iteration(1));
-    component.text = "Antwort";
+    component.freeformText = "Antwort";
     component.submit();
 
     expect(localStorage.getItem("hasInteractedWithSurvey_survey-1_1")).toBe(
@@ -438,7 +438,7 @@ describe("progress across pages", () => {
 
   it("hides the survey in a new session after a partial response", async () => {
     const { component } = await setup(survey());
-    component.text = "Erste";
+    component.freeformText = "Erste";
     component.submit();
     sessionStorage.clear();
 

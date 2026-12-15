@@ -60,8 +60,8 @@ export function markInteracted(survey: SurveyIteration) {
 
 export interface SurveyDraft {
   selected: string | string[];
-  openText: string;
-  text: string;
+  openEndedText: string;
+  freeformText: string;
 }
 
 export interface SurveyProgress {
@@ -81,8 +81,8 @@ function isDraft(value: unknown): value is SurveyDraft {
     (typeof value.selected === "string" ||
       (Array.isArray(value.selected) &&
         value.selected.every((s) => typeof s === "string"))) &&
-    typeof value.openText === "string" &&
-    typeof value.text === "string"
+    typeof value.openEndedText === "string" &&
+    typeof value.freeformText === "string"
   );
 }
 
