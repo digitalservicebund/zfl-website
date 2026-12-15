@@ -1,1 +1,0 @@
-import{B as e}from"./client.DnMRzqlI.js";e(),typeof window<`u`&&((globalThis.__svelte??={}).v??=new Set).add(`5`);

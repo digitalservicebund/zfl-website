@@ -1,1 +1,0 @@
-import{t as e}from"./module.esm.BHEiUazM.js";import{n as t,t as n}from"./filterBar.ClZT9192.js";document.addEventListener(`alpine:init`,()=>{e.data(`demoSingleFilter`,n),e.data(`demoMultiFilter`,t)});
