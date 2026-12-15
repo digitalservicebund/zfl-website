@@ -192,7 +192,7 @@ fileignoreconfig:
   - filename: src/content/ki-visualisierungen/BKleingG/pachthoehe.mmd
     ignore_detectors: [filecontent]
   - filename: src/content/ki-visualisierungen/MuSchG/mitteilung_benachrichtigung.mmd
-    checksum: af939badebd409324d6987bbcf78c825c394726d0525afa25e0bffd62261c3cc
+    checksum: a28293b7a78918188efb0ff0411579a360f214a6897e5728e3bb6e9c84b37a5b
   - filename: src/content/ki-visualisierungen/MuSchG/schutzmassnahmen_rangfolge.mmd
     checksum: a76906750892ea04877d821db5f6ff34c9a2f0606d1a258f5449e499e686e7cd
   - filename: src/content/ki-visualisierungen/URV/registrierung.mmd
