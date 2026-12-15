@@ -89,6 +89,7 @@ beforeAll(() => {
 afterEach(() => {
   document.body.innerHTML = "";
   localStorage.clear();
+  sessionStorage.clear();
   client.getSurveys.mockReset();
   client.capture.mockReset();
 });
@@ -292,6 +293,31 @@ describe("minimizing", () => {
       localStorage.getItem(`hasInteractedWithSurvey_${SURVEY_ID}`),
     ).toBeNull();
     expect(client.capture).toHaveBeenCalledTimes(1);
+  });
+});
+
+describe("across pages", () => {
+  it("keeps answers that weren't submitted yet", async () => {
+    await mount(twoQuestions);
+    await page.getByRole("checkbox", { name: "Sonstiges" }).click();
+    await page
+      .getByRole("textbox", { name: "Sonstiges: bitte angeben" })
+      .fill("Ein Projekt");
+    await page.getByRole("checkbox", { name: "Arbeit" }).click();
+
+    // A new page: the component starts over from sessionStorage
+    document.body.innerHTML = "";
+    await mount(twoQuestions);
+
+    await expect
+      .element(page.getByRole("checkbox", { name: "Arbeit" }))
+      .toBeChecked();
+    await expect
+      .element(page.getByRole("checkbox", { name: "Sonstiges" }))
+      .toBeChecked();
+    await expect
+      .element(page.getByRole("textbox", { name: "Sonstiges: bitte angeben" }))
+      .toHaveValue("Ein Projekt");
   });
 });
 

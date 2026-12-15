@@ -1,6 +1,6 @@
 import type { Survey, SurveyCallback } from "posthog-js";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { loadSurveys } from "./survey";
+import { loadSurveys, storageKey } from "./survey";
 import type { SurveyClient } from "./surveyClient";
 
 const surveys = [{ id: "survey-1" }] as Survey[];
@@ -17,6 +17,21 @@ function fakeClient(...isLoaded: (boolean | undefined)[]) {
   const client: SurveyClient = { getSurveys, capture: vi.fn() };
   return { client, getSurveys };
 }
+
+describe("storageKey", () => {
+  it("uses posthog-js's format, with the iteration once it is above 0", () => {
+    expect(storageKey("seenSurvey_", { id: "s1" })).toBe("seenSurvey_s1");
+    expect(storageKey("seenSurvey_", { id: "s1", current_iteration: 0 })).toBe(
+      "seenSurvey_s1",
+    );
+    expect(
+      storageKey("seenSurvey_", { id: "s1", current_iteration: null }),
+    ).toBe("seenSurvey_s1");
+    expect(storageKey("seenSurvey_", { id: "s1", current_iteration: 2 })).toBe(
+      "seenSurvey_s1_2",
+    );
+  });
+});
 
 describe("loadSurveys", () => {
   beforeEach(() => {

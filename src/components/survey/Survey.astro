@@ -15,6 +15,10 @@ import SurveyThankYou from "./_SurveyThankYou.astro";
  * the screen, which expands it again. Once sent, it turns into an alert with
  * the survey's thank-you message from PostHog, which the user can close.
  *
+ * An unfinished survey follows the user across pages in the same tab,
+ * including its minimized state, and supports PostHog's "Response collection:
+ * Any question" (partial responses). See `surveyComponent.ts` and `survey.ts`.
+ *
  * Supports `single_choice`, `multiple_choice` (incl. open choice and shuffled
  * options) and `open` questions. Questions marked `optional` in PostHog are
  * labelled as such and can be skipped without an answer. Surveys containing
@@ -41,7 +45,14 @@ const { class: className } = Astro.props;
     aria-labelledby="survey-question"
   >
     <template x-if="survey">
-      <form novalidate @submit.prevent="submit()">
+      <!-- x-model updates text fields on `input` and checkboxes/radios on
+           `change`; both reach the form after the field's own x-model. -->
+      <form
+        novalidate
+        @submit.prevent="submit()"
+        @input="persist()"
+        @change="persist()"
+      >
         <div class="mb-16 flex items-start justify-between gap-16">
           <p class="kern-label kern-label--small" x-text="progress"></p>
           <button

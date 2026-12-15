@@ -49,6 +49,7 @@ async function setup(survey: Survey) {
 describe("surveyData", () => {
   beforeEach(() => {
     localStorage.clear();
+    sessionStorage.clear();
     client.capture.mockReset();
   });
 
@@ -230,7 +231,7 @@ describe("surveyData", () => {
 
     expect(component.minimized).toBe(true);
     expect(component.open).toBe(true);
-    expect(localStorage.length).toBe(0);
+    expect(localStorage.getItem("hasInteractedWithSurvey_survey-1")).toBeNull();
     expect(client.capture).toHaveBeenCalledTimes(1);
 
     component.expand();
@@ -239,5 +240,210 @@ describe("surveyData", () => {
     expect(component.index).toBe(1);
     expect(component.text).toBe("Entwurf");
     expect(component.responses).toEqual({ q0: "Antwort" });
+  });
+});
+
+describe("partial responses", () => {
+  const partialSurvey = (questions: Partial<SurveyQuestion>[]) => ({
+    ...makeSurvey(questions),
+    enable_partial_responses: true,
+  });
+  const sentEvents = () =>
+    client.capture.mock.calls.filter(([event]) => event === "survey sent");
+
+  beforeEach(() => {
+    localStorage.clear();
+    sessionStorage.clear();
+    client.capture.mockReset();
+  });
+
+  it("sends the answers so far after each question, under one submission ID", async () => {
+    const { component } = await setup(
+      partialSurvey([{ type: "open" }, { type: "open" }]),
+    );
+
+    component.text = "Erste";
+    component.submit();
+
+    expect(sentEvents()).toHaveLength(1);
+    expect(sentEvents()[0][1]).toMatchObject({
+      $survey_response_q0: "Erste",
+      $survey_completed: false,
+    });
+    expect(localStorage.getItem("hasInteractedWithSurvey_survey-1")).toBe(
+      "true",
+    );
+
+    component.text = "Zweite";
+    component.submit();
+
+    const [partial, final] = sentEvents().map(([, properties]) => properties);
+    expect(final).toMatchObject({
+      $survey_response_q0: "Erste",
+      $survey_response_q1: "Zweite",
+      $survey_completed: true,
+    });
+    expect(final.$survey_submission_id).toBe(partial.$survey_submission_id);
+  });
+
+  it("sends nothing for a skipped question while nothing is answered", async () => {
+    const { component } = await setup(
+      partialSurvey([{ type: "open", optional: true }, { type: "open" }]),
+    );
+
+    component.submit();
+
+    expect(component.index).toBe(1);
+    expect(sentEvents()).toHaveLength(0);
+    expect(localStorage.getItem("hasInteractedWithSurvey_survey-1")).toBeNull();
+  });
+
+  it("sends only after the last question when partial responses are off", async () => {
+    const { component } = await setup(
+      makeSurvey([{ type: "open" }, { type: "open" }]),
+    );
+
+    component.text = "Erste";
+    component.submit();
+
+    expect(sentEvents()).toHaveLength(0);
+    expect(localStorage.getItem("hasInteractedWithSurvey_survey-1")).toBeNull();
+  });
+});
+
+describe("progress across pages", () => {
+  const survey = () => ({
+    ...makeSurvey([{ type: "open" }, { type: "open" }, { type: "open" }]),
+    enable_partial_responses: true,
+  });
+
+  beforeEach(() => {
+    localStorage.clear();
+    sessionStorage.clear();
+    client.capture.mockReset();
+  });
+
+  it("resumes the run on the next page, minimized if it was", async () => {
+    const { component: pageA } = await setup(survey());
+    pageA.text = "Erste";
+    pageA.submit();
+    pageA.minimize();
+    client.capture.mockReset();
+
+    const { component: pageB } = await setup(survey());
+
+    expect(pageB.open).toBe(true);
+    expect(pageB.minimized).toBe(true);
+    expect(pageB.index).toBe(1);
+    expect(pageB.responses).toEqual({ q0: "Erste" });
+    expect(pageB.submissionId).toBe(pageA.submissionId);
+    // Already reported as shown on page A
+    expect(client.capture).not.toHaveBeenCalled();
+  });
+
+  it("restores an answer that wasn't submitted yet", async () => {
+    const choices = makeSurvey([
+      {
+        type: "multiple_choice",
+        choices: ["A", "B", "Andere"],
+        hasOpenChoice: true,
+      },
+      { type: "open" },
+    ]);
+    const { component: pageA } = await setup(choices);
+    pageA.selected = ["A", "Andere"];
+    pageA.openText = "Eigene";
+    pageA.persist();
+
+    const { component: pageB } = await setup(choices);
+
+    expect(pageB.index).toBe(0);
+    expect(pageB.selected).toEqual(["A", "Andere"]);
+    expect(pageB.response()).toEqual(["A", "Eigene"]);
+
+    pageB.submit();
+    const { component: pageC } = await setup(choices);
+
+    // The draft is cleared when moving to the next question
+    expect(pageC.index).toBe(1);
+    expect(pageC.text).toBe("");
+  });
+
+  it("keeps the minimized state before any answer", async () => {
+    const { component: pageA } = await setup(survey());
+    pageA.minimize();
+
+    const { component: pageB } = await setup(survey());
+
+    expect(pageB.minimized).toBe(true);
+    expect(pageB.index).toBe(0);
+  });
+
+  it("forgets the run once completed", async () => {
+    const { component } = await setup(makeSurvey([{ type: "open" }]));
+    component.text = "Antwort";
+    component.submit();
+
+    expect(sessionStorage.length).toBe(0);
+  });
+
+  it("starts a new run in a new session, unless a response was sent", async () => {
+    const { component: first } = await setup(
+      makeSurvey([{ type: "open" }, { type: "open" }]),
+    );
+    first.text = "Erste";
+    first.submit();
+    sessionStorage.clear();
+
+    const { component: second } = await setup(
+      makeSurvey([{ type: "open" }, { type: "open" }]),
+    );
+
+    expect(second.open).toBe(true);
+    expect(second.index).toBe(0);
+    expect(second.submissionId).not.toBe(first.submissionId);
+
+    second.text = "Erste";
+    second.submit();
+    second.text = "Zweite";
+    second.submit();
+    sessionStorage.clear();
+
+    const { component: third } = await setup(
+      makeSurvey([{ type: "open" }, { type: "open" }]),
+    );
+
+    expect(third.open).toBe(false);
+  });
+
+  it("keeps its flags per iteration, so a new iteration shows again", async () => {
+    const iteration = (current_iteration: number) => ({
+      ...makeSurvey([{ type: "open" }]),
+      current_iteration,
+    });
+    const { component } = await setup(iteration(1));
+    component.text = "Antwort";
+    component.submit();
+
+    expect(localStorage.getItem("hasInteractedWithSurvey_survey-1_1")).toBe(
+      "true",
+    );
+
+    const { component: sameIteration } = await setup(iteration(1));
+    expect(sameIteration.open).toBe(false);
+
+    const { component: nextIteration } = await setup(iteration(2));
+    expect(nextIteration.open).toBe(true);
+  });
+
+  it("hides the survey in a new session after a partial response", async () => {
+    const { component } = await setup(survey());
+    component.text = "Erste";
+    component.submit();
+    sessionStorage.clear();
+
+    const { component: nextSession } = await setup(survey());
+
+    expect(nextSession.open).toBe(false);
   });
 });

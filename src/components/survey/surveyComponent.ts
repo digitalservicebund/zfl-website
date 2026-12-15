@@ -1,18 +1,20 @@
 import type { AlpineComponent } from "alpinejs";
 import type { Survey, SurveyQuestion } from "posthog-js";
 import {
+  clearProgress,
   isChoiceQuestion,
   isRenderable,
+  loadProgress,
   loadSurveys,
   markInteracted,
   orderedChoices,
+  saveProgress,
   surveyProperties,
   type Responses,
   type SurveyResponse,
 } from "./survey";
 import { loadSurveyClient, type SurveyClient } from "./surveyClient";
 
-/** Types `this` (incl. Alpine magics) inside the component's methods. */
 function component<T extends { [K in keyof T]: T[K] }>(
   data: AlpineComponent<T>,
 ) {
@@ -25,6 +27,17 @@ function component<T extends { [K in keyof T]: T[K] }>(
  * `sent` events in the same shape as PostHog's own survey UI. It can't be
  * dismissed, only minimized to a pill and expanded again. Once sent, it shows
  * the survey's thank-you message (if enabled) until the user closes it.
+ *
+ * Every page load is a new start, so the run in progress (submission ID,
+ * answers so far, current question, minimized state) is kept in
+ * sessionStorage and resumed on the next page of the same tab (see
+ * `survey.ts`).
+ *
+ * With "Response collection: Any question" in PostHog
+ * (`enable_partial_responses`), every answered question sends a `survey sent`
+ * event with all answers so far and `$survey_completed: false`; PostHog merges
+ * the events of one run by their shared `$survey_submission_id`. Otherwise,
+ * only the last question sends.
  *
  * Register with: Alpine.data("survey", surveyData)
  */
@@ -39,6 +52,8 @@ export function surveyData() {
     // Sent; shows the thank-you message until the user closes it.
     completed: false,
     index: 0,
+    // Random ID shared by all `survey sent` events of this run.
+    submissionId: "",
     responses: {} as Responses,
     // Stored rather than a getter, which would reshuffle on every render.
     choices: [] as string[],
@@ -53,11 +68,62 @@ export function surveyData() {
       const survey = (await loadSurveys(client)).find(isRenderable);
       if (!survey) return;
       this.survey = survey;
-      this.showQuestion(0);
+
+      const progress = loadProgress(survey);
+      if (progress) {
+        this.submissionId = progress.submissionId;
+        this.responses = progress.responses;
+        this.minimized = progress.minimized;
+        this.showQuestion(progress.index);
+        const { selected, openText, text } = progress.draft;
+        // Radio buttons bind a string, checkboxes an array.
+        if (Array.isArray(selected) !== this.isSingle) this.selected = selected;
+        this.openText = openText;
+        this.text = text;
+      } else {
+        this.submissionId = crypto.randomUUID();
+        this.showQuestion(0);
+        this.persist();
+        client.capture("survey shown", {
+          $survey_id: survey.id,
+          $survey_name: survey.name,
+        });
+      }
       this.open = true;
-      client.capture("survey shown", {
-        $survey_id: survey.id,
-        $survey_name: survey.name,
+    },
+
+    /**
+     * Keeps the run in progress for the next page in this tab, incl. the
+     * current question's answer before it is submitted. Called on every
+     * change of the answer fields (see Survey.astro), on every step and on
+     * minimize/expand.
+     */
+    persist() {
+      if (!this.survey) return;
+      saveProgress(this.survey, {
+        submissionId: this.submissionId,
+        index: this.index,
+        responses: this.responses,
+        draft: {
+          selected: this.selected,
+          openText: this.openText,
+          text: this.text,
+        },
+        minimized: this.minimized,
+      });
+    },
+
+    /**
+     * Sends the answers so far. A partial send without any answer is skipped,
+     * as PostHog stores a response only once a question is answered.
+     */
+    send(completed: boolean) {
+      if (!completed && Object.keys(this.responses).length === 0) return;
+      markInteracted(this.survey!);
+      client?.capture("survey sent", {
+        ...surveyProperties(this.survey!, this.responses),
+        $survey_submission_id: this.submissionId,
+        $survey_completed: completed,
       });
     },
 
@@ -135,17 +201,15 @@ export function surveyData() {
       }
 
       if (!this.isLast) {
+        if (this.survey!.enable_partial_responses) this.send(false);
         this.showQuestion(this.index + 1);
+        this.persist();
         this.focusAnswers();
         return;
       }
 
-      markInteracted(this.survey!.id);
-      client?.capture("survey sent", {
-        ...surveyProperties(this.survey!, this.responses),
-        $survey_submission_id: crypto.randomUUID(),
-        $survey_completed: true,
-      });
+      this.send(true);
+      clearProgress(this.survey!);
 
       if (!this.survey!.appearance?.displayThankYouMessage) {
         this.close();
@@ -169,11 +233,13 @@ export function surveyData() {
 
     minimize() {
       this.minimized = true;
+      this.persist();
       this.$nextTick(() => this.$refs.pill?.focus());
     },
 
     expand() {
       this.minimized = false;
+      this.persist();
       this.focusAnswers();
     },
 

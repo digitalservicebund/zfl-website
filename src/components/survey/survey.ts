@@ -15,21 +15,122 @@ const SUPPORTED_QUESTION_TYPES = new Set<string>([
   "open",
 ]);
 
-const storageKey = (surveyId: string) => `hasInteractedWithSurvey_${surveyId}`;
+/**
+ * Keys stored in the browser:
+ * - hasInteracted (localStorage): saved once the user responds to at least one
+ *   survey question. when present, the survey won't be shown to the user.
+ * - surveyProgress (sessionStorage): saved once the user interacts with the
+ *   survey. Contains: sent answers, selected answers to current question,
+ *   minimized state, submission ID.
+ */
 
-function hasInteracted(surveyId: string) {
+type SurveyIteration = Pick<Survey, "id" | "current_iteration">;
+
+export function storageKey(prefix: string, survey: SurveyIteration) {
+  const iteration = survey.current_iteration;
+  return iteration && iteration > 0
+    ? `${prefix}${survey.id}_${iteration}`
+    : `${prefix}${survey.id}`;
+}
+
+const interactedKey = (survey: SurveyIteration) =>
+  storageKey("hasInteractedWithSurvey_", survey);
+const progressKey = (survey: SurveyIteration) =>
+  storageKey("surveyProgress_", survey);
+
+function hasInteracted(survey: SurveyIteration) {
   try {
-    return localStorage.getItem(storageKey(surveyId)) !== null;
+    return localStorage.getItem(interactedKey(survey)) !== null;
   } catch {
     return false;
   }
 }
 
-export function markInteracted(surveyId: string) {
+function setFlag(key: string) {
   try {
-    localStorage.setItem(storageKey(surveyId), "true");
+    localStorage.setItem(key, "true");
   } catch {
-    // Storage unavailable (e.g. blocked): the survey may show again.
+    // Storage unavailable
+  }
+}
+
+export function markInteracted(survey: SurveyIteration) {
+  setFlag(interactedKey(survey));
+}
+
+export interface SurveyDraft {
+  selected: string | string[];
+  openText: string;
+  text: string;
+}
+
+export interface SurveyProgress {
+  submissionId: string;
+  index: number;
+  responses: Responses;
+  draft: SurveyDraft;
+  minimized: boolean;
+}
+
+const isObject = (value: unknown): value is Record<string, unknown> =>
+  typeof value === "object" && value !== null;
+
+function isDraft(value: unknown): value is SurveyDraft {
+  return (
+    isObject(value) &&
+    (typeof value.selected === "string" ||
+      (Array.isArray(value.selected) &&
+        value.selected.every((s) => typeof s === "string"))) &&
+    typeof value.openText === "string" &&
+    typeof value.text === "string"
+  );
+}
+
+function isProgress(value: unknown): value is SurveyProgress {
+  return (
+    isObject(value) &&
+    typeof value.submissionId === "string" &&
+    typeof value.index === "number" &&
+    isObject(value.responses) &&
+    isDraft(value.draft) &&
+    typeof value.minimized === "boolean"
+  );
+}
+
+export function loadProgress(survey: Survey): SurveyProgress | null {
+  try {
+    const stored = sessionStorage.getItem(progressKey(survey));
+    const progress: unknown = stored && JSON.parse(stored);
+    if (
+      isProgress(progress) &&
+      Number.isInteger(progress.index) &&
+      progress.index >= 0 &&
+      progress.index < survey.questions.length
+    ) {
+      return progress;
+    }
+  } catch {
+    // Storage unavailable or invalid JSON: start over.
+  }
+  return null;
+}
+
+export function saveProgress(
+  survey: SurveyIteration,
+  progress: SurveyProgress,
+) {
+  try {
+    sessionStorage.setItem(progressKey(survey), JSON.stringify(progress));
+  } catch {
+    // Storage unavailable: progress is lost on the next page.
+  }
+}
+
+export function clearProgress(survey: SurveyIteration) {
+  try {
+    sessionStorage.removeItem(progressKey(survey));
+  } catch {
+    // Storage unavailable
   }
 }
 
@@ -65,7 +166,7 @@ export function isRenderable(survey: Survey) {
     console.log("unsupported question type: ", unsupported.type);
     return false;
   }
-  if (hasInteracted(survey.id)) {
+  if (hasInteracted(survey) && !loadProgress(survey)) {
     console.log("user already interacted with survey: ", survey.id);
     return false;
   }
