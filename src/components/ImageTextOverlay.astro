@@ -8,7 +8,6 @@ import { tv } from "@/utils/tv";
 
 interface Props {
   image: ImageMetadata;
-  imageAlt: string;
   imageBorder?: boolean;
   imageClass?: string;
   linkHref?: string;
@@ -40,7 +39,6 @@ const imageStyles = tv({
 
 const {
   image,
-  imageAlt,
   imageBorder,
   imageClass,
   linkHref,
@@ -73,7 +71,8 @@ const {
   </InfoPanel>
   <Image
     src={image}
-    alt={imageAlt}
+    alt=""
+    aria-hidden="true"
     class={imageStyles({ class: imageClass, reversed, imageBorder })}
   />
 </div>
