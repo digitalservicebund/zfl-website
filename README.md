@@ -51,6 +51,7 @@ The following hooks are specified in the `lefthook.yml` and run before committin
 - `format`: Ensures code adheres to predefined formatting rules.
 - `talisman`: Detects and prevents accidental commits of sensitive information.
 - `licenses-audit`: Uses `license-checker-rseidelsohn` to verify dependency licenses.
+- `office-metadata`: Blocks commits of Office files (docx, pptx, xlsx) that contain names in their metadata.
 
 ### VS Code Setup
 
@@ -74,25 +75,26 @@ pnpm dev
 
 All commands are run from the root of the project, from a terminal:
 
-| Command                    | Action                                            |
-| :------------------------- | :------------------------------------------------ |
-| `pnpm install`             | Installs dependencies                             |
-| `pnpm dev`                 | Starts local dev server at `localhost:4321`       |
-| `pnpm build`               | Builds your production site to `./dist/`          |
-| `pnpm preview`             | Previews your build locally, before deploying     |
-| `pnpm lint`                | Runs ESLint to check for code quality and errors  |
-| `pnpm typecheck`           | Runs TypeScript to check for type errors          |
-| `pnpm format:check`        | Checks if files are formatted correctly           |
-| `pnpm format:fix`          | Automatically formats files using Prettier        |
-| `pnpm test`                | Runs unit tests with Vitest                       |
-| `pnpm test:e2e`            | Runs end-to-end tests with Playwright             |
-| `pnpm test:e2e:staging`    | Runs all e2e tests against a staging build        |
-| `pnpm test:e2e:production` | Runs all e2e tests against a production build     |
-| `pnpm screenshots`         | Screenshots of all pages (`scripts/screenshots`)  |
-| `pnpm screenshots:retired` | Screenshots of pages removed since January 1      |
-| `pnpm audit:licences`      | Audits dependency licenses                        |
-| `pnpm astro ...`           | Runs CLI commands like `astro add`, `astro check` |
-| `pnpm astro -- --help`     | Gets help using the Astro CLI                     |
+| Command                      | Action                                            |
+| :--------------------------- | :------------------------------------------------ |
+| `pnpm install`               | Installs dependencies                             |
+| `pnpm dev`                   | Starts local dev server at `localhost:4321`       |
+| `pnpm build`                 | Builds your production site to `./dist/`          |
+| `pnpm preview`               | Previews your build locally, before deploying     |
+| `pnpm lint`                  | Runs ESLint to check for code quality and errors  |
+| `pnpm typecheck`             | Runs TypeScript to check for type errors          |
+| `pnpm format:check`          | Checks if files are formatted correctly           |
+| `pnpm format:fix`            | Automatically formats files using Prettier        |
+| `pnpm test`                  | Runs unit tests with Vitest                       |
+| `pnpm test:e2e`              | Runs end-to-end tests with Playwright             |
+| `pnpm test:e2e:staging`      | Runs all e2e tests against a staging build        |
+| `pnpm test:e2e:production`   | Runs all e2e tests against a production build     |
+| `pnpm screenshots`           | Screenshots of all pages (`scripts/screenshots`)  |
+| `pnpm screenshots:retired`   | Screenshots of pages removed since January 1      |
+| `pnpm audit:licences`        | Audits dependency licenses                        |
+| `pnpm audit:office-metadata` | Checks Office files for names in their metadata   |
+| `pnpm astro ...`             | Runs CLI commands like `astro add`, `astro check` |
+| `pnpm astro -- --help`       | Gets help using the Astro CLI                     |
 
 ## Testing
 
