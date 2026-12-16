@@ -9,19 +9,23 @@ import SurveyChoices from "./_SurveyChoices.astro";
 ---
 
 <fieldset class="kern-fieldset" aria-describedby="survey-error">
-  <legend class="kern-title">
-    <span id="survey-question" x-text="question.question"></span>
-    <span class="kern-label__optional" x-show="question.optional">
-      - Optional
-    </span>
-  </legend>
-  <div
-    class="kern-hint"
+  <legend
+    class="kern-title w-full"
+    id="survey-question"
+    x-text="question.question"
+  ></legend>
+  <p
+    class="kern-preline-small mb-8"
     x-show="question.description"
     x-text="question.description"
-  ></div>
+  />
 
-  <div class="kern-fieldset__body" x-ref="answers">
+  <p
+    class="kern-preline-default text-kern-text-muted-contextual mb-8"
+    x-show="answerTypeHint"
+    x-text="answerTypeHint"
+  />
+  <div class="kern-fieldset__body flex-row flex-wrap gap-8" x-ref="answers">
     <SurveyChoices />
 
     <template x-if="!isChoice">

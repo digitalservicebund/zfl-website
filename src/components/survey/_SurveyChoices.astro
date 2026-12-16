@@ -1,30 +1,45 @@
 ---
+import IconCheck from "~icons/ic/baseline-check";
+import Badge from "@/components/Badge.astro";
+
 /**
- * The choices of a `single_choice` or `multiple_choice` question, incl. the
- * text field of an open choice while it is selected. Only works inside the
- * `survey` Alpine component of Survey.astro.
+ * The choices of a `single_choice` or `multiple_choice` question as clickable
+ * badges, incl. the text field of an open choice while it is selected. Each
+ * badge wraps a visually hidden radio/checkbox, so keyboard and screen reader
+ * behave like native inputs. Only works inside the `survey` Alpine component
+ * of Survey.astro.
  */
 ---
 
 <template x-for="(choice, i) in choices" :key="`${index}-${choice}`">
-  <div>
-    <div class="kern-form-check">
+  <div class="contents">
+    <label class="max-w-full cursor-pointer">
       <input
+        class="kern-sr-only peer"
         :type="isSingle ? 'radio' : 'checkbox'"
-        :class="isSingle ? 'kern-form-check__radio' : 'kern-form-check__checkbox'"
         :id="`survey-q${index}-c${i}`"
         :name="`survey-q${index}`"
         :value="choice"
         x-model="selected"
       />
-      <label
-        class="kern-label"
-        :for="`survey-q${index}-c${i}`"
-        x-text="choice"
-      ></label>
-    </div>
+      <Badge
+        look="outline"
+        class:list={[
+          "peer-checked:border-(--kern-color-layout-text-default-contextual) peer-checked:[&>span.kern-label]:text-(--kern-color-layout-text-default-contextual)",
+          "peer-focus-visible:outline-2 peer-focus-visible:outline-offset-1 peer-focus-visible:outline-blue-800",
+        ]}
+      >
+        <IconCheck
+          slot="icon"
+          class="shrink-0 w-24 h-19"
+          aria-hidden="true"
+          x-show="isSelected(choice)"
+        />
+        <span x-text="choice"></span>
+      </Badge>
+    </label>
     <template x-if="isOpenChoice(choice) && isSelected(choice)">
-      <div class="kern-form-input">
+      <div class="kern-form-input w-full">
         <label
           class="kern-label kern-sr-only"
           :for="`survey-q${index}-open`"

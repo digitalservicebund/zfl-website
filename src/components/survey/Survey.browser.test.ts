@@ -80,6 +80,11 @@ async function mount(survey: Survey) {
 const region = (name: string) => page.getByRole("region", { name });
 const button = (name: string | RegExp) => page.getByRole("button", { name });
 const alert = () => page.getByRole("alert");
+/**
+ * The visible badge of a choice. Its radio/checkbox is visually hidden inside
+ * the badge's label, so clicks go to the badge, as they do for users.
+ */
+const choice = (name: string) => page.getByText(name, { exact: true });
 
 beforeAll(() => {
   Alpine.data("survey", surveyData);
@@ -108,7 +113,7 @@ describe("answering", () => {
       $survey_name: "Test survey",
     });
 
-    await page.getByRole("checkbox", { name: "Arbeit" }).click();
+    await choice("Arbeit").click();
     await button("Weiter").click();
 
     const second = region("Wer sind Sie?");
@@ -121,7 +126,7 @@ describe("answering", () => {
       .element(page.getByRole("radio", { name: "Legistin" }))
       .toHaveFocus();
 
-    await page.getByRole("radio", { name: "Presse" }).click();
+    await choice("Presse").click();
     await button("Senden").click();
 
     await expect.element(second).not.toBeInTheDocument();
@@ -146,7 +151,7 @@ describe("answering", () => {
     await expect.element(alert()).toBeVisible();
     await expect.element(region("Warum sind Sie hier?")).toBeVisible();
 
-    await page.getByRole("checkbox", { name: "Neugier" }).click();
+    await choice("Neugier").click();
     await button("Weiter").click();
 
     await expect.element(region("Wer sind Sie?")).toBeVisible();
@@ -154,7 +159,7 @@ describe("answering", () => {
     await expect.element(alert()).not.toBeInTheDocument();
   });
 
-  it("marks optional questions and lets the user skip them", async () => {
+  it("lets the user skip optional questions", async () => {
     await mount(
       makeSurvey([
         {
@@ -167,14 +172,10 @@ describe("answering", () => {
       ]),
     );
 
-    const optional = page.getByText("- Optional");
-    await expect.element(optional).toBeVisible();
-
     await button("Weiter").click();
 
     await expect.element(region("Was fehlt Ihnen?")).toBeVisible();
     await expect.element(alert()).not.toBeInTheDocument();
-    await expect.element(optional).not.toBeVisible();
 
     await page.getByRole("textbox", { name: "Ihre Antwort" }).fill("Beispiele");
     await button("Senden").click();
@@ -195,15 +196,15 @@ describe("answering", () => {
     await expect.element(openChoice).toBeVisible();
     await expect.element(openEndedText).not.toBeInTheDocument();
 
-    await openChoice.click();
+    await choice("Sonstiges").click();
     await openEndedText.fill("Ein Projekt");
-    await openChoice.click();
+    await choice("Sonstiges").click();
     await expect.element(openEndedText).not.toBeInTheDocument();
 
-    await openChoice.click();
+    await choice("Sonstiges").click();
     await openEndedText.fill("Ein Projekt");
     await button("Weiter").click();
-    await page.getByRole("radio", { name: "Presse" }).click();
+    await choice("Presse").click();
     await button("Senden").click();
 
     expect(client.capture).toHaveBeenLastCalledWith(
@@ -254,7 +255,7 @@ describe("step indicators", () => {
     const second = button("Frage 2 von 2");
 
     await expect.element(second).toBeDisabled();
-    await page.getByRole("checkbox", { name: "Arbeit" }).click();
+    await choice("Arbeit").click();
     await expect.element(second).toBeEnabled();
 
     await second.click();
@@ -308,9 +309,9 @@ describe("thank-you message", () => {
 describe("minimizing", () => {
   it("collapses into a pill and expands where the user left off", async () => {
     await mount(twoQuestions);
-    await page.getByRole("checkbox", { name: "Neugier" }).click();
+    await choice("Neugier").click();
     await button("Weiter").click();
-    await page.getByRole("radio", { name: "Presse" }).click();
+    await choice("Presse").click();
 
     await button("Umfrage minimieren").click();
 
@@ -343,11 +344,11 @@ describe("minimizing", () => {
 describe("across pages", () => {
   it("keeps answers that weren't submitted yet", async () => {
     await mount(twoQuestions);
-    await page.getByRole("checkbox", { name: "Sonstiges" }).click();
+    await choice("Sonstiges").click();
     await page
       .getByRole("textbox", { name: "Sonstiges: bitte angeben" })
       .fill("Ein Projekt");
-    await page.getByRole("checkbox", { name: "Arbeit" }).click();
+    await choice("Arbeit").click();
 
     // A new page: the component starts over from sessionStorage
     document.body.innerHTML = "";

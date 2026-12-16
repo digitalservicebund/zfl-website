@@ -148,6 +148,13 @@ export function surveyData() {
       return this.question.buttonText || (this.isLast ? "Senden" : "Weiter");
     },
 
+    get answerTypeHint(): string | undefined {
+      const hints: Partial<Record<SurveyQuestion["type"], string>> = {
+        multiple_choice: "Mehrfachauswahl möglich",
+      };
+      return hints[this.question.type];
+    },
+
     isOpenChoice(choice: string) {
       const question = this.question;
       return (
