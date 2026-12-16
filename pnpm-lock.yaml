@@ -49,8 +49,8 @@ importers:
         specifier: ^2.0.1
         version: 2.0.1(astro@7.4.13(@types/node@26.6.12)(jiti@2.7.0)(yaml@2.9.1))
       astro-route-generator:
-        specifier: github:digitalservicebund/astro-route-generator#0.4.3
-        version: https://codeload.github.com/digitalservicebund/astro-route-generator/tar.gz/9b0bfba2a1799cfa1a62e0ba22a835a51e82f0fa(astro@7.4.13(@types/node@26.6.12)(jiti@2.7.0)(yaml@2.9.1))
+        specifier: github:digitalservicebund/astro-route-generator#0.5.0
+        version: https://codeload.github.com/digitalservicebund/astro-route-generator/tar.gz/a65799794a69d7af8e1bf598670d6b1cf27801fd(astro@7.4.13(@types/node@26.6.12)(jiti@2.7.0)(yaml@2.9.1))
       astro-seo:
         specifier: ^1.2.0
         version: 1.2.0
@@ -2183,9 +2183,9 @@ packages:
     peerDependencies:
       astro: ^2.0.4 || ^3 || ^4 || ^5 || ^6 || ^7
 
-  astro-route-generator@https://codeload.github.com/digitalservicebund/astro-route-generator/tar.gz/9b0bfba2a1799cfa1a62e0ba22a835a51e82f0fa:
-    resolution: {gitHosted: true, integrity: sha512-CcfJz2v+nXJ6N8HZ3g1Tq1idnI5uXgm8P85sbry9DM1w/6lHQgLHU9AdokdfOD+6oXU5r4QYrlNLrk5Qo8Ztog==, tarball: https://codeload.github.com/digitalservicebund/astro-route-generator/tar.gz/9b0bfba2a1799cfa1a62e0ba22a835a51e82f0fa}
-    version: 0.4.3
+  astro-route-generator@https://codeload.github.com/digitalservicebund/astro-route-generator/tar.gz/a65799794a69d7af8e1bf598670d6b1cf27801fd:
+    resolution: {gitHosted: true, integrity: sha512-2DcJFp+w5+YWMywl6C+vpevmIBeWnsZMysOkrOUb7zNcjMhOdHO3rypQUDuJtRlcOViPLvsUMkTmdBWY7HSJPw==, tarball: https://codeload.github.com/digitalservicebund/astro-route-generator/tar.gz/a65799794a69d7af8e1bf598670d6b1cf27801fd}
+    version: 0.5.0
     peerDependencies:
       astro: '>=4.0.0'
 
@@ -3078,8 +3078,8 @@ packages:
     resolution: {integrity: sha512-SFNOvSJ+Dgf/9An904Yx+CgSlIPCkIpao4qo51lpee25TIRejdH3rhR4EZMGoNx3/TP3O+wzWuiTFl4sqbltzA==}
     hasBin: true
 
-  js-yaml@5.5.0:
-    resolution: {integrity: sha512-paNr4LFIFPjeeSmwNYdrb8FafLLG/Cr2Af3GjbsHJ5CxIjH4r0c2emlmRdAtpPAieP1gRVzk6buBbVP5gBMGAg==}
+  js-yaml@5.6.0:
+    resolution: {integrity: sha512-fF1WnlbTX3gxmLf3gjj8qXnXFVMA1E7UcYQeUhI+FwyvAVE5kxaGqJWBIqBVyyxItIGfo3wU3xRzBJxR6iSG1g==}
     hasBin: true
 
   jsdom@31.0.1:
@@ -6763,10 +6763,10 @@ snapshots:
       pagefind: 1.6.0
       sirv: 3.0.2
 
-  astro-route-generator@https://codeload.github.com/digitalservicebund/astro-route-generator/tar.gz/9b0bfba2a1799cfa1a62e0ba22a835a51e82f0fa(astro@7.4.13(@types/node@26.6.12)(jiti@2.7.0)(yaml@2.9.1)):
+  astro-route-generator@https://codeload.github.com/digitalservicebund/astro-route-generator/tar.gz/a65799794a69d7af8e1bf598670d6b1cf27801fd(astro@7.4.13(@types/node@26.6.12)(jiti@2.7.0)(yaml@2.9.1)):
     dependencies:
       astro: 7.4.13(@types/node@26.6.12)(jiti@2.7.0)(yaml@2.9.1)
-      js-yaml: 5.5.0
+      js-yaml: 5.6.0
       typescript: 6.0.3
 
   astro-seo@1.2.0: {}
@@ -7742,7 +7742,7 @@ snapshots:
     dependencies:
       argparse: 2.0.1
 
-  js-yaml@5.5.0:
+  js-yaml@5.6.0:
     dependencies:
       argparse: 3.0.4
 
