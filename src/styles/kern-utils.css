@@ -40,3 +40,21 @@
   font-weight: var(--kern-typography-font-weight-semi-bold, 600);
   line-height: var(--kern-typography-line-height-medium-static, 24px);
 }
+
+@utility kern-preline-large {
+  font-size: var(--kern-typography-font-size-large-static, 21px);
+  font-weight: var(--kern-typography-font-weight-regular, 400);
+  line-height: var(--kern-typography-line-height-large-static, 32px);
+}
+
+@utility kern-preline-default {
+  font-size: var(--kern-typography-font-size-medium-static, 18px);
+  font-weight: var(--kern-typography-font-weight-regular, 400);
+  line-height: var(--kern-typography-line-height-medium-static, 24px);
+}
+
+@utility kern-preline-small {
+  font-size: var(--kern-typography-font-size-small-static, 16px);
+  font-weight: var(--kern-typography-font-weight-regular, 400);
+  line-height: var(--kern-typography-line-height-medium-static, 24px);
+}
