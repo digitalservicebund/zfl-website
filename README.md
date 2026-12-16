@@ -117,3 +117,14 @@ The site uses [Pagefind](https://pagefind.app/) for search. The index is generat
 
 - **Regenerate index (development)**: `pnpm clean && pnpm dev`
 - **Debug**: `pnpm pagefind:debug` (starts the Pagefind Playground)
+
+## Kitchen sink
+
+The kitchen sink shows all UI components available in this project. They are a mixture of custom components built for this site and components that wrap [KERN UX](https://www.kern-ux.de) (e.g. `KernCard`, `KernAccordion` or `KernBadge`).
+
+Check these pages to get an overview of reusable components. Additionally, we use ready-to-use components from the KERN UX standard that we haven't wrapped. See the [KERN UX component overview](https://www.kern-ux.de/komponenten/).
+
+- [`/dev/astro-komponenten`](http://localhost:4321/dev/astro-komponenten) shows all Astro components from `src/components/` (except `global/`) with their variants. Source: `src/pages/dev/astro-komponenten.astro`
+- [`/dev/kern-komponenten`](http://localhost:4321/dev/kern-komponenten) shows plain KERN classes (typography, buttons, forms, …) the way they look on this site. Source: `src/pages/dev/kern-komponenten.astro`
+
+When you add or change a component, update `astro-komponenten.astro` in the same change.
