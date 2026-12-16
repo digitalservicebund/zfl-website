@@ -4,6 +4,15 @@ This is the new implementation for Zentrum für Legistik, based on Astro and Tai
 
 ## Architecture & documentation
 
+| Area        | Tools                                                                                                                       |
+| ----------- | --------------------------------------------------------------------------------------------------------------------------- |
+| Framework   | [Astro](https://astro.build/) (static site generation: plain HTML, JS only where needed)                                    |
+| Content     | `.astro` and `.mdx` files in `src/pages/`, plus content collections in `src/content/`                                       |
+| Styling     | [KERN UX](https://www.kern-ux.de/) and [Tailwind CSS 4](https://tailwindcss.com/)                                           |
+| Interaction | [Alpine.js](https://alpinejs.dev/) (loaded globally) for small things, Svelte islands (`client:*`) rarely for complex parts |
+| Icons       | Google Material Icons via `unplugin-icons`, plus KERN icons                                                                 |
+| Tooling     | mise, pnpm, lefthook, ESLint, Prettier, Vitest, Playwright                                                                  |
+
 - **Architecture Decision Records (ADRs)**: See the ADRs in [`doc/adr/`](doc/adr/).
 - **Tailwind variants**: Guidelines for `tailwind-variants` usage in [`doc/tailwind-variants.md`](doc/tailwind-variants.md).
 - **Icons**: Icon usage and conventions in [`doc/icons.md`](doc/icons.md).
