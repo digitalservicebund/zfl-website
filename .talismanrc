@@ -156,7 +156,7 @@ fileignoreconfig:
   - filename: src/scripts/toc.ts
     checksum: dd12a3c7ae848776bf7d80d7ffe7502265785a6edaa5bd9f7b6cc3e1467d029e
   - filename: public/downloads/Zielgruppenanalyse.pptx
-    checksum: d3158428fdd66fe859dbd09de7d6062fada34e38ca9e021d7e9708a7660ad877
+    checksum: ae73f7addb359d75339616ee7faceedeb0579d31346267cb1eb8e80395a1e2a3
   - filename: src/content/visualisierungen/verknuepfung-von-paragraphen-und-prozessschitten.jpg
     checksum: 0557534acc435b6b7a49bca7fdebc2085a7cd41587ea017d32c79c8cad3720d7
   - filename: src/content/visualisierungen/abstrahierter-antragsprozess.jpg
