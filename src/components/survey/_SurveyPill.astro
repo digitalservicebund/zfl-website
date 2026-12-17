@@ -1,5 +1,5 @@
 ---
-import IconFeedback from "~icons/ic/outline-feedback";
+import IconFactCheck from "~icons/ic/baseline-fact-check";
 
 /**
  * The pill a minimized survey collapses into, anchored to the bottom right of
@@ -11,9 +11,9 @@ import IconFeedback from "~icons/ic/outline-feedback";
   type="button"
   x-show="minimized"
   x-ref="pill"
-  class="kern-btn kern-btn--primary fixed right-16 bottom-16 z-50 rounded-full shadow-lg"
+  class="kern-btn kern-btn--primary fixed right-16 bottom-16 z-50 rounded-sm shadow-lg"
   @click="expand()"
 >
-  <IconFeedback class="size-24" aria-hidden="true" />
-  <span class="kern-label">Umfrage fortsetzen</span>
+  <IconFactCheck class="size-24 text-white" aria-hidden="true" />
+  <span class="kern-label">Kurze Umfrage</span>
 </button>
