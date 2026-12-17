@@ -96,6 +96,11 @@
   // position in the previous render
   let viewAnchor: { key: string; x: number; y: number } | undefined;
 
+  // The diagram's center on screen and the canvas size it was recorded at, to
+  // keep the diagram in place when the canvas is resized
+  let lastView:
+    { x: number; y: number; width: number; height: number } | undefined;
+
   // Runs before the new svg replaces the old one in the DOM
   $effect.pre(() => {
     void svg;
@@ -138,6 +143,49 @@
     if (svgEl) untrack(() => onRender(svgEl));
   });
 
+  // Keeps the diagram where it is on screen when the canvas grows or shrinks,
+  // e.g. when the sidebar is toggled. Resize observers run before paint, so
+  // the correction is never visible.
+  $effect(() => {
+    if (!canvasEl) return;
+    const observer = new ResizeObserver(onResize);
+    observer.observe(canvasEl);
+    return () => observer.disconnect();
+  });
+
+  function recordView() {
+    if (!canvasEl || !sizerEl) return;
+    // The diagram is centered in the sizer and scaled around its center
+    lastView = {
+      ...rectCenter(sizerEl),
+      width: canvasEl.clientWidth,
+      height: canvasEl.clientHeight,
+    };
+  }
+
+  function onResize() {
+    if (!canvasEl || !sizerEl || !lastView || naturalWidth === 0) return;
+    const { x, y } = lastView;
+    applySizer(scale);
+    const center = rectCenter(sizerEl);
+    canvasEl.scrollLeft += center.x - x;
+    canvasEl.scrollTop += center.y - y;
+    recordView();
+    positionPopover();
+  }
+
+  function onScroll() {
+    // A resize can clamp the scroll position. Ignore that until onResize has
+    // restored the view.
+    if (
+      canvasEl?.clientWidth === lastView?.width &&
+      canvasEl?.clientHeight === lastView?.height
+    ) {
+      recordView();
+    }
+    positionPopover();
+  }
+
   // Computes the sizer's dimensions for a given scale, along with the
   // content's (unpadded) dimensions at that scale. Compared against the
   // viewport size: otherwise, whenever the (padded) diagram is smaller than
@@ -173,6 +221,7 @@
     const { width, height } = sizerDimensions(forScale);
     sizerEl.style.width = `${width}px`;
     sizerEl.style.height = `${height}px`;
+    recordView();
   }
 
   function centerScroll() {
@@ -208,8 +257,8 @@
     return Math.min(Math.max(fitWidth, fitHeight), MAX_INITIAL_SCALE);
   }
 
-  function nodeCenter(node: Element): { x: number; y: number } {
-    const rect = node.getBoundingClientRect();
+  function rectCenter(element: Element): { x: number; y: number } {
+    const rect = element.getBoundingClientRect();
     return { x: rect.left + rect.width / 2, y: rect.top + rect.height / 2 };
   }
 
@@ -221,7 +270,7 @@
     for (const node of contentEl.querySelectorAll("g.node")) {
       const key = diagramNodeKey(node);
       if (!key) continue;
-      const { x, y } = nodeCenter(node);
+      const { x, y } = rectCenter(node);
       const distance = Math.hypot(x - center.x, y - center.y);
       if (distance < nearestDistance) {
         nearest = { key, x, y };
@@ -245,7 +294,7 @@
       (element) => diagramNodeKey(element) === anchor.key,
     );
     if (!node) return;
-    const { x, y } = nodeCenter(node);
+    const { x, y } = rectCenter(node);
     canvasEl.scrollLeft += x - anchor.x;
     canvasEl.scrollTop += y - anchor.y;
   }
@@ -391,9 +440,7 @@
   }
 
   function viewerCenter(): { x: number; y: number } {
-    if (!canvasEl) return { x: 0, y: 0 };
-    const rect = canvasEl.getBoundingClientRect();
-    return { x: rect.left + rect.width / 2, y: rect.top + rect.height / 2 };
+    return canvasEl ? rectCenter(canvasEl) : { x: 0, y: 0 };
   }
 
   function zoomIn() {
@@ -595,7 +642,7 @@
     onpointercancel={onPointerUp}
     onwheel={onWheel}
     onkeydown={onKeyDown}
-    onscroll={positionPopover}
+    onscroll={onScroll}
   >
     <div
       bind:this={sizerEl}
