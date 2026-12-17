@@ -45,7 +45,9 @@
 
 <div class="space-y-32">
   <div class="w-full space-y-24">
-    <h2 class="step-heading">Was möchten Sie visualisieren?</h2>
+    <h1 class="step-heading kern-heading-large mb-24">
+      Was möchten Sie visualisieren?
+    </h1>
     {@render presets()}
   </div>
   <div class="space-y-16">

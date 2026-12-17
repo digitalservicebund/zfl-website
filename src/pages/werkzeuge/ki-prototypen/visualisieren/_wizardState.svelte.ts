@@ -70,7 +70,6 @@ export class WizardState {
     this.analyzedDraftText = trimmed;
   }
 
-  /** Shows a newly loaded diagram as the first version. */
   startVersions(source: string) {
     this.versions = [{ source, label: "Ausgangsversion" }];
     this.versionIndex = 0;
@@ -123,19 +122,6 @@ export class WizardState {
   next() {
     if (!this.canAdvance) return;
     this.currentStep = Math.min(steps.length, this.currentStep + 1);
-  }
-
-  // Only resets the user's inputs: the effects in _Wizard.svelte clear the
-  // loaded vis options, mermaid source and URL params once their source
-  // values are gone.
-  reset() {
-    this.selectedLawType = defaultLawType;
-    this.preset = "flowchart";
-    this.selectedExample = undefined;
-    this.draftText = "";
-    this.analyzedDraftText = undefined;
-    this.selectedVisOption = undefined;
-    this.currentStep = 1;
   }
 }
 

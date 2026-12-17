@@ -9,18 +9,13 @@
   interface Props {
     svg: string;
     title?: string;
-    // Shows a button to flip the diagram's direction when provided
     onFlip?: () => void;
     // Keeps zoom and scroll position when the svg changes instead of fitting
     // the new diagram, e.g. after a small edit
     keepView?: boolean;
-    // Extra controls in the top left corner
     topLeft?: Snippet;
-    // Extra controls in the top right corner, e.g. a version select
     topRight?: Snippet;
-    // Extra controls in the bottom left corner, e.g. a legend. Gets the
-    // height between the corner and the top of the viewer to grow into.
-    bottomLeft?: Snippet;
+    bottomRight?: Snippet;
     // Called with the diagram's SVG element whenever a new svg is in the
     // DOM, e.g. to read computed styles from it
     onRender?: (svgEl: SVGSVGElement) => void;
@@ -32,7 +27,6 @@
 
   type NodePopoverContext = {
     key: string;
-    // The node's visible text
     label: string;
     close: () => void;
   };
@@ -44,7 +38,7 @@
     keepView = false,
     topLeft,
     topRight,
-    bottomLeft,
+    bottomRight,
     onRender,
     hasNodeDetails,
     nodePopover,
@@ -56,8 +50,12 @@
   const MAX_SCALE = 8;
   // Upper bound for the initial fit, so small diagrams aren't blown up.
   const MAX_INITIAL_SCALE = 1;
-  // Share of the viewport the diagram fills along its fitted axis.
+  // Share of the viewport's width the diagram fills when fitted to it.
   const FIT_MARGIN = 0.9;
+  // Space kept between the canvas edge and the diagram when it opens. The top
+  // one clears the row of buttons in the top right corner.
+  const START_MARGIN = 24;
+  const START_MARGIN_TOP = 88;
   // Extra scrollable margin around the diagram, as a fraction of its own
   // size on each side, so there's room to freely scroll/drag past its edges.
   const PADDING_RATIO = 0.5;
@@ -88,7 +86,6 @@
   } | null = null;
   const pointers = new SvelteMap<number, { x: number; y: number }>();
   let pinchDistance: number | null = null;
-  // Where a single-pointer press started, to tell a click from a drag
   let press: { x: number; y: number; node: Element | undefined } | null = null;
 
   let selectedNode:
@@ -111,7 +108,6 @@
     else resetView();
   });
 
-  // Nodes with details become buttons that open the popover
   $effect(() => {
     if (!svg) return;
     const isInteractive = hasNodeDetails;
@@ -206,12 +202,10 @@
   // unreadable size.
   function initialScale(): number {
     if (!canvasEl || naturalWidth === 0 || naturalHeight === 0) return 1;
-    const fitWidth = canvasEl.clientWidth / naturalWidth;
-    const fitHeight = canvasEl.clientHeight / naturalHeight;
-    return Math.min(
-      Math.max(fitWidth, fitHeight) * FIT_MARGIN,
-      MAX_INITIAL_SCALE,
-    );
+    const fitWidth = (canvasEl.clientWidth * FIT_MARGIN) / naturalWidth;
+    const fitHeight =
+      (canvasEl.clientHeight - START_MARGIN_TOP - START_MARGIN) / naturalHeight;
+    return Math.min(Math.max(fitWidth, fitHeight), MAX_INITIAL_SCALE);
   }
 
   function nodeCenter(node: Element): { x: number; y: number } {
@@ -272,19 +266,16 @@
     scrollToStart();
   }
 
-  // Space kept between the canvas edge and the diagram's first node.
-  const START_MARGIN = 24;
-
   // Diagrams longer than the viewport open at the start of their flow (top
   // for TD, left for LR) instead of in the middle, so readers see where the
-  // process begins. The cross axis stays centered.
+  // process begins. The cross axis stays centered, except that the diagram
+  // always starts below the buttons at the top.
   function scrollToStart() {
     if (!canvasEl || !contentEl) return;
     const canvasRect = canvasEl.getBoundingClientRect();
     const contentRect = contentEl.getBoundingClientRect();
-    if (contentRect.height > canvasRect.height) {
-      canvasEl.scrollTop += contentRect.top - canvasRect.top - START_MARGIN;
-    }
+    const top = contentRect.top - canvasRect.top;
+    if (top < START_MARGIN_TOP) canvasEl.scrollTop += top - START_MARGIN_TOP;
     if (contentRect.width > canvasRect.width) {
       canvasEl.scrollLeft += contentRect.left - canvasRect.left - START_MARGIN;
     }
@@ -576,15 +567,15 @@
     {/if}
   </div>
 
-  {#if bottomLeft}
+  {#if bottomRight}
     <!-- Spans the viewer's height so the content can grow upwards and scroll
          instead of overflowing; only the content itself takes pointer events
          so the canvas stays draggable around it -->
     <div
-      class="pointer-events-none absolute inset-y-16 left-16 z-20 flex flex-col justify-end"
+      class="pointer-events-none absolute inset-y-16 right-16 z-20 flex flex-col justify-end"
     >
       <div class="pointer-events-auto flex min-h-0 flex-col">
-        {@render bottomLeft()}
+        {@render bottomRight()}
       </div>
     </div>
   {/if}
@@ -663,7 +654,6 @@
     }
   }
 
-  /* Nodes with details (see hasNodeDetails) */
   .viewer-canvas :global(.node-interactive) {
     cursor: pointer;
   }

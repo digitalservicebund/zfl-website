@@ -13,12 +13,10 @@
   import { createRefineChatBackend } from "./_chatBackend.ts";
 
   interface Props {
-    toggleSidebar: () => void;
-    // When collapsed, only the header is shown, floating above the canvas
     expanded?: boolean;
   }
 
-  const { toggleSidebar, expanded = true }: Props = $props();
+  const { expanded = true }: Props = $props();
 
   const wizard = getWizardContext();
 
@@ -39,7 +37,6 @@
 
   let chatScrollEl: HTMLDivElement | undefined = $state();
 
-  // Keeps the newest message in view, including while a reply streams in
   $effect(() => {
     void chat.messages.length;
     void chat.messages.at(-1)?.content;
@@ -53,40 +50,10 @@
 
 <div class="flex flex-1 min-h-0 flex-col gap-32">
   <div class="flex flex-1 min-h-0 flex-col gap-32">
-    {#if wizard.selectedExample}
-      <!-- Positioned against #wizard (the nearest positioned ancestor) when
-           collapsed, so only the button floats in the canvas' top left corner -->
-      <div
-        class={[
-          "flex justify-between gap-8 items-center",
-          !expanded &&
-            "absolute left-16 top-16 z-30 rounded-sm bg-white shadow-md",
-        ]}
-      >
-        {#if expanded}
-          <h2 class="kern-heading-medium mb-0 p-0">
-            {wizard.selectedExample.title}
-          </h2>
-        {/if}
-        <button
-          type="button"
-          class="kern-btn kern-btn--tertiary"
-          onclick={toggleSidebar}
-          aria-expanded={expanded}
-        >
-          <!-- Points the way the sidebar will move -->
-          <span
-            class="kern-icon {expanded
-              ? 'kern-icon--keyboard-double-arrow-left'
-              : 'kern-icon--keyboard-double-arrow-right'} kern-icon--default"
-            aria-hidden="true"
-          ></span>
-          <span class="kern-label kern-sr-only">
-            Seitenmenü öffnen/schließen
-          </span>
-        </button>
-      </div>
-    {/if}
+    <!-- Only hidden visually when collapsed: it's the page's h1 -->
+    <h1 class={expanded ? "kern-heading-medium -mb-8 p-0" : "kern-sr-only"}>
+      {wizard.selectedExample?.title ?? "Eigenes Vorhaben"}
+    </h1>
     {#if expanded}
       <div class="kern-form-input w-full">
         <label class="kern-label" for="vis-option">Teilbereich</label>
@@ -116,10 +83,7 @@
           {#if wizard.summary}
             <p>{wizard.summary}</p>
           {/if}
-          <!-- Only useful next to the chat's versions, which need the live AI -->
           {#if liveAi && wizard.versions.length > 0}
-            <!-- The generated diagram, like the version badges in the chat
-               below; flex keeps the badge from stretching to the full width -->
             <div class="flex mb-16">
               <!-- Same markup as KernBadge.astro (not usable from Svelte),
                    wrapped in a button like FilterButton.astro -->
@@ -153,7 +117,6 @@
               {/if}
             </p>
           {/if}
-          <!-- Refining the diagram via chat needs the live AI backend -->
           {#if liveAi}
             <ChatMessages
               messages={chat.messages}

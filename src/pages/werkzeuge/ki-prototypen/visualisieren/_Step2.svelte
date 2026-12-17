@@ -24,9 +24,9 @@
     {:else}
       {#if !wizard.isLoadingVisOptions}
         <div class="kern-form-input">
-          <h2 class="step-heading">
+          <h1 class="step-heading kern-heading-large mb-16">
             Welchen Teilbereich möchten Sie visualisieren?
-          </h2>
+          </h1>
           <div class="mt-16 flex flex-col w-full gap-8">
             {#each sortedVisOptions as option (option.name)}
               <PresetBtn

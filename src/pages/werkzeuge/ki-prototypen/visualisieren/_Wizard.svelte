@@ -94,8 +94,6 @@
     wizard.selectedLawType = "existing";
     wizard.selectedExample = initialExample;
   }
-  // A shared URL with both norm and visualization should open the result
-  // directly instead of walking through the earlier steps.
   if (initialOption) wizard.currentStep = steps.length;
 
   const LAW_STEP_STATUS_MESSAGES = [
@@ -179,9 +177,8 @@
     }
   });
 
-  // Same rationale as the step 1 → 2 advance above: advances as soon as the
-  // user picks a vis option, before the mermaid diagram has even started
-  // loading, so StepFinal is on screen to show its own loading state.
+  // Advances before the diagram has loaded, so StepFinal can show its own
+  // loading state. untrack: see above.
   $effect(() => {
     if (wizard.selectedVisOption) {
       untrack(() => {
@@ -225,7 +222,6 @@
   let renderCount = 0;
   let saveDialogEl: HTMLDialogElement | undefined = $state();
   let editDialogEl: HTMLDialogElement | undefined = $state();
-  let resetDialogEl: HTMLDialogElement | undefined = $state();
 
   $effect(() => {
     wizard.nodeDetails = {};
@@ -426,7 +422,6 @@
     );
   }
 
-  // Newest first
   let versionItems = $derived(
     wizard.versions.map((version, index) => ({ ...version, index })).reverse(),
   );
@@ -439,7 +434,6 @@
 
   let showCanvas = $derived(wizard.currentStep === steps.length);
 
-  // The sidebar only collapses on the final step, next to the canvas
   let isSidebarExpanded = $state(true);
   let isSidebarCollapsed = $derived(showCanvas && !isSidebarExpanded);
 
@@ -447,6 +441,13 @@
     wizard.selectedLawType === "existing"
       ? wizard.selectedExample?.short
       : wizard.analyzedDraftText && "Eigenes Vorhaben",
+  );
+
+  // Starts with the button's visible text when collapsed, which may be truncated
+  let sidebarToggleLabel = $derived(
+    isSidebarCollapsed
+      ? `${[lawCrumbLabel, wizard.selectedVisOption?.name].filter(Boolean).join(" – ")}: Seitenmenü öffnen`
+      : "Seitenmenü schließen",
   );
 
   function downloadRulemapXml() {
@@ -603,378 +604,356 @@
   </div>
 {/snippet}
 
-{#snippet stepCrumb(label: string, step: number)}
-  <li class="flex items-center gap-4">
-    <IconChevronRight class="size-16 shrink-0" aria-hidden="true" />
-    {#if wizard.currentStep === step}
-      <span aria-current="page">{label}</span>
-    {:else}
-      <button
-        type="button"
-        class="kern-link kern-link--small py-0"
-        onclick={() => (wizard.currentStep = step)}
-      >
-        {label}
-      </button>
-    {/if}
-  </li>
-{/snippet}
-
-<div class="flex h-full flex-col">
-  <header
-    class="border-lavender-base flex flex-wrap items-center justify-between gap-x-16 gap-y-8 border-b-2 bg-white px-16 py-16 sm:px-24"
+<main class="h-full">
+  <div
+    id="wizard"
+    class={[
+      // Explicit rows, since auto rows would grow with the chat's content.
+      // relative: anchors the floating breadcrumb row when collapsed
+      "relative grid grid-cols-1 grid-rows-[minmax(0,1fr)] h-full overflow-hidden",
+      !showCanvas
+        ? "sm:grid-cols-[1fr_0fr]"
+        : isSidebarCollapsed
+          ? "sm:grid-cols-[0fr_1fr]"
+          : "sm:grid-cols-[1fr_2fr]",
+      showCanvas &&
+        (isSidebarCollapsed
+          ? "max-sm:grid-rows-[auto_minmax(0,1fr)]"
+          : "max-sm:grid-rows-[minmax(0,1fr)_minmax(0,1fr)]"),
+    ]}
   >
-    <div class="space-y-4">
-      <h1 class="kern-heading-small p-0">
-        {werkzeuge_kiPrototypen_visualisieren.title}
-      </h1>
-      <nav aria-label="Brotkrümelnavigation">
-        <ul
-          class="list-unstyled kern-body--small flex flex-wrap items-center gap-4"
-        >
-          <li>
-            <a
-              href={werkzeuge_kiPrototypen_visualisieren.path}
-              class="kern-link kern-link--small py-0"
-            >
-              Übersicht
-            </a>
-          </li>
-          {@render stepCrumb("Textauswahl", 1)}
-          {#if lawCrumbLabel && wizard.currentStep >= 2}
-            {@render stepCrumb(lawCrumbLabel, 2)}
-          {/if}
-          {#if wizard.selectedVisOption && wizard.currentStep === steps.length}
-            {@render stepCrumb(wizard.selectedVisOption.name, steps.length)}
-          {/if}
-        </ul>
-      </nav>
-    </div>
-    {#if wizard.currentStep > 1}
-      <div class="flex flex-row gap-8">
-        <button
-          type="button"
-          class="kern-btn kern-btn--tertiary"
-          onclick={() => resetDialogEl?.showModal()}
-        >
-          <span
-            class="kern-icon kern-icon--autorenew kern-icon--default"
-            aria-hidden="true"
-          ></span>
-          <span class="kern-label">Neu beginnen</span>
-        </button>
-        {#if showCanvas && !wizard.isLoading && wizard.mermaidSource}
-          <button
-            type="button"
-            class="kern-btn kern-btn--secondary"
-            onclick={() => editDialogEl?.showModal()}
-          >
-            <span
-              class="kern-icon kern-icon--edit kern-icon--default"
-              aria-hidden="true"
-            ></span>
-            <span class="kern-label">Bearbeiten</span>
-          </button>
-          <button
-            type="button"
-            class="kern-btn kern-btn--primary"
-            onclick={() => saveDialogEl?.showModal()}
-          >
-            <span
-              class="kern-icon kern-icon--download kern-icon--default"
-              aria-hidden="true"
-            ></span>
-            <span class="kern-label">Exportieren</span>
-          </button>
-        {/if}
-      </div>
-    {/if}
-  </header>
-  <main class="min-h-0 flex-1">
     <div
-      id="wizard"
+      id="vis-chat"
       class={[
-        // Explicit rows keep chat and canvas at the wizard's height; auto rows
-        // would grow with the chat's content. On mobile, chat and canvas stack
-        // and split the height.
-        // relative: anchors StepFinal's floating header when collapsed
-        "relative grid grid-cols-1 grid-rows-[minmax(0,1fr)] h-full overflow-hidden transition-[grid-template-columns,grid-template-rows] duration-300 ease-in-out",
-        !showCanvas
-          ? "sm:grid-cols-[1fr_0fr]"
-          : isSidebarCollapsed
-            ? "sm:grid-cols-[0fr_1fr]"
-            : "sm:grid-cols-[1fr_2fr]",
-        showCanvas &&
-          (isSidebarCollapsed
-            ? "max-sm:grid-rows-[minmax(0,0fr)_minmax(0,1fr)]"
-            : "max-sm:grid-rows-[minmax(0,1fr)_minmax(0,1fr)]"),
+        "min-w-0 w-full max-w-900 mx-auto max-h-full overflow-auto",
+        // Padding would keep the collapsed sidebar 64px wide despite its 0fr
+        // track. On mobile, the breadcrumb row stays.
+        isSidebarCollapsed
+          ? "max-sm:px-16 max-sm:pt-md"
+          : "py-md px-16 sm:px-32",
       ]}
     >
       <div
-        id="vis-chat"
         class={[
-          "min-w-0 w-full max-w-900 mx-auto max-h-full overflow-auto",
-          // Without padding when collapsed: it would keep the element 48px
-          // wide (or tall on mobile) despite its 0fr track
-          !isSidebarCollapsed && "py-md px-16 sm:px-24",
+          "flex flex-col h-full",
+          isSidebarCollapsed ? "gap-16" : "gap-32",
         ]}
       >
-        <div class="flex flex-col h-full gap-32">
-          {#if wizard.currentStep !== steps.length}
-            <div class="vis-chat-header space-y-16">
-              <div class="kern-progress">
-                <label
-                  class="kern-label"
-                  class:hidden={wizard.currentStep === steps.length}
-                  for="progress1"
-                >
-                  Schritt {wizard.currentStep} von {steps.length}
-                </label>
-                <progress
-                  id="progress1"
-                  value={wizard.currentStep}
-                  max={steps.length}
-                ></progress>
-              </div>
-            </div>
-          {/if}
-          <!-- min-h-0 only on the final step: it scrolls its chat internally,
-           while earlier steps overflow into #vis-chat's scrollbar -->
-          <div
-            class="flex-1 w-full flex flex-col gap-32 justify-center"
-            class:min-h-0={wizard.currentStep === steps.length}
+        <!-- Offset, width and padding match the expanded sidebar, so nothing
+             moves when toggling. On mobile it stays a bar above the canvas, as it
+             would cover the canvas' buttons. -->
+        <div
+          class={[
+            "flex items-center justify-between",
+            isSidebarCollapsed
+              ? "gap-4 sm:absolute sm:left-16 sm:top-16 sm:z-30 sm:w-[calc(100%/3-32px)] sm:rounded-sm sm:bg-white sm:p-16 sm:shadow-md"
+              : "gap-8",
+          ]}
+        >
+          <nav
+            aria-label="Brotkrümelnavigation"
+            class={isSidebarCollapsed ? "shrink-0" : "min-w-0 flex-1"}
           >
-            {#if wizard.currentStep === 1}
-              <Step1 {examples} />
-            {:else if wizard.currentStep === 2}
-              <Step2 />
-            {:else if wizard.currentStep === steps.length}
-              <StepFinal
-                expanded={isSidebarExpanded}
-                toggleSidebar={() => (isSidebarExpanded = !isSidebarExpanded)}
-              />
-            {/if}
+            <ul
+              class="list-unstyled kern-preline kern-preline--small flex w-full flex-wrap items-center gap-y-4"
+            >
+              <li class="-my-12 -ml-12 flex max-w-[calc(100%+12px)]">
+                <a
+                  href={werkzeuge_kiPrototypen_visualisieren.path}
+                  class="kern-btn kern-btn--tertiary min-w-0 gap-4 px-12"
+                  aria-label={isSidebarCollapsed ? "Übersicht" : undefined}
+                  title={isSidebarCollapsed ? "Übersicht" : undefined}
+                >
+                  <span
+                    class="kern-icon kern-icon--home kern-icon--default shrink-0"
+                    aria-hidden="true"
+                  ></span>
+                  {#if !isSidebarCollapsed}
+                    <span class="kern-label truncate p-0 text-base font-normal">
+                      Gesetze visualisieren
+                    </span>
+                  {/if}
+                </a>
+              </li>
+              {#if lawCrumbLabel && wizard.currentStep === 2}
+                <li class="flex items-center gap-12">
+                  <IconChevronRight
+                    class="size-16 shrink-0"
+                    aria-hidden="true"
+                  />
+                  <span aria-current="page">{lawCrumbLabel}</span>
+                </li>
+              {/if}
+            </ul>
+          </nav>
+          {#if showCanvas}
+            <button
+              type="button"
+              class={[
+                "kern-btn kern-btn--tertiary -my-12 -mr-12 gap-8 self-start px-12",
+                isSidebarCollapsed
+                  ? "min-w-0 flex-1 justify-between"
+                  : "shrink-0",
+              ]}
+              onclick={() => (isSidebarExpanded = !isSidebarExpanded)}
+              aria-expanded={isSidebarExpanded}
+              aria-label={sidebarToggleLabel}
+              title={sidebarToggleLabel}
+            >
+              {#if isSidebarCollapsed}
+                <span
+                  class="kern-preline kern-preline--small flex min-w-0 flex-1 items-center gap-4 p-0 text-left"
+                >
+                  {#if lawCrumbLabel}
+                    <span class="max-w-3/5 shrink-0 truncate">
+                      {lawCrumbLabel}
+                    </span>
+                  {/if}
+                  {#if wizard.selectedVisOption}
+                    <IconChevronRight
+                      class="size-16 shrink-0"
+                      aria-hidden="true"
+                    />
+                    <span class="truncate">
+                      {wizard.selectedVisOption.name}
+                    </span>
+                  {/if}
+                </span>
+              {/if}
+              <span
+                class="kern-icon shrink-0 {isSidebarExpanded
+                  ? 'kern-icon--keyboard-double-arrow-left'
+                  : 'kern-icon--keyboard-double-arrow-right'} kern-icon--default"
+                aria-hidden="true"
+              ></span>
+            </button>
+          {/if}
+        </div>
+        {#if wizard.currentStep !== steps.length}
+          <div class="vis-chat-header space-y-16">
+            <div class="kern-progress">
+              <label
+                class="kern-label"
+                class:hidden={wizard.currentStep === steps.length}
+                for="progress1"
+              >
+                Schritt {wizard.currentStep} von {steps.length}
+              </label>
+              <progress
+                id="progress1"
+                value={wizard.currentStep}
+                max={steps.length}
+              ></progress>
+            </div>
           </div>
+        {/if}
+        <!-- min-h-0 only on the final step: it scrolls its chat internally,
+           while earlier steps overflow into #vis-chat's scrollbar -->
+        <div
+          class="flex-1 w-full flex flex-col gap-32 justify-center"
+          class:min-h-0={wizard.currentStep === steps.length}
+        >
+          {#if wizard.currentStep === 1}
+            <Step1 {examples} />
+          {:else if wizard.currentStep === 2}
+            <Step2 />
+          {:else if wizard.currentStep === steps.length}
+            <StepFinal expanded={isSidebarExpanded} />
+          {/if}
         </div>
       </div>
-      {#if showCanvas}
-        <div
-          id="vis-canvas"
-          class="relative w-full h-full min-w-0 flex flex-col justify-center items-center bg-lavender-200"
-        >
-          {#if wizard.isLoading}
-            <div class="flex w-full h-full items-center justify-center p-16">
-              {@render loadingDiagramPlaceholder()}
-            </div>
-          {:else if wizard.mermaidSource}
-            <CanvasViewer
-              svg={diagramSvg}
-              title={wizard.selectedVisOption
-                ? `${wizard.selectedExample?.title ?? "Eigenes Vorhaben"}: ${wizard.selectedVisOption.name}`
-                : "Visualisierung"}
-              onFlip={canFlip ? flipDirection : undefined}
-              keepView={keepDiagramView}
-              onRender={(svgEl) => (legendLanes = extractLanes(svgEl))}
-              hasNodeDetails={(key) => Object.hasOwn(wizard.nodeDetails, key)}
-            >
-              {#snippet nodePopover({ key, label, close })}
-                {@const node = wizard.nodeDetails[key]}
-                <div class="flex items-start justify-between gap-8">
-                  <h2 class="kern-heading-small p-0">{label}</h2>
-                  <button
-                    type="button"
-                    class="kern-btn kern-btn--tertiary kern-btn--only-icon -mr-8 -mt-8 shrink-0"
-                    onclick={close}
-                    aria-label="Details schließen"
-                  >
-                    <span
-                      class="kern-icon kern-icon--close kern-icon--default"
-                      aria-hidden="true"
-                    ></span>
-                  </button>
-                </div>
-                {#if typeof node?.details === "string"}
-                  <p class="kern-body mt-8">{node.details}</p>
-                {:else if node?.details?.length}
-                  <ul class="kern-body mt-8 list-disc space-y-8 pl-20">
-                    {#each node.details as item, index (index)}
-                      <li>
-                        {item.text}
-                        {#if item.refs?.length}
-                          —
-                          {#each item.refs as ref, refIndex (ref.label)}
-                            {#if refIndex > 0},
-                            {/if}
-                            <a href={ref.href} target="_blank" rel="noopener">
-                              {ref.label}
-                            </a>
-                          {/each}
-                        {/if}
-                      </li>
-                    {/each}
-                  </ul>
-                {/if}
-                {#if node?.refs?.length}
-                  <ul
-                    class="list-unstyled mt-8 flex flex-wrap gap-x-16 gap-y-4"
-                  >
-                    {#each node.refs as ref (ref.label)}
-                      <li class="kern-body">
-                        <a href={ref.href} target="_blank" rel="noopener">
-                          {ref.label}
-                        </a>
-                      </li>
-                    {/each}
-                  </ul>
-                {/if}
-              {/snippet}
-              {#snippet bottomLeft()}
-                {#if legendLanes.length > 0 || showLegendSymbols || hasNodeDetails}
-                  <DiagramLegend
-                    lanes={legendLanes}
-                    showSymbols={showLegendSymbols}
-                    showDetailsHint={hasNodeDetails}
-                  />
-                {/if}
-              {/snippet}
-              {#snippet topRight()}
-                {#if wizard.versions.length > 1}
-                  <div
-                    class="kern-form-input w-280 bg-white p-8 rounded-sm shadow-md"
-                  >
-                    <label class="kern-sr-only" for="diagram-version">
-                      Version
-                    </label>
-                    <Select
-                      items={versionItems}
-                      bind:selected={
-                        () =>
-                          versionItems.find(
-                            (item) => item.index === wizard.versionIndex,
-                          ),
-                        (item) => item && wizard.showVersion(item.index)
-                      }
-                      getLabel={versionLabel}
-                      id="diagram-version"
-                      class="w-full"
-                    >
-                      {#snippet option(item)}
-                        <span class="shrink-0">v{item.index + 1}</span>
-                        {#if item.label}
-                          <span class="truncate kern-body--muted">
-                            {item.label}
-                          </span>
-                        {/if}
-                      {/snippet}
-                    </Select>
-                  </div>
-                {/if}
-              {/snippet}
-            </CanvasViewer>
-            <dialog
-              bind:this={saveDialogEl}
-              class="kern-dialog"
-              onclick={(event) => {
-                if (event.target === saveDialogEl) saveDialogEl?.close();
-              }}
-            >
-              <div class="kern-dialog__header">
-                <h2 class="kern-title">Visualisierung exportieren</h2>
-                <button
-                  type="button"
-                  class="kern-btn kern-btn--tertiary kern-btn--only-icon"
-                  onclick={() => saveDialogEl?.close()}
-                  aria-label="Schließen"
-                >
-                  <span
-                    class="kern-icon kern-icon--close kern-icon--default"
-                    aria-hidden="true"
-                  ></span>
-                </button>
-              </div>
-              <div class="kern-dialog__body">
-                {@render exportButtons()}
-              </div>
-            </dialog>
-            <dialog
-              bind:this={editDialogEl}
-              class="kern-dialog"
-              onclick={(event) => {
-                if (event.target === editDialogEl) editDialogEl?.close();
-              }}
-            >
-              <div class="kern-dialog__header">
-                <h2 class="kern-title">Visualisierung bearbeiten</h2>
-                <button
-                  type="button"
-                  class="kern-btn kern-btn--tertiary kern-btn--only-icon"
-                  onclick={() => editDialogEl?.close()}
-                  aria-label="Schließen"
-                >
-                  <span
-                    class="kern-icon kern-icon--close kern-icon--default"
-                    aria-hidden="true"
-                  ></span>
-                </button>
-              </div>
-              <div class="kern-dialog__body">
-                {@render editButtons()}
-              </div>
-            </dialog>
-          {/if}
-        </div>
-      {/if}
     </div>
-  </main>
-</div>
-
-<dialog
-  bind:this={resetDialogEl}
-  class="kern-dialog"
-  aria-labelledby="reset-dialog-title"
-  onclick={(event) => {
-    if (event.target === resetDialogEl) resetDialogEl?.close();
-  }}
->
-  <div class="kern-dialog__header">
-    <h2 class="kern-title" id="reset-dialog-title">Neu beginnen?</h2>
-    <button
-      type="button"
-      class="kern-btn kern-btn--tertiary kern-btn--only-icon"
-      onclick={() => resetDialogEl?.close()}
-      aria-label="Schließen"
-    >
-      <span
-        class="kern-icon kern-icon--close kern-icon--default"
-        aria-hidden="true"
-      ></span>
-    </button>
+    {#if showCanvas}
+      <div
+        id="vis-canvas"
+        class="relative w-full h-full min-w-0 flex flex-col justify-center items-center bg-lavender-200"
+      >
+        {#if wizard.isLoading}
+          <div class="flex w-full h-full items-center justify-center p-16">
+            {@render loadingDiagramPlaceholder()}
+          </div>
+        {:else if wizard.mermaidSource}
+          <CanvasViewer
+            svg={diagramSvg}
+            title={wizard.selectedVisOption
+              ? `${wizard.selectedExample?.title ?? "Eigenes Vorhaben"}: ${wizard.selectedVisOption.name}`
+              : "Visualisierung"}
+            onFlip={canFlip ? flipDirection : undefined}
+            keepView={keepDiagramView}
+            onRender={(svgEl) => (legendLanes = extractLanes(svgEl))}
+            hasNodeDetails={(key) => Object.hasOwn(wizard.nodeDetails, key)}
+          >
+            {#snippet nodePopover({ key, label, close })}
+              {@const node = wizard.nodeDetails[key]}
+              <div class="flex items-start justify-between gap-8">
+                <h2 class="kern-heading-small p-0">{label}</h2>
+                <button
+                  type="button"
+                  class="kern-btn kern-btn--tertiary kern-btn--only-icon -mr-8 -mt-8 shrink-0"
+                  onclick={close}
+                  aria-label="Details schließen"
+                >
+                  <span
+                    class="kern-icon kern-icon--close kern-icon--default"
+                    aria-hidden="true"
+                  ></span>
+                </button>
+              </div>
+              {#if typeof node?.details === "string"}
+                <p class="kern-body mt-8">{node.details}</p>
+              {:else if node?.details?.length}
+                <ul class="kern-body mt-8 list-disc space-y-8 pl-20">
+                  {#each node.details as item, index (index)}
+                    <li>
+                      {item.text}
+                      {#if item.refs?.length}
+                        —
+                        {#each item.refs as ref, refIndex (ref.label)}
+                          {#if refIndex > 0},
+                          {/if}
+                          <a href={ref.href} target="_blank" rel="noopener">
+                            {ref.label}
+                          </a>
+                        {/each}
+                      {/if}
+                    </li>
+                  {/each}
+                </ul>
+              {/if}
+              {#if node?.refs?.length}
+                <ul class="list-unstyled mt-8 flex flex-wrap gap-x-16 gap-y-4">
+                  {#each node.refs as ref (ref.label)}
+                    <li class="kern-body">
+                      <a href={ref.href} target="_blank" rel="noopener">
+                        {ref.label}
+                      </a>
+                    </li>
+                  {/each}
+                </ul>
+              {/if}
+            {/snippet}
+            {#snippet bottomRight()}
+              {#if legendLanes.length > 0 || showLegendSymbols || hasNodeDetails}
+                <DiagramLegend
+                  lanes={legendLanes}
+                  showSymbols={showLegendSymbols}
+                  showDetailsHint={hasNodeDetails}
+                />
+              {/if}
+            {/snippet}
+            {#snippet topRight()}
+              <div class="flex gap-8 max-sm:flex-col max-sm:items-end">
+                <button
+                  type="button"
+                  class="kern-btn kern-btn--secondary hover:bg-lavender-200 border-none bg-white shadow-md"
+                  onclick={() => editDialogEl?.showModal()}
+                >
+                  <span
+                    class="kern-icon kern-icon--edit kern-icon--default"
+                    aria-hidden="true"
+                  ></span>
+                  <span class="kern-label">Bearbeiten</span>
+                </button>
+                <button
+                  type="button"
+                  class="kern-btn kern-btn--primary shadow-md"
+                  onclick={() => saveDialogEl?.showModal()}
+                >
+                  <span
+                    class="kern-icon kern-icon--download kern-icon--default"
+                    aria-hidden="true"
+                  ></span>
+                  <span class="kern-label">Exportieren</span>
+                </button>
+              </div>
+              {#if wizard.versions.length > 1}
+                <div
+                  class="kern-form-input w-280 bg-white p-8 rounded-sm shadow-md"
+                >
+                  <label class="kern-sr-only" for="diagram-version">
+                    Version
+                  </label>
+                  <Select
+                    items={versionItems}
+                    bind:selected={
+                      () =>
+                        versionItems.find(
+                          (item) => item.index === wizard.versionIndex,
+                        ),
+                      (item) => item && wizard.showVersion(item.index)
+                    }
+                    getLabel={versionLabel}
+                    id="diagram-version"
+                    class="w-full"
+                  >
+                    {#snippet option(item)}
+                      <span class="shrink-0">v{item.index + 1}</span>
+                      {#if item.label}
+                        <span class="truncate kern-body--muted">
+                          {item.label}
+                        </span>
+                      {/if}
+                    {/snippet}
+                  </Select>
+                </div>
+              {/if}
+            {/snippet}
+          </CanvasViewer>
+          <dialog
+            bind:this={saveDialogEl}
+            class="kern-dialog"
+            onclick={(event) => {
+              if (event.target === saveDialogEl) saveDialogEl?.close();
+            }}
+          >
+            <div class="kern-dialog__header">
+              <h2 class="kern-title">Visualisierung exportieren</h2>
+              <button
+                type="button"
+                class="kern-btn kern-btn--tertiary kern-btn--only-icon"
+                onclick={() => saveDialogEl?.close()}
+                aria-label="Schließen"
+              >
+                <span
+                  class="kern-icon kern-icon--close kern-icon--default"
+                  aria-hidden="true"
+                ></span>
+              </button>
+            </div>
+            <div class="kern-dialog__body">
+              {@render exportButtons()}
+            </div>
+          </dialog>
+          <dialog
+            bind:this={editDialogEl}
+            class="kern-dialog"
+            onclick={(event) => {
+              if (event.target === editDialogEl) editDialogEl?.close();
+            }}
+          >
+            <div class="kern-dialog__header">
+              <h2 class="kern-title">Visualisierung bearbeiten</h2>
+              <button
+                type="button"
+                class="kern-btn kern-btn--tertiary kern-btn--only-icon"
+                onclick={() => editDialogEl?.close()}
+                aria-label="Schließen"
+              >
+                <span
+                  class="kern-icon kern-icon--close kern-icon--default"
+                  aria-hidden="true"
+                ></span>
+              </button>
+            </div>
+            <div class="kern-dialog__body">
+              {@render editButtons()}
+            </div>
+          </dialog>
+        {/if}
+      </div>
+    {/if}
   </div>
-  <div class="kern-dialog__body">
-    <p class="kern-body">
-      Alle Eingaben und die aktuelle Visualisierung gehen verloren.
-    </p>
-  </div>
-  <div class="kern-dialog__footer">
-    <button
-      type="button"
-      class="kern-btn kern-btn--secondary"
-      onclick={() => resetDialogEl?.close()}
-    >
-      <span class="kern-label">Abbrechen</span>
-    </button>
-    <button
-      type="button"
-      class="kern-btn kern-btn--primary"
-      onclick={() => {
-        resetDialogEl?.close();
-        wizard.reset();
-      }}
-    >
-      <span class="kern-label">Neu beginnen</span>
-    </button>
-  </div>
-</dialog>
+</main>
 
 <style>
   #vis-chat :global(.step-heading) {
