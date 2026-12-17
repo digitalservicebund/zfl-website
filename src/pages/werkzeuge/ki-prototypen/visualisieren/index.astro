@@ -10,6 +10,7 @@ import { getVisualisierungExamples } from "./_examples.ts";
 import DiagramSearch from "./_DiagramSearch.svelte";
 import { hasMmd, loadMmd } from "./_previewSource.ts";
 import type { SearchEntry } from "./_search.ts";
+import IconCheckCircle from "~icons/ic/baseline-check-circle";
 
 export const frontmatter = {
   title: "Prototyp: Gesetze visualisieren",
@@ -17,6 +18,21 @@ export const frontmatter = {
 };
 
 const wizardPath = werkzeuge_kiPrototypen_visualisieren_erstellen.path;
+
+const benefits = [
+  {
+    title: "Komplexität reduzieren:",
+    text: "Lücken, fehlende Fristen und unnötige Schleifen frühzeitig identifizieren.",
+  },
+  {
+    title: "Digitaltauglichkeit prüfen:",
+    text: "Medienbrüche und Potenziale für Automatisierung auf einen Blick erkennen.",
+  },
+  {
+    title: "Abstimmungen erleichtern:",
+    text: "Ein gemeinsames Verständnis in Gesprächen mit Fachreferaten, IT und Vollzugspraxis schaffen.",
+  },
+];
 
 // Hand-picked to show one example per vis type, listed first while there's
 // no search term. Entries that no longer exist in the collection are skipped.
@@ -93,7 +109,29 @@ searchEntries.sort((a, b) => featuredRank(a) - featuredRank(b));
     </section>
 
     <section>
+      <h2>Wofür sind Visualisierungen hilfreich?</h2>
+      <ul class="list-unstyled max-w-a11y space-y-16">
+        {benefits.map(({ title, text }) => (
+          <li class="flex items-start gap-16">
+            <IconCheckCircle
+              class="text-cosmic-blue-base size-32 shrink-0"
+              aria-hidden="true"
+            />
+            <p>
+              <strong>{title}</strong> {text}
+            </p>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section>
       <h2>Vorlage finden</h2>
+      <p>
+        Geben Sie einen Suchbegriff ein, um Visualisierungen bestehender
+        Regelungen zu finden. Sie können diese auch als Vorlage nutzen und
+        direkt anpassen.
+      </p>
       <DiagramSearch client:load entries={searchEntries} />
     </section>
   </main>
