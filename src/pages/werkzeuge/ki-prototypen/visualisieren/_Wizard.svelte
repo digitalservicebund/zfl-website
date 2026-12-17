@@ -547,23 +547,6 @@
   </svg>
 {/snippet}
 
-{#snippet editButtons()}
-  <div class="flex flex-col items-start">
-    <a
-      href={drawioUrl}
-      target="_blank"
-      rel="noreferrer"
-      class="kern-btn kern-btn--tertiary"
-    >
-      <span
-        class="kern-icon kern-icon--edit kern-icon--default"
-        aria-hidden="true"
-      ></span>
-      <span class="kern-label">Bearbeiten mit Draw.io</span>
-    </a>
-  </div>
-{/snippet}
-
 {#snippet exportButtons()}
   <div class="flex flex-col items-start">
     <button
@@ -949,52 +932,101 @@
           <dialog
             bind:this={saveDialogEl}
             class="kern-dialog"
+            aria-labelledby="save-dialog-title"
             onclick={(event) => {
               if (event.target === saveDialogEl) saveDialogEl?.close();
             }}
           >
-            <div class="kern-dialog__header">
-              <h2 class="kern-title">Visualisierung exportieren</h2>
+            <header class="kern-dialog__header">
+              <h2
+                id="save-dialog-title"
+                class="kern-title kern-title--large mb-0"
+              >
+                Visualisierung exportieren
+              </h2>
               <button
                 type="button"
-                class="kern-btn kern-btn--tertiary kern-btn--only-icon"
+                class="kern-btn kern-btn--tertiary"
                 onclick={() => saveDialogEl?.close()}
-                aria-label="Schließen"
               >
                 <span
                   class="kern-icon kern-icon--close kern-icon--default"
                   aria-hidden="true"
                 ></span>
+                <span class="kern-sr-only">Schließen</span>
               </button>
-            </div>
-            <div class="kern-dialog__body">
+            </header>
+            <section class="kern-dialog__body">
               {@render exportButtons()}
-            </div>
+            </section>
           </dialog>
           <dialog
             bind:this={editDialogEl}
             class="kern-dialog"
+            aria-labelledby="edit-dialog-title"
             onclick={(event) => {
               if (event.target === editDialogEl) editDialogEl?.close();
             }}
           >
-            <div class="kern-dialog__header">
-              <h2 class="kern-title">Visualisierung bearbeiten</h2>
+            <header class="kern-dialog__header">
+              <h2
+                id="edit-dialog-title"
+                class="kern-title kern-title--large mb-0"
+              >
+                Visualisierung in draw.io bearbeiten
+              </h2>
               <button
                 type="button"
-                class="kern-btn kern-btn--tertiary kern-btn--only-icon"
+                class="kern-btn kern-btn--tertiary"
                 onclick={() => editDialogEl?.close()}
-                aria-label="Schließen"
               >
                 <span
                   class="kern-icon kern-icon--close kern-icon--default"
                   aria-hidden="true"
                 ></span>
+                <span class="kern-sr-only">Schließen</span>
               </button>
-            </div>
-            <div class="kern-dialog__body">
-              {@render editButtons()}
-            </div>
+            </header>
+            <section class="kern-dialog__body">
+              <p class="kern-body mb-0">
+                Sie werden nun zu <strong>draw.io</strong> weitergeleitet, um
+                diese Visualisierung direkt <strong>anzupassen</strong> und zu
+                <strong>erweitern</strong>. Die Nutzung ist ohne Login und
+                datenschutzkonform möglich.
+              </p>
+              <p class="kern-body">
+                Alternativ können Sie die Visualisierung exportieren und in
+                einem anderen Tool Ihrer Wahl weiterbearbeiten.
+              </p>
+            </section>
+            <footer class="kern-dialog__footer">
+              <button
+                type="button"
+                class="kern-btn kern-btn--tertiary sm:basis-0"
+                onclick={() => {
+                  editDialogEl?.close();
+                  saveDialogEl?.showModal();
+                }}
+              >
+                <span class="kern-label">Datei exportieren</span>
+              </button>
+              <button
+                type="button"
+                class="kern-btn kern-btn--secondary sm:basis-0"
+                onclick={() => editDialogEl?.close()}
+              >
+                <span class="kern-label">Abbrechen</span>
+              </button>
+              <a
+                href={drawioUrl}
+                target="_blank"
+                rel="noreferrer"
+                class="kern-btn kern-btn--primary sm:basis-0"
+                onclick={() => editDialogEl?.close()}
+              >
+                <span class="kern-label">in Draw.io öffnen</span>
+              </a>
+            </footer>
           </dialog>
         {/if}
       </div>
