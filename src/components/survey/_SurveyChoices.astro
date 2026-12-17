@@ -41,13 +41,13 @@ import Badge from "@/components/Badge.astro";
     <template x-if="isOpenChoice(choice) && isSelected(choice)">
       <div class="kern-form-input w-full">
         <label
-          class="kern-label kern-sr-only"
+          class="kern-preline-small mb-8"
           :for="`survey-q${index}-open`"
-          x-text="`${choice}: bitte angeben`"
+          x-text="`Grund eingeben`"
         ></label>
         <textarea
-          class="kern-form-input__input"
-          rows="3"
+          class="kern-form-input__input min-h-0"
+          rows="1"
           :id="`survey-q${index}-open`"
           x-model="openEndedText"
         ></textarea>
