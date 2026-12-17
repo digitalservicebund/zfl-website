@@ -170,16 +170,31 @@
     const center = rectCenter(sizerEl);
     canvasEl.scrollLeft += center.x - x;
     canvasEl.scrollTop += center.y - y;
-    recordView();
+    // Not recordView: scroll positions get rounded, which would add up to a
+    // visible drift over the many resizes of the sidebar's slide
+    lastView = {
+      x,
+      y,
+      width: canvasEl.clientWidth,
+      height: canvasEl.clientHeight,
+    };
     positionPopover();
+  }
+
+  function isAtLastView(): boolean {
+    if (!sizerEl || !lastView) return false;
+    const { x, y } = rectCenter(sizerEl);
+    return Math.abs(x - lastView.x) < 1 && Math.abs(y - lastView.y) < 1;
   }
 
   function onScroll() {
     // A resize can clamp the scroll position. Ignore that until onResize has
-    // restored the view.
+    // restored the view, and its own correction, which is off by a rounding
+    // error.
     if (
       canvasEl?.clientWidth === lastView?.width &&
-      canvasEl?.clientHeight === lastView?.height
+      canvasEl?.clientHeight === lastView?.height &&
+      !isAtLastView()
     ) {
       recordView();
     }

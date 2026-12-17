@@ -1,6 +1,6 @@
 <script lang="ts">
   import mermaid from "mermaid";
-  import { untrack } from "svelte";
+  import { tick, untrack } from "svelte";
   import { SvelteURLSearchParams } from "svelte/reactivity";
   import {
     isMermaidFlowchart,
@@ -436,6 +436,23 @@
 
   let isSidebarExpanded = $state(true);
   let isSidebarCollapsed = $derived(showCanvas && !isSidebarExpanded);
+  // Keeps the sidebar's content rendered until it has slid out
+  let isSidebarSliding = $state(false);
+  let isSidebarVisible = $derived(isSidebarExpanded || isSidebarSliding);
+  let wizardEl: HTMLDivElement | undefined = $state();
+  let sidebarToggleCount = 0;
+
+  async function toggleSidebar() {
+    const toggleId = ++sidebarToggleCount;
+    isSidebarExpanded = !isSidebarExpanded;
+    isSidebarSliding = true;
+    await tick();
+    // Empty on mobile and with reduced motion, where nothing slides
+    const transitions = wizardEl?.getAnimations() ?? [];
+    await Promise.allSettled(transitions.map(({ finished }) => finished));
+    // Toggling again mid-slide cancels the first transition
+    if (toggleId === sidebarToggleCount) isSidebarSliding = false;
+  }
 
   let lawCrumbLabel = $derived(
     wizard.selectedLawType === "existing"
@@ -607,15 +624,22 @@
 <main class="h-full">
   <div
     id="wizard"
+    bind:this={wizardEl}
     class={[
       // Explicit rows, since auto rows would grow with the chat's content.
-      // relative: anchors the floating breadcrumb row when collapsed
+      // relative: anchors the floating breadcrumb row
       "relative grid grid-cols-1 grid-rows-[minmax(0,1fr)] h-full overflow-hidden",
+      // A third of the screen, within what suits the sidebar's content
+      "[--sidebar-width:clamp(320px,100vw/3,480px)]",
       !showCanvas
         ? "sm:grid-cols-[1fr_0fr]"
         : isSidebarCollapsed
-          ? "sm:grid-cols-[0fr_1fr]"
-          : "sm:grid-cols-[1fr_2fr]",
+          ? "sm:grid-cols-[0px_1fr]"
+          : "sm:grid-cols-[var(--sidebar-width)_1fr]",
+      // Only while toggling: the diagram's initial zoom depends on the canvas
+      // width, so it must not slide in when the canvas first appears
+      isSidebarSliding &&
+        "sm:motion-safe:transition-[grid-template-columns] sm:motion-safe:duration-200 sm:motion-safe:ease-out",
       showCanvas &&
         (isSidebarCollapsed
           ? "max-sm:grid-rows-[auto_minmax(0,1fr)]"
@@ -625,109 +649,127 @@
     <div
       id="vis-chat"
       class={[
-        "min-w-0 w-full max-w-900 mx-auto max-h-full overflow-auto",
-        // Padding would keep the collapsed sidebar 64px wide despite its 0fr
-        // track. On mobile, the breadcrumb row stays.
-        isSidebarCollapsed
-          ? "max-sm:px-16 max-sm:pt-md"
-          : "py-md px-16 sm:px-32",
+        "min-w-0 w-full max-h-full",
+        showCanvas
+          ? "overflow-x-hidden overflow-y-auto"
+          : "max-w-900 mx-auto overflow-auto py-md px-16 sm:px-32",
       ]}
     >
       <div
         class={[
-          "flex flex-col h-full",
-          isSidebarCollapsed ? "gap-16" : "gap-32",
+          "flex flex-col h-full gap-32",
+          // Fixed width, so the column clips the content while sliding instead
+          // of rewrapping it. The padding is in here, as it would otherwise keep
+          // the collapsed column 64px wide.
+          showCanvas && "sm:w-(--sidebar-width) pt-md px-16 sm:px-32 sm:pb-md",
+          showCanvas && (isSidebarCollapsed ? "max-sm:gap-16" : "max-sm:pb-md"),
         ]}
       >
-        <!-- Offset, width and padding match the expanded sidebar, so nothing
-             moves when toggling. On mobile it stays a bar above the canvas, as it
-             would cover the canvas' buttons. -->
-        <div
-          class={[
-            "flex items-center justify-between",
-            isSidebarCollapsed
-              ? "gap-4 sm:absolute sm:left-16 sm:top-16 sm:z-30 sm:w-[calc(100%/3-32px)] sm:rounded-sm sm:bg-white sm:p-16 sm:shadow-md"
-              : "gap-8",
-          ]}
-        >
-          <nav
-            aria-label="Brotkrümelnavigation"
-            class={isSidebarCollapsed ? "shrink-0" : "min-w-0 flex-1"}
+        <!-- Floats above the sidebar and canvas, so it stays put while the sidebar
+             slides; the wrapper reserves its height. Offset and height match the
+             canvas' buttons. On mobile it stays a bar above the canvas, as it would
+             cover those buttons. -->
+        <div class={showCanvas && "sm:h-24 sm:shrink-0"}>
+          <div
+            class={[
+              "flex items-center justify-between",
+              isSidebarCollapsed ? "gap-4 sm:gap-0" : "gap-8",
+              showCanvas &&
+                "sm:absolute sm:left-16 sm:top-16 sm:z-30 sm:w-[calc(var(--sidebar-width)-32px)] sm:rounded-sm sm:bg-white sm:px-16 sm:py-12 sm:motion-safe:transition-shadow sm:motion-safe:duration-200",
+              isSidebarCollapsed && "sm:shadow-md",
+            ]}
           >
-            <ul
-              class="list-unstyled kern-preline kern-preline--small flex w-full flex-wrap items-center gap-y-4"
+            <nav
+              aria-label="Brotkrümelnavigation"
+              class={isSidebarCollapsed ? "shrink-0" : "min-w-0 flex-1"}
             >
-              <li class="-my-12 -ml-12 flex max-w-[calc(100%+12px)]">
-                <a
-                  href={werkzeuge_kiPrototypen_visualisieren.path}
-                  class="kern-btn kern-btn--tertiary min-w-0 gap-4 px-12"
-                  aria-label={isSidebarCollapsed ? "Übersicht" : undefined}
-                  title={isSidebarCollapsed ? "Übersicht" : undefined}
+              <ul
+                class="list-unstyled kern-preline kern-preline--small flex w-full flex-wrap items-center gap-y-4"
+              >
+                <!-- In the floating bar, both buttons reach its edges, so their
+                   hover background fills it -->
+                <li
+                  class={[
+                    "-my-12 -ml-12 flex max-w-[calc(100%+12px)]",
+                    isSidebarCollapsed && "sm:-ml-16 sm:max-w-none",
+                  ]}
                 >
-                  <span
-                    class="kern-icon kern-icon--home kern-icon--default shrink-0"
-                    aria-hidden="true"
-                  ></span>
-                  {#if !isSidebarCollapsed}
-                    <span class="kern-label truncate p-0 text-base font-normal">
-                      Gesetze visualisieren
-                    </span>
-                  {/if}
-                </a>
-              </li>
-              {#if lawCrumbLabel && wizard.currentStep === 2}
-                <li class="flex items-center gap-12">
-                  <IconChevronRight
-                    class="size-16 shrink-0"
-                    aria-hidden="true"
-                  />
-                  <span aria-current="page">{lawCrumbLabel}</span>
+                  <a
+                    href={werkzeuge_kiPrototypen_visualisieren.path}
+                    class={[
+                      "kern-btn kern-btn--tertiary min-w-0 gap-4 px-12",
+                      isSidebarCollapsed && "sm:px-16",
+                    ]}
+                    aria-label={isSidebarCollapsed ? "Übersicht" : undefined}
+                    title={isSidebarCollapsed ? "Übersicht" : undefined}
+                  >
+                    <span
+                      class="kern-icon kern-icon--home kern-icon--default shrink-0"
+                      aria-hidden="true"
+                    ></span>
+                    {#if !isSidebarCollapsed}
+                      <span
+                        class="kern-label truncate p-0 text-base font-normal"
+                      >
+                        Gesetze visualisieren
+                      </span>
+                    {/if}
+                  </a>
                 </li>
-              {/if}
-            </ul>
-          </nav>
-          {#if showCanvas}
-            <button
-              type="button"
-              class={[
-                "kern-btn kern-btn--tertiary -my-12 -mr-12 gap-8 self-start px-12",
-                isSidebarCollapsed
-                  ? "min-w-0 flex-1 justify-between"
-                  : "shrink-0",
-              ]}
-              onclick={() => (isSidebarExpanded = !isSidebarExpanded)}
-              aria-expanded={isSidebarExpanded}
-              aria-label={sidebarToggleLabel}
-              title={sidebarToggleLabel}
-            >
-              {#if isSidebarCollapsed}
-                <span
-                  class="kern-preline kern-preline--small flex min-w-0 flex-1 items-center gap-4 p-0 text-left"
-                >
-                  {#if lawCrumbLabel}
-                    <span class="max-w-3/5 shrink-0 truncate">
-                      {lawCrumbLabel}
-                    </span>
-                  {/if}
-                  {#if wizard.selectedVisOption}
+                {#if lawCrumbLabel && wizard.currentStep === 2}
+                  <li class="flex items-center gap-12">
                     <IconChevronRight
                       class="size-16 shrink-0"
                       aria-hidden="true"
                     />
-                    <span class="truncate">
-                      {wizard.selectedVisOption.name}
-                    </span>
-                  {/if}
-                </span>
-              {/if}
-              <span
-                class="kern-icon shrink-0 {isSidebarExpanded
-                  ? 'kern-icon--keyboard-double-arrow-left'
-                  : 'kern-icon--keyboard-double-arrow-right'} kern-icon--default"
-                aria-hidden="true"
-              ></span>
-            </button>
-          {/if}
+                    <span aria-current="page">{lawCrumbLabel}</span>
+                  </li>
+                {/if}
+              </ul>
+            </nav>
+            {#if showCanvas}
+              <button
+                type="button"
+                class={[
+                  "kern-btn kern-btn--tertiary -my-12 -mr-12 gap-8 self-start px-12",
+                  isSidebarCollapsed
+                    ? "min-w-0 flex-1 justify-between sm:-mr-16 sm:pr-16"
+                    : "shrink-0",
+                ]}
+                onclick={toggleSidebar}
+                aria-expanded={isSidebarExpanded}
+                aria-label={sidebarToggleLabel}
+                title={sidebarToggleLabel}
+              >
+                {#if isSidebarCollapsed}
+                  <span
+                    class="kern-preline kern-preline--small flex min-w-0 flex-1 items-center gap-4 p-0 text-left"
+                  >
+                    {#if lawCrumbLabel}
+                      <span class="max-w-3/5 shrink-0 truncate">
+                        {lawCrumbLabel}
+                      </span>
+                    {/if}
+                    {#if wizard.selectedVisOption}
+                      <IconChevronRight
+                        class="size-16 shrink-0"
+                        aria-hidden="true"
+                      />
+                      <span class="truncate">
+                        {wizard.selectedVisOption.name}
+                      </span>
+                    {/if}
+                  </span>
+                {/if}
+                <span
+                  class="kern-icon shrink-0 {isSidebarExpanded
+                    ? 'kern-icon--keyboard-double-arrow-left'
+                    : 'kern-icon--keyboard-double-arrow-right'} kern-icon--default"
+                  aria-hidden="true"
+                ></span>
+              </button>
+            {/if}
+          </div>
         </div>
         {#if wizard.currentStep !== steps.length}
           <div class="vis-chat-header space-y-16">
@@ -758,7 +800,7 @@
           {:else if wizard.currentStep === 2}
             <Step2 />
           {:else if wizard.currentStep === steps.length}
-            <StepFinal expanded={isSidebarExpanded} />
+            <StepFinal expanded={isSidebarVisible} />
           {/if}
         </div>
       </div>
@@ -766,7 +808,12 @@
     {#if showCanvas}
       <div
         id="vis-canvas"
-        class="relative w-full h-full min-w-0 flex flex-col justify-center items-center bg-lavender-200"
+        class={[
+          "relative w-full h-full min-w-0 flex flex-col justify-center items-center bg-lavender-400",
+          // Rounded towards the sidebar, so the canvas reads as a panel
+          isSidebarVisible &&
+            "overflow-hidden max-sm:rounded-t-lg sm:rounded-l-lg",
+        ]}
       >
         {#if wizard.isLoading}
           <div class="flex w-full h-full items-center justify-center p-16">
@@ -842,7 +889,7 @@
               {/if}
             {/snippet}
             {#snippet topRight()}
-              <div class="flex gap-8 max-sm:flex-col max-sm:items-end">
+              <div class="flex gap-8 max-md:flex-col max-md:items-end">
                 <button
                   type="button"
                   class="kern-btn kern-btn--secondary hover:bg-lavender-200 border-none bg-white shadow-md"

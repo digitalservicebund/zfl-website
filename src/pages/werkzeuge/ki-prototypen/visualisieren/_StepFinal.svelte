@@ -50,8 +50,13 @@
 
 <div class="flex flex-1 min-h-0 flex-col gap-32">
   <div class="flex flex-1 min-h-0 flex-col gap-32">
-    <!-- Only hidden visually when collapsed: it's the page's h1 -->
-    <h1 class={expanded ? "kern-heading-medium -mb-8 p-0" : "kern-sr-only"}>
+    <!-- Only hidden visually when collapsed: it's the page's h1. Hyphenates
+         only words too long for the narrowest sidebar. -->
+    <h1
+      class={expanded
+        ? "kern-heading-medium -mb-8 p-0 wrap-break-word hyphens-auto [hyphenate-limit-chars:24_6_6]"
+        : "kern-sr-only"}
+    >
       {wizard.selectedExample?.title ?? "Eigenes Vorhaben"}
     </h1>
     {#if expanded}
@@ -78,10 +83,10 @@
       {:else}
         <div
           bind:this={chatScrollEl}
-          class="scrollable-chat scroll-shadow flex-1 min-h-0 overflow-y-auto"
+          class="scrollable-chat scroll-shadow flex-1 min-h-0 overflow-y-auto wrap-break-word hyphens-auto [hyphenate-limit-chars:12_5_5]"
         >
           {#if wizard.summary}
-            <p>{wizard.summary}</p>
+            <p class="kern-body">{wizard.summary}</p>
           {/if}
           {#if liveAi && wizard.versions.length > 0}
             <div class="flex mb-16">
@@ -141,7 +146,7 @@
         {/if}
         <p class="kern-body--small kern-body--muted flex items-center gap-4">
           <IconInfo class="size-16 shrink-0" aria-hidden="true" />
-          KI-generierte Inhalte. Diese können falsch sein.
+          KI-generierte Inhalte
         </p>
       {/if}
     </div>
