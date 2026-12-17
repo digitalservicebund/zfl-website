@@ -1,7 +1,7 @@
 <!--
-  A filter with one answer: a pill button that opens a list of options below
-  it (disclosure pattern). Picking an option applies it and closes the list.
-  The pill shows the selected option and is filled while one is selected.
+  A filter with one answer: a button that opens a list of options below it
+  (disclosure pattern). Picking an option applies it and closes the list.
+  The button shows the selected option and is filled while one is selected.
   Closes on Escape, a click outside or when the focus leaves it.
 -->
 <script lang="ts" generics="Value extends string">
@@ -80,11 +80,7 @@
     bind:this={button}
     type="button"
     class={[
-      // .kern-label takes its color from the contextual text color. Gap and
-      // right padding are smaller than on the left to make up for the
-      // chevron's built-in whitespace (~6px per side), so it looks balanced.
-      "kern-label inline-flex min-h-40 cursor-pointer items-center gap-4 rounded-full border border-(--kern-color-action-default) py-8 pr-10 pl-16 whitespace-nowrap [--kern-color-layout-text-default-contextual:var(--kern-color-action-default)]",
-      "hover:bg-(--kern-color-action-state-indicator-tint-hover-opacity) focus-visible:outline-4 focus-visible:outline-offset-2 focus-visible:outline-(--kern-color-action-focus-default)",
+      "kern-btn kern-btn--secondary kern-btn--small whitespace-nowrap",
       value !== "" &&
         "bg-(--kern-color-action-state-indicator-tint-active-opacity)",
     ]}
@@ -92,9 +88,14 @@
     aria-controls={panelId}
     onclick={() => (open = !open)}
   >
-    {selectedLabel ? `${label}: ${selectedLabel}` : label}
+    <span class="kern-label">
+      {selectedLabel ? `${label}: ${selectedLabel}` : label}
+    </span>
     <IconExpandMore
-      class={["size-24 transition-transform", open && "rotate-180"]}
+      class={[
+        "size-24 text-(--kern-color-action-default) transition-transform",
+        open && "rotate-180",
+      ]}
       aria-hidden="true"
     />
   </button>

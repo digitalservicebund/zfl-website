@@ -43,6 +43,7 @@
   let limit = $state(PAGE_SIZE);
   let debounceTimer: ReturnType<typeof setTimeout> | undefined;
   let list = $state<HTMLUListElement>();
+  let filterGroup = $state<HTMLDivElement>();
 
   const allPatterns = $derived(
     patternOptions(entries).map((value) => ({
@@ -84,6 +85,15 @@
   function setVisType(value: VisType | "") {
     visType = value;
     limit = PAGE_SIZE;
+  }
+
+  // Moves focus to the first filter, because the reset button disappears.
+  function resetFilters() {
+    pattern = "";
+    owner = "";
+    visType = "";
+    limit = PAGE_SIZE;
+    filterGroup?.querySelector("button")?.focus();
   }
 
   function handleInput() {
@@ -131,7 +141,12 @@
         </button>
       </div>
     </form>
-    <div role="group" aria-label="Filter" class="flex flex-wrap gap-16">
+    <div
+      bind:this={filterGroup}
+      role="group"
+      aria-label="Filter"
+      class="flex flex-wrap gap-16"
+    >
       <FilterPill
         label="Kategorie"
         allLabel="Alle Kategorien"
@@ -150,6 +165,20 @@
         options={visTypeOptions}
         bind:value={() => visType, setVisType}
       />
+      {#if hasActiveFilters(filters)}
+        <button
+          type="button"
+          class="kern-btn kern-btn--tertiary kern-btn--small"
+          title="Alle Filter zurücksetzen"
+          onclick={resetFilters}
+        >
+          <span
+            class="kern-icon kern-icon--close kern-icon--default"
+            aria-hidden="true"
+          ></span>
+          <span class="kern-label kern-sr-only">Alle Filter zurücksetzen</span>
+        </button>
+      {/if}
     </div>
   </div>
 
