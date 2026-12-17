@@ -278,6 +278,26 @@ describe("step indicators", () => {
     expect(component.freeformText).toBe("Entwurf");
   });
 
+  it("shows shuffled choices in the same order when going back", async () => {
+    const { component } = await setup(
+      makeSurvey([
+        {
+          type: "multiple_choice",
+          choices: ["A", "B", "C", "D", "E", "F", "G", "H"],
+          shuffleOptions: true,
+        },
+        { type: "open" },
+      ]),
+    );
+    const shown = component.choices;
+    component.selected = ["A"];
+    component.submit();
+
+    component.goTo(0);
+
+    expect(component.choices).toEqual(shown);
+  });
+
   it("doesn't skip ahead past a required question without an answer", async () => {
     const { component } = await setup(
       makeSurvey([{ type: "open" }, { type: "open" }, { type: "open" }]),
@@ -450,6 +470,25 @@ describe("progress across pages", () => {
     // The draft is cleared when moving to the next question
     expect(pageC.index).toBe(1);
     expect(pageC.freeformText).toBe("");
+  });
+
+  it("keeps the order of shuffled choices on the next page", async () => {
+    const shuffled = (choices: string[]) =>
+      makeSurvey([
+        { type: "multiple_choice", choices, shuffleOptions: true },
+        { type: "open" },
+      ]);
+    const choices = ["A", "B", "C", "D", "E", "F", "G", "H"];
+    const { component: pageA } = await setup(shuffled(choices));
+
+    const { component: pageB } = await setup(shuffled(choices));
+
+    expect(pageB.choices).toEqual(pageA.choices);
+
+    // Once a choice was added in PostHog, the stored order no longer fits
+    const { component: pageC } = await setup(shuffled([...choices, "I"]));
+
+    expect([...pageC.choices].sort()).toEqual([...choices, "I"]);
   });
 
   it("keeps the minimized state before any answer", async () => {

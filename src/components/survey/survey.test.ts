@@ -1,6 +1,10 @@
-import type { Survey, SurveyCallback } from "posthog-js";
+import type {
+  MultipleSurveyQuestion,
+  Survey,
+  SurveyCallback,
+} from "posthog-js";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { loadSurveys, storageKey } from "./survey";
+import { choiceOrder, isOrderOf, loadSurveys, storageKey } from "./survey";
 import type { SurveyClient } from "./surveyClient";
 
 const surveys = [{ id: "survey-1" }] as Survey[];
@@ -30,6 +34,61 @@ describe("storageKey", () => {
     expect(storageKey("seenSurvey_", { id: "s1", current_iteration: 2 })).toBe(
       "seenSurvey_s1_2",
     );
+  });
+});
+
+const choiceQuestion = (question: Partial<MultipleSurveyQuestion>) =>
+  ({
+    type: "multiple_choice",
+    choices: ["A", "B", "C", "D"],
+    ...question,
+  }) as MultipleSurveyQuestion;
+
+describe("choiceOrder", () => {
+  it("keeps the order when the options aren't shuffled", () => {
+    expect(choiceOrder(choiceQuestion({}))).toEqual([0, 1, 2, 3]);
+  });
+
+  it("shuffles all choice indexes", () => {
+    vi.spyOn(Math, "random").mockReturnValue(0);
+    try {
+      const order = choiceOrder(choiceQuestion({ shuffleOptions: true }));
+      expect(order).not.toEqual([0, 1, 2, 3]);
+      expect([...order].sort()).toEqual([0, 1, 2, 3]);
+    } finally {
+      vi.restoreAllMocks();
+    }
+  });
+
+  it("keeps the open choice last", () => {
+    vi.spyOn(Math, "random").mockReturnValue(0);
+    try {
+      const order = choiceOrder(
+        choiceQuestion({ shuffleOptions: true, hasOpenChoice: true }),
+      );
+      expect(order.at(-1)).toBe(3);
+      expect(order.slice(0, -1)).not.toEqual([0, 1, 2]);
+    } finally {
+      vi.restoreAllMocks();
+    }
+  });
+});
+
+describe("isOrderOf", () => {
+  const question = choiceQuestion({});
+
+  it("accepts a permutation of the choice indexes", () => {
+    expect(isOrderOf([2, 0, 3, 1], question)).toBe(true);
+  });
+
+  it("rejects anything else", () => {
+    expect(isOrderOf(undefined, question)).toBe(false);
+    expect(isOrderOf([0, 1, 2], question)).toBe(false);
+    expect(isOrderOf([0, 1, 2, 3, 4], question)).toBe(false);
+    expect(isOrderOf([0, 1, 1, 2], question)).toBe(false);
+    expect(isOrderOf([0, 1, 2, 4], question)).toBe(false);
+    expect(isOrderOf([0, 1, 2, 2.5], question)).toBe(false);
+    expect(isOrderOf(["0", "1", "2", "3"], question)).toBe(false);
   });
 });
 

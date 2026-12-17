@@ -21,7 +21,7 @@ const SUPPORTED_QUESTION_TYPES = new Set<string>([
  *   survey question. when present, the survey won't be shown to the user.
  * - surveyProgress (sessionStorage): saved once the user interacts with the
  *   survey. Contains: sent answers, selected answers to current question,
- *   minimized state, submission ID.
+ *   minimized state, submission ID, choice order of each question shown.
  */
 
 type SurveyIteration = Pick<Survey, "id" | "current_iteration">;
@@ -70,6 +70,8 @@ export interface SurveyProgress {
   responses: Responses;
   draft: SurveyDraft;
   minimized: boolean;
+  // Display order of the choices per question index (see `choiceOrder`).
+  choiceOrders: Record<number, number[]>;
 }
 
 const isObject = (value: unknown): value is Record<string, unknown> =>
@@ -93,7 +95,9 @@ function isProgress(value: unknown): value is SurveyProgress {
     typeof value.index === "number" &&
     isObject(value.responses) &&
     isDraft(value.draft) &&
-    typeof value.minimized === "boolean"
+    typeof value.minimized === "boolean" &&
+    // Each order is checked against its question when shown (see `isOrderOf`).
+    isObject(value.choiceOrders)
   );
 }
 
@@ -204,13 +208,31 @@ function fisherYatesShuffle<T>(inputArray: T[]) {
   return arr;
 }
 
-export function orderedChoices(question: MultipleSurveyQuestion) {
-  const choices = [...question.choices];
-  if (!question.shuffleOptions) return choices;
-  if (!question.hasOpenChoice) return fisherYatesShuffle(choices);
-  const openChoice = choices.slice(-1);
-  const shuffled = fisherYatesShuffle(choices.slice(0, -1));
-  return [...shuffled, ...openChoice];
+/**
+ * Display order of a question's choices, as indexes into `choices`: shuffled
+ * if `shuffleOptions` is set, but with the open choice always last.
+ */
+export function choiceOrder(question: MultipleSurveyQuestion): number[] {
+  const order = question.choices.map((_, i) => i);
+  if (!question.shuffleOptions) return order;
+  if (!question.hasOpenChoice) return fisherYatesShuffle(order);
+  const openChoice = order.pop()!;
+  return [...fisherYatesShuffle(order), openChoice];
+}
+
+/**
+ * Whether a stored order still fits the question, i.e. is a permutation of
+ * its choice indexes. Not the case once its choices were added or removed in
+ * PostHog.
+ */
+export function isOrderOf(order: unknown, question: MultipleSurveyQuestion) {
+  const count = question.choices.length;
+  return (
+    Array.isArray(order) &&
+    order.length === count &&
+    order.every((i) => Number.isInteger(i) && i >= 0 && i < count) &&
+    new Set(order).size === count
+  );
 }
 
 /**

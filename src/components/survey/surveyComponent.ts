@@ -1,13 +1,14 @@
 import type { AlpineComponent } from "alpinejs";
 import type { Survey, SurveyQuestion } from "posthog-js";
 import {
+  choiceOrder,
   clearProgress,
   isChoiceQuestion,
+  isOrderOf,
   isRenderable,
   loadProgress,
   loadSurveys,
   markInteracted,
-  orderedChoices,
   saveProgress,
   surveyProperties,
   type Responses,
@@ -57,6 +58,9 @@ export function surveyData() {
     responses: {} as Responses,
     // Stored rather than a getter, which would reshuffle on every render.
     choices: [] as string[],
+    // Choice order per question index, shuffled once per run, so going back
+    // to a question shows its choices in the same order.
+    choiceOrders: {} as Record<number, number[]>,
     // Radio buttons bind a string, checkboxes an array.
     selected: "" as string | string[],
     openEndedText: "",
@@ -74,6 +78,7 @@ export function surveyData() {
         this.submissionId = progress.submissionId;
         this.responses = progress.responses;
         this.minimized = progress.minimized;
+        this.choiceOrders = progress.choiceOrders;
         this.showQuestion(progress.index);
         const { selected, openEndedText, freeformText } = progress.draft;
         // Radio buttons bind a string, checkboxes an array.
@@ -110,6 +115,7 @@ export function surveyData() {
           freeformText: this.freeformText,
         },
         minimized: this.minimized,
+        choiceOrders: this.choiceOrders,
       });
     },
 
@@ -174,7 +180,15 @@ export function surveyData() {
     showQuestion(index: number) {
       this.index = index;
       const question = this.question;
-      this.choices = isChoiceQuestion(question) ? orderedChoices(question) : [];
+      this.choices = [];
+      if (isChoiceQuestion(question)) {
+        const stored = this.choiceOrders[index];
+        const order = isOrderOf(stored, question)
+          ? stored
+          : choiceOrder(question);
+        this.choiceOrders[index] = order;
+        this.choices = order.map((i) => question.choices[i]);
+      }
       this.selected = this.isSingle ? "" : [];
       this.openEndedText = "";
       this.freeformText = "";
