@@ -186,7 +186,6 @@ describe("surveyData", () => {
       makeSurvey([{ type: "open" }], {
         displayThankYouMessage: true,
         thankYouMessageHeader: "Danke!",
-        thankYouMessageDescription: "Das hilft uns sehr.",
       }),
     );
 
@@ -196,7 +195,6 @@ describe("surveyData", () => {
     expect(component.open).toBe(true);
     expect(component.completed).toBe(true);
     expect(component.thankYouHeader).toBe("Danke!");
-    expect(component.thankYouDescription).toBe("Das hilft uns sehr.");
     expect(client.capture).toHaveBeenLastCalledWith(
       "survey sent",
       expect.anything(),
@@ -216,7 +214,6 @@ describe("surveyData", () => {
     );
 
     expect(component.thankYouHeader).toBe("Vielen Dank für Ihr Feedback!");
-    expect(component.thankYouDescription).toBe("");
   });
 
   it("minimizes and expands without losing progress", async () => {

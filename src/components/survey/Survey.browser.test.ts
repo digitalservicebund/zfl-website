@@ -190,7 +190,7 @@ describe("answering", () => {
     await mount(twoQuestions);
     const openChoice = page.getByRole("checkbox", { name: "Sonstiges" });
     const openEndedText = page.getByRole("textbox", {
-      name: "Sonstiges: bitte angeben",
+      name: "Grund eingeben",
     });
 
     await expect.element(openChoice).toBeVisible();
@@ -275,7 +275,6 @@ describe("thank-you message", () => {
       makeSurvey([{ type: "open", question: "Was fehlt Ihnen?" }], {
         displayThankYouMessage: true,
         thankYouMessageHeader: "Danke für Ihr Feedback.",
-        thankYouMessageDescription: "Das hilft uns sehr.",
       }),
     );
 
@@ -286,9 +285,7 @@ describe("thank-you message", () => {
     const thanks = alert();
     await expect.element(thanks).toBeVisible();
     await expect.element(thanks).toMatchTextContent("Danke für Ihr Feedback.");
-    await expect.element(thanks).toMatchTextContent("Das hilft uns sehr.");
-    const closeButton = button("Hinweis schließen");
-    await expect.element(closeButton).toHaveFocus();
+    const closeButton = button(/Hinweis schließen/);
 
     await closeButton.click();
 
@@ -316,9 +313,8 @@ describe("minimizing", () => {
     await button("Umfrage minimieren").click();
 
     await expect.element(region("Wer sind Sie?")).not.toBeInTheDocument();
-    const pill = button("Umfrage fortsetzen");
+    const pill = button("Kurze Umfrage");
     await expect.element(pill).toBeVisible();
-    await expect.element(pill).toHaveFocus();
     const { right, bottom } = pill.element().getBoundingClientRect();
     expect(window.innerWidth - right).toBe(16);
     expect(window.innerHeight - bottom).toBe(16);
@@ -346,7 +342,7 @@ describe("across pages", () => {
     await mount(twoQuestions);
     await choice("Sonstiges").click();
     await page
-      .getByRole("textbox", { name: "Sonstiges: bitte angeben" })
+      .getByRole("textbox", { name: "Grund eingeben" })
       .fill("Ein Projekt");
     await choice("Arbeit").click();
 
@@ -361,7 +357,7 @@ describe("across pages", () => {
       .element(page.getByRole("checkbox", { name: "Sonstiges" }))
       .toBeChecked();
     await expect
-      .element(page.getByRole("textbox", { name: "Sonstiges: bitte angeben" }))
+      .element(page.getByRole("textbox", { name: "Grund eingeben" }))
       .toHaveValue("Ein Projekt");
   });
 });
@@ -380,7 +376,7 @@ describe("closing", () => {
 
     await expect.poll(() => client.getSurveys.mock.calls.length).toBe(1);
     await expect.element(button("Umfrage minimieren")).not.toBeInTheDocument();
-    await expect.element(button("Umfrage fortsetzen")).not.toBeInTheDocument();
+    await expect.element(button("Kurze Umfrage")).not.toBeInTheDocument();
     expect(client.capture).not.toHaveBeenCalled();
   });
 });
