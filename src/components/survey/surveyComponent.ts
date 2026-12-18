@@ -290,14 +290,9 @@ export function surveyData() {
       );
     },
 
-    get thankYouDescription() {
-      return this.survey?.appearance?.thankYouMessageDescription ?? "";
-    },
-
     minimize() {
       this.minimized = true;
       this.persist();
-      this.$nextTick(() => this.$refs.pill?.focus());
     },
 
     expand() {
