@@ -48,47 +48,53 @@ const { class: className } = Astro.props;
 ---
 
 <div x-data="survey" x-show="open" x-cloak>
-  <section
-    x-show="!minimized && !completed"
-    class={surveyStyles({ className })}
-    aria-labelledby="survey-question"
-  >
-    <template x-if="survey">
-      <form
-        id="question-form"
-        novalidate
-        @submit.prevent="submit()"
-        @input="persist()"
-        @change="persist()"
-        class="flex flex-col p-8 pl-16"
-      >
-        <div class="flex items-center justify-between gap-16">
-          <SurveySteps />
+  <!--
+    `x-if` rather than `x-show` here and in the parts, as `x-show` shows an
+    element only on the next animation frame, too late for the component to
+    move focus into it. The answers live in the component, not in the DOM.
+  -->
+  <template x-if="!minimized && !completed">
+    <section
+      class={surveyStyles({ className })}
+      aria-labelledby="survey-question"
+    >
+      <template x-if="survey">
+        <form
+          id="question-form"
+          novalidate
+          @submit.prevent="submit()"
+          @input="persist()"
+          @change="persist()"
+          class="flex flex-col p-8 pl-16"
+        >
+          <div class="flex items-center justify-between gap-16">
+            <SurveySteps />
+            <button
+              type="button"
+              class="kern-btn kern-btn--tertiary size-48"
+              @click="minimize()"
+            >
+              <IconMinimize class="size-24" aria-hidden="true" />
+              <span class="kern-label kern-sr-only">Umfrage minimieren</span>
+            </button>
+          </div>
+
+          <SurveyQuestion />
+        </form>
+      </template>
+      <template x-if="survey">
+        <div class="w-full px-16 pt-16 pb-24 border-t border-t-kern-border-contextual">
           <button
-            type="button"
-            class="kern-btn kern-btn--tertiary size-48"
-            @click="minimize()"
+            type="submit"
+            form="question-form"
+            class="kern-btn kern-btn--secondary w-full"
           >
-            <IconMinimize class="size-24" aria-hidden="true" />
-            <span class="kern-label kern-sr-only">Umfrage minimieren</span>
+            <span class="kern-label" x-text="buttonText"></span>
           </button>
         </div>
-
-        <SurveyQuestion />
-      </form>
-    </template>
-    <template x-if="survey">
-      <div class="w-full px-16 pt-16 pb-24 border-t border-t-kern-border-contextual">
-        <button
-          type="submit"
-          form="question-form"
-          class="kern-btn kern-btn--secondary w-full"
-        >
-          <span class="kern-label" x-text="buttonText"></span>
-        </button>
-      </div>
-    </template>
-  </section>
+      </template>
+    </section>
+  </template>
 
   <SurveyPill />
   <SurveyThankYou />
