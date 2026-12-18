@@ -808,7 +808,9 @@
           >
             {#snippet nodePopover({ key, label, close })}
               {@const node = wizard.nodeDetails[key]}
-              <div class="flex items-start justify-between gap-8">
+              <div
+                class="sticky top-0 z-10 -mt-16 flex items-start justify-between gap-8 bg-white pb-8 pt-16"
+              >
                 <h2 class="kern-heading-small p-0">{label}</h2>
                 <button
                   type="button"
@@ -823,9 +825,9 @@
                 </button>
               </div>
               {#if typeof node?.details === "string"}
-                <p class="kern-body mt-8">{node.details}</p>
+                <p class="kern-body mt-0">{node.details}</p>
               {:else if node?.details?.length}
-                <ul class="kern-body mt-8 list-disc space-y-8 pl-20">
+                <ul class="kern-body mt-0 list-disc space-y-8 pl-20">
                   {#each node.details as item, index (index)}
                     <li>
                       {item.text}
