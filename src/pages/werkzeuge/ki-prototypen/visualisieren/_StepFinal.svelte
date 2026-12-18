@@ -58,15 +58,20 @@
 
 <div class="flex flex-1 min-h-0 flex-col gap-32">
   <div class="flex flex-1 min-h-0 flex-col gap-32">
-    <!-- Only hidden visually when collapsed: it's the page's h1. Hyphenates
-         only words too long for the narrowest sidebar. -->
-    <h1
-      class={expanded
-        ? "kern-heading-medium -mb-8 p-0 wrap-break-word hyphens-auto [hyphenate-limit-chars:24_6_6]"
-        : "kern-sr-only"}
-    >
-      {wizard.selectedExample?.title ?? "Eigenes Vorhaben"}
-    </h1>
+    <hgroup class={expanded ? undefined : "contents"}>
+      {#if expanded && wizard.selectedExample && wizard.selectedExample.short !== wizard.selectedExample.title}
+        <p class="kern-preline">{wizard.selectedExample.short}</p>
+      {/if}
+      <!-- Only hidden visually when collapsed: it's the page's h1. Hyphenates
+           only words too long for the narrowest sidebar. -->
+      <h1
+        class={expanded
+          ? "kern-heading-medium p-0 wrap-break-word hyphens-auto [hyphenate-limit-chars:24_6_6]"
+          : "kern-sr-only"}
+      >
+        {wizard.selectedExample?.title ?? "Eigenes Vorhaben"}
+      </h1>
+    </hgroup>
     {#if expanded}
       <div class="kern-form-input w-full">
         <label class="kern-label" for="vis-option">Teilbereich</label>
