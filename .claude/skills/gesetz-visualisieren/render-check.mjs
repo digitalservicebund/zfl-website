@@ -1,26 +1,26 @@
-// Rendert eine .mmd-Datei aus src/content/ki-visualisierungen headless mit
-// der im Repo installierten Mermaid-Version und speichert einen Screenshot.
+// Rendert eine Diagrammdatei aus src/content/ki-visualisierungen headless
+// mit der im Repo installierten Mermaid-Version und speichert einen
+// Screenshot.
 // Aufruf aus dem Repo-Root:
-//   node .claude/skills/gesetz-visualisieren/render-check.mjs <datei.mmd> <ausgabe.png>
+//   node .claude/skills/gesetz-visualisieren/render-check.mjs <datei.md> <ausgabe.png>
 // Chromium kann in der Sandbox nicht starten (Mach-Port-Registrierung wird
 // verweigert), daher außerhalb der Sandbox ausführen.
 import { chromium } from "@playwright/test";
-import { readFileSync } from "node:fs";
 import { createRequire } from "node:module";
+import { extractMermaid, readDiagram } from "./diagram-file.mjs";
 
-const [, , mmd, out] = process.argv;
-if (!mmd || !out) {
-  console.error("Aufruf: render-check.mjs <datei.mmd> <ausgabe.png>");
+const [, , file, out] = process.argv;
+if (!file || !out) {
+  console.error("Aufruf: render-check.mjs <datei.md> <ausgabe.png>");
   process.exit(1);
 }
 
 const require = createRequire(import.meta.url);
 const mermaidPath = require.resolve("mermaid/dist/mermaid.min.js");
 
-// Frontmatter entfernen (wie _mmdFrontmatter.ts), {{ELI}} durch Dummy ersetzen
-const src = readFileSync(mmd, "utf8")
-  .replace(/^---[\s\S]*?---\n/, "")
-  .replaceAll("{{ELI}}", "https://example.org");
+// Der Mermaid-Code aus dem ```mermaid-Block, wie der Build ihn ausliefert
+const { id, body } = readDiagram(file);
+const src = extractMermaid(body, id);
 
 const browser = await chromium.launch();
 const page = await browser.newPage({ viewport: { width: 1600, height: 1000 } });

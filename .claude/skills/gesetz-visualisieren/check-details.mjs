@@ -1,16 +1,24 @@
-// Prüft die Kurzlabel-Konvention (flowchart, swimlane, Akteursübersicht):
-// Details und Verweise stehen im Frontmatter-Feld `nodes`, die Knoten im
-// Diagramm tragen nur Kurzlabels. Siehe SKILL.md, Schritt 4.
+// Prüft Diagrammdateien (src/content/ki-visualisierungen/{Abkuerzung}/*.md)
+// mit denselben Prüfungen wie der Build, plus Stilwarnungen zur
+// Kurzlabel-Konvention. Siehe SKILL.md, Schritt 4.
 // Aufruf aus dem Repo-Root:
-//   node .claude/skills/gesetz-visualisieren/check-details.mjs <datei.mmd>...
-// Fehler (Exit-Code 1): ungültiges JSON, `nodes`-Schlüssel ohne Knoten,
-// unvollständige oder doppelte Verweise, Links oder HTML in Details, Links im
-// Diagramm. Warnungen: Knoten ohne Details, zu lange Labels.
-import { readFileSync } from "node:fs";
+//   node .claude/skills/gesetz-visualisieren/check-details.mjs <datei.md>...
+// Fehler (Exit-Code 1, würden auch den Build abbrechen): Frontmatter
+// passt nicht zum Schema, unbekanntes Gesetz, `nodes`-Schlüssel ohne
+// Knoten, doppelte Verweislabels, Links im Diagramm, Mermaid nicht als
+// einziger ```mermaid-Block. Zusätzlich Fehler: HTML in Details.
+// Warnungen: Knoten ohne Details, zu lange Labels, Verweise im Label.
+import {
+  buildDiagram,
+  diagramFrontmatter,
+  extractMermaid,
+  loadLaws,
+  readDiagram,
+} from "./diagram-file.mjs";
 
 const files = process.argv.slice(2);
 if (files.length === 0) {
-  console.error("Aufruf: check-details.mjs <datei.mmd>...");
+  console.error("Aufruf: check-details.mjs <datei.md>...");
   process.exit(1);
 }
 
@@ -39,95 +47,76 @@ const warn = (file, message) => {
   warnings++;
 };
 
-for (const file of files) {
-  const src = readFileSync(file, "utf8");
-  const match = /^---\r?\n([\s\S]*?)\r?\n---\r?\n?/.exec(src);
-  const frontmatter = match?.[1] ?? "";
-  const body = match ? src.slice(match[0].length) : src;
+const laws = loadLaws();
 
-  // Wie _mmdFrontmatter.ts: `nodes` ist der letzte Schlüssel, als JSON
-  let nodes = {};
-  const nodesMatch = /^nodes:\s*(\{[\s\S]*\})\s*$/m.exec(frontmatter);
-  if (!nodesMatch) {
-    error(file, "kein `nodes`-Feld (muss der letzte Schlüssel sein)");
-  } else {
-    try {
-      nodes = JSON.parse(nodesMatch[1]);
-    } catch (e) {
-      error(file, `\`nodes\` ist kein gültiges JSON: ${e.message}`);
+for (const file of files) {
+  let id, raw, body;
+  try {
+    ({ id, data: raw, body } = readDiagram(file));
+  } catch (e) {
+    error(file, e.message);
+    continue;
+  }
+
+  const parsed = diagramFrontmatter.safeParse(raw);
+  if (!parsed.success) {
+    for (const issue of parsed.error.issues) {
+      error(file, `${issue.path.join(".") || "Frontmatter"}: ${issue.message}`);
     }
+    continue;
+  }
+  const data = parsed.data;
+
+  // Prüfungen des Builds (Gesetze, Verweise, Knoten, Links im Diagramm)
+  try {
+    buildDiagram(id, data, body, laws);
+  } catch (e) {
+    error(file, e.message.replace(`${id}: `, ""));
+  }
+
+  for (const [nodeId, { details }] of Object.entries(data.nodes)) {
+    const texts =
+      typeof details === "string"
+        ? [details]
+        : (details ?? []).map((item) => item.text);
+    if (texts.some((text) => /[<>]/.test(text))) {
+      error(file, `${nodeId}: "details" ist Klartext, ohne HTML und Links`);
+    }
+  }
+
+  let mermaid;
+  try {
+    mermaid = extractMermaid(body, id);
+  } catch {
+    continue; // schon oben als Fehler gemeldet
   }
 
   const defined = new Map(
-    [...body.matchAll(NODE_PATTERN)].map(([, id, open, label]) => [
-      id,
+    [...mermaid.matchAll(NODE_PATTERN)].map(([, nodeId, open, label]) => [
+      nodeId,
       { label, decision: open === "{" },
     ]),
   );
-
-  for (const [id, entry] of Object.entries(nodes)) {
-    if (!defined.has(id)) {
-      error(file, `\`nodes\` enthält "${id}", aber das Diagramm nicht`);
-    }
-    // Fließtext oder Liste von Punkten mit eigenen Verweisen
-    const { details } = entry;
-    const items = Array.isArray(details) ? details : [];
-    if (details !== undefined && typeof details !== "string") {
-      if (!Array.isArray(details)) {
-        error(file, `${id}: "details" muss ein String oder eine Liste sein`);
-      }
-      for (const item of items) {
-        if (typeof item?.text !== "string" || !item.text) {
-          error(file, `${id}: Listenpunkt ohne "text"`);
-        }
-      }
-    }
-    const texts = typeof details === "string" ? [details] : items;
-    for (const text of texts.map((t) => t?.text ?? t)) {
-      if (/[<>]/.test(text ?? "")) {
-        error(file, `${id}: "details" ist Klartext, ohne HTML und Links`);
-      }
-    }
-    // Verweislabels müssen je Liste eindeutig sein (Schlüssel im Wizard)
-    for (const refs of [entry.refs, ...items.map((item) => item?.refs)]) {
-      const labels = new Set();
-      for (const ref of refs ?? []) {
-        if (!ref.label || !ref.href) {
-          error(file, `${id}: Verweis ohne label/href: ${JSON.stringify(ref)}`);
-          continue;
-        }
-        if (labels.has(ref.label)) {
-          error(file, `${id}: Verweislabel "${ref.label}" doppelt`);
-        }
-        labels.add(ref.label);
-      }
-    }
-    if (!details?.length && !entry.refs?.length) {
-      error(file, `${id}: Eintrag ohne "details" und ohne "refs"`);
-    }
-  }
-
-  if (/<a\b/i.test(body)) {
-    error(file, "Links im Diagramm, Verweise gehören in `nodes`");
-  }
-
-  for (const [id, { label, decision }] of defined) {
+  for (const [nodeId, { label, decision }] of defined) {
     const text = visibleLines(label);
-    if (!Object.hasOwn(nodes, id)) {
-      warn(file, `${id}: keine Details ("${text.join(" ")}")`);
+    if (!Object.hasOwn(data.nodes, nodeId)) {
+      warn(file, `${nodeId}: keine Details ("${text.join(" ")}")`);
     }
     const max = decision ? MAX_DECISION : MAX_LABEL;
     for (const line of text) {
       if (line.length > max) {
-        warn(file, `${id}: Labelzeile mit ${line.length} Zeichen: "${line}"`);
+        warn(
+          file,
+          `${nodeId}: Labelzeile mit ${line.length} Zeichen: "${line}"`,
+        );
       }
     }
     if (/§|Art\.\s*\d/.test(label)) {
-      warn(file, `${id}: Verweis im Label, gehört in "refs"`);
+      warn(file, `${nodeId}: Verweis im Label, gehört in "refs"`);
     }
   }
 
-  for (const [, edgeLabel] of body.matchAll(EDGE_LABEL_PATTERN)) {
+  for (const [, edgeLabel] of mermaid.matchAll(EDGE_LABEL_PATTERN)) {
     const text = visibleLines(edgeLabel).join(" ");
     if (text.length > MAX_EDGE) {
       warn(file, `Verbindungslabel mit ${text.length} Zeichen: "${text}"`);

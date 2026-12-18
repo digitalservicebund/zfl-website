@@ -1,9 +1,0 @@
-title: Verwaltungsverfahrensgesetz
-source: eli/bund/bgbl-1/1976/s1253
-owners: [BMI]
-visOptions:
-  - name: Amtshilfe zwischen Behörden
-    visType: swimlane
-    filename: amtshilfe
-    articles: ["§4", "§5", "§8"]
-    patterns: [participation]

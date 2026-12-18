@@ -111,12 +111,16 @@
           {#if wizard.selectedExample}
             <p class="kern-body kern-body--muted">
               Quelle:
-              <a
-                href={resolveSourceUrl(wizard.selectedExample.source)}
-                target="_blank"
-              >
-                {wizard.selectedExample.short}
-              </a>
+              <!-- Groups like "Lebenslagen" have no source of their own;
+                   their articles name the laws instead. -->
+              {#if wizard.selectedExample.source}
+                <a
+                  href={resolveSourceUrl(wizard.selectedExample.source)}
+                  target="_blank"
+                >
+                  {wizard.selectedExample.short}
+                </a>
+              {/if}
               {#if wizard.selectedVisOption?.articles.length}
                 {wizard.selectedVisOption.articles.join(", ")}
               {/if}

@@ -1,14 +1,17 @@
 ---
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import Wizard from "./_Wizard.svelte";
-import { getVisualisierungExamples } from "./_examples.ts";
+import { toExamples } from "./_diagramModel.ts";
+import { loadDiagrams } from "./_diagrams.ts";
 
 export const frontmatter = {
   title: "Visualisierung erstellen",
   sitemap: false,
 };
 
-const examples = await getVisualisierungExamples();
+// Only the index goes into the props; each diagram is fetched when opened.
+const { diagrams, laws } = await loadDiagrams();
+const examples = toExamples(diagrams, laws);
 ---
 
 <BaseLayout title={frontmatter.title}>

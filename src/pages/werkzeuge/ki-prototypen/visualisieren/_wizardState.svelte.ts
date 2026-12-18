@@ -1,8 +1,7 @@
 import { liveAi } from "@/config/features";
 import { getContext, setContext } from "svelte";
-import type { NodeDetails } from "./_mmdFrontmatter.ts";
 import { steps } from "./_steps.ts";
-import type { LawExample, VisOption, VisType } from "./_types";
+import type { LawExample, NodeDetails, VisOption, VisType } from "./_types";
 
 export type LawType = { id: string; label: string };
 

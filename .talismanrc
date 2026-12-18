@@ -79,24 +79,26 @@ fileignoreconfig:
   - filename: src/components/global/AccordionMenu.test.ts
     allowed_patterns:
       - key
-  - filename: src/content/ki-visualisierungen/HeizkostenV/geltungsbereich.mmd
+  - filename: src/content/ki-visualisierungen/EinbTestV/datenverarbeitung.md
     ignore_detectors: [filename]
-  - filename: src/content/ki-visualisierungen/HeizkostenV/kostenverteilung.mmd
+  - filename: src/content/ki-visualisierungen/GKG/kostenvorschusspflicht.md
     ignore_detectors: [filename]
-  - filename: src/content/ki-visualisierungen/HeizkostenV/kuerzungsrecht.mmd
+  - filename: src/content/ki-visualisierungen/HeizkostenV/kostenverteilung.md
     ignore_detectors: [filename]
-  - filename: src/content/ki-visualisierungen/HeizkostenV/pflichtenkreislauf.mmd
+  - filename: src/content/ki-visualisierungen/ZirkRegV/datenverwendung.md
     ignore_detectors: [filename]
-  - filename: src/content/ki-visualisierungen/GKG/kostenvorschusspflicht.mmd
-    ignore_detectors: [filename]
-  - filename: src/content/ki-visualisierungen/EinbTestV/datenverarbeitung.mmd
-    ignore_detectors: [filename]
-  - filename: src/content/ki-visualisierungen/ZirkRegV/datenverwendung.mmd
-    ignore_detectors: [filename]
-  - filename: src/content/ki-visualisierungen/BKleingG/pachthoehe.mmd
-    checksum: 4ef525f5b449fc5f5863fbc1964e4ecdae41363aabf295290f6ad825956dc1fd
-  - filename: src/content/ki-visualisierungen/SGB V/genehmigungsfiktion.mmd
-    checksum: dc3b8c470be0639db3f53e8a90a3104434fc055ce135edd923a4753595aca4dc
+  - filename: src/content/ki-visualisierungen/BKleingG/pachthoehe.md
+    checksum: 0e4ea2307c46f5ba0a4f1d7999393d1a5a466fdb10d2698907b7e1ce80285e6c
+  - filename: src/content/ki-visualisierungen/SGB V/genehmigungsfiktion.md
+    checksum: a1363914bdde8152628f377c59202901bc2979a60ca7bb61c409f3ee9fa4fbe5
+  - filename: src/content/ki-visualisierungen/MuSchG/mitteilung_benachrichtigung.md
+    checksum: 699170327dcdb4edb787bde03f9b48ea5bca5304e720aefcc08b91501dfd86cc
+  - filename: src/content/ki-visualisierungen/MuSchG/schutzmassnahmen_rangfolge.md
+    checksum: 4f1562c4ef79b112377df1d395282a27523a361dcc09aa42c1bcb3d09969a628
+  - filename: src/content/ki-visualisierungen/URV/registrierung.md
+    checksum: ea6b5873d8d80145c9008748e50838385bcff7969e8e526a607b62be35e013a0
+  - filename: src/content/ki-visualisierungen/PflBG/anerkennung.md
+    checksum: 86cd9630c6a9ce6480135569a04151cc90353cf6b925f3bb0f235ee29ac45f61
   - filename: src/pages/werkzeuge/ki-prototypen/visualisieren/_mermaid2RulemapXML.ts
     checksum: 01019ab0f49d7695a85a1e669ccca19f15620f8c6908a96eaa41c7a823a8e9f5
   - filename: src/pages/werkzeuge/ki-prototypen/_shared/ExampleFinder.svelte
@@ -110,7 +112,9 @@ fileignoreconfig:
   - filename: src/content/potenziale/ZirkRegV_buergercheck.md
     checksum: faef13c94bed18ee8203bd49d8ccea99abc8a2a2baa9759ed7f9d809f0c11f82
   - filename: .claude/skills/gesetz-visualisieren/SKILL.md
-    checksum: 24bbcac253d52a4728ee2110900a78bc8e7ebb770b728c644197861be4e5c318
+    checksum: 9530554fd4dd0b7384228c3cabb91e01ea5c14e03f48f78873e135729e77a53f
+  - filename: .claude/skills/gesetz-visualisieren/check-details.mjs
+    checksum: a4d4aa06e2af5c492d1ecc0eb1a184a6dc34fa8abbd75ac12b9423f4112852f7
   - filename: .claude/skills/vorhaben-checks/praxischeck.md
     checksum: 619ddebc8ecba2805a0c25981a2708ee9845a3534261aade12612ce7764704ba
   - filename: .claude/skills/vorhaben-checks/digitalcheck.md
@@ -187,24 +191,6 @@ fileignoreconfig:
     ignore_detectors: [filecontent]
   - filename: src/pages/werkzeuge/ki-prototypen/visualisieren/_wizardState.svelte.ts
     allowed_patterns: [WIZARD_CONTEXT_KEY]
-  - filename: src/content/ki-visualisierungen/IfSG/akteure.mmd
-    checksum: a8a24ad33760669e47e7c809caefda24e25409240c30b096caec441c63c03ba8
-  - filename: src/content/ki-visualisierungen/BKleingG/pachthoehe.mmd
-    ignore_detectors: [filecontent]
-  - filename: src/content/ki-visualisierungen/MuSchG/mitteilung_benachrichtigung.mmd
-    checksum: a28293b7a78918188efb0ff0411579a360f214a6897e5728e3bb6e9c84b37a5b
-  - filename: src/content/ki-visualisierungen/MuSchG/schutzmassnahmen_rangfolge.mmd
-    checksum: a76906750892ea04877d821db5f6ff34c9a2f0606d1a258f5449e499e686e7cd
-  - filename: src/content/ki-visualisierungen/URV/registrierung.mmd
-    checksum: e6934e2754a29156feb7abcca69a3adcc582c8a44d4584d250d1697aaf9ad7ab
-  - filename: src/content/ki-visualisierungen/BEHG/emissionsberichterstattung.mmd
-    checksum: 446bbbd797f772092732405185b522f49046457bc1e80887a9e65bf2a9d90b5a
-  - filename: src/content/ki-visualisierungen/StiftFinG/mittelverteilung.mmd
-    checksum: e2275ef24913e61566bac7c966ae4e75f351ee873090a023b31431409578033f
-  - filename: src/content/ki-visualisierungen/PflBG/anerkennung.mmd
-    checksum: 09a246e0502d263b3d8f248e4a8f6f5961ddbffa6a171a458bfe514333a72cd3
-  - filename: src/content/ki-visualisierungen/PflBG/partielle_berufsausuebung.mmd
-    checksum: 0f4236e462e286be4a596e39af11efc0c3db195d9580ade857bfee8726db9a00
   - filename: src/images/buergerzentriertheit.jpg
     checksum: e4c07d0667db02b7abc581abc3a215e17c61c2187cbada87c8043cf8226578a5
   - filename: src/images/buergerzentriertheit_workshop.jpg

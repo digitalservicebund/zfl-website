@@ -5,8 +5,8 @@
   interface Props {
     /** Law short title, shown as preline */
     short: string;
-    /** .mmd file name (without extension) of the diagram */
-    filename: string;
+    /** ID of the stored diagram, e.g. "KSchG/klagefristen" */
+    diagram: string;
     title: string;
     href: string;
     /** Ministries responsible for the law, shown as tags */
@@ -18,7 +18,7 @@
 
   let {
     short,
-    filename,
+    diagram,
     title,
     href,
     owners = [],
@@ -37,7 +37,7 @@
   <div
     class="bg-lavender-200 group-hover:bg-lavender-400 relative aspect-[400/340] overflow-hidden p-16"
   >
-    <DiagramPreview {short} {filename} />
+    <DiagramPreview {diagram} />
     <!-- Fades out tall diagrams that are cropped at the bottom. -->
     <div
       class="from-lavender-200 group-hover:from-lavender-400 absolute inset-x-0 bottom-0 h-48 bg-linear-to-t"

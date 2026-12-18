@@ -112,7 +112,7 @@ Aus dem Repo-Root:
 
 ```sh
 node .claude/skills/gesetz-visualisieren/render-check.mjs \
-  src/content/ki-visualisierungen/{Abkuerzung}/{slug}.mmd \
+  src/content/ki-visualisierungen/{Abkuerzung}/{slug}.md \
   <scratchpad>/{Abkuerzung}/{slug}.png
 ```
 
