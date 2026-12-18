@@ -1,14 +1,12 @@
 import { werkzeuge_kiPrototypen_visualisieren } from "@/config/routes";
-import { withBase } from "@/utils/path";
 import type { DiagramDetail } from "./_types";
 
 /** URL of a stored diagram's detail JSON (see diagramme/[...id].json.ts),
- * e.g. ".../visualisieren/diagramme/SGB%20IV/beschaeftigung.json". */
+ * e.g. ".../visualisieren/diagramme/SGB%20IV/beschaeftigung.json".
+ * Route paths already include the base path, so no withBase here. */
 export function diagramUrl(id: string): string {
   const path = id.split("/").map(encodeURIComponent).join("/");
-  return withBase(
-    `${werkzeuge_kiPrototypen_visualisieren.path}/diagramme/${path}.json`,
-  );
+  return `${werkzeuge_kiPrototypen_visualisieren.path}/diagramme/${path}.json`;
 }
 
 const cache = new Map<string, Promise<DiagramDetail>>();
