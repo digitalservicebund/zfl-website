@@ -263,5 +263,6 @@ allowed_patterns:
   - Passt
   - passend
   - Passage
+  - Passverordnung
   - STORAGE_KEY
 version: "1.0"
