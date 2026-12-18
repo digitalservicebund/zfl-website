@@ -210,6 +210,7 @@
 
   $effect(() => {
     wizard.nodeDetails = {};
+    wizard.highlightedLaws = [];
     if (!wizard.selectedVisOption) {
       wizard.mermaidSource = "";
       wizard.summary = "";
@@ -803,6 +804,7 @@
             keepView={keepDiagramView}
             onRender={(svgEl) => (legendLanes = extractLanes(svgEl))}
             hasNodeDetails={(key) => Object.hasOwn(wizard.nodeDetails, key)}
+            highlightedNodes={wizard.highlightedNodes}
           >
             {#snippet nodePopover({ key, label, close })}
               {@const node = wizard.nodeDetails[key]}

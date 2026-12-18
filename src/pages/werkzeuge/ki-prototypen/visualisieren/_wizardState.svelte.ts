@@ -1,5 +1,6 @@
 import { liveAi } from "@/config/features";
 import { getContext, setContext } from "svelte";
+import { nodesReferencingLaws } from "./_lawHighlight.ts";
 import { steps } from "./_steps.ts";
 import type { LawExample, NodeDetails, VisOption, VisType } from "./_types";
 
@@ -48,6 +49,13 @@ export class WizardState {
    * frontmatter). Shared by all versions: a chat refinement that keeps a
    * node's ID keeps its details. */
   nodeDetails = $state.raw<Record<string, NodeDetails>>({});
+  /** Abbreviations of the source laws whose nodes the canvas highlights */
+  highlightedLaws = $state.raw<string[]>([]);
+  highlightedNodes = $derived(
+    this.highlightedLaws.length === 0
+      ? undefined
+      : nodesReferencingLaws(this.nodeDetails, this.highlightedLaws),
+  );
   isLoading = $state(false);
   mermaidError = $state<string>();
 

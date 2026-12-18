@@ -122,6 +122,7 @@ export function buildDiagram(
       return {
         label: multiLaw ? `${label} ${law.abbreviation}` : label,
         href: resolveRefHref(law, at),
+        law: law.abbreviation,
       };
     });
     const labels = resolved.map(({ label }) => label);
@@ -187,6 +188,11 @@ function toVisOption(diagram: Diagram): VisOption {
     visType: diagram.visType,
     articles: diagram.articles,
     patterns: diagram.patterns,
+    laws: diagram.laws.map(({ abbreviation, title, source }) => ({
+      abbreviation,
+      title,
+      href: resolveSourceUrl(source),
+    })),
     diagram: diagram.id,
   };
 }

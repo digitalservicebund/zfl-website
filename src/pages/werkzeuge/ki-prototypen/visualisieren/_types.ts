@@ -42,7 +42,12 @@ export const regulatoryPatternLabels = {
   sanctions: "Sanktionen (Bußgeld & Strafe)",
 } as const satisfies Record<RegulatoryPattern, string>;
 
-export type NodeRef = { label: string; href: string };
+export type NodeRef = {
+  label: string;
+  href: string;
+  /** Abbreviation of the law the provision belongs to, e.g. "PStG" */
+  law: string;
+};
 /** One point of a node's details with its own references, e.g. one duty of
  * an actor. */
 export type NodeDetailItem = { text: string; refs?: NodeRef[] };
@@ -133,9 +138,19 @@ export interface VisOption {
   /** Display labels, e.g. ["§§4-7"] or ["§18 PStG", "§7 BEEG"] */
   articles: string[];
   patterns: RegulatoryPattern[];
+  /** Laws the diagram is based on; absent for AI-suggested diagrams */
+  laws?: SourceLaw[];
   diagram?: string;
   /** inline mermaid string (for api content) */
   mermaid?: string;
+}
+
+/** A law as the wizard lists it among a diagram's sources. */
+export interface SourceLaw {
+  abbreviation: string;
+  title: string;
+  /** Resolved URL of the law's source */
+  href: string;
 }
 
 /** What step 1 of the wizard lets you pick: a law or a group of diagrams

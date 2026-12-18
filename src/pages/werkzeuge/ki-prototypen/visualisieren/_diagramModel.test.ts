@@ -103,7 +103,11 @@ describe("buildDiagram", () => {
     );
     expect(diagram.articles).toEqual(["§4"]);
     expect(diagram.nodes.a.refs).toEqual([
-      { label: "§4", href: resolveRefHref(kschg, "#art-z4_abs-z") },
+      {
+        label: "§4",
+        href: resolveRefHref(kschg, "#art-z4_abs-z"),
+        law: "KSchG",
+      },
     ]);
   });
 
@@ -137,6 +141,7 @@ describe("buildDiagram", () => {
           {
             label: "§18 I PStG",
             href: "https://www.gesetze-im-internet.de/pstg/__18.html",
+            law: "PStG",
           },
         ],
       },

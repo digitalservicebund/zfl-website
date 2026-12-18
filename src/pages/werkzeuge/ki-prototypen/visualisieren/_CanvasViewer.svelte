@@ -23,6 +23,9 @@
     // Those nodes become clickable and open `nodePopover` next to them.
     hasNodeDetails?: (key: string) => boolean;
     nodePopover?: Snippet<[NodePopoverContext]>;
+    // IDs of nodes to highlight; everything else is dimmed. Undefined shows
+    // the diagram as usual.
+    highlightedNodes?: ReadonlySet<string>;
   }
 
   type NodePopoverContext = {
@@ -42,6 +45,7 @@
     onRender,
     hasNodeDetails,
     nodePopover,
+    highlightedNodes,
   }: Props = $props();
 
   const PINCH_SENSITIVITY = 2;
@@ -129,6 +133,19 @@
         node.setAttribute("aria-label", `${nodeLabel(node)}: Details anzeigen`);
       }
     });
+  });
+
+  // Runs again after every render, as {@html} replaces the nodes
+  $effect(() => {
+    if (!svg || !contentEl) return;
+    contentEl.toggleAttribute("data-highlight", highlightedNodes !== undefined);
+    for (const node of contentEl.querySelectorAll<SVGGElement>("g.node")) {
+      const key = diagramNodeKey(node);
+      node.classList.toggle(
+        "node-highlighted",
+        key !== undefined && highlightedNodes?.has(key) === true,
+      );
+    }
   });
 
   // Follows the node while zooming
@@ -718,6 +735,20 @@
 
   .viewer-canvas :global(.node-interactive) {
     cursor: pointer;
+  }
+
+  /* Highlight of the nodes referencing a law: dims everything else */
+  .viewer-canvas :global([data-highlight] g.node:not(.node-highlighted)),
+  .viewer-canvas
+    :global([data-highlight] :is(.edgePaths, .edgeLabels, .edgeLabel)) {
+    opacity: 0.2;
+    transition: opacity 0.2s;
+  }
+
+  .viewer-canvas
+    :global([data-highlight] g.node-highlighted > :is(rect, path, polygon)) {
+    stroke: var(--color-cosmic-blue-base) !important;
+    stroke-width: 2.5px !important;
   }
 
   .viewer-canvas :global(.node-interactive:hover > :is(rect, path, polygon)),
