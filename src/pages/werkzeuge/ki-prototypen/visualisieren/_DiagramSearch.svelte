@@ -213,7 +213,7 @@
         <li>
           <DiagramCard
             short={entry.short}
-            filename={entry.filename}
+            diagram={entry.key}
             title={entry.name}
             href={entry.href}
             articles={entry.articles}

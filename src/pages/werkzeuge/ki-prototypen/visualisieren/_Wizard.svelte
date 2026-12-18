@@ -6,9 +6,8 @@
     isMermaidFlowchart,
     mermaidFlowchartToRulemapXml,
   } from "./_mermaid2RulemapXML.ts";
-  import { parseMmdFrontmatter } from "./_mmdFrontmatter.ts";
+  import { fetchDiagram } from "./_diagramSource.ts";
   import { wrappingWidthFor } from "./_mermaidConfig.ts";
-  import { resolveSourceUrl } from "@/pages/werkzeuge/ki-prototypen/_shared/source.ts";
   import { createFakeLoadingSequence } from "@/pages/werkzeuge/ki-prototypen/_shared/fakeLoading.ts";
   import {
     getMermaid,
@@ -50,23 +49,9 @@
     });
   }
 
-  // Interactive, on-screen rendering keeps HTML labels so the <a> links in
-  // the .mmd sources (see resolveNormLinks) are clickable.
+  // Interactive, on-screen rendering keeps HTML labels, so markup in labels
+  // (<br/>, <b> in actor overviews, links the live AI may add) renders.
   configureMermaid(true);
-
-  // Root-relative rather than relative, so moving this file doesn't silently
-  // turn the glob empty; keys then start with "/src/content/…" as well.
-  const mermaidSources = import.meta.glob<string>(
-    "/src/content/ki-visualisierungen/*/*.mmd",
-    {
-      query: "?raw",
-      import: "default",
-    },
-  );
-
-  function resolveNormLinks(mmd: string, lawSource: string): string {
-    return mmd.replaceAll("{{ELI}}", resolveSourceUrl(lawSource));
-  }
 
   const searchParams = new SvelteURLSearchParams(
     typeof window === "undefined" ? "" : window.location.search,
@@ -225,6 +210,7 @@
 
   $effect(() => {
     wizard.nodeDetails = {};
+    wizard.highlightedLaws = [];
     if (!wizard.selectedVisOption) {
       wizard.mermaidSource = "";
       wizard.summary = "";
@@ -240,28 +226,34 @@
         wizard.isLoading = false;
         return;
       }
-      const example = wizard.selectedExample;
       const option = wizard.selectedVisOption;
 
       let cancelled = false;
       wizard.isLoading = true;
       wizard.mermaidError = undefined;
 
-      const path = `/src/content/ki-visualisierungen/${example.short}/${option.filename}.mmd`;
-      const lawSource = example.source;
-
       const { promise: fakeDelay, cancel } = createFakeLoadingSequence(
         VIS_OPTION_STEP_STATUS_MESSAGES,
         (message) => (wizard.loadingStatusMessage = message),
       );
 
-      Promise.all([mermaidSources[path](), fakeDelay]).then(([source]) => {
-        if (cancelled) return;
-        const parsed = parseMmdFrontmatter(resolveNormLinks(source, lawSource));
-        wizard.summary = parsed.summary;
-        wizard.nodeDetails = parsed.nodes;
-        wizard.startVersions(parsed.body);
-      });
+      const detail = option.diagram
+        ? fetchDiagram(option.diagram)
+        : Promise.reject(new Error(`No stored diagram for "${option.name}"`));
+
+      Promise.all([detail, fakeDelay])
+        .then(([{ summary, nodes, mermaid }]) => {
+          if (cancelled) return;
+          wizard.summary = summary;
+          wizard.nodeDetails = nodes;
+          wizard.startVersions(mermaid);
+        })
+        .catch((error: unknown) => {
+          if (cancelled) return;
+          console.error(error);
+          wizard.mermaidError = "Das Diagramm konnte nicht geladen werden.";
+          wizard.isLoading = false;
+        });
 
       return () => {
         cancelled = true;
@@ -812,10 +804,13 @@
             keepView={keepDiagramView}
             onRender={(svgEl) => (legendLanes = extractLanes(svgEl))}
             hasNodeDetails={(key) => Object.hasOwn(wizard.nodeDetails, key)}
+            highlightedNodes={wizard.highlightedNodes}
           >
             {#snippet nodePopover({ key, label, close })}
               {@const node = wizard.nodeDetails[key]}
-              <div class="flex items-start justify-between gap-8">
+              <div
+                class="sticky top-0 z-10 -mt-16 flex items-start justify-between gap-8 bg-white pb-8 pt-16"
+              >
                 <h2 class="kern-heading-small p-0">{label}</h2>
                 <button
                   type="button"
@@ -830,9 +825,9 @@
                 </button>
               </div>
               {#if typeof node?.details === "string"}
-                <p class="kern-body mt-8">{node.details}</p>
+                <p class="kern-body mt-0">{node.details}</p>
               {:else if node?.details?.length}
-                <ul class="kern-body mt-8 list-disc space-y-8 pl-20">
+                <ul class="kern-body mt-0 list-disc space-y-8 pl-20">
                   {#each node.details as item, index (index)}
                     <li>
                       {item.text}

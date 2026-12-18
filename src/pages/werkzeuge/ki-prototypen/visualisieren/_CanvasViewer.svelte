@@ -23,6 +23,9 @@
     // Those nodes become clickable and open `nodePopover` next to them.
     hasNodeDetails?: (key: string) => boolean;
     nodePopover?: Snippet<[NodePopoverContext]>;
+    // IDs of nodes to highlight; everything else is dimmed. Undefined shows
+    // the diagram as usual.
+    highlightedNodes?: ReadonlySet<string>;
   }
 
   type NodePopoverContext = {
@@ -42,6 +45,7 @@
     onRender,
     hasNodeDetails,
     nodePopover,
+    highlightedNodes,
   }: Props = $props();
 
   const PINCH_SENSITIVITY = 2;
@@ -61,7 +65,7 @@
   const PADDING_RATIO = 0.5;
   // A press that moves less than this is a click, not a drag
   const CLICK_TOLERANCE = 4;
-  const POPOVER_WIDTH = 320;
+  const POPOVER_WIDTH = 384;
   const POPOVER_GAP = 12;
   const POPOVER_MARGIN = 16;
 
@@ -129,6 +133,19 @@
         node.setAttribute("aria-label", `${nodeLabel(node)}: Details anzeigen`);
       }
     });
+  });
+
+  // Runs again after every render, as {@html} replaces the nodes
+  $effect(() => {
+    if (!svg || !contentEl) return;
+    contentEl.toggleAttribute("data-highlight", highlightedNodes !== undefined);
+    for (const node of contentEl.querySelectorAll<SVGGElement>("g.node")) {
+      const key = diagramNodeKey(node);
+      node.classList.toggle(
+        "node-highlighted",
+        key !== undefined && highlightedNodes?.has(key) === true,
+      );
+    }
   });
 
   // Follows the node while zooming
@@ -388,12 +405,14 @@
     const root = rootEl.getBoundingClientRect();
     const node = selectedNode.element.getBoundingClientRect();
     const height = popoverEl?.offsetHeight ?? 0;
+    // Same as the popover's CSS width, which narrows it on small viewers
+    const width = Math.min(POPOVER_WIDTH, root.width - 2 * POPOVER_MARGIN);
 
     let left = node.right - root.left + POPOVER_GAP;
-    if (left + POPOVER_WIDTH > root.width - POPOVER_MARGIN) {
-      left = node.left - root.left - POPOVER_GAP - POPOVER_WIDTH;
+    if (left + width > root.width - POPOVER_MARGIN) {
+      left = node.left - root.left - POPOVER_GAP - width;
     }
-    const maxLeft = root.width - POPOVER_WIDTH - POPOVER_MARGIN;
+    const maxLeft = root.width - width - POPOVER_MARGIN;
     const maxTop = root.height - height - POPOVER_MARGIN;
     popoverPosition = {
       left: Math.max(POPOVER_MARGIN, Math.min(left, maxLeft)),
@@ -681,14 +700,19 @@
       tabindex="-1"
       aria-label={selectedNode.label}
       onkeydown={onKeyDown}
-      class="absolute z-30 rounded-sm bg-white p-16 shadow-md"
-      style={`left: ${popoverPosition.left}px; top: ${popoverPosition.top}px; width: ${POPOVER_WIDTH}px;`}
+      class="absolute z-30 overflow-y-auto rounded-sm bg-white shadow-md"
+      style={`left: ${popoverPosition.left}px; top: ${popoverPosition.top}px; width: min(${POPOVER_WIDTH}px, 100% - ${2 * POPOVER_MARGIN}px); max-height: calc(100% - ${2 * POPOVER_MARGIN}px);`}
     >
-      {@render nodePopover({
-        key: selectedNode.key,
-        label: selectedNode.label,
-        close: () => closeNode({ restoreFocus: true }),
-      })}
+      <!-- Padding not on the scroll container, so a sticky header sticks to its top -->
+      <div
+        class="p-16 wrap-break-word hyphens-auto [hyphenate-limit-chars:12_5_5]"
+      >
+        {@render nodePopover({
+          key: selectedNode.key,
+          label: selectedNode.label,
+          close: () => closeNode({ restoreFocus: true }),
+        })}
+      </div>
     </div>
   {/if}
 </div>
@@ -718,6 +742,20 @@
 
   .viewer-canvas :global(.node-interactive) {
     cursor: pointer;
+  }
+
+  /* Highlight of the nodes referencing a law: dims everything else */
+  .viewer-canvas :global([data-highlight] g.node:not(.node-highlighted)),
+  .viewer-canvas
+    :global([data-highlight] :is(.edgePaths, .edgeLabels, .edgeLabel)) {
+    opacity: 0.2;
+    transition: opacity 0.2s;
+  }
+
+  .viewer-canvas
+    :global([data-highlight] g.node-highlighted > :is(rect, path, polygon)) {
+    stroke: var(--color-cosmic-blue-base) !important;
+    stroke-width: 2.5px !important;
   }
 
   .viewer-canvas :global(.node-interactive:hover > :is(rect, path, polygon)),

@@ -2,9 +2,10 @@
   import { loadPreviewSource } from "./_previewSource.ts";
   import { cachedPreview, renderPreview } from "./_previewRenderer.ts";
 
-  let { short, filename }: { short: string; filename: string } = $props();
+  /** ID of the stored diagram, e.g. "KSchG/klagefristen" */
+  let { diagram }: { diagram: string } = $props();
 
-  const key = $derived(`${short}/${filename}`);
+  const key = $derived(diagram);
   let svg = $derived(cachedPreview(key));
   let container: HTMLDivElement;
 
@@ -16,11 +17,7 @@
       (entries) => {
         if (!entries.some((entry) => entry.isIntersecting)) return;
         observer.disconnect();
-        renderPreview(
-          key,
-          () => loadPreviewSource(short, filename),
-          controller.signal,
-        )
+        renderPreview(key, () => loadPreviewSource(diagram), controller.signal)
           .then((rendered) => {
             if (rendered) svg = rendered;
           })
@@ -44,7 +41,7 @@
   aria-hidden="true"
 >
   {#if svg}
-    <!-- eslint-disable-next-line svelte/no-at-html-tags -- svg comes from mermaid.render() on our own bundled .mmd sources, not user input -->
+    <!-- eslint-disable-next-line svelte/no-at-html-tags -- svg comes from mermaid.render() on our own stored diagrams, not user input -->
     {@html svg}
   {/if}
 </div>

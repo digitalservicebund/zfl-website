@@ -5,6 +5,8 @@ import AIDisclaimer from "@/pages/werkzeuge/ki-prototypen/_shared/AIDisclaimer.a
 import Wizard from "./_Wizard.svelte";
 import { getCollection } from "astro:content";
 import { basename } from "node:path";
+import { toExamples } from "../visualisieren/_diagramModel.ts";
+import { loadDiagrams } from "../visualisieren/_diagrams.ts";
 
 export const frontmatter = {
   title: "Prototyp: Potenziale aufdecken",
@@ -20,9 +22,10 @@ const examples = potenziale.map(({ data, filePath, body }) => ({
   body: body ?? "",
 }));
 
-const visualisierungen = await getCollection("kiVisualisierungen");
-const visualisierbareShorts = visualisierungen.map(({ filePath }) =>
-  basename(filePath ?? "", ".yaml"),
+// Laws with at least one diagram, to link "visualisieren" from a result
+const { diagrams, laws } = await loadDiagrams();
+const visualisierbareShorts = toExamples(diagrams, laws).map(
+  ({ short }) => short,
 );
 ---
 

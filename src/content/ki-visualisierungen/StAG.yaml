@@ -1,9 +1,0 @@
-title: Staatsangehörigkeitsgesetz
-source: eli/bund/hist/1913/0722-102-1
-owners: [BMI]
-visOptions:
-  - name: Anspruchseinbürgerung mit Sicherheitsabfrage
-    visType: flowchart
-    filename: einbuergerung
-    articles: ["§10", "§11", "§37"]
-    patterns: [entitlement, application]

@@ -1,6 +1,6 @@
 ---
 name: gesetz-visualisieren
-description: Sucht ein Gesetz über die RIS-Search-API, identifiziert bis zu 5 Prozesse/Abläufe im Gesetzestext und erzeugt dafür Mermaid-Diagramme (Flowcharts oder Swimlanes), optional ergänzt um eine Akteursübersicht, die als .mmd-Dateien im Visualisierungs-Tool (src/pages/werkzeuge/ki-prototypen/visualisieren) gespeichert werden. Trigger bei "Gesetz visualisieren", "Mermaid-Diagramm für Gesetz", "Prozessvisualisierung Gesetzestext".
+description: Sucht ein Gesetz über die RIS-Search-API, identifiziert bis zu 5 Prozesse/Abläufe im Gesetzestext und erzeugt dafür Mermaid-Diagramme (Flowcharts oder Swimlanes), optional ergänzt um eine Akteursübersicht, die als Markdown-Dateien (Frontmatter + Mermaid-Block) im Visualisierungs-Tool (src/pages/werkzeuge/ki-prototypen/visualisieren) gespeichert werden. Trigger bei "Gesetz visualisieren", "Mermaid-Diagramm für Gesetz", "Prozessvisualisierung Gesetzestext".
 ---
 
 # Gesetz visualisieren
@@ -68,7 +68,7 @@ Reine Definitionskataloge oder unstrukturierte Aufzählungen eignen sich
 nicht.
 
 Bereits vorhandene Beispiele in diesem Repo (als Referenz für den
-Detailgrad, siehe `src/content/ki-visualisierungen/*.yaml`):
+Detailgrad, siehe `src/content/ki-visualisierungen/{Abkuerzung}/*.md`):
 
 - KSchG: Anwendbarkeitsprüfung, Prüfschema "sozial ungerechtfertigt",
   Klagefristen-Kette (alle `flowchart`), Anzeigeverfahren Massenentlassung
@@ -121,30 +121,46 @@ sondern zeigt Rollen ohne zeitliche Reihenfolge.
 
 Für jeden identifizierten Prozess ein Diagramm des in Schritt 3 gewählten
 Typs erstellen: `flowchart TD` bzw. `swimlane-beta TD`; auch die
-Akteursübersicht als `flowchart TD`. Jede `.mmd`-Datei
-beginnt mit einem Frontmatter-Block (Repo-Konvention, keine Mermaid-Syntax —
-wird von `_mmdFrontmatter.ts` vor dem Rendern entfernt) mit einem
-`summary`-Feld: 1-2 Sätze, die den visualisierten Prozess beschreiben.
-Der Text erscheint im Wizard unter der Überschrift „Was ist zu sehen?“ und
+Akteursübersicht als `flowchart TD`. Jedes Diagramm ist eine
+Markdown-Datei: ein YAML-Frontmatter mit den Metadaten (Felder siehe
+„Speichern“ unten) und den Details der Knoten, danach als einziger Inhalt
+ein ` ```mermaid `-Codeblock mit dem Diagramm. Format:
+
+````
+---
+name: "Antragsverfahren"
+visType: flowchart
+summary: "Das Antragsverfahren für … nach dem …: Antrag, Prüfung und Entscheidung."
+laws: ["BAföG"]
+order: 0
+articles:
+  - "§46"
+patterns: [application]
+nodes:
+  "antrag":
+    details: "…"
+    refs:
+      - { label: "§46 I, II", at: "#art-z46_abs-z1" }
+---
+
+```mermaid
+flowchart TD
+    antrag(["Antrag stellen"])
+    ...
+```
+````
+
+bzw. für Swimlanes `swimlane-beta TD` statt `flowchart TD`.
+
+`summary`: 1-2 Sätze, die den visualisierten Prozess beschreiben. Der Text
+erscheint im Wizard unter der Überschrift „Was ist zu sehen?“ und
 beantwortet diese Frage elliptisch, also ohne einleitendes Verb wie
 „Zeigt“, „Prüft“ oder „Stellt … dar“: mit einer Nominalphrase im Nominativ
 („Das Antragsverfahren für Elterngeld …“, „Die Prüfung, ob …“, „Der Ablauf
 …“) oder einem indirekten Fragesatz („Wann …“, „Unter welchen
-Voraussetzungen …“, „Wie …“, „Ob …“). Format:
-
-```
----
-summary: "Das Antragsverfahren für … nach dem …: Antrag, Prüfung und Entscheidung."
----
-flowchart TD
-    ...
-```
-
-bzw. für Swimlanes `swimlane-beta TD` statt `flowchart TD`.
-
-Der Summary-Text muss auf einer einzigen Zeile stehen (keine `<br/>` oder
-echte Zeilenumbrüche), in doppelten Anführungszeichen; enthaltene `"` als
-`\"` und `\` als `\\` escapen.
+Voraussetzungen …“, „Wie …“, „Ob …“). Auf einer einzigen Zeile (keine
+`<br/>` oder echten Zeilenumbrüche), in doppelten Anführungszeichen;
+enthaltene `"` als `\"` und `\` als `\\` escapen.
 
 ### Kurzlabels und Details
 
@@ -156,37 +172,34 @@ stehen im Frontmatter-Feld `nodes`. Im Wizard öffnet ein Klick auf den
 Knoten diese Details mit den verlinkten Verweisen. Ergänzungen für
 Akteursübersichten stehen in deren Konventionen unten.
 
-```
+````
+nodes:
+  "antrag":
+    details: "Schriftlich beim örtlich zuständigen Amt, mit den Angaben auf den Formblättern."
+    refs:
+      - { label: "§46 I, II", at: "#art-z46_abs-z1" }
+  "frist":
+    details: "Ist der Antrag binnen 3 Monaten nach Beginn des Leistungsbezugs gestellt? Ein verspäteter Antrag wirkt nur für die letzten 3 Monate zurück."
+    refs:
+      - { label: "§4 II S.1", at: "#art-z4_abs-z2" }
+      - { label: "§4 II S.2", at: "#art-z4_abs-z2" }
 ---
-summary: "Das Antragsverfahren für … nach dem …: Antrag, Prüfung und Entscheidung."
-nodes: {
-  "antrag": {
-    "details": "Schriftlich beim örtlich zuständigen Amt, mit den Angaben auf den Formblättern.",
-    "refs": [{ "label": "§46 I, II", "href": "{{ELI}}#art-z46_abs-z1" }]
-  },
-  "frist": {
-    "details": "Ist der Antrag binnen 3 Monaten nach Beginn des Leistungsbezugs gestellt? Ein verspäteter Antrag wirkt nur für die letzten 3 Monate zurück.",
-    "refs": [
-      { "label": "§4 II S.1", "href": "{{ELI}}#art-z4_abs-z2" },
-      { "label": "§4 II S.2", "href": "{{ELI}}#art-z4_abs-z2" }
-    ]
-  }
-}
----
+
+```mermaid
 flowchart TD
     antrag(["Antrag stellen"])
     frist{"Antrag rechtzeitig?"}
     ...
 ```
+````
 
 `nodes`:
 
-- **Format:** `nodes` ist der **letzte** Schlüssel im Frontmatter und als
-  JSON-Objekt geschrieben (gültiges Flow-YAML, wird aber mit `JSON.parse`
-  gelesen): alle Schlüssel und Strings in doppelten Anführungszeichen, keine
-  Kommas nach dem letzten Element, keine Kommentare. Ungültiges JSON lässt
-  der Wizard stillschweigend fallen, dann fehlen alle Details. Einrückung
-  2 Leerzeichen, `refs` mit nur einem Verweis auf einer Zeile.
+- **Format:** YAML wie im Beispiel: Knoten-IDs und alle Texte in doppelten
+  Anführungszeichen, Einrückung 2 Leerzeichen, jeder Verweis als
+  einzeilige Map `{ label: "…", at: "…" }` in einer Liste. `nodes` ist der
+  letzte Schlüssel im Frontmatter. Fehler im Format, Knoten-IDs, die es im
+  Diagramm nicht gibt, und doppelte Verweislabels brechen den Build ab.
 - **Schlüssel** sind die Knoten-IDs aus dem Diagramm, in der Reihenfolge
   ihrer Definition. Jeder Knoten mit rechtlichem Inhalt bekommt einen
   Eintrag; nur reine Ausgangslagen ohne Norm (z.B. Startknoten „Steuerbescheid
@@ -205,15 +218,24 @@ flowchart TD
   Norm (z.B. die Zuständigkeiten eines Akteurs, oder mehrere Regeln in einem
   Prozessschritt), `details` stattdessen als Liste schreiben, jeder Punkt
   mit eigenen Verweisen; der Wizard zeigt sie als Aufzählung:
-  `"details": [{ "text": "Verbindungsstelle", "refs": [{ "label": "§23", "href": "{{ELI}}#art-z23" }] }, …]`.
-  Ein Listenpunkt pro Zeile; `refs` auf Knotenebene entfällt dann meist.
+
+  ```
+  "BNetzA":
+    details:
+      - text: "Verbindungsstelle"
+        refs:
+          - { label: "§23", at: "#art-z23" }
+  ```
+
+  `refs` auf Knotenebene entfällt dann meist.
+
 - **`refs`:** Liste der Paragraphen-/Artikelverweise des Knotens als
-  `{ "label": "§17 I S.1", "href": "{{ELI}}#art-z17_abs-z1" }`, in der
+  `{ label: "§17 I S.1", at: "#art-z17_abs-z1" }`, in der
   Reihenfolge, in der `details` sie anspricht. `label` in der üblichen
   Kurzschreibweise (`§17 I S.1`, `Art. 6 I lit. a`), innerhalb einer
   Verweisliste eindeutig (der Wizard nutzt es als Schlüssel; zwei Absätze
-  desselben Paragraphen also mit verschiedenen Labels, auch wenn `href`
-  gleich ist). `href` nach den Verlinkungskonventionen unten. Jede
+  desselben Paragraphen also mit verschiedenen Labels, auch wenn `at`
+  gleich ist). `at` nach den Verlinkungskonventionen unten. Jede
   inhaltliche Aussage in `details` muss durch einen Verweis gedeckt sein,
   damit die Diagramme rechtlich nachvollziehbar bleiben.
 
@@ -243,17 +265,20 @@ Verbindungsbeschriftungen:
   nicht gestellt — §20 I“ in die Details von „Weiterleitung an
   Aufnahmeeinrichtung“).
 
-Nach dem Schreiben jede Datei prüfen:
-`node .claude/skills/gesetz-visualisieren/check-details.mjs src/content/ki-visualisierungen/{Abkuerzung}/*.mmd`
-(Fehler: ungültiges JSON, Schlüssel ohne Knoten, doppelte Verweislabels,
-Links im Diagramm; Warnungen: Knoten ohne Details, zu lange Labels).
+Nach dem Schreiben jede Datei prüfen (die Gesetzesdatei aus „Speichern“
+muss dafür schon angelegt sein):
+`node .claude/skills/gesetz-visualisieren/check-details.mjs src/content/ki-visualisierungen/{Abkuerzung}/*.md`
+Das Skript führt dieselben Prüfungen aus wie der Build (Fehler: Frontmatter
+passt nicht zum Schema, unbekanntes Gesetz, Schlüssel ohne Knoten, doppelte
+Verweislabels, Links im Diagramm, Diagramm nicht als einziger
+Mermaid-Block) und warnt bei Knoten ohne Details und zu langen Labels.
 
 ### Weitere Stilkonventionen
 
 Siehe existierende Dateien unter
-`src/content/ki-visualisierungen/{Abkuerzung}/*.mmd` für Beispiele
-(nach der Kurzlabel-Konvention z.B. `AsylG/asylverfahren_ablauf.mmd`,
-`AO/einspruchsverfahren.mmd`):
+`src/content/ki-visualisierungen/{Abkuerzung}/*.md` für Beispiele
+(nach der Kurzlabel-Konvention z.B. `AsylG/asylverfahren_ablauf.md`,
+`AO/einspruchsverfahren.md`):
 
 - Knotenlabels in doppelten Anführungszeichen, Zeilenumbrüche mit `<br/>`
   (nicht `\n`). Keine Silbentrennung per `-<br/>`.
@@ -284,25 +309,27 @@ Siehe existierende Dateien unter
   gehören, statt als eigenen Hinweisknoten mit gestrichelter Linie
   (`-.-`). Das hält den Hauptablauf schlank, und die Information bleibt
   einen Klick entfernt.
-- **Verlinkung:** Jeden Paragraphenverweis als `href` in `refs` auf die
-  Norm verlinken. Ziel ist `{{ELI}}#art-zN_abs-zM` (Anker-ID aus dem in Schritt 2
-  geladenen HTML übernehmen, nicht raten). `{{ELI}}` ist ein Platzhalter,
-  den die Wizard-Komponente zur Laufzeit auflöst — nicht die volle URL
-  eintragen. Bezieht sich ein Verweis auf mehrere Absätze oder nur
-  pauschal auf den ganzen Paragraphen, stattdessen auf den
-  Paragraphen-Anker `{{ELI}}#art-zN` verlinken — **nicht** auf den Pfad
-  `{{ELI}}/art-zN`: den liefert RIS nur unter einer datierten Fassungs-ELI,
-  unter der Werk-ELI ergibt er 404. Paragraphen ohne nummerierte Absätze
-  haben im HTML den Anker `art-zN_abs-z` (leere Absatznummer) — darauf
-  verlinken (`{{ELI}}#art-zN_abs-z`). Verweise auf andere Gesetze nicht
-  verlinken. Bei Gesetzen außerhalb von RIS (`source` ist eine volle URL,
-  z.B. gesetze-im-internet.de) die Seite des Paragraphen verlinken wie in
-  den bestehenden Diagrammen des Gesetzes; dort teilen sich alle Absätze
-  eines Paragraphen dieselbe URL.
-- Nach dem Schreiben alle Anker gegen das HTML aus Schritt 2 prüfen (das
-  Skript findet sie auch in `refs`):
-  `node .claude/skills/gesetz-visualisieren/check-anchors.mjs <gesetz.html> src/content/ki-visualisierungen/{Abkuerzung}/*.mmd`
-  (meldet jeden Link, dessen Anker-ID im HTML fehlt).
+- **Verlinkung:** Jeden Paragraphenverweis in `refs` mit `at` auf die Norm
+  verlinken. `at` ist ein Verweis relativ zur `source` des Gesetzes (siehe
+  „Speichern“); der Build setzt daraus die volle URL zusammen, also nie die
+  volle URL eintragen. Bei RIS-Gesetzen ist das der Anker
+  `#art-zN_abs-zM` (Anker-ID aus dem in Schritt 2 geladenen HTML
+  übernehmen, nicht raten). Bezieht sich ein Verweis auf mehrere Absätze
+  oder nur pauschal auf den ganzen Paragraphen, stattdessen den
+  Paragraphen-Anker `#art-zN` — **nicht** einen Pfad wie `art-zN` oder
+  `/art-zN` (ohne `#`): den liefert RIS nur unter einer datierten
+  Fassungs-ELI, unter der Werk-ELI ergibt er 404. Paragraphen ohne
+  nummerierte Absätze haben im HTML den Anker `art-zN_abs-z` (leere
+  Absatznummer), also `at: "#art-zN_abs-z"`. Verweise auf andere Gesetze
+  nicht verlinken, sondern als Text in `details`. Bei Gesetzen außerhalb
+  von RIS (`source` ist eine URL) wie in den bestehenden Diagrammen des
+  Gesetzes: bei gesetze-im-internet.de die Seite des Paragraphen
+  (`at: "__17.html"`, alle Absätze teilen sich eine Seite), bei EUR-Lex
+  den Anker des Artikels (`at: "#017.001"`).
+- Nach dem Schreiben alle Anker gegen das HTML aus Schritt 2 prüfen:
+  `node .claude/skills/gesetz-visualisieren/check-anchors.mjs <gesetz.html> src/content/ki-visualisierungen/{Abkuerzung}/*.md`
+  (meldet jeden Verweis, dessen Anker-ID im HTML fehlt, und Pfade statt
+  Ankern; Gesetze außerhalb von RIS überspringt es).
 - Jedes Diagramm (nicht nur Swimlanes) mit `render-check.mjs` rendern und
   das PNG ansehen (siehe `swimlane-layout.md`, Abschnitt „Rendern und
   prüfen“), auch Flowcharts und Akteursübersichten.
@@ -324,7 +351,7 @@ https://mermaid.ai/open-source/syntax/swimlanes.html
 - Verbindungen zwischen Bahnen stehen für Übergaben. Nebenläufige Übergaben
   (z.B. Abschriften, optionale Stellungnahmen) gestrichelt (`-.->`).
 - Verbindungen erst nach allen `subgraph`-Blöcken aufführen.
-- Beispiel: `src/content/ki-visualisierungen/KSchG/massenentlassung.mmd`.
+- Beispiel: `src/content/ki-visualisierungen/KSchG/massenentlassung.md`.
 - Der Swimlane-Renderer ordnet Knoten anders an als `flowchart` (eine Zeile
   pro Knoten und Bahn, Endknoten rutschen nach unten), was schnell zu langen
   Umwegverbindungen führt. Vor dem Erstellen `swimlane-layout.md` in diesem
@@ -363,7 +390,7 @@ Zusätzlich für die Akteursübersicht (`actors`):
   `KDD["<b>Koordinierungsstelle für<br/>digitale Dienste</b><br/>Durchsetzung des DSA"]`
 - Zuständigkeiten, Pflichten und Befugnisse als Liste in `details`
   (höchstens ~5 Punkte), jeder Punkt mit eigenem Verweis, z.B.
-  `{ "text": "völlig unabhängig", "refs": [{ "label": "§15", "href": "{{ELI}}#art-z15" }] }`.
+  `- text: "völlig unabhängig"` mit `refs: [{ label: "§15", at: "#art-z15" }]`.
 - Verbindungen sind Beziehungen und immer beschriftet, kurz und ohne
   Verweis (`-->|beherbergt|`, `<-->|Zusammenarbeit|`); lange
   Beschriftungen ziehen die Verbindungen auseinander. Die Beziehung mit
@@ -373,7 +400,8 @@ Zusätzlich für die Akteursübersicht (`actors`):
   dessen Verhältnis zum Mittelpunkt, und der zentrale Akteur behält nur
   seine eigenen Zuständigkeiten. Beispiel: `KDD <-->|Zusammenarbeit| BzKJ`
   und in den Details der BzKJ
-  `{ "text": "Zusammenarbeit und Datenaustausch mit der Koordinierungsstelle", "refs": [{ "label": "§18 I", … }, { "label": "§18 III", … }] }`.
+  der Listenpunkt `- text: "Zusammenarbeit und Datenaustausch mit der Koordinierungsstelle"`
+  mit den Verweisen `§18 I` und `§18 III`.
   - `-->` gerichtete Beziehungen (Aufsicht, Weisung, Anordnung, Meldung,
     Bericht, Beauftragung).
   - `<-->` gegenseitige Beziehungen (Zusammenarbeit, Informationsaustausch).
@@ -423,16 +451,13 @@ Zusätzlich für die Akteursübersicht (`actors`):
   `classDef` heißen (z.B. nicht `behoerde`).
 - Die Verlinkungskonventionen oben gelten (bei EU-Rechtsakten ohne ELI
   Verweise als Klartext wie in den übrigen Diagrammen des Gesetzes).
-- Beispiel: `src/content/ki-visualisierungen/DDG/akteure.mmd`.
+- Beispiel: `src/content/ki-visualisierungen/DDG/akteure.md`.
 
 Speichern:
 
-1. Lege pro Prozess eine Datei
-   `src/content/ki-visualisierungen/{Abkuerzung}/{slug}.mmd`
-   an (`Abkuerzung` = amtliche Abkürzung des Gesetzes, z.B. `KSchG`;
-   `slug` = kurzer, kebab-freier snake_case-Bezeichner ohne Abkürzungspräfix,
-   z.B. `KSchG/klagefristen.mmd`). Frontmatter-Block (siehe oben) gefolgt
-   vom reinen Mermaid-Code hineinschreiben, keine Markdown-Codefences.
+1. Das Gesetz: Falls es noch keine Datei
+   `src/content/gesetze/{Abkuerzung}.yaml` gibt, eine anlegen
+   (`Abkuerzung` = amtliche Abkürzung des Gesetzes, z.B. `KSchG.yaml`).
    Für `Abkuerzung` nur eine offizielle oder in der Praxis gebräuchliche
    Abkürzung verwenden (z.B. aus dem `abbreviation`-Feld der RIS-Trefferliste
    aus Schritt 2, aus dem Gesetzestext selbst oder einer verbreiteten
@@ -442,12 +467,21 @@ Speichern:
    die im Ausland/EU-Kontext gebräuchliche Abkürzung verwenden (z.B. `ELVR`
    statt einer selbst konstruierten wie `ELVVO`). Ist auch das nicht
    auffindbar, den Nutzer nach der gewünschten Abkürzung fragen statt zu raten.
-2. Ergänze `src/content/ki-visualisierungen/{Abkuerzung}.yaml`:
-   - Falls das Gesetz dort noch keine Metadaten-Datei hat, eine neue Datei
-     `{Abkuerzung}.yaml` (identisch zum Ordnernamen aus Schritt 1, z.B.
-     `KSchG.yaml`) mit `title` (offizieller Name ohne Abkürzung), `eli`
-     (ELI-Pfad aus Schritt 2, Pflichtfeld), `owners` (Pflichtfeld, siehe
-     unten) und leerem `visOptions`-Array anlegen.
+   Die Datei ist reine YAML-Daten, kein Markdown-Frontmatter:
+
+   ```
+   title: "Kündigungsschutzgesetz"
+   source: "eli/bund/bgbl-1/1951/s499"
+   owners: [BMAS]
+   ```
+
+   - `title`: offizieller Name ohne Abkürzung.
+   - `source`: die Werk-ELI aus Schritt 2. Für ein Gesetz außerhalb von RIS
+     die URL, gegen die die Verweise (`at`) aufgelöst werden, bei
+     gesetze-im-internet.de mit abschließendem `/`
+     (`https://www.gesetze-im-internet.de/ao_1977/`).
+   - `abbreviation`: nur, wenn die Abkürzung sich nicht als Dateiname
+     eignet (z.B. `BMeldDÜV2.yaml` mit `abbreviation: "2. BMeldDÜV"`).
    - `owners`: Liste der aktuell federführenden Bundesministerien als
      Abkürzung aus `BUNDESMINISTERIEN` in `src/content.config.ts` (Ressortzuschnitt
      nach Organisationserlass 2025, z.B. `[BMAS]`). Meist genau eines; mehrere
@@ -456,11 +490,21 @@ Speichern:
      nach dem aktuellen Ressortzuschnitt bestimmen, nicht nach dem Ministerium,
      das das Gesetz ursprünglich erarbeitet hat; im Zweifel recherchieren
      (z.B. Lobbyregister/Bundesrat-Drucksachen zur letzten Änderung) statt
-     raten. Die Datei ist reine YAML-Daten, kein Markdown-Frontmatter.
-   - Für jedes Prozessdiagramm ein `visOptions`-Objekt mit `name` (Prozessname aus
-     Schritt 3), `visType` (`flowchart` oder `swimlane`, siehe Schritt 3),
-     `filename` (Dateiname der `.mmd`-Datei ohne Verzeichnis und
-     Endung, z.B. `"klagefristen"`) und `articles` hinzufügen: die Liste der
+     raten.
+
+2. Die Diagramme: pro Prozess eine Datei
+   `src/content/ki-visualisierungen/{Abkuerzung}/{slug}.md` (`slug` =
+   kurzer, kebab-freier snake_case-Bezeichner ohne Abkürzungspräfix, z.B.
+   `KSchG/klagefristen.md`), im Format von oben. Das Frontmatter hat diese
+   Felder, in dieser Reihenfolge:
+   - `name`: Prozessname aus Schritt 3.
+   - `visType`: `flowchart` oder `swimlane` (siehe Schritt 3).
+   - `summary`: siehe oben.
+   - `laws`: `["{Abkuerzung}"]`, der Dateiname aus 1. ohne `.yaml`.
+   - `order`: Position unter den Diagrammen des Gesetzes, ab 0 in der
+     Reihenfolge aus Schritt 3; hat das Gesetz schon Diagramme, hinter
+     dem höchsten vorhandenen Wert weiterzählen.
+   - `articles`: die Liste der
      **Haupt-Paragraphen/Artikel**, in denen die im Diagramm visualisierte
      Logik tatsächlich verankert ist (die Norm(en), aus denen sich Fristen,
      Voraussetzungen, Prüfschritte oder Rechtsfolgen des Diagramms ergeben) —
@@ -477,21 +521,21 @@ Speichern:
      entscheiden, ob die Norm tragend oder nur begleitend ist.
      Dedupliziert, jeweils mit dem im Gesetzestext verwendeten Präfix
      (z.B. `"§29a"` bei deutschen Gesetzen/Verordnungen, `"Art. 17"` bei
-     EU-Rechtsakten — Schreibweise wie in den Verweislabels (`refs`) der
-     `.mmd`-Datei übernehmen). Mindestens drei unmittelbar aufeinanderfolgende Paragraphen/
+     EU-Rechtsakten — Schreibweise wie in den Verweislabels (`refs`) des
+     Diagramms übernehmen). Mindestens drei unmittelbar aufeinanderfolgende Paragraphen/
      Artikel zu einem Bereich zusammenfassen statt einzeln aufzulisten, z.B.
      `"§7", "§8", "§9"` → `"§§7-9"` (Doppel-Paragraphenzeichen bei
      Bereichen deutscher Normen) und `"Art. 3", "Art. 4", "Art. 5"` →
      `"Art. 3-5"`. Bei nur zwei aufeinanderfolgenden oder bei Lücken in der
      Nummerierung einzeln auflisten (z.B. `"§7", "§9"` bleibt getrennt, da
      §8 fehlt).
-     Aus den `art-zN`-Ankern der `{{ELI}}`-Links (in `refs`) der so identifizierten
-     Hauptparagraphen ableiten (nur die Zahl+Buchstabe vor `_abs-z`, nicht
-     die Absatznummer) und mit "§" versehen, außer bei EU-Rechtsakten
+     Aus den Verweisen (`refs`) der so identifizierten Hauptparagraphen
+     ableiten: bei RIS-Ankern `#art-zN_abs-zM` nur Zahl+Buchstabe (`N`), nicht
+     die Absatznummer, und mit "§" versehen, außer bei EU-Rechtsakten
      (siehe Schritt 2/4-Linkkonvention), dort das im Diagramm verwendete
      "Art. N"-Format übernehmen. Verweise auf andere Gesetze nicht
-     aufnehmen. Kein Prozess ohne Paragraphenbezug → `articles: []`.
-   - Außerdem `patterns`: die Kategorie(n), also welches Regelungsinstrument
+     aufnehmen. Kein Prozess ohne Paragraphenbezug → `articles` weglassen.
+   - `patterns`: die Kategorie(n), also welches Regelungsinstrument
      das Diagramm zeigt. Darüber suchen Legistinnen und Legisten im Tool nach
      Vorlagen, wie andere Gesetze dasselbe Instrument regeln. Die Werte sind
      englische IDs, die deutschen Filterlabels stehen in
@@ -549,12 +593,19 @@ Speichern:
      erwähnen. Häufen sich solche Fälle, ist das ein Hinweis, die Liste zu
      überarbeiten.
 
-   - Für die Akteursübersicht (falls erstellt) ein `visOptions`-Objekt mit
-     `name: Akteure und Zuständigkeiten` (bei eingegrenztem Teilbereich
-     entsprechend, z.B. `Akteure im Meldewesen`), `visType: actors`,
-     `filename: akteure` und immer `articles: []` — die Übersicht beruht auf
-     dem gesamten Gesetzestext, nicht auf einzelnen Paragraphen. Kein
-     `patterns`: Die Darstellung „Akteure“ deckt sie bereits ab.
+   - `nodes`: siehe „Kurzlabels und Details“ oben.
+
+   Die Akteursübersicht (falls erstellt) kommt in
+   `{Abkuerzung}/akteure.md`, mit `name: "Akteure und Zuständigkeiten"`
+   (bei eingegrenztem Teilbereich entsprechend, z.B. `Akteure im
+Meldewesen`), `visType: actors`, als letztes Diagramm (höchste `order`)
+   und ohne `articles` — die Übersicht beruht auf dem gesamten
+   Gesetzestext, nicht auf einzelnen Paragraphen. Kein `patterns`: Die
+   Darstellung „Akteure“ deckt sie bereits ab.
+
+   Danach `check-details.mjs` und `check-anchors.mjs` (siehe oben) über
+   alle neuen Dateien laufen lassen.
+
 3. Kurze Zusammenfassung an den Nutzer: welches Gesetz, welche Prozesse
    (jeweils mit Diagrammtyp und Kategorien) und ob eine Akteursübersicht erstellt wurde
    (falls nicht, kurz warum), wo gespeichert. Stellen auflisten, an denen

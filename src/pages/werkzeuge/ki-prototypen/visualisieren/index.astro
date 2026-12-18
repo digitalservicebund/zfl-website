@@ -6,9 +6,9 @@ import {
   werkzeuge_ressourcen_flussdiagramme,
 } from "@/config/routes";
 import AIDisclaimer from "@/pages/werkzeuge/ki-prototypen/_shared/AIDisclaimer.astro";
-import { getVisualisierungExamples } from "./_examples.ts";
+import { diagramOwners, primaryShort } from "./_diagramModel.ts";
+import { loadDiagrams } from "./_diagrams.ts";
 import DiagramSearch from "./_DiagramSearch.svelte";
-import { hasMmd, loadMmd } from "./_previewSource.ts";
 import type { SearchEntry } from "./_search.ts";
 import IconCheckCircle from "~icons/ic/baseline-check-circle";
 
@@ -41,7 +41,7 @@ const featured = [
   { short: "AsylG", visualization: "Asylverfahren-Ablauf" },
   { short: "OZG", visualization: "Akteure und Zuständigkeiten" },
 ];
-const examples = await getVisualisierungExamples();
+const { diagrams } = await loadDiagrams();
 
 function wizardHref(short: string, visualization: string) {
   const params = new URLSearchParams({ norm: short, visualization });
@@ -55,26 +55,28 @@ function featuredRank({ short, name }: SearchEntry) {
   return rank === -1 ? featured.length : rank;
 }
 
-// One entry per diagram that has a .mmd file
-const searchEntries: SearchEntry[] = await Promise.all(
-  examples.flatMap(({ short, title, owners, visOptions }) =>
-    visOptions
-      .filter(({ filename }) => hasMmd(short, filename))
-      .map(async ({ name, filename = "", articles, visType, patterns }) => ({
-        key: `${short}/${filename}`,
-        short,
-        lawTitle: title,
-        name,
-        summary: (await loadMmd(short, filename)).summary,
-        filename,
-        href: wizardHref(short, name),
-        articles,
-        owners,
-        visType,
-        patterns,
-      })),
-  ),
+// One entry per diagram, by law (or group) and position; the diagram itself
+// is fetched by its preview.
+const byLawAndOrder = diagrams.toSorted(
+  (a, b) =>
+    primaryShort(a).localeCompare(primaryShort(b), "de") || a.order - b.order,
 );
+const searchEntries: SearchEntry[] = byLawAndOrder.map((diagram) => {
+  const short = primaryShort(diagram);
+  return {
+    key: diagram.id,
+    short,
+    lawShorts: diagram.laws.map((law) => law.abbreviation).join(" "),
+    lawTitle: diagram.group ?? diagram.laws.map((law) => law.title).join("; "),
+    name: diagram.name,
+    summary: diagram.summary,
+    href: wizardHref(short, diagram.name),
+    articles: diagram.articles,
+    owners: diagramOwners(diagram),
+    visType: diagram.visType,
+    patterns: diagram.patterns,
+  };
+});
 searchEntries.sort((a, b) => featuredRank(a) - featuredRank(b));
 ---
 

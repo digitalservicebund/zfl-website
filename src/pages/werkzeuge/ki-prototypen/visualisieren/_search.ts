@@ -6,19 +6,21 @@ import {
 } from "./_types";
 
 export interface SearchEntry {
-  /** Unique per diagram, e.g. "BEEG/anspruchsvoraussetzungen" */
+  /** ID of the stored diagram, e.g. "BEEG/anspruchsvoraussetzungen" */
   key: string;
-  /** Law short title, e.g. "BEEG" */
+  /** Law short title or group, e.g. "BEEG" or "Lebenslagen" */
   short: string;
+  /** Abbreviations of all laws the diagram is based on, space-separated,
+   * so a cross-law diagram is found by each of them */
+  lawShorts: string;
   lawTitle: string;
   /** Name of the visualisation */
   name: string;
   summary: string;
-  filename: string;
   href: string;
   /** Articles the diagram is based on, e.g. ["§13", "§§18-20"] */
   articles: string[];
-  /** Ministries responsible for the law */
+  /** Ministries responsible for the diagram's laws */
   owners: LawOwner[];
   visType: VisType;
   /** Kinds of rule the diagram shows, e.g. ["application", "participation"] */
@@ -30,6 +32,7 @@ export const MIN_QUERY_LENGTH = 2;
 // A term found in a more specific field ranks the entry higher.
 const FIELD_WEIGHTS = [
   ["short", 8],
+  ["lawShorts", 8],
   ["name", 4],
   ["lawTitle", 2],
   ["summary", 1],

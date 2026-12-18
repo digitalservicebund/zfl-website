@@ -1,5 +1,5 @@
 import { allRoutes } from "@/config/routes";
-import { visOptionType } from "@/pages/werkzeuge/ki-prototypen/visualisieren/_types";
+import { diagramFrontmatter } from "@/pages/werkzeuge/ki-prototypen/visualisieren/_types";
 import { withBase } from "@/utils/path";
 import { glob } from "astro/loaders";
 import { z } from "astro/zod";
@@ -144,23 +144,46 @@ const lawSourceType = z
       'Use a RIS work ELI without version date (e.g. "eli/bund/bgbl-1/2017/s3138") or a full https URL',
   });
 
-const kiVisualisierungen = defineCollection({
+/** One file per law (or other legal act) that diagrams refer to, e.g.
+ * `gesetze/KSchG.yaml`. The ID is the file name, also the abbreviation
+ * shown unless `abbreviation` is set (for ones no file can be named, like
+ * "2. BMeldDÜV"). */
+const gesetze = defineCollection({
   loader: glob({
     pattern: "*.yaml",
-    base: "src/content/ki-visualisierungen",
+    base: "src/content/gesetze",
+    // Keeps the on-disk casing ("KSchG"), which the default lowercases
+    generateId: ({ entry }) => entry.replace(/\.yaml$/, ""),
   }),
   schema: z.object({
     title: z.string(),
-    /** See `lawSourceType`. Also replaces "{{ELI}}" placeholders in the .mmd
-     * files to build paragraph links — only meaningful for RIS ELIs, so
-     * diagrams of non-RIS laws link to their source pages directly. */
+    abbreviation: z.string().optional(),
+    /** See `lawSourceType`. Diagram refs (`at`) are URL references
+     * resolved against it, e.g. "#art-z7_abs-z1" for a RIS ELI. Page paths
+     * need a source with trailing slash
+     * ("https://www.gesetze-im-internet.de/beeg/" + "__7.html"). */
     source: lawSourceType,
     /** Ministries currently responsible ("federführend") for the law, per
      * BUNDESMINISTERIEN. Usually one; several for jointly owned laws or
-     * Verordnungen. ["EU"] for EU legal acts, [] for non-law entries. */
+     * Verordnungen. ["EU"] for EU legal acts, [] for non-law entries like
+     * Vis-Tool. */
     owners: z.array(z.enum(LAW_OWNERS)),
-    visOptions: z.array(visOptionType),
   }),
+});
+
+/** One Markdown file per diagram, e.g.
+ * `ki-visualisierungen/KSchG/klagefristen.md`:
+ * frontmatter per `diagramFrontmatter`, body a single ```mermaid fence. The
+ * ID is the path without extension, also the diagram's key in URLs. Only the
+ * build reads these: pages get an index (loadDiagrams() → toExamples) and
+ * fetch the rest per diagram from `visualisieren/diagramme/{id}.json`. */
+const kiVisualisierungen = defineCollection({
+  loader: glob({
+    pattern: "**/*.md",
+    base: "src/content/ki-visualisierungen",
+    generateId: ({ entry }) => entry.replace(/\.md$/, ""),
+  }),
+  schema: diagramFrontmatter,
 });
 
 const baseFinding = {
@@ -267,6 +290,7 @@ const articles = defineCollection({
 export const collections = {
   werkzeuge,
   visualisierungen,
+  gesetze,
   kiVisualisierungen,
   potenziale,
   articles,

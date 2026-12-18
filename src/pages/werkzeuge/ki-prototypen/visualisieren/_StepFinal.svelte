@@ -11,6 +11,7 @@
   import ChatMessages from "./_ChatMessages.svelte";
   import { ChatState } from "./_chatState.svelte.ts";
   import { createRefineChatBackend } from "./_chatBackend.ts";
+  import { nodesReferencingLaws } from "./_lawHighlight.ts";
 
   interface Props {
     expanded?: boolean;
@@ -35,6 +36,13 @@
     untrack(() => chat.reset());
   });
 
+  const sourceLaws = $derived(wizard.selectedVisOption?.laws ?? []);
+
+  function setHighlighted(law: string, highlighted: boolean) {
+    const others = wizard.highlightedLaws.filter((other) => other !== law);
+    wizard.highlightedLaws = highlighted ? [...others, law] : others;
+  }
+
   let chatScrollEl: HTMLDivElement | undefined = $state();
 
   $effect(() => {
@@ -50,15 +58,20 @@
 
 <div class="flex flex-1 min-h-0 flex-col gap-32">
   <div class="flex flex-1 min-h-0 flex-col gap-32">
-    <!-- Only hidden visually when collapsed: it's the page's h1. Hyphenates
-         only words too long for the narrowest sidebar. -->
-    <h1
-      class={expanded
-        ? "kern-heading-medium -mb-8 p-0 wrap-break-word hyphens-auto [hyphenate-limit-chars:24_6_6]"
-        : "kern-sr-only"}
-    >
-      {wizard.selectedExample?.title ?? "Eigenes Vorhaben"}
-    </h1>
+    <hgroup class={expanded ? undefined : "contents"}>
+      {#if expanded && wizard.selectedExample && wizard.selectedExample.short !== wizard.selectedExample.title}
+        <p class="kern-preline">{wizard.selectedExample.short}</p>
+      {/if}
+      <!-- Only hidden visually when collapsed: it's the page's h1. Hyphenates
+           only words too long for the narrowest sidebar. -->
+      <h1
+        class={expanded
+          ? "kern-heading-medium p-0 wrap-break-word hyphens-auto [hyphenate-limit-chars:24_6_6]"
+          : "kern-sr-only"}
+      >
+        {wizard.selectedExample?.title ?? "Eigenes Vorhaben"}
+      </h1>
+    </hgroup>
     {#if expanded}
       <div class="kern-form-input w-full">
         <label class="kern-label" for="vis-option">Teilbereich</label>
@@ -108,15 +121,83 @@
               </button>
             </div>
           {/if}
-          {#if wizard.selectedExample}
+          {#if sourceLaws.length > 1}
+            <!-- Diagrams across several laws list just the laws; each can
+                 highlight the steps that reference it. -->
+            <fieldset class="m-0 border-0 p-0">
+              <legend class="kern-label p-0">Quellen</legend>
+              <p
+                id="source-laws-hint"
+                class="kern-body--small kern-body--muted"
+              >
+                Auswählen, um die zugehörigen Schritte zu markieren
+              </p>
+              <div
+                class="grid grid-cols-[repeat(auto-fill,minmax(12rem,1fr))] gap-x-16 gap-y-8 pl-8"
+              >
+                {#each sourceLaws as law, index (law.abbreviation)}
+                  {@const id = `source-law-${index}`}
+                  {@const stepCount = nodesReferencingLaws(wizard.nodeDetails, [
+                    law.abbreviation,
+                  ]).size}
+                  <div
+                    class="kern-form-check grid-cols-[var(--kern-metric-dimension-large)_auto_auto] items-center justify-start pr-0!"
+                  >
+                    <input
+                      class="kern-form-check__checkbox"
+                      {id}
+                      type="checkbox"
+                      aria-describedby="source-laws-hint"
+                      checked={wizard.highlightedLaws.includes(
+                        law.abbreviation,
+                      )}
+                      disabled={stepCount === 0}
+                      onchange={(event) =>
+                        setHighlighted(
+                          law.abbreviation,
+                          event.currentTarget.checked,
+                        )}
+                    />
+                    <label
+                      class="kern-label pt-0! pl-12! whitespace-nowrap"
+                      for={id}
+                      title={law.title}
+                    >
+                      {law.abbreviation}
+                    </label>
+                    <a
+                      href={law.href}
+                      target="_blank"
+                      class="kern-btn kern-btn--tertiary kern-btn--only-icon kern-btn--x-small my-0 ml-4"
+                      aria-label={`${law.abbreviation} öffnen (${law.title})`}
+                      title={`${law.title} öffnen`}
+                    >
+                      <span
+                        class="kern-icon kern-icon--open-in-new kern-icon--default"
+                        aria-hidden="true"
+                      ></span>
+                    </a>
+                  </div>
+                {/each}
+              </div>
+            </fieldset>
+          {:else if sourceLaws.length === 1 || wizard.selectedExample}
+            {@const law = sourceLaws.at(0)}
             <p class="kern-body kern-body--muted">
               Quelle:
-              <a
-                href={resolveSourceUrl(wizard.selectedExample.source)}
-                target="_blank"
-              >
-                {wizard.selectedExample.short}
-              </a>
+              {#if law}
+                <a href={law.href} target="_blank" title={law.title}>
+                  {law.abbreviation}
+                </a>
+              {:else if wizard.selectedExample?.source}
+                <!-- AI-suggested diagrams don't name their laws -->
+                <a
+                  href={resolveSourceUrl(wizard.selectedExample.source)}
+                  target="_blank"
+                >
+                  {wizard.selectedExample.short}
+                </a>
+              {/if}
               {#if wizard.selectedVisOption?.articles.length}
                 {wizard.selectedVisOption.articles.join(", ")}
               {/if}

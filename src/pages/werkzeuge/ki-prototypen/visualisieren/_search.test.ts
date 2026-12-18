@@ -16,12 +16,14 @@ function entry(
   short: string,
   name: string,
   {
+    lawShorts = short,
     lawTitle = "",
     summary = "",
     owners = [],
     visType = "flowchart",
     patterns = [],
   }: {
+    lawShorts?: string;
     lawTitle?: string;
     summary?: string;
     owners?: LawOwner[];
@@ -32,10 +34,10 @@ function entry(
   return {
     key: `${short}/${name}`,
     short,
+    lawShorts,
     lawTitle,
     name,
     summary,
-    filename: name,
     href: "",
     articles: [],
     owners,
@@ -91,6 +93,18 @@ describe("searchDiagrams", () => {
 
   it("finds entries by law short title, case-insensitively", () => {
     expect(searchDiagrams(entries, "beeg")).toEqual([beegAnspruch, beegAntrag]);
+  });
+
+  it("finds a cross-law entry by each of its laws", () => {
+    const geburt = entry("Lebenslagen", "Geburt eines Kindes", {
+      lawShorts: "PStG BEEG",
+    });
+    expect(searchDiagrams([...entries, geburt], "pstg")).toEqual([geburt]);
+    expect(searchDiagrams([...entries, geburt], "beeg")).toEqual([
+      beegAnspruch,
+      beegAntrag,
+      geburt,
+    ]);
   });
 
   it("ignores diacritics in the query", () => {

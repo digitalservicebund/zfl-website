@@ -1,9 +1,0 @@
-title: Lebensmittel-, Bedarfsgegenstände- und Futtermittelgesetzbuch
-source: eli/bund/bgbl-1/2005/s2618
-owners: [BMLEH]
-visOptions:
-  - name: Information der Öffentlichkeit
-    visType: flowchart
-    filename: information_oeffentlichkeit
-    articles: ["§40"]
-    patterns: [enforcement]
