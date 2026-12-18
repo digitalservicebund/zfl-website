@@ -2,32 +2,38 @@
 import IconClose from "~icons/ic/round-close";
 
 /**
- * The thank-you message shown after a survey is sent, styled as a KERN
- * success alert with a close button. Header and description come from the
- * survey's appearance settings in PostHog. Only works inside the `survey`
- * Alpine component of Survey.astro.
+ * The thank-you message shown after a survey is sent: a button styled as a
+ * KERN success alert, which closes the message when clicked. The header comes
+ * from the survey's appearance settings in PostHog. Only works inside the
+ * `survey` Alpine component of Survey.astro.
+ *
+ * `role="alert"` sits on the wrapper, as on the button it would replace the
+ * button role for screen readers. `x-if` rather than `x-show`, as `x-show`
+ * shows the message only on the next animation frame, too late for `submit()`
+ * to move focus to it.
  */
 ---
 
-<div
-  x-show="completed"
-  class="kern-alert kern-alert--success fixed right-16 bottom-16 left-16 z-50 shadow-lg sm:left-auto sm:w-400"
-  role="alert"
->
-  <div class="kern-alert__header">
-    <span class="kern-icon kern-icon--success" aria-hidden="true"></span>
-    <span class="kern-title" x-text="thankYouHeader"></span>
+<template x-if="completed">
+  <div
+    class="fixed right-16 bottom-16 left-16 z-50 sm:left-auto sm:w-400"
+    role="alert"
+  >
     <button
       type="button"
       x-ref="thankYouClose"
-      class="kern-btn kern-btn--tertiary kern-btn--only-icon -my-8 ml-auto"
+      class="kern-alert kern-alert--success w-full cursor-pointer text-left shadow-lg"
       @click="close()"
     >
-      <IconClose class="size-24" aria-hidden="true" />
-      <span class="kern-label kern-sr-only">Hinweis schließen</span>
+      <span class="kern-alert__header">
+        <span class="kern-icon kern-icon--success" aria-hidden="true"></span>
+        <span class="ml-8 kern-heading-small" x-text="thankYouHeader"></span>
+        <IconClose
+          class="ml-auto size-24 shrink-0 self-start text-cosmic-blue-base"
+          aria-hidden="true"
+        />
+        <span class="kern-sr-only">Hinweis schließen</span>
+      </span>
     </button>
   </div>
-  <div class="kern-alert__body" x-show="thankYouDescription">
-    <p class="kern-body" x-text="thankYouDescription"></p>
-  </div>
-</div>
+</template>
