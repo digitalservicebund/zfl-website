@@ -82,7 +82,7 @@
     "eslint-plugin-svelte": "^3.24.1",
     "globals": "^17.15.0",
     "jsdom": "^31.3.0",
-    "knip": "^6.56.0",
+    "knip": "^6.56.2",
     "license-checker-rseidelsohn": "^5.0.1",
     "prettier": "^3.10.3",
     "prettier-plugin-astro": "1.1.2",
