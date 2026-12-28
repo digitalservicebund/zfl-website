@@ -80,7 +80,7 @@
     "eslint-config-prettier": "^10.2.0",
     "eslint-plugin-astro": "^3.2.3",
     "eslint-plugin-svelte": "^3.24.1",
-    "globals": "^17.15.0",
+    "globals": "^17.15.1",
     "jsdom": "^31.3.0",
     "knip": "^6.57.0",
     "license-checker-rseidelsohn": "^5.0.1",
