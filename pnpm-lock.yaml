@@ -144,8 +144,8 @@ importers:
         specifier: ^31.3.0
         version: 31.3.0
       knip:
-        specifier: ^6.57.0
-        version: 6.57.0(@clack/prompts@1.9.0)
+        specifier: ^6.58.0
+        version: 6.58.0
       license-checker-rseidelsohn:
         specifier: ^5.0.1
         version: 5.0.1(supports-color@7.2.0)
@@ -2773,8 +2773,8 @@ packages:
     resolution: {integrity: sha512-wzsgA6WOq+09wrU1tsJ09udeR/YZRaeArL9e1wPbFg3GG2yDnC2ldKpxs4xunpFF9DgqCqOIra3bc1HWrJ37Ww==}
     engines: {node: '>=0.4.x'}
 
-  formatly@0.12.3:
-    resolution: {integrity: sha512-jGtjZLVw6OXvfwqxrxYBc+x+CxmOcMT/KjZagmkrYCQTEtQxJPablRqZPFSNq75drNsHsadjb1djIsE9KE705w==}
+  formatly@0.14.1:
+    resolution: {integrity: sha512-4JWAuOhSHsXsmi+GSDjXmCzefEdX7uW2VwIcbREqalZYeVeOSwoE+ZkTyWzXHQnFdUt6muOlcrrRhUCUYeaCXA==}
     engines: {node: ^20.12.0 || >=22}
     hasBin: true
 
@@ -2795,8 +2795,8 @@ packages:
     resolution: {integrity: sha512-XjH1AECxf0giL2V1aU8vKyRR2ppRUb5c0EvT7zuJTokQ74bNo52zOtghqdWIqrhUD79fo3x0WfKZdOqxF6LG1Q==}
     engines: {node: '>=18'}
 
-  get-tsconfig@4.14.7:
-    resolution: {integrity: sha512-uT5DTS9DxGH3MRSl+tqgUAeHHOG9eiJQQS6U3fWoP3W2o3qeo8EZTGXVy97+/0RGZTykasxCr2coaVs/vGsujA==}
+  get-tsconfig@4.14.8:
+    resolution: {integrity: sha512-aqQA2jGYL4N1yJe7hVWK/XqClvOfnRf5xfUU/cvML3TSVv57LBHrpJmFjnH/6WjNYY8K94nwD51VdtpSmIAfLg==}
 
   get-tsconfig@5.0.0-beta.7:
     resolution: {integrity: sha512-GJFyXMzBJ0PsoY25fwFlo/M8emO5n0w5U6GO3bCFD/5mwuxxOwptAacGM4seBPEe3A7pATofYDbdjB/xNtXTFw==}
@@ -3030,8 +3030,8 @@ packages:
     resolution: {integrity: sha512-o+NO+8WrRiQEE4/7nwRJhN1HWpVmJm511pBHUxPLtp0BUISzlBplORYSmTclCnJvQq2tKu/sgl3xVpkc7ZWuQQ==}
     engines: {node: '>=6'}
 
-  knip@6.57.0:
-    resolution: {integrity: sha512-F/cqjUy10RKqdWN241Qx4CGNmifNr+Evk7NKp9fO8dLfTOjVqjfkpzZdzMdvkObHD+wtc1kvjP/HXCT6WLzXog==}
+  knip@6.58.0:
+    resolution: {integrity: sha512-8nsR2coSp3AS4uFclRFVX5DOAS3Fi9SFhPUj3ztW2M+xKzfVP7xXqx9drWlcOFj9hLACQt6rhVtmcjCiiGIHpg==}
     engines: {node: ^20.19.0 || >=22.12.0}
     hasBin: true
 
@@ -3529,14 +3529,9 @@ packages:
     resolution: {integrity: sha512-ayCKvm/phCGxOkYRSCM82iDwct8/EonSEgCSxWxD7ve6jHggsFl4fZVQBPRNgQoKiuV/odhFrGzQXZwbifC8Rg==}
     engines: {node: '>=8'}
 
-  parse-standard-args@0.3.0:
-    resolution: {integrity: sha512-SH663jox6V7vxSZgroZJw9DgvSbcNHWOnjHjgvsPyj0/+OIbFraNJyDQbA+ATaAUIi0OGAmV27bIGUgcAEM41g==}
+  parse-standard-args@0.6.0:
+    resolution: {integrity: sha512-2fFKoQGwUKj78wdv8hIR3xGXVMqDW6hwdLts7rZXn5dcpmFu1VAYAqDYOYutcDyRR6EFhFWk51UpZJ1PiO6U/A==}
     engines: {node: '>=18.7.0'}
-    peerDependencies:
-      '@clack/prompts': '>=0.11'
-    peerDependenciesMeta:
-      '@clack/prompts':
-        optional: true
 
   parse5-parser-stream@8.1.1:
     resolution: {integrity: sha512-hMcVbbUJcQmP8rURWUdYrT1flRiBiBVjq/RYGguJpDUgIXSqdYKlE0CxthmdMWoSlBAuL5bUBa73g0pttSy7Hw==}
@@ -7144,15 +7139,13 @@ snapshots:
 
   format@0.2.2: {}
 
-  formatly@0.12.3(@clack/prompts@1.9.0):
+  formatly@0.14.1:
     dependencies:
       fd-package-json: 2.0.0
       package-manager-detector: 1.10.0
-      parse-standard-args: 0.3.0(@clack/prompts@1.9.0)
+      parse-standard-args: 0.6.0
       tinyexec: 1.5.1
       zod: 4.6.7
-    transitivePeerDependencies:
-      - '@clack/prompts'
 
   fs-minipass@3.0.3:
     dependencies:
@@ -7165,7 +7158,7 @@ snapshots:
 
   get-east-asian-width@1.7.0: {}
 
-  get-tsconfig@4.14.7:
+  get-tsconfig@4.14.8:
     dependencies:
       resolve-pkg-maps: 1.0.0
 
@@ -7396,10 +7389,10 @@ snapshots:
 
   kleur@4.1.5: {}
 
-  knip@6.57.0(@clack/prompts@1.9.0):
+  knip@6.58.0:
     dependencies:
-      formatly: 0.12.3(@clack/prompts@1.9.0)
-      get-tsconfig: 4.14.7
+      formatly: 0.14.1
+      get-tsconfig: 4.14.8
       globster: 1.0.2
       jiti: 2.7.0
       oxc-parser: 0.162.0
@@ -7409,8 +7402,6 @@ snapshots:
       strip-json-comments: 5.0.3
       unbash: 6.0.6
       yaml: 2.9.1
-    transitivePeerDependencies:
-      - '@clack/prompts'
 
   known-css-properties@0.37.0: {}
 
@@ -8229,11 +8220,9 @@ snapshots:
       json-parse-even-better-errors: 2.3.1
       lines-and-columns: 1.2.4
 
-  parse-standard-args@0.3.0(@clack/prompts@1.9.0):
+  parse-standard-args@0.6.0:
     dependencies:
       '@standard-schema/spec': 1.1.0
-    optionalDependencies:
-      '@clack/prompts': 1.9.0
 
   parse5-parser-stream@8.1.1:
     dependencies:
